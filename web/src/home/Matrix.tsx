@@ -6,7 +6,7 @@ type Row = {
   note: string;
   value: (r: IndexEntry) => number | null;
   text: (r: IndexEntry, v: number) => string;
-  better: "lower" | "higher";
+  better: "lower" | "higher" | "neutral";
   link: (r: IndexEntry) => string;
 };
 
@@ -90,10 +90,10 @@ const ROWS: Row[] = [
   },
   {
     label: "Commits naming an AI tool",
-    note: "a lower bound from commit metadata",
+    note: "context, not a score: a lower bound from commit metadata",
     value: (r) => (r.signals.commits ? r.signals.ai_commits / r.signals.commits : null),
-    text: (r) => `${fmt.format(r.signals.ai_commits)} of ${fmt.format(r.signals.commits)}`,
-    better: "lower",
+    text: (r, v) => `${fmt.format(r.signals.ai_commits)} of ${fmt.format(r.signals.commits)} (${(v * 100).toFixed(1)}%)`,
+    better: "neutral",
     link: (r) => repoHref(r, "bonus"),
   },
 ];
@@ -102,10 +102,11 @@ export function Matrix({ repos }: { repos: IndexEntry[] }) {
   return (
     <section className="matrix" aria-labelledby="matrix-title">
       <header className="matrix-head">
-        <h2 id="matrix-title">How the three compare</h2>
+        <h2 id="matrix-title">How the repositories compare</h2>
         <p>
-          Nine measured dimensions, the same rules for every repository. The longest mark in a row is the largest
-          value; red marks the repository that does worst on that row. Every value opens its evidence.
+          The same measurements for every repository. Each bar is scaled to the largest value in its row, and red
+          with the word worst marks the repository that does worst on that row: the highest value, or the lowest
+          for documentation. Every value opens its evidence.
         </p>
       </header>
 
@@ -129,7 +130,7 @@ export function Matrix({ repos }: { repos: IndexEntry[] }) {
               const values = repos.map((r) => row.value(r));
               const present = values.filter((v): v is number => v != null);
               const max = Math.max(...present, 0);
-              const worst = present.length > 1
+              const worst = present.length > 1 && row.better !== "neutral"
                 ? row.better === "lower" ? Math.max(...present) : Math.min(...present)
                 : null;
               const tied = present.filter((v) => v === worst).length > 1;
@@ -152,7 +153,10 @@ export function Matrix({ repos }: { repos: IndexEntry[] }) {
                     return (
                       <td key={r.name} data-repo={r.repo}>
                         <a href={row.link(r)} className={isWorst ? "matrix-cell worst" : "matrix-cell"}>
-                          <span className="matrix-value">{row.text(r, v)}</span>
+                          <span className="matrix-value">
+                            {row.text(r, v)}
+                            {isWorst && <span className="matrix-worst">worst</span>}
+                          </span>
                           <span className="matrix-mark" aria-hidden="true">
                             <span style={{ width: `${max ? Math.max(2, (v / max) * 100) : 0}%` }} />
                           </span>

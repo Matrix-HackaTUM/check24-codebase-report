@@ -1549,6 +1549,16 @@ button {
   background: var(--high);
 }
 
+.matrix-worst {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+
 .matrix-cell.worst .matrix-value {
   color: var(--high);
   font-weight: 700;

@@ -417,10 +417,12 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
 
 - Home page: per repository, the first finding to fix set large (it opens on the graph), the next
   three below it, the ten headline findings tallied by type with one severity-colored dot each,
-  and the LLM summary. Below, "How the three compare": nine measured dimensions by repository
-  (cycles, god classes, layer violations, duplication, documentation, endpoint authorization,
-  before/after verdicts, AI-attributed commits), with a bar scaled against the other two and the
-  worst value per row in red; every value opens its evidence.
+  a two-line preview of the LLM summary leading to the full report. Below, "How the repositories
+  compare": nine measured dimensions by repository (cycles, god classes, layer violations,
+  duplication, documentation, endpoint authorization, before/after verdicts, AI-attributed
+  commits), each bar scaled to the largest value in its row and the worst value marked in red with
+  the word "worst"; AI-attributed commits are shown as context and never marked; every value opens
+  its evidence.
 - Start here: a panel beside the graph (and a section in `report.md`) that tells a newcomer where
   to look first, per language: the core modules (used by the most other modules, instability
   ≤ 0.5), the largest feature modules, where the web API lives, what changed most in the last
