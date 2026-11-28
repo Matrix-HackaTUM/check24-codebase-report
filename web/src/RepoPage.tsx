@@ -78,8 +78,8 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           <a aria-current={route.view === "treemap"} href={href({ ...route, view: "treemap" })}>
             Size and change map
           </a>
-          <a href={`data/${route.repo}/report.md`} target="_blank" rel="noreferrer">
-            Report as Markdown
+          <a href={`data/${route.repo}/report.md`} download={`${route.repo}-report.md`}>
+            Download report
           </a>
         </nav>
       </header>
@@ -92,7 +92,7 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           <FindingList findings={data.findings} selected={finding?.id ?? null} onSelect={select} />
           <section className="canvas" aria-label={route.view === "graph" ? "Dependency graph" : "Treemap"}>
             {route.view === "graph" ? (
-              <GraphView data={data} finding={finding} mode={mode} onMode={setMode} />
+              <GraphView data={data} finding={finding} mode={mode} onMode={setMode} onSelectFinding={select} />
             ) : (
               <Suspense fallback={<p className="muted page-loading">Loading the map…</p>}>
                 <Treemap data={data} finding={finding} />

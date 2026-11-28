@@ -56,10 +56,55 @@ export function Overview() {
         </ol>
       )}
 
+      {repos && repos.length > 1 && <Compare repos={repos} />}
+
       <footer className="overview-foot muted">
         Facts come from tree-sitter parsing, scc and one git log pass per repository. An LLM writes only the short
         assessments on the top ten, from those facts and at most 60 lines of code. Rerunning gives the same report.
       </footer>
     </main>
+  );
+}
+
+function Compare({ repos }: { repos: IndexEntry[] }) {
+  const rows: [string, (r: IndexEntry) => string][] = [
+    ["Largest class cycle", (r) => `${fmt.format(r.signals.largest_class_cycle)} classes`],
+    ["Class cycles", (r) => fmt.format(r.signals.class_cycles)],
+    ["God classes", (r) => fmt.format(r.signals.god_classes)],
+    ["Most changed large file", (r) => r.signals.hottest ?? "none"],
+    [
+      "Commits naming an AI tool",
+      (r) => `${fmt.format(r.signals.ai_commits)} of ${fmt.format(r.signals.commits)}`,
+    ],
+    ["First agent instruction file", (r) => r.signals.first_agent_file ?? "none"],
+  ];
+  return (
+    <section className="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Side by side</h2>
+      <div className="compare-scroll">
+        <table>
+          <thead>
+            <tr>
+              <td />
+              {repos.map((r) => (
+                <th key={r.name} scope="col">
+                  {r.repo}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, value]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {repos.map((r) => (
+                  <td key={r.name}>{value(r)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

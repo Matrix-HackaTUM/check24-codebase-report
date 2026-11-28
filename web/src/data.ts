@@ -53,7 +53,7 @@ export type ModuleNode = {
   instability: number;
 };
 
-export type Edge = { source: string; target: string; weight: number };
+export type Edge = { source: string; target: string; weight: number; line?: number };
 
 export type Graph = {
   nodes: ClassNode[];
@@ -88,6 +88,16 @@ export type IndexEntry = {
   findings: number;
   high: number;
   top: { rank: number; severity: string; title: string }[];
+  signals: {
+    largest_module_cycle: string | null;
+    largest_class_cycle: number;
+    class_cycles: number;
+    god_classes: number;
+    hottest: string | null;
+    commits: number;
+    ai_commits: number;
+    first_agent_file: string | null;
+  };
 };
 
 export type RepoData = {

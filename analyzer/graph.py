@@ -45,11 +45,14 @@ def run(out: Path) -> dict:
         }
 
     weights: Counter = Counter()
+    first_line: dict[tuple[str, str], int] = {}
     for f in parsed:
         for imp in f["imports"]:
             target = imp.get("target")
             if imp["status"] == "internal" and target in nodes and target != f["file"]:
                 weights[(f["file"], target)] += 1
+                key = (f["file"], target)
+                first_line[key] = min(first_line.get(key, imp["line"]), imp["line"])
 
     g = nx.DiGraph()
     g.add_nodes_from(nodes)
@@ -63,7 +66,9 @@ def run(out: Path) -> dict:
 
     modules, module_edges = _module_graph(nodes, weights)
     node_list = sorted(nodes.values(), key=lambda n: n["id"])
-    edge_list = [{"source": a, "target": b, "weight": w} for (a, b), w in sorted(weights.items())]
+    edge_list = [
+        {"source": a, "target": b, "weight": w, "line": first_line[(a, b)]} for (a, b), w in sorted(weights.items())
+    ]
     write_json(out / "graph.json", {
         "nodes": node_list,
         "edges": edge_list,

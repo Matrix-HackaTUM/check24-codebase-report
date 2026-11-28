@@ -18,11 +18,12 @@ type Props = {
   finding: Finding | null;
   mode: GraphMode;
   onMode: (m: GraphMode) => void;
+  onSelectFinding: (id: string) => void;
 };
 
 type Inspected = { kind: "module"; node: ModuleNode } | { kind: "class"; node: ClassNode } | null;
 
-export function GraphView({ data, finding, mode, onMode }: Props) {
+export function GraphView({ data, finding, mode, onMode, onSelectFinding }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const [inspected, setInspected] = useState<Inspected>(null);
@@ -82,6 +83,10 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
       else if (kind === "neighbor") onMode({ kind: "module", id: e.target.data("module") });
     });
     cy.on("dbltap", "node[kind = 'module']", (e) => onMode({ kind: "module", id: e.target.id() }));
+    cy.on("tap", "edge[line]", (e) => {
+      const base = data.meta.permalink_base;
+      if (base) window.open(`${base}${e.target.data("source")}#L${e.target.data("line")}`, "_blank", "noreferrer");
+    });
     cy.on("tap", (e) => {
       if (e.target === cy) setInspected(null);
     });
@@ -95,7 +100,7 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
     cyRef.current = cy;
     setInspected(null);
     return () => cy.destroy();
-  }, [elements, index, mode.kind, onMode]);
+  }, [elements, index, mode.kind, onMode, data.meta.permalink_base]);
 
   const moduleName = mode.kind === "module" ? mode.id : null;
 
@@ -124,7 +129,14 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
       </div>
       <div ref={container} className="cy" role="img" aria-label={elements.hint} />
       <Legend />
-      {inspected && <Inspector inspected={inspected} data={data} onOpen={(id) => onMode({ kind: "module", id })} />}
+      {inspected && (
+        <Inspector
+          inspected={inspected}
+          data={data}
+          onOpen={(id) => onMode({ kind: "module", id })}
+          onSelectFinding={onSelectFinding}
+        />
+      )}
     </div>
   );
 }
@@ -144,7 +156,30 @@ function Legend() {
   );
 }
 
-function Inspector({ inspected, data, onOpen }: { inspected: NonNullable<Inspected>; data: RepoData; onOpen: (id: string) => void }) {
+type InspectorProps = {
+  inspected: NonNullable<Inspected>;
+  data: RepoData;
+  onOpen: (id: string) => void;
+  onSelectFinding: (id: string) => void;
+};
+
+function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps) {
+  const id = inspected.node.id;
+  const related = data.findings.filter((f) => f.nodes.includes(id));
+  const findingLinks = related.length > 0 && (
+    <div className="related">
+      <h4>In {related.length === 1 ? "finding" : `${related.length} findings`}</h4>
+      <ul>
+        {related.slice(0, 5).map((f) => (
+          <li key={f.id}>
+            <button className="link-button" onClick={() => onSelectFinding(f.id)}>
+              {f.rank}. {f.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
   if (inspected.kind === "module") {
     const m = inspected.node;
     return (
@@ -163,6 +198,7 @@ function Inspector({ inspected, data, onOpen }: { inspected: NonNullable<Inspect
         <button className="link-button" onClick={() => onOpen(m.id)}>
           Open its classes
         </button>
+        {findingLinks}
       </div>
     );
   }
@@ -191,6 +227,7 @@ function Inspector({ inspected, data, onOpen }: { inspected: NonNullable<Inspect
           Open lines {n.start_line}–{n.end_line} on GitHub
         </a>
       )}
+      {findingLinks}
     </div>
   );
 }
@@ -284,7 +321,7 @@ function moduleClasses(data: RepoData, index: Index, moduleId: string, finding: 
   const neighbors = new Map<string, number>();
   for (const e of data.graph.edges) {
     const s = keep.has(e.source), t = keep.has(e.target);
-    if (s && t) items.push(edge(e.source, e.target, e.weight, ""));
+    if (s && t) items.push(edge(e.source, e.target, e.weight, "", e.line));
     else if (s || t) {
       const other = index.classes.get(s ? e.target : e.source)!;
       const key = `${s ? "out" : "in"}:${other.module}`;
@@ -316,7 +353,7 @@ function moduleClasses(data: RepoData, index: Index, moduleId: string, finding: 
     }
   }
   const total = data.graph.nodes.filter((n) => n.module === moduleId).length;
-  const hint = `${files.length} of ${total} classes in ${moduleId}${total > files.length ? " (most used and largest)" : ""}. Tags are other modules; click one to go there.`;
+  const hint = `${files.length} of ${total} classes in ${moduleId}${total > files.length ? " (most used and largest)" : ""}. Tags are other modules; click one to go there, or click an arrow to open its import line.`;
   return { items, dense: true, hint };
 }
 
@@ -358,7 +395,7 @@ function findingClasses(data: RepoData, index: Index, finding: Finding) {
   for (const e of data.graph.edges) {
     if (keep.has(e.source) && keep.has(e.target)) {
       const key = `${e.source}>${e.target}`;
-      items.push(edge(e.source, e.target, e.weight, cycleEdges.has(key) ? "cycle" : ""));
+      items.push(edge(e.source, e.target, e.weight, cycleEdges.has(key) ? "cycle" : "", e.line));
     }
   }
   const total = finding.nodes.length;
@@ -366,7 +403,7 @@ function findingClasses(data: RepoData, index: Index, finding: Finding) {
   if (finding.type === "god-class" || finding.type === "hotspot") {
     hint = `${index.classes.get(finding.nodes[0])?.label}, with the classes that use it most and those it depends on.`;
   } else {
-    hint = `${nodes.length} of ${total} classes in this cycle${total > nodes.length ? " (the shortest cycle plus the most used)" : ""}. Violet arrows close the shortest cycle.`;
+    hint = `${nodes.length} of ${total} classes in this cycle${total > nodes.length ? " (the shortest cycle plus the most used)" : ""}. Violet arrows close the shortest cycle; click any arrow to open its import line.`;
   }
   return { items, dense: true, hint };
 }
@@ -393,8 +430,9 @@ function classNode(n: ClassNode, i: number, total: number, highlighted: Set<stri
   };
 }
 
-function edge(source: string, target: string, weight: number, classes: string): ElementDefinition {
-  return { data: { id: `${source}>${target}`, source, target, width: Math.min(6, 0.6 + Math.log2(1 + weight)) }, classes };
+function edge(source: string, target: string, weight: number, classes: string, line?: number): ElementDefinition {
+  const width = Math.min(6, 0.6 + Math.log2(1 + weight));
+  return { data: { id: `${source}>${target}`, source, target, width, ...(line ? { line } : {}) }, classes };
 }
 
 function circle(i: number, n: number, r: number) {

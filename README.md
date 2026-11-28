@@ -120,7 +120,11 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
   highlight their modules and the cheapest cuts; class findings open their classes with the
   shortest cycle drawn in violet. Double-click a module to open its classes.
 - Size and change map: treemap with area = LOC and color = changes in the last year × size.
-- Links are shareable: `#/r/<repo>/graph?f=<finding id>`.
+- Click any arrow in a class view to open the import line behind it; click a class or module to
+  see the findings it appears in.
+- Overview compares the three repositories side by side.
+- Keys: j / k step through findings, Esc closes one. Links are shareable:
+  `#/r/<repo>/graph?f=<finding id>`.
 
 ## Data contract (frontend)
 
@@ -129,7 +133,7 @@ meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, module
 graph.json     {nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                         label, lang, complexity, commits, churn_lines, authors,
                         instability, hotspot_raw, start_line, end_line}],
-                edges:[{source, target, weight}],
+                edges:[{source, target, weight, line}],
                 modules:[{id, lang, files, loc, churn, hotspot, hotspot_raw,
                           fan_in, fan_out, instability}],
                 module_edges:[{source, target, weight, file_edges}],
@@ -139,7 +143,9 @@ findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metri
                  level, score, headline, llm_citations, llm_confidence, llm_model,
                  llm_dropped_citations}]
 treemap.json   [{module, children:[{file, loc, hotspot, label, churn}], lang, loc, hotspot}]
-index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}]}]
+index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}],
+                 signals{largest_module_cycle, largest_class_cycle, class_cycles, god_classes,
+                         hottest, commits, ai_commits, first_agent_file}}]
                (one file in out/, lists every analyzed repo for the overview page)
 ```
 

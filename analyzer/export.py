@@ -207,6 +207,24 @@ def _escape(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
 
 
+def _signals(findings: list[dict], history: dict) -> dict:
+    module_cycles = [f for f in findings if f["type"] == "module-cycle"]
+    class_cycles = [f for f in findings if f["type"] == "class-cycle"]
+    hottest = next((f for f in findings if f["type"] in ("hotspot", "god-class")), None)
+    largest = max(module_cycles, key=lambda f: (f["evidence"]["metrics"]["modules"], f["id"]), default=None)
+    ai = history["ai"]
+    return {
+        "largest_module_cycle": largest["title"] if largest else None,
+        "largest_class_cycle": max((f["evidence"]["metrics"]["classes"] for f in class_cycles), default=0),
+        "class_cycles": len(class_cycles),
+        "god_classes": sum(f["type"] == "god-class" for f in findings),
+        "hottest": hottest["title"] if hottest else None,
+        "commits": history["commits"],
+        "ai_commits": len(ai["attributed_commits"]),
+        "first_agent_file": ai["instruction_files"][0]["first_date"] if ai["instruction_files"] else None,
+    }
+
+
 def _write_index(out_root: Path) -> int:
     repos = []
     for meta_path in sorted(out_root.glob("*/meta.json")):
@@ -215,6 +233,7 @@ def _write_index(out_root: Path) -> int:
             continue
         meta = read_json(meta_path)
         findings = read_json(folder / "findings.json")
+        history = read_json(folder / "history.json")
         repos.append({
             "name": folder.name,
             "repo": meta["repo"],
@@ -224,6 +243,7 @@ def _write_index(out_root: Path) -> int:
             "findings": len(findings),
             "high": sum(f["severity"] == "high" for f in findings),
             "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in findings[:3]],
+            "signals": _signals(findings, history),
         })
     write_json(out_root / "index.json", repos)
     return len(repos)
