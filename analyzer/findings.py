@@ -16,14 +16,14 @@ MAX_CLONE_FINDINGS = 15
 CONVENTION_SHARE = 0.5
 MAX_VIOLATIONS_LISTED = 60
 LAYER_RULES = (
-    ("java", "web", ("repository",), "web-to-repository", "use repositories directly, bypassing services"),
-    ("java", "service", ("web",), "service-to-web", "depend on the web layer"),
-    ("java", "repository", ("service", "api", "web"), "repository-upward", "depend on services or the web layer"),
-    ("java", "domain", ("service", "api", "repository", "web"), "domain-upward",
+    ("web", ("repository",), "web-to-repository", "use repositories directly, bypassing services"),
+    ("service", ("web",), "service-to-web", "depend on the web layer"),
+    ("repository", ("service", "api", "web"), "repository-upward", "depend on services or the web layer"),
+    ("domain", ("service", "api", "repository", "web"), "domain-upward",
      "depend on services, repositories or the web layer"),
-    ("java", "dto", ("service", "api", "repository", "web"), "dto-upward",
+    ("dto", ("service", "api", "repository", "web"), "dto-upward",
      "depend on services, repositories or the web layer"),
-    ("ts", "model", ("component", "service", "ui"), "model-to-ui", "depend on components or services"),
+    ("model", ("component", "service", "ui"), "model-to-ui", "depend on components or services"),
 )
 ROLE_NAME = {"web": "web", "service": "service", "repository": "repository", "domain": "domain", "dto": "DTO",
              "model": "model"}
@@ -306,10 +306,14 @@ def _god_classes(ctx: Context, member_of: dict[str, str], crossing: dict[str, li
 def _layer_violations(ctx: Context) -> tuple[list[dict], dict[str, list[str]]]:
     findings = []
     crossing: dict[str, list[str]] = defaultdict(list)
-    present = sorted({n["lang"] for n in ctx.nodes.values()})
-    rules = [(lang, *rule[1:]) for rule in LAYER_RULES for lang in present
-             if lang == rule[0] or (rule[0] == "java" and lang not in ("java", "ts"))]
-    for lang, role, targets, rule, verb in rules:
+    for lang in sorted({n["lang"] for n in ctx.nodes.values()}):
+        findings += _layer_rules(ctx, lang, crossing)
+    return findings, crossing
+
+
+def _layer_rules(ctx: Context, lang: str, crossing: dict[str, list[str]]) -> list[dict]:
+    findings = []
+    for role, targets, rule, verb in LAYER_RULES:
         layer = [n for n in ctx.nodes.values() if n["lang"] == lang and n["role"] == role]
         edges = sorted(
             (a, b) for a, b in ctx.g.edges
@@ -372,7 +376,7 @@ def _layer_violations(ctx: Context) -> tuple[list[dict], dict[str, list[str]]]:
              "sources": sources},
             locations, "class",
         ))
-    return findings, crossing
+    return findings
 
 
 def _duplications(ctx: Context, dup: dict) -> list[dict]:
