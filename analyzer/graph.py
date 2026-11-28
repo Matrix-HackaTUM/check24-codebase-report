@@ -35,7 +35,7 @@ def run(out: Path) -> dict:
         path = f["file"]
         inv = inventory.get(path, {})
         hist = history.get(path, {})
-        primary = _primary_type(path, f["types"], exact=f["lang"] not in ("java", "ts"))
+        primary = _primary_type(path, f["types"], exact=generic.precision(f["lang"]) != "precise")
         parts = f.get("companions", [])
         unit = hist.get("component")
         nodes[path] = {
@@ -241,7 +241,7 @@ def _languages(parsed: list[dict], inventory: dict, nodes: dict) -> list[dict]:
         members = [n for n in nodes.values() if n["lang"] == lang]
         out.append({
             "lang": lang,
-            "name": "TypeScript" if lang == "ts" else counts.most_common(1)[0][0],
+            "name": counts.most_common(1)[0][0],
             "precision": generic.precision(lang),
             "files": len(members),
             "loc": sum(n["loc"] for n in members),
@@ -338,7 +338,7 @@ def _summary(nodes, edges, modules, module_edges) -> dict:
     return {
         "nodes": len(nodes),
         "edges": len(edges),
-        "modules": f"{len(modules)} ({sum(m['lang'] == 'java' for m in modules)} java, {sum(m['lang'] == 'ts' for m in modules)} ts)",
+        "modules": f"{len(modules)} " + str(dict(sorted(Counter(m["lang"] for m in modules).items()))),
         "module_edges": len(module_edges),
         "module_cycles (scc sizes)": module_sccs[:8],
         "class_cycles (scc sizes)": f"{len(class_sccs)} sccs, largest {class_sccs[:5]}",

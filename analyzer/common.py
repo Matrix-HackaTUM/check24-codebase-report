@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -45,3 +46,21 @@ def common_root(paths: list[list[str]]) -> list[str]:
         if n / len(paths) < ROOT_SHARE:
             return root
         root = root + [segment]
+
+
+CODE_EXTENSIONS = (
+    "java", "kt", "kts", "scala", "groovy", "ts", "tsx", "js", "jsx", "mjs", "cjs", "vue", "svelte", "html", "css",
+    "scss", "sass", "less", "py", "go", "rs", "cs", "fs", "php", "rb", "swift", "m", "mm", "c", "cc", "cpp", "cxx",
+    "h", "hpp", "dart", "ex", "exs", "erl", "lua", "hs", "clj", "ml", "jl", "r", "pl", "zig", "sol",
+)
+CODE_FILE = r"[\w./-]+\.(?:" + "|".join(sorted(CODE_EXTENSIONS, key=lambda e: (-len(e), e))) + r")(?![\w])"
+LANG_KEYS = (
+    "java", "ts", "python", "go", "kotlin", "rust", "csharp", "php", "ruby", "javascript", "scala", "swift", "cpp",
+    "c", "dart", "elixir", "lua", "haskell", "objc", "clojure", "erlang", "ocaml", "julia", "r", "perl", "zig",
+    "groovy", "elm", "fsharp", "solidity",
+)
+MODULE_PREFIX = "(?:" + "|".join(sorted(LANG_KEYS, key=lambda k: (-len(k), k))) + ")"
+
+
+def is_code_file(path: str) -> bool:
+    return path.rsplit(".", 1)[-1].lower() in CODE_EXTENSIONS if "." in path.rsplit("/", 1)[-1] else False

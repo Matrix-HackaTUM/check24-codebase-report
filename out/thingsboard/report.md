@@ -283,9 +283,9 @@ Monthly averages for the 24 months before 2025-03-01 and the 21 months since. De
 | | Before | Since |
 |---|---:|---:|
 | Commits per month | 264 | 222 |
-| Code lines added per month | 24,202 | 30,424 |
+| Code lines added per month | 24,202 | 30,450 |
 | Test lines added per month | 5,730 | 11,544 |
-| Commit size, 90th percentile (lines) | 330 | 264 |
+| Commit size, 90th percentile (lines) | 330 | 265 |
 | Commits over 1,000 lines per month | 5.8 | 3.0 |
 
 78 of 20,490 commits name an AI tool in their metadata (claude 78). That is a lower bound: most AI-assisted commits carry no marker.
@@ -323,8 +323,8 @@ Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 504,442 → 
 | license-headers/check_license_headers.py: new file, now hotspot #11 | Degradation |  |
 | TbIotHubInstallDialogComponent: new file, now hotspot #14 | Degradation |  |
 | Commits per month: 264 → 222 | Neutral |  |
-| Code lines added per month: 24,202 → 30,424 | Neutral |  |
-| Commit size, 90th percentile (lines): 330 → 264 | Improvement |  |
+| Code lines added per month: 24,202 → 30,450 | Neutral |  |
+| Commit size, 90th percentile (lines): 330 → 265 | Improvement |  |
 | Commits over 1,000 lines per month: 5.8 → 3.0 | Improvement |  |
 | Test lines added per code line: 0.24 → 0.38 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 1.7% | Neutral |  |
@@ -379,7 +379,7 @@ Answers are cached per request, so rerunning the same commit makes no new calls.
 ## How this was produced
 
 - Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.
-- Dependencies: tree-sitter parse of Java and TypeScript imports, resolved to files.
+- Dependencies: TypeScript and Java imports parsed with tree-sitter and resolved to files; JavaScript, Python matched by unique class and function names.
 - Module descriptions: one sentence per module by an LLM, from class names, roles and dependencies only.
 - History: one `git log --numstat` pass, renames followed.
 - Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of each other type.

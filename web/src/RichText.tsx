@@ -1,11 +1,14 @@
 import { ReactNode } from "react";
 import { ExternalIcon } from "./Icons";
 
+const CODE_EXTENSIONS = "groovy|svelte|scala|swift|dart|html|java|less|sass|scss|cjs|clj|cpp|css|cxx|erl|exs|hpp|jsx|kts|lua|mjs|php|sol|tsx|vue|zig|cc|cs|ex|fs|go|hs|jl|js|kt|ml|mm|pl|py|rb|rs|ts|c|h|m|r";
+const LANG_KEYS = "javascript|solidity|clojure|haskell|csharp|elixir|erlang|fsharp|groovy|kotlin|python|julia|ocaml|scala|swift|dart|java|objc|perl|ruby|rust|cpp|elm|lua|php|zig|go|ts|c|r";
+
 const TOKEN = new RegExp(
   [
-    String.raw`(?<ref>[\w./-]+\.(?:java|tsx?|html|s?css)):(?<start>\d+)(?:\s*[-–]\s*(?<end>\d+))?`,
+    String.raw`(?<ref>[\w./-]+\.(?:${CODE_EXTENSIONS})(?![\w])):(?<start>\d+)(?:\s*[-–]\s*(?<end>\d+))?`,
     String.raw`\x60(?<code>[^\x60]+)\x60`,
-    String.raw`(?<module>\b(?:java|ts)/[\w.()/-]*[\w)])`,
+    String.raw`(?<module>\b(?:${LANG_KEYS})/[\w.()/-]*[\w)])`,
     String.raw`(?<number>(?<![\w.])\d[\d,]*(?:\.\d+)?%?(?![\w]))`,
   ].join("|"),
   "g",

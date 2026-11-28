@@ -750,32 +750,32 @@
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 24,202; 21 months since: 30,424"
+        "24 months before 2025-03-01: 24,202; 21 months since: 30,450"
       ],
       "id": "signal:code-added-per-month",
       "kind": "signal",
       "metrics": {
-        "after": 30424.1905,
+        "after": 30449.6667,
         "before": 24201.6667,
-        "change": 0.2571
+        "change": 0.2582
       },
       "nodes": [],
-      "title": "Code lines added per month: 24,202 → 30,424",
+      "title": "Code lines added per month: 24,202 → 30,450",
       "verdict": "neutral"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 330; 21 months since: 264"
+        "24 months before 2025-03-01: 330; 21 months since: 265"
       ],
       "id": "signal:commit-size-p90",
       "kind": "signal",
       "metrics": {
-        "after": 264.2857,
+        "after": 265.0476,
         "before": 330.0,
-        "change": -0.1991
+        "change": -0.1968
       },
       "nodes": [],
-      "title": "Commit size, 90th percentile (lines): 330 → 264",
+      "title": "Commit size, 90th percentile (lines): 330 → 265",
       "verdict": "improvement"
     },
     {
@@ -800,9 +800,9 @@
       "id": "signal:test-ratio",
       "kind": "signal",
       "metrics": {
-        "after": 0.3794,
+        "after": 0.3791,
         "before": 0.2368,
-        "change": 0.6025
+        "change": 0.6012
       },
       "nodes": [],
       "title": "Test lines added per code line: 0.24 → 0.38",

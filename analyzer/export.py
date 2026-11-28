@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from analyzer import orientation, snippets
-from analyzer.common import load_meta, read_json, write_json
+from analyzer.common import CODE_FILE, MODULE_PREFIX, load_meta, read_json, write_json
 
 TOP_MODULES = 15
 SNAPSHOT_SUFFIX = "-before"
@@ -139,7 +139,7 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         "## How this was produced",
         "",
         "- Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.",
-        "- Dependencies: tree-sitter parse of Java and TypeScript imports, resolved to files.",
+        "- Dependencies: " + _dependency_method(graph),
         "- Module descriptions: one sentence per module by an LLM, from class names, roles and dependencies only.",
         "- History: one `git log --numstat` pass, renames followed.",
         "- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); "
@@ -151,6 +151,20 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         "",
     ]
     return "\n".join(lines)
+
+
+def _dependency_method(graph: dict) -> str:
+    by = defaultdict(list)
+    for lang in graph.get("languages", []):
+        by[lang["precision"]].append(lang["name"])
+    parts = []
+    if by["precise"]:
+        parts.append(f"{' and '.join(by['precise'])} imports parsed with tree-sitter and resolved to files")
+    if by["names"]:
+        parts.append(f"{', '.join(by['names'])} matched by unique class and function names")
+    if by["files"]:
+        parts.append(f"{', '.join(by['files'])} not analysed (sizes and history only)")
+    return "; ".join(parts) + "."
 
 
 def _finding_section(f: dict, base: str | None) -> list[str]:
@@ -245,8 +259,8 @@ def _history_section(history: dict) -> list[str]:
     return lines
 
 
-CODE_REF = re.compile(r"\(?([\w./-]+/[\w.-]+\.(?:java|tsx?|html|s?css)):(\d+)(?:\s*[-–]\s*(\d+))?\)?")
-MODULE_ID = re.compile(r"(?<![\w`/])((?:java|ts)/[\w.()/-]*[\w)])")
+CODE_REF = re.compile(r"\(?((?=[\w./-]*/)" + CODE_FILE + r"):(\d+)(?:\s*[-–]\s*(\d+))?\)?")
+MODULE_ID = re.compile(r"(?<![\w`/])(" + MODULE_PREFIX + r"/[\w.()/-]*[\w)])")
 
 
 def _link_code_refs(text: str, base: str | None) -> str:
@@ -272,7 +286,7 @@ def _orientation_section(orient: list[dict]) -> list[str]:
         "",
     ]
     for o in orient:
-        lines += [f"**{o.get('name') or LANG_TEXT.get(o['lang'], o['lang'])}**: {o['modules']} modules, {o['files']:,} files, "
+        lines += [f"**{o.get('name', o['lang'])}**: {o['modules']} modules, {o['files']:,} files, "
                   f"{o['loc']:,} lines of code" + PRECISION_NOTE.get(o.get("precision", "precise"), ""), ""]
         if o["core"]:
             lines.append("- Core, used by the most other modules:")
@@ -296,7 +310,6 @@ def _what(m: dict) -> str:
     return f": {_escape(m['description'])}" if m.get("description") else ""
 
 
-LANG_TEXT = {"java": "Java", "ts": "TypeScript"}
 PRECISION_NOTE = {
     "names": " (dependencies matched by unique class and function names, not by resolving imports)",
     "files": " (no parser for this language: sizes and change history only, no dependencies)",

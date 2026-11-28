@@ -106,7 +106,7 @@ function ModuleList({
 function ModuleLink({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   return (
     <button type="button" className="module-link" onClick={() => onOpen(id)}>
-      {id.replace(/^(java|ts)\//, "")}
+      {id.replace(/^[^/]+\//, "")}
     </button>
   );
 }

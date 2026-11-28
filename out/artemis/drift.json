@@ -770,17 +770,17 @@
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 16,404; 21 months since: 47,124"
+        "24 months before 2025-03-01: 16,440; 21 months since: 47,125"
       ],
       "id": "signal:code-added-per-month",
       "kind": "signal",
       "metrics": {
-        "after": 47124.4286,
-        "before": 16403.5833,
-        "change": 1.8728
+        "after": 47124.5238,
+        "before": 16439.625,
+        "change": 1.8665
       },
       "nodes": [],
-      "title": "Code lines added per month: 16,404 → 47,124",
+      "title": "Code lines added per month: 16,440 → 47,125",
       "verdict": "neutral"
     },
     {
@@ -821,8 +821,8 @@
       "kind": "signal",
       "metrics": {
         "after": 0.9769,
-        "before": 0.653,
-        "change": 0.496
+        "before": 0.652,
+        "change": 0.4984
       },
       "nodes": [],
       "title": "Test lines added per code line: 0.65 → 0.98",

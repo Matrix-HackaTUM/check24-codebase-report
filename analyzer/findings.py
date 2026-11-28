@@ -4,6 +4,7 @@ from pathlib import Path
 
 import networkx as nx
 
+from analyzer import generic
 from analyzer.common import load_meta, read_json, write_json
 from analyzer.security import MUTATING
 
@@ -42,7 +43,7 @@ def run(out: Path) -> dict:
     parsed = read_json(out / "parse.json")["files"]
     cochange = read_json(out / "history.json")["cochange"]
     ctx = Context(meta["permalink_base"], graph, parsed, cochange)
-    LANG_NAME.update({lang["lang"]: lang["name"] for lang in graph.get("languages", []) if lang["lang"] != "ts"})
+    LANG_NAME.update({lang["lang"]: lang["name"] for lang in graph.get("languages", [])})
     ctx.functions = functions
 
     findings = []
@@ -224,7 +225,7 @@ def _class_cycles(ctx: Context) -> tuple[list[dict], dict[str, str]]:
             title = f"{labels[0]} and {labels[1]} depend on each other"
         else:
             loop = labels + [labels[0]]
-            unit = "classes" if ctx.nodes[hub]["lang"] in ("java", "ts") else "files"
+            unit = "classes" if generic.precision(ctx.nodes[hub]["lang"]) == "precise" else "files"
             if len(cycle) <= 3:
                 title = f"{len(members):,} {unit} in one dependency cycle; shortest loop {' → '.join(loop)}"
             else:
@@ -572,7 +573,7 @@ KIND_TEXT = {
 }
 
 
-LANG_NAME = {"java": "Java", "ts": "TypeScript"}
+LANG_NAME: dict[str, str] = {}
 
 
 def _short(module: str) -> str:

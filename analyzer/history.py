@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
-from analyzer.common import git, load_meta, read_json, write_json
+from analyzer.common import git, load_meta, read_json, write_json, is_code_file
 from analyzer.filters import exclusion_reason
 
 AI_ERA_CUTOFF = "2025-03-01"
@@ -21,12 +21,11 @@ RECENT_DAYS = 365
 MAX_COCHANGE_FILES = 30
 BULK_COMMIT_FILES = 100
 HISTORY_JOBS = 6
-HISTORY_VERSION = "4"
+HISTORY_VERSION = "5"
 HISTORY_CACHE = Path("cache/history")
 MIN_COCHANGE = 5
 LARGE_COMMIT_LINES = 1000
 
-CODE_EXTENSIONS = (".java", ".kt", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".html", ".css", ".scss", ".py", ".go", ".rs", ".swift")
 
 AI_TOOL = re.compile(
     r"\b(claude|copilot|cursor|codex|devin|gemini|chatgpt|openai|aider|windsurf|codeium|jules|junie|coderabbit|sweep)(?:ai)?\b", re.I
@@ -305,7 +304,7 @@ def _ai_tools(commit: Commit) -> set[str]:
 
 
 def _kind(path: str) -> str | None:
-    if not path.endswith(CODE_EXTENSIONS):
+    if not is_code_file(path):
         return None
     reason = exclusion_reason(path, "")
     if reason is None:

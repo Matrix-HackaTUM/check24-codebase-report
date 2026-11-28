@@ -618,7 +618,7 @@ function moduleMap(data: RepoData, index: Index, finding: Finding | null, lang: 
       data: {
         id: m.id,
         kind: "module",
-        label: m.id.replace(/^(java|ts)\//, ""),
+        label: m.id.replace(/^[^/]+\//, ""),
         size: 16 + 64 * scale,
         weight: m.loc,
         font: Math.round(12 + 6 * scale),
@@ -681,7 +681,7 @@ function moduleClasses(data: RepoData, index: Index, moduleId: string, finding: 
     const id = `neighbor:${mod}`;
     const m = index.modules.get(mod);
     items.push({
-      data: { id, kind: "neighbor", module: mod, label: mod.replace(/^(java|ts)\//, ""), size: 18, font: 10, color: heat(m?.hotspot ?? 0), shape: "tag" },
+      data: { id, kind: "neighbor", module: mod, label: mod.replace(/^[^/]+\//, ""), size: 18, font: 10, color: heat(m?.hotspot ?? 0), shape: "tag" },
       position: circle(i, sortedNeighbors.length, 900),
       classes: "neighbor",
     });

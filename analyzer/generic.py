@@ -85,6 +85,10 @@ def _parser(grammar: str):
     return get_parser(grammar)
 
 
+def syntax_tree(src: bytes, grammar: str):
+    return _parser(grammar).parse(src)
+
+
 def parse(src: bytes, grammar: str) -> dict:
     root = _parser(grammar).parse(src).root_node
     types: list[dict] = []

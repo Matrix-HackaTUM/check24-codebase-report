@@ -5,7 +5,8 @@ from pathlib import Path
 
 from tree_sitter import Node
 
-from analyzer.common import load_meta, read_json, write_json
+from analyzer import generic
+from analyzer.common import CODE_FILE, load_meta, read_json, write_json
 from analyzer.llm import Client, LLMError, save_usage
 from analyzer.parsers import parser_for
 
@@ -139,18 +140,27 @@ def _class_outline(root: Path, node: dict) -> list[tuple[str, int]]:
         (file, n) for n in range(start, min(end, start + HEADER_LINES * 3) + 1)
         if n <= len(text) and text[n - 1].strip() and not text[n - 1].lstrip().startswith(("*", "/*", "//"))
     ][:HEADER_LINES]
-    lang = "java" if file.endswith(".java") else ("tsx" if file.endswith(".tsx") else "ts")
-    tree = parser_for(lang).parse(src)
+    tree, kinds = _outline_parser(node["lang"], file, src)
     methods = sorted({
         _signature_line(n) for n in _walk(tree.root_node)
-        if n.type in METHOD_NODES and start <= _signature_line(n) <= end
-    })
+        if n.type in kinds and start <= _signature_line(n) <= end
+    }) if tree else []
     room = MAX_EXCERPT_LINES - len(header)
     picked = [m for m in methods if not header or m > header[-1][1]]
     if len(picked) > room:
         step = len(picked) / room
         picked = [picked[int(i * step)] for i in range(room)]
     return header + [(file, m) for m in picked]
+
+
+def _outline_parser(lang: str, file: str, src: bytes):
+    if lang == "java":
+        return parser_for("java").parse(src), METHOD_NODES
+    if lang == "ts":
+        return parser_for("tsx" if file.endswith(".tsx") else "ts").parse(src), METHOD_NODES
+    if generic.precision(lang) == "names":
+        return generic.syntax_tree(src, lang), generic.FUNCTION_TYPES
+    return None, set()
 
 
 def _signature_line(node: Node) -> int:
@@ -188,7 +198,7 @@ def _read_lines(path: Path) -> list[str]:
 
 NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w])")
 CODE_REFERENCE = re.compile(
-    r"[\w./-]+\.(?:java|tsx?|html):\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*"
+    CODE_FILE + r":\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*"
     r"|\blines?\s+\d+(?:\s*[-–]\s*\d+)?"
 )
 

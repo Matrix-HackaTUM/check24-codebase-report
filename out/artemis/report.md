@@ -298,8 +298,8 @@ Monthly averages for the 24 months before 2025-03-01 and the 21 months since. De
 | | Before | Since |
 |---|---:|---:|
 | Commits per month | 120 | 152 |
-| Code lines added per month | 16,404 | 47,124 |
-| Test lines added per month | 10,712 | 46,034 |
+| Code lines added per month | 16,440 | 47,125 |
+| Test lines added per month | 10,718 | 46,037 |
 | Commit size, 90th percentile (lines) | 773 | 1,487 |
 | Commits over 1,000 lines per month | 5.8 | 16.4 |
 
@@ -338,7 +338,7 @@ Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 348,061 → 
 | ExamStudentsComponent: hotspot rank 286 → 34 | Degradation |  |
 | IrisChatService: hotspot rank 221 → 10 | Degradation |  |
 | Commits per month: 120 → 152 | Neutral |  |
-| Code lines added per month: 16,404 → 47,124 | Neutral |  |
+| Code lines added per month: 16,440 → 47,125 | Neutral |  |
 | Commit size, 90th percentile (lines): 773 → 1,487 | Degradation |  |
 | Commits over 1,000 lines per month: 5.8 → 16.4 | Degradation |  |
 | Test lines added per code line: 0.65 → 0.98 | Improvement |  |
@@ -394,7 +394,7 @@ Answers are cached per request, so rerunning the same commit makes no new calls.
 ## How this was produced
 
 - Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.
-- Dependencies: tree-sitter parse of Java and TypeScript imports, resolved to files.
+- Dependencies: TypeScript and Java imports parsed with tree-sitter and resolved to files; JavaScript, Python, Groovy matched by unique class and function names.
 - Module descriptions: one sentence per module by an LLM, from class names, roles and dependencies only.
 - History: one `git log --numstat` pass, renames followed.
 - Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of each other type.
