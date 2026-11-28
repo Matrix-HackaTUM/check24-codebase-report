@@ -22,6 +22,9 @@ const BAND_GAP = 70;
 const UP = "#B5361D";
 const MIN_LABEL_PX = 11;
 const MIN_CLASS_LABEL_PX = 8;
+const LABEL_ALL = 60;
+const NAMED = 30;
+const REVEAL_ZOOM = 1;
 
 type Props = {
   repo: string;
@@ -85,17 +88,21 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
       nodeSeparation: elements.dense ? 60 : 90,
     } as cytoscape.LayoutOptions).run();
     const focus = cy.nodes(".hl");
-    cy.fit(focus.length && mode.kind === "modules" ? focus.closedNeighborhood() : undefined, 30);
+    const fit = () => cy.fit(focus.length && mode.kind === "modules" ? focus.closedNeighborhood() : undefined, 30);
+    fit();
     const readable = () => {
       const zoom = cy.zoom();
-      cy.batch(() =>
-        cy.nodes("[kind = 'module'], [kind = 'axis'], [kind = 'neighbor'], .layered").forEach((n) => {
+      cy.batch(() => {
+        cy.nodes(".quiet").toggleClass("named", zoom >= REVEAL_ZOOM);
+        cy.nodes("[kind = 'module'], [kind = 'axis'], [kind = 'neighbor'], [kind = 'class']").forEach((n) => {
           const min = n.data("kind") === "class" ? MIN_CLASS_LABEL_PX : MIN_LABEL_PX;
           n.style("font-size", Math.max(n.data("font") as number, min / zoom));
           n.style("text-outline-width", Math.max(2, 2 / zoom));
-        }),
-      );
+        });
+      });
     };
+    readable();
+    fit();
     readable();
     cy.on("zoom", readable);
 
@@ -119,8 +126,9 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
       cy.elements().addClass("faded");
       e.target.closedNeighborhood().removeClass("faded");
       e.target.connectedEdges().addClass("show");
+      e.target.closedNeighborhood().nodes().addClass("hover");
     });
-    cy.on("mouseout", "node", () => cy.elements().removeClass("faded show"));
+    cy.on("mouseout", "node", () => cy.elements().removeClass("faded show hover"));
 
     cyRef.current = cy;
     setInspected(null);
@@ -356,11 +364,11 @@ function buildElements(
 ): Elements {
   if (mode.kind === "finding" && finding?.level === "class") {
     const classes = findingClasses(data, index, finding);
-    return layered ? layer(classes, classInstability(index), "classes") : classes;
+    return quiet(layered ? layer(classes, classInstability(index), "classes") : classes);
   }
   if (mode.kind === "module") {
     const classes = moduleClasses(data, index, mode.id, finding);
-    return layered ? layer(classes, classInstability(index), "classes") : classes;
+    return quiet(layered ? layer(classes, classInstability(index), "classes") : classes);
   }
   const map = moduleMap(data, index, finding, lang);
   if (!layered) return map;
@@ -371,6 +379,26 @@ function buildElements(
     hint:
       `${modules} ${LANG_NAME[lang] ?? lang} modules in layers by instability: leaves on top, the core they rely on at the bottom. ` +
       layers.hint,
+  };
+}
+
+function quiet(view: Elements): Elements {
+  const named = view.items.filter((el) => el.data.kind === "class");
+  if (named.length <= LABEL_ALL) return view;
+  const keep = new Set(
+    [...named]
+      .sort((a, b) => (b.data.weight as number) - (a.data.weight as number) || a.data.id!.localeCompare(b.data.id!))
+      .slice(0, NAMED)
+      .map((el) => el.data.id!),
+  );
+  const items = view.items.map((el) => {
+    if (!named.includes(el) || keep.has(el.data.id!) || String(el.classes ?? "").includes("hl")) return el;
+    return { ...el, classes: `${el.classes ?? ""} quiet`.trim() };
+  });
+  return {
+    ...view,
+    items,
+    hint: `${view.hint} Names shown for the ${NAMED} most used; hover a node or zoom in for the rest.`,
   };
 }
 
@@ -400,13 +428,14 @@ function layer(map: Elements, instabilityOf: (id: string) => number | undefined,
   let y = 0;
   let firstRow: number | null = null;
   let lastRow = 0;
+  const perRow = Math.max(PER_ROW, Math.ceil(Math.sqrt(nodes.length * 1.6)));
   for (let b = BANDS; b >= -1; b--) {
     const band = (bands.get(b) ?? []).sort(
       (p, q) => (q.data.size as number) - (p.data.size as number) || p.data.id!.localeCompare(q.data.id!),
     );
     if (!band.length) continue;
-    for (let start = 0; start < band.length; start += PER_ROW) {
-      const row = centerOut(band.slice(start, start + PER_ROW));
+    for (let start = 0; start < band.length; start += perRow) {
+      const row = centerOut(band.slice(start, start + perRow));
       row.forEach((el, i) => {
         position.set(el.data.id!, { x: (i - (row.length - 1) / 2) * COLUMN, y });
         if (i % 2) above.add(el.data.id!);
@@ -437,7 +466,7 @@ function layer(map: Elements, instabilityOf: (id: string) => number | undefined,
       classes: `${el.classes ?? ""} ${label}`.trim(),
     };
   });
-  const x = -(PER_ROW / 2 + 1) * COLUMN;
+  const x = -(perRow / 2 + 1) * COLUMN;
   items.push(
     { data: { id: "axis-top", kind: "axis", font: 13, label: "Depend on others" }, position: { x, y: firstRow ?? 0 } },
     { data: { id: "axis-bottom", kind: "axis", font: 13, label: "Used by others" }, position: { x, y: lastRow } },
@@ -507,6 +536,7 @@ function moduleMap(data: RepoData, index: Index, finding: Finding | null, lang: 
         kind: "module",
         label: m.id.replace(/^(java|ts)\//, ""),
         size: 16 + 64 * scale,
+        weight: m.loc,
         font: Math.round(12 + 6 * scale),
         color: heat(m.hotspot),
         shape: m.lang === "java" ? "round-rectangle" : "ellipse",
@@ -659,6 +689,7 @@ function classNode(n: ClassNode, i: number, total: number, highlighted: Set<stri
       id: n.id,
       kind: "class",
       label: n.label,
+      weight: n.fan_in + n.loc / 200,
       font: 11,
       size: 8 + 1.5 * Math.sqrt(n.loc),
       color: heat(n.hotspot),
@@ -721,6 +752,8 @@ const STYLE: cytoscape.StylesheetJson = [
       events: "no",
     },
   },
+  { selector: "node.quiet", style: { label: "" } },
+  { selector: "node.quiet.named, node.quiet.hover", style: { label: "data(label)" } },
   { selector: "node.neighbor", style: { "background-opacity": 0.5, "border-style": "dashed", "font-size": 10 } },
   {
     selector: "edge",
