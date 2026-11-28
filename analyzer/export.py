@@ -105,6 +105,8 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict) -> str
         "- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); "
         "the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of "
         "each other type.",
+        "- Every number in an assessment is checked against the facts and code lines the model was given; "
+        "any that are not found are listed under the assessment. Cited lines are checked the same way.",
         "- Rerunning on the same commit gives the same report.",
         "",
     ]
@@ -122,6 +124,9 @@ def _finding_section(f: dict) -> list[str]:
     lines.append("")
     if f.get("llm_assessment"):
         lines.append(f"> **Assessment ({f.get('llm_model') or 'LLM'}):** {_escape(f['llm_assessment'])}")
+        if f.get("llm_unverified_numbers"):
+            lines += [">", "> Note: this assessment contains numbers not found in the measured facts or the code "
+                      "shown to the model: " + ", ".join(f["llm_unverified_numbers"])]
         if f.get("llm_citations"):
             lines += [">", "> Cited: " + ", ".join(_link(c) for c in f["llm_citations"])]
         lines.append("")

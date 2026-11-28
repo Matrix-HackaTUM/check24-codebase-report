@@ -27,8 +27,15 @@ export function Evidence({ finding: f, onClose }: Props) {
           <h3>Assessment</h3>
           <blockquote className="assessment">
             <p>{f.llm_assessment}</p>
+            {f.llm_unverified_numbers && f.llm_unverified_numbers.length > 0 && (
+              <p className="unverified">
+                Contains numbers not found in the measured facts or the code shown to the model:{" "}
+                {f.llm_unverified_numbers.join(", ")}
+              </p>
+            )}
             <footer>
-              Written by {f.llm_model ?? "an LLM"} from the facts above and the cited lines.
+              Written by {f.llm_model ?? "an LLM"} from the facts above and the cited lines. Numbers and cited
+              lines are checked against that input.
               {f.llm_dropped_citations ? ` ${f.llm_dropped_citations} citation(s) outside the shown code were removed.` : ""}
             </footer>
           </blockquote>

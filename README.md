@@ -11,7 +11,10 @@ Only the 10 headline findings go to the LLM, each as its facts plus at most 60 n
 lines: for a class, its declaration header and an evenly sampled outline of method signatures;
 for a cycle, the import line of every edge and the first line that uses it. Never whole files.
 The model must cite `path:start-end` from those lines; citations outside them are dropped and
-counted in `llm_dropped_citations`. Calls use temperature 0 and are cached on disk by a hash of
+counted in `llm_dropped_citations`. Every number in the assessment (outside code references) must
+also appear in the facts or code lines the model was given; any that do not, including rounded
+values, are listed in `llm_unverified_numbers` and shown under the assessment in the report and
+the UI rather than silently removed. Calls use temperature 0 and are cached on disk by a hash of
 the request (`cache/llm/`), so reruns cost nothing and return the same text. Token usage is
 printed per run and appended to `cache/llm/usage.jsonl`.
 
@@ -204,7 +207,7 @@ graph.json     {schema_version,
 findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metrics},
                  locations[{file, start_line, end_line, permalink}], llm_assessment,
                  level, score, headline, llm_citations, llm_confidence, llm_model,
-                 llm_dropped_citations}]
+                 llm_dropped_citations, llm_unverified_numbers}]
 treemap.json   [{module, children:[{file, loc, hotspot, label, churn}], lang, loc, hotspot}]
 index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}],
                  signals{largest_module_cycle, largest_class_cycle, class_cycles, god_classes,

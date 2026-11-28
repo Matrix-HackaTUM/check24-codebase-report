@@ -57,11 +57,12 @@ def run(out: Path, dry_run: bool = False) -> dict:
         answers = list(pool.map(ask, [messages for _, _, messages in jobs]))
 
     judged, failed = 0, []
-    for (f, shown, _), answer in zip(jobs, answers):
+    for (f, shown, messages), answer in zip(jobs, answers):
         if isinstance(answer, LLMError):
             failed.append(f"{f['id']}: {answer}")
         elif answer is not None:
-            f.update(_verdict(answer, shown, client.model))
+            source = "\n".join(m["content"] for m in messages)
+            f.update(_verdict(answer, shown, client.model, source))
             judged += 1
 
     write_json(out / "findings.json", findings)
@@ -169,11 +170,33 @@ def _read_lines(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8", errors="replace").splitlines()
 
 
-def _verdict(content: str, shown: set[tuple[str, int]], model: str) -> dict:
+NUMBER = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w])")
+CODE_REFERENCE = re.compile(
+    r"[\w./-]+\.(?:java|tsx?|html):\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*"
+    r"|\blines?\s+\d+(?:\s*[-–]\s*\d+)?"
+)
+
+
+def _numbers(text: str) -> set[str]:
+    found = set()
+    for m in NUMBER.finditer(text):
+        token = m.group(1).replace(",", "").rstrip(".")
+        if token:
+            found.add(token.rstrip("0").rstrip(".") if "." in token else token)
+    return found
+
+
+def unverified_numbers(assessment: str, source: str) -> list[str]:
+    return sorted(_numbers(CODE_REFERENCE.sub(" ", assessment)) - _numbers(source), key=lambda x: (len(x), x))
+
+
+def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str) -> dict:
     data = _parse_json(content)
     if data is None:
-        return {"llm_assessment": content.strip()[:1000], "llm_citations": [], "llm_confidence": None,
-                "llm_model": model, "llm_dropped_citations": 0}
+        text = content.strip()[:1000]
+        return {"llm_assessment": text, "llm_citations": [], "llm_confidence": None,
+                "llm_model": model, "llm_dropped_citations": 0,
+                "llm_unverified_numbers": unverified_numbers(text, source)}
     valid, dropped = [], 0
     shown_files = {f for f, _ in shown}
     for c in data.get("citations") or []:
@@ -187,12 +210,14 @@ def _verdict(content: str, shown: set[tuple[str, int]], model: str) -> dict:
             valid.append({"file": file, "start_line": start, "end_line": end})
         else:
             dropped += 1
+    assessment = str(data.get("assessment", "")).strip()
     return {
-        "llm_assessment": str(data.get("assessment", "")).strip(),
+        "llm_assessment": assessment,
         "llm_citations": valid,
         "llm_confidence": data.get("confidence"),
         "llm_model": model,
         "llm_dropped_citations": dropped,
+        "llm_unverified_numbers": unverified_numbers(assessment, source),
     }
 
 

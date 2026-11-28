@@ -560,6 +560,12 @@ button {
   line-height: 1.55;
 }
 
+.assessment .unverified {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--medium);
+}
+
 .assessment footer {
   margin-top: 10px;
   font-size: 0.78rem;

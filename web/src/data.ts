@@ -19,6 +19,7 @@ export type Finding = {
   llm_citations?: Location[];
   llm_model?: string;
   llm_dropped_citations?: number;
+  llm_unverified_numbers?: string[];
   score: number;
   headline: boolean;
 };
