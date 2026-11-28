@@ -1,0 +1,24 @@
+{
+  "describe": {
+    "completion_tokens": 7050,
+    "cost_usd": 0.006589,
+    "prompt_tokens": 15735,
+    "reasoning_tokens": 3918,
+    "requests": 12
+  },
+  "judge": {
+    "completion_tokens": 6053,
+    "cost_usd": 0.004143,
+    "prompt_tokens": 14365,
+    "reasoning_tokens": 3887,
+    "requests": 10
+  },
+  "model": "gpt-6-luna",
+  "total": {
+    "completion_tokens": 13103,
+    "cost_usd": 0.010732,
+    "prompt_tokens": 30100,
+    "reasoning_tokens": 7805,
+    "requests": 22
+  }
+}

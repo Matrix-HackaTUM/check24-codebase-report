@@ -1,0 +1,146 @@
+[
+  {
+    "commit_date": "2026-11-27T14:07:06+01:00",
+    "findings": 106,
+    "high": 29,
+    "llm_usage": {
+      "completion_tokens": 8912,
+      "cost_usd": 0.009026,
+      "prompt_tokens": 25400,
+      "reasoning_tokens": 5081,
+      "requests": 18
+    },
+    "name": "artemis",
+    "repo": "ls1intum/Artemis",
+    "sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
+    "signals": {
+      "ai_commits": 96,
+      "class_cycles": 38,
+      "commits": 12703,
+      "first_agent_file": "2025-12-12",
+      "god_classes": 24,
+      "hottest": "ProgrammingExerciseUpdateComponent: 1,435 LOC changed 29× in the last year",
+      "largest_class_cycle": 1052,
+      "largest_module_cycle": "34 TypeScript modules in one dependency cycle; cheapest cut: foundation → exam (1 import)"
+    },
+    "stats": {
+      "edges": 41050,
+      "files": 8399,
+      "loc": 681086,
+      "modules": 76
+    },
+    "top": [
+      {
+        "rank": 1,
+        "severity": "high",
+        "title": "33 Java modules in one dependency cycle; cheapest cut: core → text (1 import)"
+      },
+      {
+        "rank": 5,
+        "severity": "high",
+        "title": "19 domain classes depend on services, repositories or the web layer"
+      },
+      {
+        "rank": 8,
+        "severity": "high",
+        "title": "ProgrammingExerciseUpdateComponent: 1,435 LOC changed 29× in the last year"
+      }
+    ]
+  },
+  {
+    "commit_date": "2026-11-27T15:23:47-03:00",
+    "findings": 130,
+    "high": 24,
+    "llm_usage": {
+      "completion_tokens": 13103,
+      "cost_usd": 0.010732,
+      "prompt_tokens": 30100,
+      "reasoning_tokens": 7805,
+      "requests": 22
+    },
+    "name": "keycloak",
+    "repo": "keycloak/keycloak",
+    "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+    "signals": {
+      "ai_commits": 185,
+      "class_cycles": 77,
+      "commits": 28090,
+      "first_agent_file": "2026-07-14",
+      "god_classes": 25,
+      "hottest": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year",
+      "largest_class_cycle": 352,
+      "largest_module_cycle": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)"
+    },
+    "stats": {
+      "edges": 37909,
+      "files": 6516,
+      "loc": 530207,
+      "modules": 120
+    },
+    "top": [
+      {
+        "rank": 1,
+        "severity": "high",
+        "title": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)"
+      },
+      {
+        "rank": 5,
+        "severity": "high",
+        "title": "57 service classes depend on the web layer"
+      },
+      {
+        "rank": 8,
+        "severity": "high",
+        "title": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year"
+      }
+    ]
+  },
+  {
+    "commit_date": "2026-11-27T12:23:46+02:00",
+    "findings": 164,
+    "high": 23,
+    "llm_usage": {
+      "completion_tokens": 14408,
+      "cost_usd": 0.014319,
+      "prompt_tokens": 38577,
+      "reasoning_tokens": 7666,
+      "requests": 28
+    },
+    "name": "thingsboard",
+    "repo": "thingsboard/thingsboard",
+    "sha": "43adee4989940b39fe78d45081d0e75c5be79371",
+    "signals": {
+      "ai_commits": 78,
+      "class_cycles": 104,
+      "commits": 20490,
+      "first_agent_file": "2026-03-21",
+      "god_classes": 36,
+      "hottest": "TbDeviceInstallDialogComponent: 2,369 LOC changed 95× in the last year",
+      "largest_class_cycle": 1041,
+      "largest_module_cycle": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)"
+    },
+    "stats": {
+      "edges": 53843,
+      "files": 9883,
+      "loc": 882860,
+      "modules": 177
+    },
+    "top": [
+      {
+        "rank": 1,
+        "severity": "high",
+        "title": "56 Java modules in one dependency cycle; cheapest cut: dao.model → dao.sql (1 import)"
+      },
+      {
+        "rank": 4,
+        "severity": "high",
+        "title": "68 model classes depend on components or services"
+      },
+      {
+        "rank": 8,
+        "severity": "high",
+        "title": "TbDeviceInstallDialogComponent: 2,369 LOC changed 95× in the last year"
+      }
+    ]
+  }
+]

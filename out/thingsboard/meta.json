@@ -1,0 +1,15 @@
+{
+  "analyzed_at": "2026-11-28T15:59:41+00:00",
+  "checkout": "repos/thingsboard",
+  "commit_date": "2026-11-27T12:23:46+02:00",
+  "permalink_base": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/",
+  "repo": "thingsboard/thingsboard",
+  "sha": "43adee4989940b39fe78d45081d0e75c5be79371",
+  "stats": {
+    "edges": 53843,
+    "files": 9883,
+    "loc": 882860,
+    "modules": 177
+  },
+  "url": "https://github.com/thingsboard/thingsboard"
+}

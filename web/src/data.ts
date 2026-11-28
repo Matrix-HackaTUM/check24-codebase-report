@@ -114,6 +114,7 @@ export type IndexEntry = {
     ai_commits: number;
     first_agent_file: string | null;
   };
+  llm_usage?: { requests: number; prompt_tokens: number; completion_tokens: number; cost_usd: number } | null;
 };
 
 export type RepoData = {

@@ -24,7 +24,8 @@ def run(out: Path) -> dict:
 
     treemap = _treemap(graph)
     write_json(out / "treemap.json", treemap)
-    report = _report(meta, graph, findings, history)
+    usage = read_json(out / "usage.json") if (out / "usage.json").exists() else None
+    report = _report(meta, graph, findings, history, usage)
     (out / "report.md").write_text(report)
     index = _write_index(out.parent)
     return {
@@ -57,7 +58,7 @@ def _treemap(graph: dict) -> list[dict]:
     ]
 
 
-def _report(meta: dict, graph: dict, findings: list[dict], history: dict) -> str:
+def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage: dict | None) -> str:
     repo, sha, url = meta["repo"], meta["sha"], meta.get("url")
     stats = meta["stats"]
     commit = f"[`{sha[:10]}`]({url}/commit/{sha})" if url else f"`{sha[:10]}`"
@@ -95,6 +96,7 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict) -> str
         )
     if len(rest) > MORE_FINDINGS:
         lines += ["", f"{len(rest) - MORE_FINDINGS} more in `findings.json`."]
+    lines += _usage_section(usage)
     lines += [
         "",
         "## How this was produced",
@@ -205,6 +207,28 @@ def _history_section(history: dict) -> list[str]:
     return lines
 
 
+def _usage_section(usage: dict | None) -> list[str]:
+    if not usage:
+        return []
+    rows = [("Headline assessments", usage.get("judge")), ("Module descriptions", usage.get("describe")),
+            ("Total", usage.get("total"))]
+    lines = [
+        "",
+        "## LLM usage for this analysis",
+        "",
+        f"Model `{usage.get('model')}` through the CHECK24 gateway. Everything else above is computed without an LLM.",
+        "",
+        "| Step | Requests | Input tokens | Output tokens (reasoning) | Cost |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for label, u in rows:
+        if u:
+            lines.append(f"| {label} | {u['requests']} | {u['prompt_tokens']:,} | {u['completion_tokens']:,} "
+                         f"({u['reasoning_tokens']:,}) | ${u['cost_usd']:.4f} |")
+    lines += ["", "Answers are cached per request, so rerunning the same commit makes no new calls."]
+    return lines
+
+
 def _link(loc: dict) -> str:
     name = loc["file"].rsplit("/", 1)[-1]
     span = f"{loc['start_line']}" if loc["start_line"] == loc["end_line"] else f"{loc['start_line']}-{loc['end_line']}"
@@ -258,6 +282,7 @@ def _write_index(out_root: Path) -> int:
         meta = read_json(meta_path)
         findings = read_json(folder / "findings.json")
         history = read_json(folder / "history.json")
+        usage = read_json(folder / "usage.json") if (folder / "usage.json").exists() else {}
         repos.append({
             "name": folder.name,
             "repo": meta["repo"],
@@ -268,6 +293,7 @@ def _write_index(out_root: Path) -> int:
             "high": sum(f["severity"] == "high" for f in findings),
             "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in _top_per_kind(findings)],
             "signals": _signals(findings, history),
+            "llm_usage": usage.get("total"),
         })
     write_json(out_root / "index.json", repos)
     return len(repos)

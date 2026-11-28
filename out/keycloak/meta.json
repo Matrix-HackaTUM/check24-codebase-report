@@ -1,0 +1,15 @@
+{
+  "analyzed_at": "2026-11-28T16:39:23+00:00",
+  "checkout": "repos/keycloak",
+  "commit_date": "2026-11-27T15:23:47-03:00",
+  "permalink_base": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/",
+  "repo": "keycloak/keycloak",
+  "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+  "stats": {
+    "edges": 37909,
+    "files": 6516,
+    "loc": 530207,
+    "modules": 120
+  },
+  "url": "https://github.com/keycloak/keycloak"
+}

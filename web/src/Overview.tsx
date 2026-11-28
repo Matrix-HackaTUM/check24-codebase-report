@@ -66,6 +66,13 @@ export function Overview() {
   );
 }
 
+function usageText(r: IndexEntry): string {
+  const u = r.llm_usage;
+  if (!u) return "none";
+  const tokens = fmt.format(u.prompt_tokens + u.completion_tokens);
+  return tokens + " in " + u.requests + " requests (US$" + u.cost_usd.toFixed(3) + ")";
+}
+
 function Compare({ repos }: { repos: IndexEntry[] }) {
   const rows: [string, (r: IndexEntry) => string][] = [
     ["Largest class cycle", (r) => `${fmt.format(r.signals.largest_class_cycle)} classes`],
@@ -77,6 +84,7 @@ function Compare({ repos }: { repos: IndexEntry[] }) {
       (r) => `${fmt.format(r.signals.ai_commits)} of ${fmt.format(r.signals.commits)}`,
     ],
     ["First agent instruction file", (r) => r.signals.first_agent_file ?? "none"],
+    ["LLM tokens for the analysis", (r) => usageText(r)],
   ];
   return (
     <section className="compare" aria-labelledby="compare-title">

@@ -1,5 +1,8 @@
 .env
-out/
+out/*/parse.json
+out/*/history.json
+out/*/inventory.json
+out/artemis-pre2025/
 cache/
 repos/
 .venv/

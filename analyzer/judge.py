@@ -6,7 +6,7 @@ from pathlib import Path
 from tree_sitter import Node
 
 from analyzer.common import load_meta, read_json, write_json
-from analyzer.llm import Client, LLMError
+from analyzer.llm import Client, LLMError, save_usage
 from analyzer.parsers import parser_for
 
 MAX_EXCERPT_LINES = 60
@@ -66,6 +66,8 @@ def run(out: Path, dry_run: bool = False) -> dict:
             judged += 1
 
     write_json(out / "findings.json", findings)
+    if not dry_run:
+        save_usage(out, "judge", client)
     if dry_run:
         write_json(DRY_RUN_DIR / f"{out.name}.json", prompts)
     chars = sum(len(m["content"]) for p in prompts for m in p["messages"])
@@ -74,6 +76,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
         "headline_findings": len(prompts),
         "judged": judged,
         "usage": client.usage.as_dict(),
+        "analysis_tokens": client.usage.analysis_totals(),
         "prompt_size": f"~{chars // 4:,} tokens for {len(prompts)} prompts",
         "dry_run": f"prompts written to {DRY_RUN_DIR / (out.name + '.json')}" if dry_run else "no",
         "failed": failed[:3],

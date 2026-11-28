@@ -29,6 +29,19 @@ class Usage:
     completion_tokens: int = 0
     cost: float = 0.0
     models: set = field(default_factory=set)
+    analysis: dict = field(default_factory=lambda: {
+        "requests": 0, "prompt_tokens": 0, "completion_tokens": 0, "reasoning_tokens": 0, "cost_usd": 0.0,
+    })
+
+    def account(self, usage: dict) -> None:
+        self.analysis["requests"] += 1
+        self.analysis["prompt_tokens"] += usage.get("prompt_tokens", 0)
+        self.analysis["completion_tokens"] += usage.get("completion_tokens", 0)
+        self.analysis["reasoning_tokens"] += (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+        self.analysis["cost_usd"] += float(usage.get("cost") or 0)
+
+    def analysis_totals(self) -> dict:
+        return {**self.analysis, "cost_usd": round(self.analysis["cost_usd"], 6)}
 
     def as_dict(self) -> dict:
         return {
@@ -57,9 +70,11 @@ class Client:
         key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
         path = CACHE_DIR / key[:2] / f"{key}.json"
         if path.is_file():
+            entry = json.loads(path.read_text())
             with self._lock:
                 self.usage.cached += 1
-            return json.loads(path.read_text())["content"]
+                self.usage.account(entry.get("usage") or {})
+            return entry["content"]
         if self.dry_run:
             return None
 
@@ -76,6 +91,8 @@ class Client:
         if choice.get("finish_reason") != "stop" or not content.strip():
             raise LLMError(f"incomplete response (finish_reason={choice.get('finish_reason')}), not cached")
 
+        with self._lock:
+            self.usage.account(usage)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"request": body, "content": content, "model": data.get("model"), "usage": usage}))
         with self._lock, USAGE_LOG.open("a") as log:
@@ -101,3 +118,18 @@ class Client:
                 raise LLMError(f"gateway error {r.status_code}: {r.text[:200]}")
             return r.json()
         raise LLMError("gateway retries exhausted")
+
+
+USAGE_STAGES = ("judge", "describe")
+
+
+def save_usage(out: Path, stage: str, client: Client) -> dict:
+    path = out / "usage.json"
+    data = json.loads(path.read_text()) if path.is_file() else {}
+    data["model"] = client.model
+    data[stage] = client.usage.analysis_totals()
+    stages = [data[s] for s in USAGE_STAGES if s in data]
+    data["total"] = {k: round(sum(s[k] for s in stages), 6) if k == "cost_usd" else sum(s[k] for s in stages)
+                     for k in stages[0]}
+    path.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n")
+    return data["total"]

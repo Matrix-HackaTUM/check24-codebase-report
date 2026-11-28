@@ -4,7 +4,7 @@ from pathlib import Path
 
 from analyzer.common import load_meta, read_json, write_json
 from analyzer.judge import _parse_json
-from analyzer.llm import Client, LLMError
+from analyzer.llm import Client, LLMError, save_usage
 
 BATCH = 10
 PARALLEL_CALLS = 10
@@ -57,11 +57,14 @@ def run(out: Path, dry_run: bool = False) -> dict:
             m["description"] = described.get(m["id"])
     graph["modules"] = modules
     write_json(out / "graph.json", graph, compact=True)
+    if not dry_run:
+        save_usage(out, "describe", client)
     return {
         "modules": len(modules),
         "described": sum(1 for m in modules if m["description"]),
         "calls": len(batches),
         "usage": client.usage.as_dict(),
+        "analysis_tokens": client.usage.analysis_totals(),
         "failed": failed[:3],
     }
 
