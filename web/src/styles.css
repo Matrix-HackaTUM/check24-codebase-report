@@ -941,3 +941,37 @@ button {
 .code-ref:hover code {
   text-decoration: underline;
 }
+
+.icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex: none;
+}
+
+.external-icon {
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 3px;
+  opacity: 0.7;
+}
+
+.finding-meta .meta-icon {
+  margin-left: 6px;
+  color: var(--ink);
+}
+
+.evidence-sev {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.head-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.chip .type-icon {
+  width: 1.05em;
+  height: 1.05em;
+}

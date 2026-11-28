@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Finding } from "./data";
+import { TypeIcon } from "./Icons";
 
 const TYPE_NAME: Record<Finding["type"], string> = {
   "module-cycle": "Module cycle",
@@ -40,7 +41,7 @@ export function FindingList({ findings, selected, onSelect }: Props) {
           .filter((t) => typeCounts.get(t))
           .map((t) => (
             <button key={t} className="chip" aria-pressed={types.has(t)} onClick={() => setTypes(toggled(types, t))}>
-              {TYPE_NAME[t]} <span className="chip-count">{typeCounts.get(t)}</span>
+              <TypeIcon type={t} /> {TYPE_NAME[t]} <span className="chip-count">{typeCounts.get(t)}</span>
             </button>
           ))}
       </div>
@@ -107,7 +108,9 @@ function Item({ f, selected, onSelect }: { f: Finding; selected: boolean; onSele
           <span className="finding-title">{f.title}</span>
           <span className="finding-meta">
             <span className={`sev sev-${f.severity}`} aria-hidden="true" />
-            {capitalize(f.severity)}, {TYPE_NAME[f.type].toLowerCase()}
+            {capitalize(f.severity)}
+            <TypeIcon type={f.type} className="meta-icon" />
+            {TYPE_NAME[f.type]}
           </span>
         </span>
       </button>

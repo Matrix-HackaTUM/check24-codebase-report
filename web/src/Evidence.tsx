@@ -1,4 +1,5 @@
 import { Finding, Location, RepoData, shortFile, span } from "./data";
+import { ExternalIcon, TypeIcon } from "./Icons";
 import { RichText } from "./RichText";
 
 type Props = { finding: Finding; data: RepoData; onClose: () => void };
@@ -10,6 +11,7 @@ export function Evidence({ finding: f, data, onClose }: Props) {
     <aside className="evidence" aria-label="Evidence">
       <div className="evidence-head">
         <p className={`evidence-sev sev-text-${f.severity}`}>
+          <TypeIcon type={f.type} className="head-icon" />
           {f.severity === "high" ? "High" : f.severity === "medium" ? "Medium" : "Low"} severity, rank {f.rank}
         </p>
         <button className="close" onClick={onClose} aria-label="Close evidence">
@@ -73,7 +75,7 @@ function Links({ title, items }: { title: string; items: Location[] }) {
           <li key={`${loc.file}:${loc.start_line}-${loc.end_line}`}>
             {loc.permalink ? (
               <a href={loc.permalink} target="_blank" rel="noreferrer" title={loc.file}>
-                {shortFile(loc.file)}:{span(loc)}
+                {shortFile(loc.file)}:{span(loc)} <ExternalIcon />
               </a>
             ) : (
               <span title={loc.file}>

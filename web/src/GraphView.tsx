@@ -3,6 +3,7 @@ import fcose from "cytoscape-fcose";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClassNode, Finding, ModuleNode, RepoData, codeLink } from "./data";
 import { CYCLE, HEAT_LEGEND, INK, heat } from "./heat";
+import { ExternalIcon } from "./Icons";
 
 cytoscape.use(fcose);
 
@@ -263,7 +264,7 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
       </dl>
       {link && (
         <a href={link} target="_blank" rel="noreferrer">
-          Open lines {n.start_line}–{n.end_line} on GitHub
+          Open lines {n.start_line}–{n.end_line} on GitHub <ExternalIcon />
         </a>
       )}
       {findingLinks}

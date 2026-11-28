@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
+import { ExternalIcon } from "./Icons";
 
 export function ReportView({ repo }: { repo: string }) {
   const [text, setText] = useState<string | null>(null);
@@ -155,6 +156,7 @@ function inline(text: string): ReactNode[] {
       out.push(
         <a key={key} href={m[3]} target="_blank" rel="noreferrer">
           {label}
+          {m[3].startsWith("http") && <ExternalIcon />}
         </a>,
       );
     } else if (m[4]) {

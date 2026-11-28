@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { ExternalIcon } from "./Icons";
 
 const TOKEN = new RegExp(
   [
@@ -44,6 +45,7 @@ function codeRef(path: string, start: number, end: number, options: Options, key
   return (
     <a key={key} className="code-ref" href={`${options.permalinkBase}${file}${anchor}`} target="_blank" rel="noreferrer" title={file}>
       {label}
+      <ExternalIcon />
     </a>
   );
 }
