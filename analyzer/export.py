@@ -239,6 +239,12 @@ def check_summary(f: dict) -> str:
     parts = [f"{cited} cited {'line range exists' if cited == 1 else 'line ranges exist'} in the code it was shown"]
     if dropped:
         parts.append(f"{dropped} citation{'s' if dropped != 1 else ''} outside that code removed")
+    symbols = f.get("llm_symbols_checked", 0)
+    bad_symbols = f.get("llm_unverified_symbols") or []
+    if bad_symbols:
+        parts.append(f"{len(bad_symbols)} of {symbols} names not found in the repository: {', '.join(bad_symbols)}")
+    elif symbols:
+        parts.append(f"all {symbols} named classes and members exist" if symbols > 1 else "the named class exists")
     if not checked:
         parts.append("no numbers to check")
     elif unverified:

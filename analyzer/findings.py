@@ -38,10 +38,11 @@ def run(out: Path) -> dict:
     findings += _module_cycles(ctx)
     class_cycles, member_of = _class_cycles(ctx)
     findings += class_cycles
-    gods = _god_classes(ctx, member_of)
+    layers, crossing = _layer_violations(ctx)
+    gods = _god_classes(ctx, member_of, crossing)
     findings += gods
-    findings += _hotspots(ctx, member_of, skip={f["nodes"][0] for f in gods})
-    findings += _layer_violations(ctx)
+    findings += _hotspots(ctx, member_of, crossing, skip={f["nodes"][0] for f in gods})
+    findings += layers
     _rank(findings)
     write_json(out / "findings.json", findings)
     return _summary(findings)
@@ -250,7 +251,7 @@ def _thresholds(ctx: Context) -> dict[str, dict]:
     return out
 
 
-def _god_classes(ctx: Context, member_of: dict[str, str]) -> list[dict]:
+def _god_classes(ctx: Context, member_of: dict[str, str], crossing: dict[str, list[str]]) -> list[dict]:
     limits = _thresholds(ctx)
     findings = []
     for node in sorted(ctx.nodes.values(), key=lambda n: n["id"]):
@@ -268,6 +269,7 @@ def _god_classes(ctx: Context, member_of: dict[str, str]) -> list[dict]:
             facts.append(f"part of {member_of[node['id']]}")
         if node["hotspot"] >= t["hotspot"]:
             facts.append(f"also hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
+        facts += crossing.get(node["id"], [])
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         high = node["loc"] >= t["loc_high"] and node["fan_in"] >= t["fan_in_high"]
@@ -281,8 +283,9 @@ def _god_classes(ctx: Context, member_of: dict[str, str]) -> list[dict]:
     return findings
 
 
-def _layer_violations(ctx: Context) -> list[dict]:
+def _layer_violations(ctx: Context) -> tuple[list[dict], dict[str, list[str]]]:
     findings = []
+    crossing: dict[str, list[str]] = defaultdict(list)
     for lang, role, targets, rule, verb in LAYER_RULES:
         layer = [n for n in ctx.nodes.values() if n["lang"] == lang and n["role"] == role]
         edges = sorted(
@@ -295,6 +298,9 @@ def _layer_violations(ctx: Context) -> list[dict]:
         sources = sorted({a for a, _ in edges})
         share = len(sources) / len(layer)
         per_source = Counter(a for a, _ in edges)
+        for a, n in per_source.items():
+            crossing[a].append(f"crosses the layering ({_count(n, 'dependency', 'dependencies')}): "
+                               f"{verb_singular(verb)}")
         per_target = Counter(b for _, b in edges)
         kinds = Counter(_strongest(ctx.kinds.get(e, ["uses"])) for e in edges)
         modules = Counter(ctx.nodes[a]["module"] for a in sources)
@@ -343,10 +349,14 @@ def _layer_violations(ctx: Context) -> list[dict]:
              "sources": sources},
             locations, "class",
         ))
-    return findings
+    return findings, crossing
 
 
-def _hotspots(ctx: Context, member_of: dict[str, str], skip: set[str]) -> list[dict]:
+def verb_singular(verb: str) -> str:
+    return verb.replace("use ", "uses ", 1).replace("depend on ", "depends on ", 1)
+
+
+def _hotspots(ctx: Context, member_of: dict[str, str], crossing: dict[str, list[str]], skip: set[str]) -> list[dict]:
     limits = _thresholds(ctx)
     findings = []
     for node in sorted(ctx.nodes.values(), key=lambda n: n["id"]):
@@ -361,6 +371,7 @@ def _hotspots(ctx: Context, member_of: dict[str, str], skip: set[str]) -> list[d
         if node["id"] in member_of:
             facts.append(f"part of {member_of[node['id']]}")
         facts.append(f"hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
+        facts += crossing.get(node["id"], [])
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         dependent_modules = {ctx.nodes[p]["module"] for p in ctx.g.predecessors(node["id"])}

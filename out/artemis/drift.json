@@ -17,7 +17,9 @@
           14726
         ],
         "reason": "A new 41,906-LOC module used by four modules but depending on 19 could represent useful consolidation or a tightly coupled component. The stated goals of PRs #14726 and #14656 concern LLM configuration and cost tracking, and PR #14417 adds agent access, but the evidence does not show how Hyperion relates to those goals or whether its dependencies are appropriate.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [
@@ -69,9 +71,11 @@
           14810
         ],
         "reason": "Core now serves 8 more modules, and the cited work adds agent and VCS capabilities plus library-maintenance changes that could reasonably account for some growth (#14810, #14809, #14785). But 150% LOC growth alongside only modest increases in module use and dependencies does not reveal whether the expanded functionality is well-factored or whether core has accumulated excess responsibility.",
+        "symbols_checked": 0,
         "unverified_numbers": [
           "8"
         ],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [
@@ -195,7 +199,9 @@
           14808
         ],
         "reason": "The new imports align with the goal of replacing duplicated controls with shared TUM AET UI components, and per-component entry points address the package’s earlier bundle-size cost (PR #14294, PR #14808). The 510 imports are a substantial dependency shift, but the stated goals make it a sensible step rather than evidence of harm (PR #14569).",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "improvement"
       },
       "facts": [
@@ -244,7 +250,9 @@
           14808
         ],
         "reason": "The 355 new imports increase the connection between `ts/course` and the UI package, but PR #14808 introduces per-component entry points to avoid downloading unused components and reduce the initial payload. That makes this dependency change a sensible step toward the stated bundle-size goal, though it is only a signal of improvement.",
+        "symbols_checked": 1,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "improvement"
       },
       "facts": [
@@ -411,7 +419,9 @@
           14808
         ],
         "reason": "The largest module cycle grew from 26 to 34 modules, with additional TypeScript modules joining, which is a warning sign of broader cyclic coupling. The listed PRs focus on UI entry points, CSS, and usability rather than cycle reduction, so the evidence does not establish that they caused the change or whether it is an architectural improvement overall.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -492,7 +502,9 @@
         "model": "gpt-6-luna",
         "prs": [],
         "reason": "The largest strongly connected set grew from 677 to 1,052 classes, suggesting increased cyclic coupling. This is a warning signal, though no pull requests were found to explain the change or establish its impact.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -527,7 +539,9 @@
           14631
         ],
         "reason": "The new component’s 803 LOC across 20 commits and hotspot status suggest concentrated complexity, a warning sign for maintainability. PR #14631 aimed to migrate the global search modal off Bootstrap and PrimeNG, but the measured facts do not show that this new hotspot supports that goal without adding complexity.",
+        "symbols_checked": 1,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -579,7 +593,9 @@
           14776
         ],
         "reason": "A new 761-line component becoming a hotspot is a warning sign for maintainability. The listed goals include background deletion workflows (#14535), runtime feature toggles (#14698), and a CSS migration (#14776), but the evidence does not show that concentrating these changes in this component is a sensible architectural step.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [

@@ -17,7 +17,9 @@
           54942
         ],
         "reason": "The added protocol code supports client authentication and pre-authorized-code tracking for OID4VCI, while also addressing session-takeover and replay-related security issues. Although the 50% LOC increase alone is neutral evidence, these stated goals make the growth look like a sensible step rather than a warning sign.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "improvement"
       },
       "facts": [
@@ -69,7 +71,9 @@
           55555
         ],
         "reason": "The package grew substantially and is used by more modules, but those measurements alone do not show whether the architectural change is beneficial. The listed PRs address realm-correct lookups, caching, and Quarkus 4 entity joins, which are targeted changes but do not establish the net effect of the growth.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [
@@ -192,7 +196,9 @@
           54297
         ],
         "reason": "The 150 new imports indicate substantially more coupling from java/ssf to java/models, but the facts do not show whether that dependency is necessary or creates problematic architectural costs. The cited SSF changes address receiver subject authorization and ignored subjects (PR #53765, PR #54297), but their goals alone do not establish whether this dependency shift is a sensible tradeoff.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [
@@ -242,7 +248,9 @@
           52304
         ],
         "reason": "The new dependency is consistent with the stated effort to reuse SCIM type-provider logic and keep shared framework behavior separate from REST-layer concerns. The 93 imports indicate a substantial change, but the available facts do not show whether it introduces problematic coupling.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "improvement"
       },
       "facts": [
@@ -409,7 +417,9 @@
           52304
         ],
         "reason": "The largest module cycle grew from 60 to 71 modules and now includes additional modules, which is a warning sign for dependency structure. Although PRs #52304 and #51910 aim to remove ClientService and move logic into the type provider, the measured cycle growth does not look like progress toward that goal.",
+        "symbols_checked": 1,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -526,7 +536,9 @@
         "model": "gpt-6-luna",
         "prs": [],
         "reason": "The largest strongly connected set of classes decreased from 383 to 352, indicating a smaller class-cycle problem. This is a positive signal, though the evidence alone does not establish the broader architectural impact.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "improvement"
       },
       "facts": [
@@ -550,7 +562,9 @@
           52304
         ],
         "reason": "The increase in instability from 0.16 to 0.22 and dependencies from 6 to 11 is a warning sign for a module used by 39 others, since it may be harder to change safely. PR #52304 aimed to simplify the API layer and separate framework concerns from REST layers, but the stated goal does not offset the measured increase in dependencies.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -611,7 +625,9 @@
           54138
         ],
         "reason": "The new mapper supports the stated SSF goal of turning session-deletion admin events into session-specific CaepSessionRevoked events, a concrete capability that was previously missing. Its 710 changed lines and hotspot status indicate substantial churn, but the listed goals make that complexity look purposeful; the evidence does not establish how well it works in practice.",
+        "symbols_checked": 1,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "improvement"
       },
       "facts": [
@@ -655,7 +671,9 @@
           52304
         ],
         "reason": "The new provider centralizes logic in line with the refactoring goals in PRs #52304 and #51910, but becoming a hotspot after 274 LOC changed across 33 commits is a warning sign of concentrated churn. PR #51910 also describes changed delete-permission behavior and a potential resource-existence disclosure, so the evidence suggests risk despite the intended reuse and simplification.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [

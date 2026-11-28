@@ -12,7 +12,14 @@ type Item = {
   facts: string[];
   nodes: string[];
   prs?: PullRequest[];
-  assessment?: { verdict: string; reason: string; prs: number[]; model: string; unverified_numbers: string[] };
+  assessment?: {
+    verdict: string;
+    reason: string;
+    prs: number[];
+    model: string;
+    unverified_numbers: string[];
+    unverified_symbols?: string[];
+  };
 };
 type Drift = {
   before: Snapshot;
@@ -135,6 +142,11 @@ function Section({ title, items, onOpenModule }: { title: string; items: Item[];
                   {item.assessment.unverified_numbers.length > 0 && (
                     <span className="check warn">
                       Numbers not found in that input: {item.assessment.unverified_numbers.join(", ")}
+                    </span>
+                  )}
+                  {(item.assessment.unverified_symbols ?? []).length > 0 && (
+                    <span className="check warn">
+                      Names not found in the repository: {item.assessment.unverified_symbols!.join(", ")}
                     </span>
                   )}
                 </footer>

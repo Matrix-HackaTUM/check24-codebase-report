@@ -38,7 +38,13 @@ export function Evidence({ finding: f, data, onClose }: Props) {
             </p>
             <footer>
               Written by {f.llm_model ?? "an LLM"} at temperature 0 from the facts above and the code it was shown.
-              <span className={f.llm_unverified_numbers?.length || f.llm_dropped_citations ? "check warn" : "check"}>
+              <span
+                className={
+                  f.llm_unverified_numbers?.length || f.llm_unverified_symbols?.length || f.llm_dropped_citations
+                    ? "check warn"
+                    : "check"
+                }
+              >
                 {checkSummary(f)}
               </span>
             </footer>
@@ -59,6 +65,10 @@ function checkSummary(f: Finding): string {
   const unverified = f.llm_unverified_numbers ?? [];
   const parts = [`${cited} cited ${cited === 1 ? "line range exists" : "line ranges exist"} in that code`];
   if (dropped) parts.push(`${dropped} citation${dropped === 1 ? "" : "s"} outside it removed`);
+  const symbols = f.llm_symbols_checked ?? 0;
+  const badSymbols = f.llm_unverified_symbols ?? [];
+  if (badSymbols.length) parts.push(`${badSymbols.length} of ${symbols} names not found in the repository: ${badSymbols.join(", ")}`);
+  else if (symbols) parts.push(symbols === 1 ? "the named class exists" : `all ${symbols} named classes and members exist`);
   if (!checked) parts.push("no numbers to check");
   else if (unverified.length)
     parts.push(`${unverified.length} of ${checked} numbers not found in the facts: ${unverified.join(", ")}`);

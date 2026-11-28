@@ -52,10 +52,10 @@
     "findings": 130,
     "high": 24,
     "llm_usage": {
-      "completion_tokens": 15602,
-      "cost_usd": 0.012745,
-      "prompt_tokens": 34377,
-      "reasoning_tokens": 9529,
+      "completion_tokens": 16089,
+      "cost_usd": 0.01341,
+      "prompt_tokens": 34391,
+      "reasoning_tokens": 10032,
       "requests": 31
     },
     "name": "keycloak",

@@ -6,6 +6,7 @@ import networkx as nx
 
 from analyzer.common import load_meta, read_json, write_json
 from analyzer.drift_context import judge, pull_request, related_prs
+from analyzer.judge import repo_symbols
 from analyzer.llm import Client, LLMError, save_usage
 
 SNAPSHOT_SUFFIX = "-before"
@@ -78,7 +79,7 @@ def _with_pr_context(drift: dict, after: dict, before: dict, meta: dict, history
         client = Client(dry_run=dry_run)
     except LLMError:
         return 0
-    judge(chosen, meta, drift["before"]["date"], client)
+    judge(chosen, meta, drift["before"]["date"], client, repo_symbols(out))
     if not dry_run:
         save_usage(out, "drift", client)
     return sum(1 for item in chosen if "assessment" in item)

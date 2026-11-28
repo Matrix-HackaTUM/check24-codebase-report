@@ -83,7 +83,11 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 2,
+    "llm_symbols_checked": 2,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [
+      "EntityConflictDialog"
+    ],
     "locations": [
       {
         "end_line": 5,
@@ -274,7 +278,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 1,
+    "llm_symbols_checked": 8,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 17,
@@ -412,7 +418,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 4,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -3220,7 +3228,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 4,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 33,
@@ -3501,7 +3511,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 39,
@@ -4181,7 +4193,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 2,
+    "llm_symbols_checked": 2,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 378,
@@ -4371,7 +4385,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 2,
+    "llm_symbols_checked": 3,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 71,
@@ -4491,7 +4507,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2616,
@@ -4556,7 +4574,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 724,
@@ -4620,7 +4640,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1353,
@@ -5532,6 +5554,7 @@
         "changed in 17 commits in the last 12 months by 8 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "also hotspot #11 of 7,768 files (changes × size)",
+        "crosses the layering (1 dependency): depends on components or services",
         "usually changes together with MenuService (10×), HomePagesModule (7×), AdminRoutingModule (6×)"
       ],
       "metrics": {
@@ -6598,6 +6621,7 @@
         "13 authors over its lifetime, used by 2 classes",
         "part of the 3-class dependency cycle through EntityKeyMapping",
         "hotspot #20 of 7,768 files (changes × size)",
+        "crosses the layering (1 dependency): depends on services or the web layer",
         "methods share little state: 1% of method pairs use a common field (TCC); 25 of 28 fields are used by at most 2 of 60 methods",
         "14 of its 16 injected dependencies serve at most 2 methods: alarmRepository only in getOwnerId; assetRepository only in getOwnerId; blobEntityRepository only in getOwnerId",
         "usually changes together with EntityKeyMapping (29×), DefaultTbEntityDataSubscriptionService (6×), EntityFilterType (6×)"
@@ -7015,7 +7039,8 @@
         "46 classes depend on it, from 1 module",
         "1,005 lines of code, cyclomatic complexity 120",
         "depends on 96 classes itself (instability 0.676)",
-        "changed in 10 commits in the last 12 months by 3 authors overall"
+        "changed in 10 commits in the last 12 months by 3 authors overall",
+        "crosses the layering (2 dependencies): depends on the web layer"
       ],
       "metrics": {
         "authors": 3,
@@ -7518,6 +7543,7 @@
         "depends on 4 classes itself (instability 0.04)",
         "changed in 3 commits in the last 12 months by 5 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "crosses the layering (2 dependencies): depends on components or services",
         "usually changes together with TimewindowPanelComponent (22×), TimewindowConfigDialogComponent (18×), TimewindowComponent (13×)"
       ],
       "metrics": {
@@ -7942,6 +7968,7 @@
         "depends on 50 classes itself (instability 0.238)",
         "changed in 5 commits in the last 12 months by 16 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "crosses the layering (26 dependencies): depends on components or services",
         "methods share little state: 7% of method pairs use a common field (TCC); 12 of 86 fields are used by at most 2 of 35 methods",
         "1 of its 5 injected dependencies serve at most 2 methods: parentDashboard only in stateController",
         "methods fall into 5 groups that share no fields (LCOM4 8): 11 methods using changeDetectorValue, containerChangeDetectorValue, dashboardWidget; 7 methods using $scope, dashboard, parentDashboard; 7 methods using store, widgetNamespace",
@@ -8040,6 +8067,7 @@
         "depends on 12 classes itself (instability 0.07)",
         "changed in 2 commits in the last 12 months by 7 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "crosses the layering (4 dependencies): depends on components or services",
         "methods share little state: 47% of method pairs use a common field (TCC); 2 of 4 fields are used by at most 2 of 6 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "usually changes together with BatteryLevelWidgetComponent (8×), TbCanvasDigitalGauge (7×), ColorSettingsPanelComponent (6×)"
@@ -8292,6 +8320,7 @@
         "depends on 12 classes itself (instability 0.117)",
         "changed in 3 commits in the last 12 months by 11 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "crosses the layering (1 dependency): depends on components or services",
         "usually changes together with EntityDataSubscription (14×), EntityService (11×), WidgetSubscriptionContext (9×)"
       ],
       "metrics": {
@@ -9233,6 +9262,7 @@
         "depends on 12 classes itself (instability 0.076)",
         "changed in 0 commits in the last 12 months by 7 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "crosses the layering (2 dependencies): depends on components or services",
         "methods share little state: 67% of method pairs use a common field (TCC); 8 of 17 fields are used by at most 2 of 10 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "usually changes together with EntityDataSubscription (15×), WidgetSubscription (12×), TelemetryWebsocketService (12×)"

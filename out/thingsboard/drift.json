@@ -16,7 +16,9 @@
           15624
         ],
         "reason": "The growth accompanies concrete chart-widget enhancements: synchronized time-window updates on zoom and dynamic Y-axis limits. Although the library also grew in file count, module usage, and dependencies, these changes look like a sensible expansion of its capabilities rather than a warning sign.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "improvement"
       },
       "facts": [
@@ -68,7 +70,9 @@
           16844
         ],
         "reason": "The model layer grew substantially, but its use also expanded from 42 to 61 modules, so the size increase alone does not establish degradation. PR #14225 names a calculated-field feature goal, while the available descriptions provide too little detail to connect the other changes to the overall growth or judge its effects.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [
@@ -190,7 +194,9 @@
           16287
         ],
         "reason": "The 259 new imports indicate substantial coupling from java/report to java/common.data.report, but the stated report-template styling changes do not explain whether that dependency is appropriately placed. The available facts are insufficient to judge the architectural effect.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [
@@ -223,7 +229,9 @@
         "model": "gpt-6-luna",
         "prs": [],
         "reason": "The change adds 173 imports from java/service.agent to java/common.data.agent, but the measured count alone does not show whether this dependency direction supports the architecture. No pull requests were found for these files to provide goals or rationale.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [
@@ -367,7 +375,9 @@
           16773
         ],
         "reason": "The largest module cycle grew from 46 to 65 modules and now includes additional IoT Hub and home-component modules, a warning sign of increased coupling. PRs #16773 and #16753 describe IoT Hub behavior fixes, but their stated goals do not explain or justify the broader cycle.",
+        "symbols_checked": 1,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -478,7 +488,9 @@
         "model": "gpt-6-luna",
         "prs": [],
         "reason": "The largest strongly connected set more than doubled, from 528 to 1,041 classes, indicating a substantially larger class cycle. This is a warning sign for architectural coupling, though the evidence does not establish its cause or impact.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -514,7 +526,9 @@
           16773
         ],
         "reason": "The new component’s 3,127 LOC and 101 commits make it a concentration and churn warning. PR #16753 fixes empty optional fields and PR #16773 removes a misleading converter update flow, but those useful goals do not establish why the functionality belongs in such a large component.",
+        "symbols_checked": 0,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "degradation"
       },
       "facts": [
@@ -564,7 +578,9 @@
           16255
         ],
         "reason": "The new component’s 1,606 LOC across 62 commits makes it a substantial hotspot, but the evidence does not show whether that complexity is warranted or harmful. PR #16255 removes IoT Hub Dashboard items, but its stated goal does not establish whether the new browse component supports that change or conflicts with it.",
+        "symbols_checked": 1,
         "unverified_numbers": [],
+        "unverified_symbols": [],
         "verdict": "unclear"
       },
       "facts": [

@@ -63,6 +63,21 @@ code cannot know, and every answer is checked against the input it was given.
 
 Details of each step follow below.
 
+## Key decisions and trade-offs
+
+| Decision | Why | What we gave up |
+|---|---|---|
+| Analyze Java and TypeScript deeply (plus Angular templates), not every language | correct, typed dependencies need per-language import resolution; Java + TS + templates are about 92% of the application code in our repos | CSS, build scripts and tooling code (Python, plain JS) are counted for size but not modeled |
+| Files are the class-level nodes; Angular components include their template and styles | one class per file in Java; components are one unit of change | no separate node for nested classes |
+| Modules come from the code's own folders and packages, split automatically when one holds more than 20% of a language | works on any repo without configuration; newcomers recognise the names | module boundaries are folders, not declared architecture |
+| Few finding types with full evidence: cycles, god classes, hotspots, layer violations | "two judge dimensions with real evidence beat nine with vague LLM text" | no security, documentation or duplication findings |
+| Layer rules are judged against the repo's own habits | a rule most classes break is a convention to confirm, not 600 warnings (Artemis: 70% of web classes use repositories directly) | a codebase-wide bad habit is reported once, as low severity |
+| Hotspots use the last 12 months and skip commits touching more than 100 files | hotspots should show where work happens now, not mass refactors or license headers | very large real feature commits also do not count toward churn |
+| Cohesion is reported as TCC and narrowly used dependencies, not only LCOM4 | LCOM4 was 1 for almost every large service (cross-cutting fields link everything); TCC and narrow dependencies name concrete extraction candidates | no single "cohesion score" ranking |
+| The LLM sees one finding at a time with facts and at most 60 code lines | focused, checkable answers; cached so reruns are identical and free | the LLM never sees the wider code base, so it cannot find problems on its own |
+| Every LLM answer is checked: cited lines, numbers, class names, pull request numbers | the briefing asks that every cited file, line and symbol is real; failures are shown, not hidden | a correct but rounded number is flagged too |
+| Static site, no backend | works from GitHub Pages or any file server; nothing to run during the demo | analysis is started from the command line, not from the page |
+
 ## LLM judge
 
 Only the 10 headline findings go to the LLM, each as its facts plus at most 60 numbered code
@@ -140,10 +155,23 @@ Shown on each repository's Before / after page and as a table in `report.md`.
 
 ## Setup
 
-Requires Python 3.11+, `git` and [`scc`](https://github.com/boyter/scc).
+Requirements: Python 3.11+, `git`, [`scc`](https://github.com/boyter/scc), Node.js 18+ with npm (for
+the web app) and the GitHub CLI `gh` (only for the before/after pull-request context).
+
+**View the committed results (no analysis needed, only Python 3 and Node.js):**
 
 ```bash
-make setup
+make serve     # copies out/ into the web app, builds it and serves http://localhost:8093
+```
+
+**Rerun an analysis:**
+
+```bash
+make setup             # Python venv + dependencies, checks git and scc
+cp .env.example .env   # add LLM_API_KEY; without it the LLM stages are skipped, everything else runs
+make run-artemis       # clone + full pipeline (about 50 s after the clone)
+make bonus REPO=artemis
+make site
 ```
 
 ## Usage

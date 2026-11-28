@@ -78,7 +78,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 6,
@@ -231,7 +233,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 522,
@@ -685,7 +689,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 3,
+    "llm_symbols_checked": 2,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 29,
@@ -788,7 +794,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 2,
+    "llm_symbols_checked": 4,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 6,
@@ -2367,7 +2375,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 2,
+    "llm_symbols_checked": 4,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 42,
@@ -2598,7 +2608,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 34,
@@ -3169,7 +3181,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 23,
@@ -3350,7 +3364,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 3,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2048,
@@ -3377,6 +3393,7 @@
         "changed in 28 commits in the last 12 months by 67 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "also hotspot #4 of 6,303 files (changes × size)",
+        "crosses the layering (1 dependency): depends on the web layer",
         "usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)"
       ],
       "metrics": {
@@ -3397,29 +3414,31 @@
     "headline": true,
     "id": "god-class:services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a god class that combines distinct responsibilities: logout handling, cookie and session management, token verification, and required-action processing (services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:306-612; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:912-1007; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1233-1408). With 79 dependents across 10 modules and frequent changes, edits can have a broad impact; the reported dependency cycle adds coupling, though the excerpt does not show its structure. First, extract the logout lifecycle into a dedicated component, keeping the existing API as a compatibility façade while migrating callers incrementally.",
+    "llm_assessment": "The evidence points to a god class combining distinct authentication responsibilities, including logout flows, required-action handling, and token verification (services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:306-516; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1233-1413; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1639-1770). With 79 dependents and frequent changes, edits to one concern can have a broad regression surface and are harder to isolate. First, map the callers and contracts of the logout methods, then extract that cohesive flow into a focused component.",
     "llm_citations": [
       {
-        "end_line": 612,
+        "end_line": 516,
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "start_line": 306
       },
       {
-        "end_line": 1007,
-        "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
-        "start_line": 912
-      },
-      {
-        "end_line": 1408,
+        "end_line": 1413,
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "start_line": 1233
+      },
+      {
+        "end_line": 1770,
+        "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+        "start_line": 1639
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 2,
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1924,
@@ -3486,7 +3505,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1315,
@@ -4359,6 +4380,7 @@
         "44 authors over its lifetime, used by 13 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #8 of 6,303 files (changes × size)",
+        "crosses the layering (2 dependencies): depends on the web layer",
         "methods share little state: 51% of method pairs use a common field (TCC); 1 of 7 fields are used by at most 2 of 49 methods",
         "usually changes together with LoginActionsService (35×), AuthenticationManager (30×), AbstractOAuth2IdentityProvider (25×)"
       ],
@@ -4742,6 +4764,7 @@
         "changed in 30 commits in the last 12 months by 76 authors overall",
         "part of the 30-class dependency cycle through AuthorizationProvider",
         "also hotspot #3 of 6,303 files (changes × size)",
+        "crosses the layering (1 dependency): depends on services, repositories or the web layer",
         "usually changes together with ModelToRepresentation (136×), RealmAdapter (74×), RealmModel (55×)"
       ],
       "metrics": {
@@ -4889,6 +4912,7 @@
         "changed in 27 commits in the last 12 months by 72 authors overall",
         "part of the 30-class dependency cycle through AuthorizationProvider",
         "also hotspot #5 of 6,303 files (changes × size)",
+        "crosses the layering (1 dependency): depends on services, repositories or the web layer",
         "usually changes together with RepresentationToModel (136×), RealmAdapter (103×), RealmModel (80×)"
       ],
       "metrics": {
@@ -5240,6 +5264,7 @@
         "45 authors over its lifetime, used by 8 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #11 of 6,303 files (changes × size)",
+        "crosses the layering (3 dependencies): depends on the web layer",
         "methods share little state: 1% of method pairs use a common field (TCC); 4 of 4 fields are used by at most 2 of 19 methods",
         "usually changes together with SamlProtocol (48×), SAMLEndpoint (25×), AuthenticationManager (25×)"
       ],
@@ -5907,6 +5932,7 @@
         "34 authors over its lifetime, used by 20 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #27 of 6,303 files (changes × size)",
+        "crosses the layering (4 dependencies): depends on the web layer",
         "methods share little state: 34% of method pairs use a common field (TCC); 1 of 6 fields are used by at most 2 of 41 methods",
         "usually changes together with AuthenticationManager (83×), AuthenticationProcessor (47×), OIDCLoginProtocolService (41×)"
       ],

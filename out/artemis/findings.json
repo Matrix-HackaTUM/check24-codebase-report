@@ -78,7 +78,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 18,
@@ -236,7 +238,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 7,
@@ -352,7 +356,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 44,
@@ -1468,7 +1474,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 7,
@@ -1590,7 +1598,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 17,
@@ -1880,7 +1890,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 53,
@@ -2049,7 +2061,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1557,
@@ -2113,7 +2127,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1815,
@@ -2303,7 +2319,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1,
@@ -2453,7 +2471,9 @@
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
     "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1129,
@@ -5836,6 +5856,7 @@
         "depends on 18 classes itself (instability 0.167)",
         "changed in 14 commits in the last 12 months by 43 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "crosses the layering (1 dependency): depends on services or the web layer",
         "usually changes together with ExerciseService (28×), ExerciseResource (25×), CourseRepository (19×)"
       ],
       "metrics": {
@@ -6179,6 +6200,7 @@
         "56 authors over its lifetime, used by 1 class",
         "part of the 1,052-class dependency cycle through User",
         "hotspot #15 of 6,730 files (changes × size)",
+        "crosses the layering (8 dependencies): uses repositories directly, bypassing services",
         "methods share little state: 42% of method pairs use a common field (TCC); 17 of 27 fields are used by at most 2 of 56 methods",
         "14 of its 23 injected dependencies serve at most 2 methods: assessmentDashboardService only in getExamForAssessmentDashboard; channelRepository only in getExam; examDeletionSummaryService only in getDeletionSummary",
         "usually changes together with ExamService (63×), ExamManagementService (38×), ExamRepository (24×)"
@@ -8463,6 +8485,7 @@
         "depends on 22 classes itself (instability 0.146)",
         "changed in 12 commits in the last 12 months by 34 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "crosses the layering (1 dependency): depends on services, repositories or the web layer",
         "methods share little state: 8% of method pairs use a common field (TCC); 4 of 19 fields are used by at most 2 of 72 methods",
         "methods fall into 5 groups that share no fields (LCOM4 6): 59 methods using assessmentType, codeIssueCount, completionDate; 5 methods using assessmentNote, assessor; 3 methods using exerciseId",
         "usually changes together with AssessmentService (19×), Exercise (19×), ProgrammingExerciseGradingService (18×)"
@@ -8511,6 +8534,7 @@
         "depends on 26 classes itself (instability 0.096)",
         "changed in 12 commits in the last 12 months by 44 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "crosses the layering (3 dependencies): depends on services, repositories or the web layer",
         "methods share little state: 2% of method pairs use a common field (TCC); 12 of 21 fields are used by at most 2 of 79 methods",
         "methods fall into 7 groups that share no fields (LCOM4 13): 47 methods using allowOfflineIde, allowOnlineEditor, allowOnlineIde; 7 methods using buildAndTestStudentSubmissionsAfterDueDate; 6 methods using staticCodeAnalysisCategories, testCases",
         "usually changes together with ProgrammingExerciseService (28×), Exercise (26×), ProgrammingExercise (25×)"

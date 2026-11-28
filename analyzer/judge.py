@@ -33,6 +33,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
     findings = read_json(out / "findings.json")
     graph = {n["id"]: n for n in read_json(out / "graph.json")["nodes"]}
     client = Client(dry_run=dry_run)
+    known = repo_symbols(out)
 
     jobs, prompts = [], []
     for f in findings:
@@ -62,7 +63,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
             failed.append(f"{f['id']}: {answer}")
         elif answer is not None:
             source = "\n".join(m["content"] for m in messages)
-            f.update(_verdict(answer, shown, client.model, source))
+            f.update(_verdict(answer, shown, client.model, source, known))
             judged += 1
 
     write_json(out / "findings.json", findings)
@@ -180,6 +181,41 @@ CODE_REFERENCE = re.compile(
 )
 
 
+CAMEL = re.compile(r"\b(?:[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+|[A-Z]{2,}[a-z][A-Za-z0-9]*)\b")
+BACKTICKED = re.compile(r"`([^`]+)`")
+IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]{2,}")
+PLURAL_ACRONYM = re.compile(r"[A-Z]{2,}s")
+GENERIC_WORDS = {
+    "JavaScript", "TypeScript", "GitHub", "OAuth", "OpenID", "WebSocket", "PostgreSQL", "MySQL", "LiveKit",
+    "DevOps", "JavaDoc", "Javadoc", "NgModule", "RxJS", "OpenAPI", "IntelliJ", "LaTeX", "PlantUML",
+}
+
+
+def symbols_in(text: str) -> set[str]:
+    text = CODE_REFERENCE.sub(" ", text)
+    found = set(CAMEL.findall(text))
+    for chunk in BACKTICKED.findall(text):
+        found.update(IDENTIFIER.findall(chunk))
+    return {s for s in found if s not in GENERIC_WORDS and not PLURAL_ACRONYM.fullmatch(s)}
+
+
+def unverified_symbols(text: str, source: str, known: set[str]) -> list[str]:
+    in_source = set(IDENTIFIER.findall(source))
+    return sorted(s for s in symbols_in(text) if s not in in_source and s not in known)
+
+
+def repo_symbols(out: Path) -> set[str]:
+    path = out / "parse.json"
+    if not path.is_file():
+        return set()
+    names = set()
+    for f in read_json(path)["files"]:
+        names.add(f["file"].rsplit("/", 1)[-1].split(".")[0])
+        for t in f["types"]:
+            names.update(t["name"].split("."))
+    return names
+
+
 def _numbers(text: str) -> set[str]:
     found = set()
     for m in NUMBER.finditer(text):
@@ -197,14 +233,16 @@ def unverified_numbers(assessment: str, source: str) -> list[str]:
     return sorted(checked_numbers(assessment) - _numbers(source), key=lambda x: (len(x), x))
 
 
-def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str) -> dict:
+def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str, known: set[str]) -> dict:
     data = _parse_json(content)
     if data is None:
         text = content.strip()[:1000]
         return {"llm_assessment": text, "llm_citations": [], "llm_confidence": None,
                 "llm_model": model, "llm_dropped_citations": 0,
                 "llm_unverified_numbers": unverified_numbers(text, source),
-                "llm_numbers_checked": len(checked_numbers(text))}
+                "llm_numbers_checked": len(checked_numbers(text)),
+                "llm_unverified_symbols": unverified_symbols(text, source, known),
+                "llm_symbols_checked": len(symbols_in(text))}
     valid, dropped = [], 0
     shown_files = {f for f, _ in shown}
     for c in data.get("citations") or []:
@@ -227,6 +265,8 @@ def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str)
         "llm_dropped_citations": dropped,
         "llm_unverified_numbers": unverified_numbers(assessment, source),
         "llm_numbers_checked": len(checked_numbers(assessment)),
+        "llm_unverified_symbols": unverified_symbols(assessment, source, known),
+        "llm_symbols_checked": len(symbols_in(assessment)),
     }
 
 

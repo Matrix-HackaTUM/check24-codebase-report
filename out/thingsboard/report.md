@@ -18,7 +18,7 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 > **Assessment (gpt-6-luna):** The evidence points to a highly coupled module architecture: 65 of 75 TypeScript modules are in one dependency cycle, including imports from shared models into home widget configuration. This makes changes harder to isolate and increases the risk of cascading breakage; start by examining the single shared/components → shared edge through EntityConflictDialog’s SharedModule import and replace it with narrower dependencies if feasible.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; 1 of 2 names not found in the repository: EntityConflictDialog; all 2 numbers found in the facts or code.
 >
 > Cited: `entity-conflict-dialog.component.ts:5-22`, `widget.models.ts:37`
 
@@ -36,7 +36,7 @@ Code: [`entity-conflict-dialog.component.ts:5`](https://github.com/thingsboard/t
 
 > **Assessment (gpt-6-luna):** This is a broad module-boundary problem: 56 modules participate in one dependency cycle, and the excerpt shows dependencies crossing layers, including `dao.model` importing `dao.sql` and `service.security` importing `controller` [`BaseSqlEntity.java:17`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/model/BaseSqlEntity.java#L17); [`AccessValidator.java:74`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/security/AccessValidator.java#L74). Changes can therefore propagate across otherwise distinct modules and make their dependencies harder to evolve independently. Start by removing the single `dao.model` → `dao.sql` edge, beginning with the `GeneratedId` import in `BaseSqlEntity`, and verify the dependency direction afterward [`BaseSqlEntity.java:17`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/model/BaseSqlEntity.java#L17).
 >
-> Checked: 2 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; all 8 named classes and members exist; 1 number, found in the facts or code.
 >
 > Cited: `BaseSqlEntity.java:17`, `AccessValidator.java:74`
 
@@ -54,7 +54,7 @@ Code: [`BaseSqlEntity.java:17`](https://github.com/thingsboard/thingsboard/blob/
 
 > **Assessment (gpt-6-luna):** The evidence points to a large, tightly coupled dependency cycle, with a direct reciprocal dependency between `core.state.ts` and `AuthEffects`. This makes changes harder to isolate because modifications can propagate through many dependent classes; the excerpt does not establish how much of the wider cycle this pair accounts for. First, move the `AppState` contract out of `core.state.ts` into a dependency-light module and update the imports, then verify whether this breaks the direct cycle.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; all 4 named classes and members exist; no numbers to check.
 >
 > Cited: `auth.effects.ts:6-16`, `core.state.ts:20-37`
 
@@ -72,7 +72,7 @@ Code: [`core.state.ts:20`](https://github.com/thingsboard/thingsboard/blob/43ade
 
 > **Assessment (gpt-6-luna):** The evidence points to a model-to-UI layer violation: model code directly references services and UI components, for example `UnitService` in a widget model and `GenerateDashboardReportComponent` in scheduler configuration [`analogue-gauge.models.ts:11-136`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/analogue-gauge.models.ts#L11-L136); [`scheduler-event-config.models.ts:7-57`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/scheduler/scheduler-event-config.models.ts#L7-L57). This coupling means changing UI components or service APIs can force changes in model code, making those changes harder to isolate. Start by extracting service and component references from the most-affected `services.map.ts` into a UI-layer adapter or registry, leaving models dependent on narrower abstractions.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 3 cited line ranges exist in the code it was shown; all 4 named classes and members exist; no numbers to check.
 >
 > Cited: `analogue-gauge.models.ts:11-136`, `scheduler-event-config.models.ts:7-57`, `services.map.ts:33-97`
 
@@ -90,7 +90,7 @@ Code: [`services.map.ts:33`](https://github.com/thingsboard/thingsboard/blob/43a
 
 > **Assessment (gpt-6-luna):** The evidence points to a cross-module dependency cycle, with the shortest loop explicitly linking actor infrastructure to calculated-field state through an exception (ActorSystemContext → CalculatedFieldException → CalculatedFieldCtx → ActorSystemContext) [`ActorSystemContext.java:39`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java#L39); [`CalculatedFieldException.java:9-17`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/actors/calculatedField/CalculatedFieldException.java#L9-L17); [`CalculatedFieldCtx.java:15`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java#L15). Changes to these heavily used classes can therefore ripple across modules and make independent changes harder to isolate. First, decouple CalculatedFieldCtx from the concrete ActorSystemContext by introducing a narrower interface for the context operations it needs.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 3 cited line ranges exist in the code it was shown; all 3 named classes and members exist; no numbers to check.
 >
 > Cited: `ActorSystemContext.java:39`, `CalculatedFieldException.java:9-17`, `CalculatedFieldCtx.java:15`
 
@@ -108,7 +108,7 @@ Code: [`ActorSystemContext.java:39`](https://github.com/thingsboard/thingsboard/
 
 > **Assessment (gpt-6-luna):** This indicates a service-to-web layering violation: 45 service classes have 60 dependencies across the boundary, including a service calling `BaseController.toException` directly [`AbstractBulkImportService.java:226`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/sync/ie/importing/csv/AbstractBulkImportService.java#L226). Such coupling means web-layer changes can force service changes and makes service behavior harder to evolve independently; first, replace this call with an exception-conversion utility owned by a layer-neutral package.
 >
-> Checked: 1 cited line range exists in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 1 cited line range exists in the code it was shown; all 2 named classes and members exist; all 2 numbers found in the facts or code.
 >
 > Cited: `AbstractBulkImportService.java:226`
 
@@ -125,7 +125,7 @@ Code: [`TbWebSocketHandler.java:378`](https://github.com/thingsboard/thingsboard
 
 > **Assessment (gpt-6-luna):** The evidence points to a tightly coupled class-level dependency cycle: `BaseEdgeProcessor` holds `EdgeContextComponent`, which injects `ConverterEdgeProcessor`, which inherits from `BaseEdgeProcessor` (lines 95, 357, and 22). This makes changes to processor behavior or context dependencies more likely to require coordinated edits across the cycle; a concrete first step is to replace the context’s dependency on the concrete converter with a narrow interface in a stable package.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 3 cited line ranges exist in the code it was shown; all 3 named classes and members exist; all 2 numbers found in the facts or code.
 >
 > Cited: `BaseEdgeProcessor.java:95`, `EdgeContextComponent.java:357`, `ConverterEdgeProcessor.java:22`
 

@@ -18,7 +18,7 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 > **Assessment (gpt-6-luna):** The evidence points to a large, tightly coupled module cycle: 71 Java modules participate, with 141 bidirectional module pairs. This makes changes harder to isolate and more likely to require coordinated edits; the first step is to trace and remove the measured single-import representations → services dependency, though the excerpt does not establish whether the shown `ClientResourceTypeProvider` import is that specific edge. [The excerpt shows a direct reference to a services type][`ClientPersistedFieldResolver.java:6`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/rest/admin-v2/services/src/main/java/org/keycloak/representations/admin/v2/validators/ClientPersistedFieldResolver.java#L6).
 >
-> Checked: 1 cited line range exists in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 1 cited line range exists in the code it was shown; the named class exists; all 2 numbers found in the facts or code.
 >
 > Cited: `ClientPersistedFieldResolver.java:6`
 
@@ -36,7 +36,7 @@ Code: [`ClientPersistedFieldResolver.java:6`](https://github.com/keycloak/keyclo
 
 > **Assessment (gpt-6-luna):** The evidence points to a large, cross-module dependency cycle, with a direct two-class cycle between `OIDCLoginProtocol` and `FrontChannelLogoutHandler` [`OIDCLoginProtocol.java:522-540`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java#L522-L540); [`FrontChannelLogoutHandler.java:43`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/FrontChannelLogoutHandler.java#L43). This makes changes harder to isolate because dependencies can propagate across many classes and modules; a concrete first step is to move the shared `ISSUER` note key out of `OIDCLoginProtocol` so the handler no longer depends on that protocol class.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; all 3 named classes and members exist; no numbers to check.
 >
 > Cited: `OIDCLoginProtocol.java:522-540`, `FrontChannelLogoutHandler.java:43`
 
@@ -54,7 +54,7 @@ Code: [`OIDCLoginProtocol.java:522`](https://github.com/keycloak/keycloak/blob/9
 
 > **Assessment (gpt-6-luna):** The evidence points to a highly entangled module-level cycle: 21 of 24 TypeScript modules are in one cycle, with 45 bidirectional module pairs. This makes dependencies harder to reason about when changing code across these modules; the excerpt shows a component importing a client route module, but does not establish the specific downstream effects of that dependency. First, inspect and remove or invert the components-to-clients import by identifying what `PermissionTab` needs from `PermissionDetails` and separating that dependency at an acyclic boundary.
 >
-> Checked: 1 cited line range exists in the code it was shown; all 3 numbers found in the facts or code.
+> Checked: 1 cited line range exists in the code it was shown; all 2 named classes and members exist; all 3 numbers found in the facts or code.
 >
 > Cited: `PermissionTab.tsx:29`
 
@@ -72,7 +72,7 @@ Code: [`PermissionTab.tsx:29`](https://github.com/keycloak/keycloak/blob/94ec569
 
 > **Assessment (gpt-6-luna):** The evidence points to broad cyclic coupling: 347 classes across 19 modules participate in a dependency cycle, including a direct route cycle where the authentication routes import a type from the main routes and the main routes import the authentication routes. This makes changes to routing contracts more likely to ripple across modules; the first concrete step is to move the shared `AppRouteObject` contract to a dependency-neutral module so the authentication routes no longer depend on `src/routes.tsx`.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; all 4 named classes and members exist; all 2 numbers found in the facts or code.
 >
 > Cited: `routes.ts:1`, `routes.tsx:6`
 
@@ -90,7 +90,7 @@ Code: [`routes.tsx:6`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59a
 
 > **Assessment (gpt-6-luna):** The evidence points to a broad service-to-web layer violation: 57 service classes have 121 dependencies on web-layer types, including `DefaultPermissions` using `AdminAuth` and `RolesService` injecting `AdminEventBuilder` [`DefaultPermissions.java:14-152`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/DefaultPermissions.java#L14-L152); [`RolesService.java:6-14`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/rest/admin-v2/services/src/main/java/org/keycloak/services/RolesService.java#L6-L14). This coupling means changes to web APIs can ripple into service code and make the layer boundary harder to evolve; the exact change impact is uncertain without tracing how these types are used. Start by reviewing the most-used boundary types and define service-owned abstractions for those that services need, migrating callers incrementally.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; all 4 named classes and members exist; all 2 numbers found in the facts or code.
 >
 > Cited: `DefaultPermissions.java:14-152`, `RolesService.java:6-14`
 
@@ -125,7 +125,7 @@ Code: [`Configuration.java:34`](https://github.com/keycloak/keycloak/blob/94ec56
 
 > **Assessment (gpt-6-luna):** The evidence points to an upward-layer dependency: `UserCoreModelSchema` directly calls the SCIM resource API, so changes to that API can require coordinated changes in model/schema code [`UserCoreModelSchema.java:23-40`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/scim/model/src/main/java/org/keycloak/scim/model/user/UserCoreModelSchema.java#L23-L40). Start by isolating that schema lookup behind a domain-owned contract or moving schema assembly out of the domain; the excerpt does not show enough implementation detail to determine the best boundary.
 >
-> Checked: 1 cited line range exists in the code it was shown; no numbers to check.
+> Checked: 1 cited line range exists in the code it was shown; the named class exists; no numbers to check.
 >
 > Cited: `UserCoreModelSchema.java:23-40`
 
@@ -162,13 +162,14 @@ Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloa
 - changed in 28 commits in the last 12 months by 67 authors overall
 - part of the 352-class dependency cycle through OIDCLoginProtocol
 - also hotspot #4 of 6,303 files (changes × size)
+- crosses the layering (1 dependency): depends on the web layer
 - usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a god class that combines distinct responsibilities: logout handling, cookie and session management, token verification, and required-action processing [`AuthenticationManager.java:306-612`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L612); [`AuthenticationManager.java:912-1007`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L912-L1007); [`AuthenticationManager.java:1233-1408`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1408). With 79 dependents across 10 modules and frequent changes, edits can have a broad impact; the reported dependency cycle adds coupling, though the excerpt does not show its structure. First, extract the logout lifecycle into a dedicated component, keeping the existing API as a compatibility façade while migrating callers incrementally.
+> **Assessment (gpt-6-luna):** The evidence points to a god class combining distinct authentication responsibilities, including logout flows, required-action handling, and token verification [`AuthenticationManager.java:306-516`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L516); [`AuthenticationManager.java:1233-1413`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1413); [`AuthenticationManager.java:1639-1770`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1770). With 79 dependents and frequent changes, edits to one concern can have a broad regression surface and are harder to isolate. First, map the callers and contracts of the logout methods, then extract that cohesive flow into a focused component.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 3 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
 >
-> Cited: `AuthenticationManager.java:306-612`, `AuthenticationManager.java:912-1007`, `AuthenticationManager.java:1233-1408`
+> Cited: `AuthenticationManager.java:306-516`, `AuthenticationManager.java:1233-1413`, `AuthenticationManager.java:1639-1770`
 
 Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L1924)
 
@@ -304,10 +305,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,365 | 6,053 (3,887) | $0.0041 |
+| Headline assessments | 10 | 14,379 | 6,540 (4,390) | $0.0048 |
 | Module descriptions | 12 | 15,735 | 7,050 (3,918) | $0.0066 |
 | Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
-| Total | 31 | 34,377 | 15,602 (9,529) | $0.0127 |
+| Total | 31 | 34,391 | 16,089 (10,032) | $0.0134 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

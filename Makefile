@@ -43,7 +43,7 @@ bonus:
 	$(PY) -m analyzer x --out out/$(REPO)/ --stage export
 
 site-data:
-	$(PY) -m analyzer.site_data
+	$(PYTHON) -m analyzer.site_data
 
 site: site-data
 	cd web && npm install --silent && npm run build

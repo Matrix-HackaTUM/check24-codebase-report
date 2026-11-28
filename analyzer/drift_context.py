@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from analyzer.common import git
-from analyzer.judge import _parse_json, unverified_numbers
+from analyzer.judge import _parse_json, symbols_in, unverified_numbers, unverified_symbols
 from analyzer.llm import Client, LLMError
 
 GITHUB_CACHE = Path("cache/github")
@@ -61,7 +61,7 @@ def _clean(body: str) -> str:
     return re.sub(r"\n{2,}", "\n", body).strip()
 
 
-def judge(items: list[dict], meta: dict, before_date: str, client: Client) -> None:
+def judge(items: list[dict], meta: dict, before_date: str, client: Client, known: set[str]) -> None:
     system = SYSTEM.format(repo=meta["repo"], before=before_date, after=meta["commit_date"][:10])
 
     def ask(item: dict):
@@ -93,4 +93,6 @@ def judge(items: list[dict], meta: dict, before_date: str, client: Client) -> No
             "prs": sorted(cited),
             "model": client.model,
             "unverified_numbers": unverified_numbers(reason, source),
+            "unverified_symbols": unverified_symbols(reason, source, known),
+            "symbols_checked": len(symbols_in(reason)),
         }

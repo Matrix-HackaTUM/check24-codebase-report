@@ -21,6 +21,8 @@ export type Finding = {
   llm_dropped_citations?: number;
   llm_unverified_numbers?: string[];
   llm_numbers_checked?: number;
+  llm_unverified_symbols?: string[];
+  llm_symbols_checked?: number;
   score: number;
   headline: boolean;
 };

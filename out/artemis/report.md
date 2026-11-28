@@ -36,7 +36,7 @@ Code: [`AgentToolArguments.java:18`](https://github.com/ls1intum/Artemis/blob/d8
 
 > **Assessment (gpt-6-luna):** The evidence points to a highly interconnected module design: foundation directly depends on exam through `StudentExam` in its sidebar type, consistent with the reported cycle and cheapest cut. This makes changes harder to isolate because changes across these modules can affect one another through dependency paths. Start by extracting the sidebar’s required exam contract into a neutral boundary and removing the foundation-to-exam import.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; no numbers to check.
 >
 > Cited: `sidebar.ts:6-7`, `sidebar.ts:141`
 
@@ -54,7 +54,7 @@ Code: [`sidebar.ts:7`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de283
 
 > **Assessment (gpt-6-luna):** The evidence points to broad cross-module cyclic coupling, visible in the direct entity relationship between `User` and `CompetencyProgress` [[`User.java:223`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/account/domain/User.java#L223); [`CompetencyProgress.java:49`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/atlas/domain/competency/CompetencyProgress.java#L49)]. With 1,052 classes in the cycle, changes can have a wide and difficult-to-predict impact; a concrete first step is to define ownership of this relationship and remove one side’s direct navigation, using a query or repository where needed.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; all 2 named classes and members exist; 1 number, found in the facts or code.
 >
 > Cited: `User.java:223`, `CompetencyProgress.java:49`
 
@@ -72,7 +72,7 @@ Code: [`User.java:44`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de283
 
 > **Assessment (gpt-6-luna):** The evidence points to a large, cross-module dependency cycle, with a direct bidirectional dependency between Exercise and ExampleSubmission shown by their imports and fields [`example-submission.model.ts:2-10`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/webapp/app/assessment/shared/entities/example-submission.model.ts#L2-L10); [`exercise.model.ts:7-116`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/webapp/app/exercise/shared/entities/exercise/exercise.model.ts#L7-L116). This makes changes to either model more likely to affect code across the cycle, increasing the risk and effort of maintenance. First, break this direct cycle by replacing one side’s object reference with an ID or a narrower shared contract, then verify the dependency graph is acyclic.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; no numbers to check.
 >
 > Cited: `example-submission.model.ts:2-10`, `exercise.model.ts:7-116`
 
@@ -90,7 +90,7 @@ Code: [`exercise.model.ts:7`](https://github.com/ls1intum/Artemis/blob/d8fc45195
 
 > **Assessment (gpt-6-luna):** The evidence points to a cross-module dependency cycle: the build-log model imports `Annotation` from the Monaco component, which imports the repository service, which imports `BuildLogService` (and the reported cycle continues through the build-log model) [`build-log.model.ts:3`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/localci/shared/entities/build-log.model.ts#L3); [`code-editor-monaco.component.ts:35`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts#L35); [`code-editor-repository.service.ts:17`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/services/code-editor-repository.service.ts#L17). With seven classes coupled across four modules, changes to build logs or the editor can require coordinated changes across those boundaries and make regressions harder to isolate. First, move the `Annotation` contract into a neutral shared module and update the model and component imports to remove the model’s dependency on the UI component.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 3 cited line ranges exist in the code it was shown; all 2 named classes and members exist; no numbers to check.
 >
 > Cited: `build-log.model.ts:3`, `code-editor-monaco.component.ts:35`, `code-editor-repository.service.ts:17`
 
@@ -108,7 +108,7 @@ Code: [`code-editor-repository.service.ts:17`](https://github.com/ls1intum/Artem
 
 > **Assessment (gpt-6-luna):** This points to upward coupling from domain classes into repositories, services, and web components, contrary to a clean layer boundary; for example, BonusStrategy exposes a repository in its domain method signature [`BonusStrategy.java:9-17`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/assessment/domain/BonusStrategy.java#L9-L17). Changes to those infrastructure APIs can therefore force changes in domain types and make them harder to evolve independently. Start by moving the grading-scale lookup out of BonusStrategy and have the strategy receive the data it needs instead.
 >
-> Checked: 1 cited line range exists in the code it was shown; no numbers to check.
+> Checked: 1 cited line range exists in the code it was shown; the named class exists; no numbers to check.
 >
 > Cited: `BonusStrategy.java:9-17`
 
@@ -187,7 +187,7 @@ Code: [`hyperion-activity.model.ts:1`](https://github.com/ls1intum/Artemis/blob/
 
 > **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, oversized component: high churn and complexity coincide with many narrowly used dependencies and a broad mix of form, save, organization, and image behavior. Changes are therefore harder to isolate and review, increasing the risk that edits for one concern affect another. Start by extracting organization synchronization into a focused service, beginning with `syncCourseOrganizations` and `toOrganizationIdSet`.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; all 2 named classes and members exist; no numbers to check.
 >
 > Cited: `course-update.component.ts:148-161`, `course-update.component.ts:737-759`
 
