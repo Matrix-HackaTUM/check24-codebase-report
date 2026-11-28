@@ -380,7 +380,10 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
 
 - Overview: the three repositories with their top findings.
 - Repository page: ranked findings on the left; selecting one opens its evidence (measured facts,
-  LLM assessment, cited lines, GitHub permalinks) and shows it in the graph. Module findings
+  LLM assessment, cited lines, GitHub permalinks) and shows it in the graph. Every cited and
+  located line range is shown inline with two lines of context (up to 16 lines), read from the
+  analyzed commit with one `git cat-file --batch`, so the code is visible without leaving the
+  page or going online. Module findings
   highlight their modules and the cheapest cuts; class findings open their classes with the
   shortest cycle drawn in violet. Double-click a module to open its classes.
 - Size and change map: treemap with area = LOC and color = changes in the last year × size.
@@ -424,6 +427,7 @@ findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metri
 treemap.json   [{module, children:[{file, loc, hotspot, label, churn}], lang, loc, hotspot}]
 functions.json {file: [{name, type, start_line, end_line, complexity, public, static, fields[], calls[]}]}
 endpoints.json [{file, class, name, line, start_line, end_line, verb, path, status, auth[], check}]
+snippets.json  {finding_id: {"file:start-end": {from, lines[], more}}}
 index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}],
                  signals{largest_module_cycle, largest_class_cycle, class_cycles, god_classes,
                          hottest, commits, ai_commits, first_agent_file}}]

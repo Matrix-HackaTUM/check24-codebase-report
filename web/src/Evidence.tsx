@@ -1,10 +1,23 @@
-import { Finding, Location, RepoData, shortFile, span } from "./data";
+import { useEffect, useState } from "react";
+import { Finding, Location, RepoData, Snippet, loadSnippets, locationKey, shortFile, span } from "./data";
 import { ExternalIcon, TypeIcon } from "./Icons";
 import { RichText } from "./RichText";
 
-type Props = { finding: Finding; data: RepoData; onClose: () => void };
+type Props = { repo: string; finding: Finding; data: RepoData; onClose: () => void };
+type Code = Record<string, Snippet>;
 
-export function Evidence({ finding: f, data, onClose }: Props) {
+const OPEN_SNIPPETS = 3;
+
+export function Evidence({ repo, finding: f, data, onClose }: Props) {
+  const [code, setCode] = useState<Code>({});
+  useEffect(() => {
+    let live = true;
+    setCode({});
+    loadSnippets(repo).then((all) => live && setCode(all[f.id] ?? {}));
+    return () => {
+      live = false;
+    };
+  }, [repo, f.id]);
   const files = [...f.locations, ...(f.llm_citations ?? [])].map((l) => l.file);
   const base = data.meta.permalink_base;
   return (
@@ -49,11 +62,11 @@ export function Evidence({ finding: f, data, onClose }: Props) {
               </span>
             </footer>
           </blockquote>
-          {f.llm_citations && f.llm_citations.length > 0 && <Links title="Cited" items={f.llm_citations} />}
+          {f.llm_citations && f.llm_citations.length > 0 && <Links title="Cited" items={f.llm_citations} code={code} />}
         </>
       )}
 
-      {f.locations.length > 0 && <Links title="Code" items={f.locations} />}
+      {f.locations.length > 0 && <Links title="Code" items={f.locations} code={code} />}
     </aside>
   );
 }
@@ -76,13 +89,13 @@ function checkSummary(f: Finding): string {
   return `Checked: ${parts.join("; ")}.`;
 }
 
-function Links({ title, items }: { title: string; items: Location[] }) {
+function Links({ title, items, code }: { title: string; items: Location[]; code: Code }) {
   return (
     <>
       <h3>{title}</h3>
       <ul className="code-links">
-        {items.map((loc) => (
-          <li key={`${loc.file}:${loc.start_line}-${loc.end_line}`}>
+        {items.map((loc, i) => (
+          <li key={locationKey(loc)}>
             {loc.permalink ? (
               <a href={loc.permalink} target="_blank" rel="noreferrer" title={loc.file}>
                 {shortFile(loc.file)}:{span(loc)} <ExternalIcon />
@@ -93,9 +106,37 @@ function Links({ title, items }: { title: string; items: Location[] }) {
               </span>
             )}
             <span className="path muted">{loc.file.split("/").slice(0, -1).join("/")}</span>
+            {code[locationKey(loc)] && (
+              <details className="snippet" open={i < OPEN_SNIPPETS}>
+                <summary>Code</summary>
+                <SnippetView loc={loc} snippet={code[locationKey(loc)]} />
+              </details>
+            )}
           </li>
         ))}
       </ul>
     </>
+  );
+}
+
+function SnippetView({ loc, snippet }: { loc: Location; snippet: Snippet }) {
+  return (
+    <pre aria-label={`${loc.file} lines ${span(loc)}`}>
+      {snippet.lines.map((line, i) => {
+        const n = snippet.from + i;
+        const hit = n >= loc.start_line && n <= loc.end_line;
+        return (
+          <span key={n} className={hit ? "row hit" : "row"}>
+            <span className="ln">{n}</span>
+            {line || " "}
+          </span>
+        );
+      })}
+      {snippet.more > 0 && (
+        <span className="row more">
+          {snippet.more} more {snippet.more === 1 ? "line" : "lines"} in this range, open the link for all of it
+        </span>
+      )}
+    </pre>
   );
 }

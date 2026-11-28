@@ -144,7 +144,7 @@ export function RepoPage({ route }: { route: RepoRoute }) {
               />
             )}
           </section>
-          {finding && <Evidence finding={finding} data={data} onClose={() => select(null)} />}
+          {finding && <Evidence repo={route.repo} finding={finding} data={data} onClose={() => select(null)} />}
         </div>
       )}
     </div>

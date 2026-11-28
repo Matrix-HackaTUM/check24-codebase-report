@@ -205,3 +205,17 @@ export function loadFunctions(repo: string): Promise<Record<string, FunctionInfo
   if (!functionCache.has(repo)) functionCache.set(repo, load<Record<string, FunctionInfo[]>>(`${repo}/functions.json`));
   return functionCache.get(repo)!;
 }
+
+export type Snippet = { from: number; lines: string[]; more: number };
+type Snippets = Record<string, Record<string, Snippet>>;
+
+const snippetCache = new Map<string, Promise<Snippets>>();
+
+export function loadSnippets(repo: string): Promise<Snippets> {
+  if (!snippetCache.has(repo)) snippetCache.set(repo, load<Snippets>(`${repo}/snippets.json`).catch(() => ({})));
+  return snippetCache.get(repo)!;
+}
+
+export function locationKey(loc: Location): string {
+  return `${loc.file}:${loc.start_line}-${loc.end_line}`;
+}

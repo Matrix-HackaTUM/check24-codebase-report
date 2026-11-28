@@ -2,6 +2,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from analyzer import snippets
 from analyzer.common import load_meta, read_json, write_json
 
 TOP_MODULES = 15
@@ -28,6 +29,8 @@ def run(out: Path) -> dict:
 
     treemap = _treemap(graph)
     write_json(out / "treemap.json", treemap)
+    code = snippets.build(Path(meta["checkout"]), meta["sha"], findings)
+    write_json(out / "snippets.json", code, compact=True)
     usage = read_json(out / "usage.json") if (out / "usage.json").exists() else None
     drift = read_json(out / "drift.json") if (out / "drift.json").exists() else None
     dup = read_json(out / "duplication.json") if (out / "duplication.json").exists() else None
@@ -37,6 +40,7 @@ def run(out: Path) -> dict:
     return {
         "treemap_modules": len(treemap),
         "report_lines": report.count("\n"),
+        "snippets": sum(len(v) for v in code.values()),
         "index_repos": index,
     }
 

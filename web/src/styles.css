@@ -606,6 +606,49 @@ button {
   overflow-wrap: anywhere;
 }
 
+.snippet summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.snippet pre {
+  margin: 4px 0 0;
+  padding: 6px 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 0.74rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  overflow-x: auto;
+}
+
+.snippet .row {
+  display: block;
+  padding: 0 10px 0 0;
+  white-space: pre;
+  min-width: max-content;
+}
+
+.snippet .row.hit {
+  background: rgba(91, 63, 209, 0.1);
+  box-shadow: inset 3px 0 0 var(--cycle);
+}
+
+.snippet .ln {
+  display: inline-block;
+  width: 5ch;
+  margin-right: 1.5ch;
+  text-align: right;
+  color: var(--muted);
+  user-select: none;
+}
+
+.snippet .row.more {
+  padding-left: 6.5ch;
+  color: var(--muted);
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
 @media (max-width: 1100px) {
   .workspace,
   .workspace.with-evidence {
