@@ -880,6 +880,22 @@
       ],
       "title": "137 of the 339 largest files (≥ 381 LOC) were created after 2025-03-01",
       "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "4,154 of 162,457 lines before, 2,279 of 332,903 now",
+        "115 of 221 current clones involve a file created after 2025-03-01"
+      ],
+      "id": "signal:duplication",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.0068,
+        "before": 0.0256,
+        "new_clones": 115
+      },
+      "nodes": [],
+      "title": "Duplicated code: 2.6% → 0.7%",
+      "verdict": "improvement"
     }
   ]
 }

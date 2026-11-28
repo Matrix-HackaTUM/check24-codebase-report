@@ -9400,6 +9400,48 @@
   {
     "evidence": {
       "facts": [
+        "51 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "StudentParticipationRepository lines 1314–1371 and StudentParticipationRepository lines 1539–1596",
+        "changes in the last year: StudentParticipationRepository 23",
+        "the newer copy's file was first committed on 2019-07-29"
+      ],
+      "metrics": {
+        "churn": 23,
+        "lines": 51,
+        "loc": 51,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java:1314:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java:1539",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 1371,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java#L1314-L1371",
+        "start_line": 1314
+      },
+      {
+        "end_line": 1596,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java#L1539-L1596",
+        "start_line": 1539
+      }
+    ],
+    "nodes": [
+      "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
+    ],
+    "rank": 80,
+    "score": 4.6061,
+    "severity": "medium",
+    "title": "51 duplicated lines in StudentParticipationRepository",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
         "3 classes depend on each other in a cycle across 1 module (1,207 LOC)",
         "shortest cycle through the most used class: IrisChatService → IrisChatHttpService → IrisChatService",
         "most used classes in the cycle: IrisChatService (19 dependents), IrisChatHttpService (6 dependents), IrisStatusService (3 dependents)",
@@ -9440,7 +9482,7 @@
       "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
       "src/main/webapp/app/iris/overview/services/iris-status.service.ts"
     ],
-    "rank": 80,
+    "rank": 81,
     "score": 4.602,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop IrisChatService → IrisChatHttpService → IrisChatService",
@@ -9497,7 +9539,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java"
     ],
-    "rank": 81,
+    "rank": 82,
     "score": 4.555,
     "severity": "medium",
     "title": "FileUtil: 37 dependents, 544 LOC, changed 8× in the last year",
@@ -9549,7 +9591,7 @@
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationRecoverySlots.java",
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/HyperionGenerationBudgetService.java"
     ],
-    "rank": 82,
+    "rank": 83,
     "score": 4.5381,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop GenerationJobService → GenerationJobCleanup → GenerationJobService",
@@ -9603,7 +9645,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java"
     ],
-    "rank": 83,
+    "rank": 84,
     "score": 4.198,
     "severity": "medium",
     "title": "SearchableEntityWeaviateService: 27 dependents, 534 LOC, changed 6× in the last year",
@@ -9664,7 +9706,7 @@
       "src/main/webapp/app/quiz/shared/entities/short-answer-spot.model.ts",
       "src/main/webapp/app/quiz/shared/entities/submitted-answer.model.ts"
     ],
-    "rank": 84,
+    "rank": 85,
     "score": 4.159,
     "severity": "medium",
     "title": "15 classes in one dependency cycle; shortest loop QuizQuestion → DragAndDropQuestion → QuizQuestion",
@@ -9712,7 +9754,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java"
     ],
-    "rank": 85,
+    "rank": 86,
     "score": 4.0495,
     "severity": "medium",
     "title": "ChannelService: 30 dependents, 381 LOC, changed 7× in the last year",
@@ -9763,7 +9805,7 @@
       "src/main/java/de/tum/cit/aet/artemis/lecture/dto/OnlineUnitDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/lecture/dto/TextUnitDTO.java"
     ],
-    "rank": 86,
+    "rank": 87,
     "score": 3.9919,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop LectureUnitDTO → AttachmentVideoUnitDTO → LectureUnitDTO",
@@ -9812,7 +9854,7 @@
       "src/main/webapp/app/lecture/manage/pdf-preview/pdf-preview-thumbnail-grid/pdf-preview-thumbnail-grid.component.ts",
       "src/main/webapp/app/lecture/manage/pdf-preview/pdf-preview.component.ts"
     ],
-    "rank": 87,
+    "rank": 88,
     "score": 3.9528,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop PdfPreviewComponent → PdfPreviewDateBoxComponent → PdfPreviewComponent",
@@ -9860,7 +9902,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java"
     ],
-    "rank": 88,
+    "rank": 89,
     "score": 3.8855,
     "severity": "medium",
     "title": "Feedback: 61 dependents, 309 LOC, changed 7× in the last year",
@@ -9910,7 +9952,7 @@
       "src/main/webapp/app/exercise/submission/submission.service.ts",
       "src/main/webapp/app/exercise/util/exercise.utils.ts"
     ],
-    "rank": 89,
+    "rank": 90,
     "score": 3.8175,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ExerciseService → ParticipationService → ExerciseService",
@@ -9958,7 +10000,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exam/domain/Exam.java"
     ],
-    "rank": 90,
+    "rank": 91,
     "score": 3.7668,
     "severity": "medium",
     "title": "Exam: 103 dependents, 405 LOC, changed 5× in the last year",
@@ -10004,7 +10046,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java"
     ],
-    "rank": 91,
+    "rank": 92,
     "score": 3.6503,
     "severity": "medium",
     "title": "SubmissionRepository: 51 dependents, 348 LOC, changed 5× in the last year",
@@ -10053,7 +10095,7 @@
       "src/main/webapp/app/communication/post/post.component.ts",
       "src/main/webapp/app/communication/posting-thread/posting-thread.component.ts"
     ],
-    "rank": 92,
+    "rank": 93,
     "score": 3.6067,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop PostingThreadComponent → CourseWideSearchComponent → PostingThreadComponent",
@@ -10105,7 +10147,7 @@
       "src/main/java/de/tum/cit/aet/artemis/exam/dto/submit/SubmitExamSubmissionDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/exam/dto/submit/TextExamSubmissionDTO.java"
     ],
-    "rank": 93,
+    "rank": 94,
     "score": 3.1002,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop SubmitExamSubmissionDTO → FileUploadExamSubmissionDTO → SubmitExamSubmissionDTO",
@@ -10155,7 +10197,7 @@
       "src/main/webapp/app/iris/overview/iris-onboarding-modal/iris-onboarding-tour-host.service.ts",
       "src/main/webapp/app/iris/overview/iris-onboarding-modal/iris-onboarding.service.ts"
     ],
-    "rank": 94,
+    "rank": 95,
     "score": 2.7163,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop IrisOnboardingRef → IrisOnboardingService → IrisOnboardingRef",
@@ -10205,7 +10247,7 @@
       "src/main/webapp/app/atlas/manage/services/competency.service.ts",
       "src/main/webapp/app/atlas/shared/services/course-competency.service.ts"
     ],
-    "rank": 95,
+    "rank": 96,
     "score": 2.6616,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop CourseCompetencyService → GenerateCompetenciesComponent → CourseCompetencyService",
@@ -10261,11 +10303,53 @@
       "src/main/java/de/tum/cit/aet/artemis/tutorialgroup/service/TutorialGroupScheduleService.java",
       "src/main/java/de/tum/cit/aet/artemis/tutorialgroup/web/TutorialGroupResource.java"
     ],
-    "rank": 96,
+    "rank": 97,
     "score": 2.4829,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TutorialGroupScheduleService → SessionOverlapsWithSessionException → TutorialGroupResource → TutorialGroupScheduleService",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "27 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "StudentParticipationRepository lines 217–244 and StudentParticipationRepository lines 273–300",
+        "changes in the last year: StudentParticipationRepository 23",
+        "the newer copy's file was first committed on 2019-07-29"
+      ],
+      "metrics": {
+        "churn": 23,
+        "lines": 27,
+        "loc": 27,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java:217:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java:273",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 244,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java#L217-L244",
+        "start_line": 217
+      },
+      {
+        "end_line": 300,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java#L273-L300",
+        "start_line": 273
+      }
+    ],
+    "nodes": [
+      "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
+    ],
+    "rank": 98,
+    "score": 2.2524,
+    "severity": "low",
+    "title": "27 duplicated lines in StudentParticipationRepository",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10310,7 +10394,7 @@
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/GenerationAttemptLoop.java",
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/GenerationOrchestrator.java"
     ],
-    "rank": 97,
+    "rank": 99,
     "score": 2.0529,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop GenerationOrchestrator → AuthoringStageCapture → GenerationOrchestrator",
@@ -10360,7 +10444,7 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/QuizQuestionContent.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/ShortAnswerQuestionContent.java"
     ],
-    "rank": 98,
+    "rank": 100,
     "score": 1.8852,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop QuizQuestionContent → DragAndDropQuestionContent → QuizQuestionContent",
@@ -10416,7 +10500,7 @@
       "src/main/java/de/tum/cit/aet/artemis/assessment/service/ComplaintResponseService.java",
       "src/main/java/de/tum/cit/aet/artemis/assessment/web/ComplaintResponseResource.java"
     ],
-    "rank": 99,
+    "rank": 101,
     "score": 1.7455,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ComplaintResponseService → ComplaintResponseLockedException → ComplaintResponseResource → ComplaintResponseService",
@@ -10466,7 +10550,7 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/submittedanswer/ShortAnswerSubmittedAnswerFromLiveClientDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/submittedanswer/SubmittedAnswerFromLiveClientDTO.java"
     ],
-    "rank": 100,
+    "rank": 102,
     "score": 1.6743,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop SubmittedAnswerFromLiveClientDTO → DragAndDropSubmittedAnswerFromLiveClientDTO → SubmittedAnswerFromLiveClientDTO",
@@ -10516,7 +10600,7 @@
       "src/main/java/de/tum/cit/aet/artemis/iris/dto/IrisSlidesContextDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/iris/dto/IrisVideoContextDTO.java"
     ],
-    "rank": 101,
+    "rank": 103,
     "score": 1.4874,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop IrisMessageContextDTO → IrisCombinedViewContextDTO → IrisMessageContextDTO",
@@ -10566,7 +10650,7 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/question/create/QuizQuestionCreateDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/question/create/ShortAnswerQuestionCreateDTO.java"
     ],
-    "rank": 102,
+    "rank": 104,
     "score": 1.4261,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop QuizQuestionCreateDTO → DragAndDropQuestionCreateDTO → QuizQuestionCreateDTO",
@@ -10616,11 +10700,54 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/ShortAnswerSubmittedAnswerSelection.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/SubmittedAnswerSelection.java"
     ],
-    "rank": 103,
+    "rank": 105,
     "score": 1.4093,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop SubmittedAnswerSelection → DragAndDropSubmittedAnswerSelection → SubmittedAnswerSelection",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "21 normalized lines are identical in the same module ts/core (strings masked, blank lines, comments and imports ignored)",
+        "LandingCommunityComponent lines 136–160 and LandingTrustComponent lines 154–178",
+        "changes in the last year: LandingCommunityComponent 2, LandingTrustComponent 2",
+        "the newer copy's file was first committed on 2026-08-21"
+      ],
+      "metrics": {
+        "churn": 4,
+        "lines": 21,
+        "loc": 21,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:src/main/webapp/app/core/landing/landing-community.component.ts:136:src/main/webapp/app/core/landing/landing-trust.component.ts:154",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 160,
+        "file": "src/main/webapp/app/core/landing/landing-community.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/landing/landing-community.component.ts#L136-L160",
+        "start_line": 136
+      },
+      {
+        "end_line": 178,
+        "file": "src/main/webapp/app/core/landing/landing-trust.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/landing/landing-trust.component.ts#L154-L178",
+        "start_line": 154
+      }
+    ],
+    "nodes": [
+      "src/main/webapp/app/core/landing/landing-community.component.ts",
+      "src/main/webapp/app/core/landing/landing-trust.component.ts"
+    ],
+    "rank": 106,
+    "score": 1.3642,
+    "severity": "low",
+    "title": "21 duplicated lines in LandingCommunityComponent and LandingTrustComponent",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10665,7 +10792,7 @@
       "src/main/java/de/tum/cit/aet/artemis/exercise/dto/review/ConsistencyIssueCommentContentDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/exercise/dto/review/UserCommentContentDTO.java"
     ],
-    "rank": 104,
+    "rank": 107,
     "score": 1.3058,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CommentContentDTO → ConsistencyIssueCommentContentDTO → CommentContentDTO",
@@ -10715,11 +10842,95 @@
       "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadScheduleService.java",
       "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadService.java"
     ],
-    "rank": 105,
+    "rank": 108,
     "score": 1.3032,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop FileUpload → FileUploadScheduleService → FileUpload",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "26 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "PlagiarismCaseRepository lines 83–131 and PlagiarismCaseRepository lines 137–185",
+        "changes in the last year: PlagiarismCaseRepository 3",
+        "the newer copy's file was first committed on 2022-05-13"
+      ],
+      "metrics": {
+        "churn": 3,
+        "lines": 26,
+        "loc": 26,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java:83:src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java:137",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 131,
+        "file": "src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java#L83-L131",
+        "start_line": 83
+      },
+      {
+        "end_line": 185,
+        "file": "src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java#L137-L185",
+        "start_line": 137
+      }
+    ],
+    "nodes": [
+      "src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java"
+    ],
+    "rank": 109,
+    "score": 1.2948,
+    "severity": "low",
+    "title": "26 duplicated lines in PlagiarismCaseRepository",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "22 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "MaintenanceEmailRecipientRepository lines 32–55 and MaintenanceEmailRecipientRepository lines 60–83",
+        "changes in the last year: MaintenanceEmailRecipientRepository 3",
+        "the newer copy's file was first committed on 2026-02-22"
+      ],
+      "metrics": {
+        "churn": 3,
+        "lines": 22,
+        "loc": 22,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java:32:src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java:60",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 55,
+        "file": "src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java#L32-L55",
+        "start_line": 32
+      },
+      {
+        "end_line": 83,
+        "file": "src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java#L60-L83",
+        "start_line": 60
+      }
+    ],
+    "nodes": [
+      "src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java"
+    ],
+    "rank": 110,
+    "score": 1.2898,
+    "severity": "low",
+    "title": "22 duplicated lines in MaintenanceEmailRecipientRepository",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10765,7 +10976,7 @@
       "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisMessageContentBaseDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisTextMessageContentDTO.java"
     ],
-    "rank": 106,
+    "rank": 111,
     "score": 1.1256,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop PyrisMessageContentBaseDTO → PyrisImageMessageContentDTO → PyrisMessageContentBaseDTO",
@@ -10814,7 +11025,7 @@
       "src/main/java/de/tum/cit/aet/artemis/core/dto/pageablesearch/PageableSearchDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/core/dto/pageablesearch/SearchTermPageableSearchDTO.java"
     ],
-    "rank": 107,
+    "rank": 112,
     "score": 1.077,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop SearchResultPageDTO → SearchTermPageableSearchDTO → SearchResultPageDTO",

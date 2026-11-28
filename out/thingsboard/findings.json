@@ -9288,6 +9288,49 @@
   {
     "evidence": {
       "facts": [
+        "98 normalized lines are identical in the same module ts/modules/home/pages/admin (strings masked, blank lines, comments and imports ignored)",
+        "JsLibraryTableConfigResolver lines 179–315 and ResourcesLibraryTableConfigResolver lines 187–323",
+        "changes in the last year: JsLibraryTableConfigResolver 1, ResourcesLibraryTableConfigResolver 1",
+        "the newer copy's file was first committed on 2024-11-27"
+      ],
+      "metrics": {
+        "churn": 2,
+        "lines": 98,
+        "loc": 98,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts:179:ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts:187",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 315,
+        "file": "ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts#L179-L315",
+        "start_line": 179
+      },
+      {
+        "end_line": 323,
+        "file": "ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts#L187-L323",
+        "start_line": 187
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts",
+      "ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts"
+    ],
+    "rank": 85,
+    "score": 3.8786,
+    "severity": "high",
+    "title": "98 duplicated lines in JsLibraryTableConfigResolver and ResourcesLibraryTableConfigResolver",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
         "60 classes depend on it, from 11 modules",
         "875 lines of code, cyclomatic complexity 12",
         "depends on 6 classes itself (instability 0.091)",
@@ -9324,7 +9367,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/integration.models.ts"
     ],
-    "rank": 85,
+    "rank": 86,
     "score": 3.8511,
     "severity": "medium",
     "title": "models/integration.models.ts: 60 dependents, 875 LOC, changed 2× in the last year",
@@ -9371,7 +9414,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/components/toggle-header.component.ts"
     ],
-    "rank": 86,
+    "rank": 87,
     "score": 3.848,
     "severity": "medium",
     "title": "ToggleHeaderComponent: 110 dependents, 689 LOC, changed 3× in the last year",
@@ -9423,7 +9466,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TotpTwoFaAccountConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TwoFaAccountConfig.java"
     ],
-    "rank": 87,
+    "rank": 88,
     "score": 3.8359,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TwoFaAccountConfig → BackupCodeTwoFaAccountConfig → TwoFaAccountConfig",
@@ -9477,7 +9520,7 @@
       "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/MinAggEntry.java",
       "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/SumAggEntry.java"
     ],
-    "rank": 88,
+    "rank": 89,
     "score": 3.7333,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop AggEntry → CountAggEntry → AggEntry",
@@ -9603,7 +9646,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/timescale/AggregationRepository.java"
     ],
-    "rank": 89,
+    "rank": 90,
     "score": 3.6439,
     "severity": "medium",
     "title": "5 domain classes depend on services, repositories or the web layer",
@@ -9654,7 +9697,7 @@
       "application/src/main/java/org/thingsboard/server/service/security/auth/jwt/JwtTokenAuthenticationProcessingFilter.java",
       "application/src/main/java/org/thingsboard/server/service/security/auth/pat/ApiKeyTokenAuthenticationProcessingFilter.java"
     ],
-    "rank": 90,
+    "rank": 91,
     "score": 3.6099,
     "severity": "medium",
     "title": "4 classes in one dependency cycle; shortest loop ThingsboardSecurityConfiguration → SystemSetupFilter → ThingsboardSecurityConfiguration",
@@ -9714,11 +9757,54 @@
     "nodes": [
       "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java"
     ],
-    "rank": 91,
+    "rank": 92,
     "score": 3.5761,
     "severity": "medium",
     "title": "TbMsg: 206 dependents, 402 LOC, changed 4× in the last year",
     "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "179 normalized lines are identical in the same module java/queue (strings masked, blank lines, comments and imports ignored)",
+        "KafkaMonolithQueueFactory lines 440–682 and KafkaTbCoreQueueFactory lines 378–620",
+        "changes in the last year: KafkaMonolithQueueFactory 0, KafkaTbCoreQueueFactory 0",
+        "the newer copy's file was first committed on 2020-03-16"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 179,
+        "loc": 179,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java:440:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java:378",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 682,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java#L440-L682",
+        "start_line": 440
+      },
+      {
+        "end_line": 620,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java#L378-L620",
+        "start_line": 378
+      }
+    ],
+    "nodes": [
+      "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+      "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java"
+    ],
+    "rank": 93,
+    "score": 3.494,
+    "severity": "high",
+    "title": "179 duplicated lines in KafkaMonolithQueueFactory and KafkaTbCoreQueueFactory",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -9773,7 +9859,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/MobilePage.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/WebViewPage.java"
     ],
-    "rank": 92,
+    "rank": 94,
     "score": 3.4918,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop AbstractMobilePage → MobilePage → CustomMobilePage → AbstractMobilePage",
@@ -9835,7 +9921,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts"
     ],
-    "rank": 93,
+    "rank": 95,
     "score": 3.4667,
     "severity": "medium",
     "title": "TelemetrySubscriber: 146 dependents, 1,082 LOC, changed 0× in the last year",
@@ -9892,7 +9978,7 @@
       "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts",
       "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts"
     ],
-    "rank": 94,
+    "rank": 96,
     "score": 3.4313,
     "severity": "medium",
     "title": "3 classes in one dependency cycle; shortest loop HomeDialogsService → ManageOwnerAndGroupsDialogComponent → OwnerAndGroupsComponent → HomeDialogsService",
@@ -9959,7 +10045,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/components/js-func.component.ts"
     ],
-    "rank": 95,
+    "rank": 97,
     "score": 3.3633,
     "severity": "medium",
     "title": "JsFuncComponent: 69 dependents, 708 LOC, changed 1× in the last year",
@@ -10011,7 +10097,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TotpTwoFaProviderConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TwoFaProviderConfig.java"
     ],
-    "rank": 96,
+    "rank": 98,
     "score": 3.3558,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TwoFaProviderConfig → BackupCodeTwoFaProviderConfig → TwoFaProviderConfig",
@@ -10063,7 +10149,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/query/SimpleKeyFilterPredicate.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/query/StringFilterPredicate.java"
     ],
-    "rank": 97,
+    "rank": 99,
     "score": 3.2706,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop KeyFilterPredicate → ComplexFilterPredicate → KeyFilterPredicate",
@@ -10110,7 +10196,7 @@
     "nodes": [
       "common/cache/src/main/java/org/thingsboard/server/cache/RedisTbTransactionalCache.java"
     ],
-    "rank": 98,
+    "rank": 100,
     "score": 3.218,
     "severity": "medium",
     "title": "RedisTbTransactionalCache: 43 dependents, 316 LOC, changed 3× in the last year",
@@ -10163,7 +10249,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/device.models.ts"
     ],
-    "rank": 99,
+    "rank": 101,
     "score": 3.2021,
     "severity": "medium",
     "title": "DeviceInfoQuery: 67 dependents, 824 LOC, changed 0× in the last year",
@@ -10214,7 +10300,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DisabledDeviceProfileProvisionConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/X509CertificateChainProvisionConfiguration.java"
     ],
-    "rank": 100,
+    "rank": 102,
     "score": 3.1961,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop DeviceProfileProvisionConfiguration → AllowCreateNewDevicesDeviceProfileProvisionConfiguration → DeviceProfileProvisionConfiguration",
@@ -10283,7 +10369,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/StatefulStep.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/template/AgentAppTemplate.java"
     ],
-    "rank": 101,
+    "rank": 103,
     "score": 3.176,
     "severity": "medium",
     "title": "16 classes in one dependency cycle; shortest loop AgentApplication → AgentAppTemplate → AgentAppStep → AgentApplication",
@@ -10332,11 +10418,137 @@
       "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java"
     ],
-    "rank": 102,
+    "rank": 104,
     "score": 3.1445,
     "severity": "medium",
     "title": "TsKvLatestEntity and SearchTsKvLatestRepository depend on each other",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "56 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "TbUtils lines 155–210 and TbUtils lines 195–250",
+        "changes in the last year: TbUtils 6",
+        "the newer copy's file was first committed on 2022-10-27"
+      ],
+      "metrics": {
+        "churn": 6,
+        "lines": 56,
+        "loc": 56,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:155:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:195",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 210,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java#L155-L210",
+        "start_line": 155
+      },
+      {
+        "end_line": 250,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java#L195-L250",
+        "start_line": 195
+      }
+    ],
+    "nodes": [
+      "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java"
+    ],
+    "rank": 105,
+    "score": 3.1002,
+    "severity": "medium",
+    "title": "56 duplicated lines in TbUtils",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "49 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "TbUtils lines 123–171 and TbUtils lines 147–195",
+        "changes in the last year: TbUtils 6",
+        "the newer copy's file was first committed on 2022-10-27"
+      ],
+      "metrics": {
+        "churn": 6,
+        "lines": 49,
+        "loc": 49,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:123:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:147",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 171,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java#L123-L171",
+        "start_line": 123
+      },
+      {
+        "end_line": 195,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java#L147-L195",
+        "start_line": 147
+      }
+    ],
+    "nodes": [
+      "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java"
+    ],
+    "rank": 106,
+    "score": 3.0806,
+    "severity": "medium",
+    "title": "49 duplicated lines in TbUtils",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "41 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "TbUtils lines 131–171 and TbUtils lines 195–235",
+        "changes in the last year: TbUtils 6",
+        "the newer copy's file was first committed on 2022-10-27"
+      ],
+      "metrics": {
+        "churn": 6,
+        "lines": 41,
+        "loc": 41,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:131:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:195",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 171,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java#L131-L171",
+        "start_line": 131
+      },
+      {
+        "end_line": 235,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java#L195-L235",
+        "start_line": 195
+      }
+    ],
+    "nodes": [
+      "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java"
+    ],
+    "rank": 107,
+    "score": 3.0581,
+    "severity": "medium",
+    "title": "41 duplicated lines in TbUtils",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10392,7 +10604,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/unit.models.ts"
     ],
-    "rank": 103,
+    "rank": 108,
     "score": 3.0435,
     "severity": "medium",
     "title": "Converter: 147 dependents, 685 LOC, changed 0× in the last year",
@@ -10446,7 +10658,7 @@
       "common/message/src/main/java/org/thingsboard/server/common/msg/queue/PartitionChangeMsg.java",
       "common/message/src/main/java/org/thingsboard/server/common/msg/queue/QueueToRuleEngineMsg.java"
     ],
-    "rank": 104,
+    "rank": 109,
     "score": 3.0392,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop MsgType → ComponentLifecycleMsg → MsgType",
@@ -10497,7 +10709,7 @@
       "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/CertPemClientCredentials.java",
       "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/MqttClientCredentials.java"
     ],
-    "rank": 105,
+    "rank": 110,
     "score": 3.0309,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop MqttClientCredentials → AzureIotHubSasCredentials → MqttClientCredentials",
@@ -10549,11 +10761,97 @@
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfSingleValueArg.java",
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfTsRollingArg.java"
     ],
-    "rank": 106,
+    "rank": 111,
     "score": 2.9433,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TbelCfArg → TbelCfGeofencingArg → TbelCfArg",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "43 normalized lines are identical across modules ts/modules/home/components/widget/config and ts/modules/home/components/widget/lib (strings masked, blank lines, comments and imports ignored)",
+        "RangeChartBasicConfigComponent lines 134–186 and RangeChartWidgetSettingsComponent lines 93–145",
+        "changes in the last year: RangeChartBasicConfigComponent 3, RangeChartWidgetSettingsComponent 2",
+        "the newer copy's file was first committed on 2023-11-16"
+      ],
+      "metrics": {
+        "churn": 5,
+        "lines": 43,
+        "loc": 43,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts:134:ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts:93",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 186,
+        "file": "ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts#L134-L186",
+        "start_line": 134
+      },
+      {
+        "end_line": 145,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts#L93-L145",
+        "start_line": 93
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts",
+      "ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts"
+    ],
+    "rank": 112,
+    "score": 2.9293,
+    "severity": "medium",
+    "title": "43 duplicated lines in RangeChartBasicConfigComponent and RangeChartWidgetSettingsComponent",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "73 normalized lines are identical in the same module java/service.install (strings masked, blank lines, comments and imports ignored)",
+        "V4_2_2_3Migration lines 181–278 and V4_3_1_3Migration lines 245–342",
+        "changes in the last year: V4_2_2_3Migration 2, V4_3_1_3Migration 2",
+        "the newer copy's file was first committed on 2026-06-19"
+      ],
+      "metrics": {
+        "churn": 4,
+        "lines": 73,
+        "loc": 73,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java:181:application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java:245",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 278,
+        "file": "application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java#L181-L278",
+        "start_line": 181
+      },
+      {
+        "end_line": 342,
+        "file": "application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java#L245-L342",
+        "start_line": 245
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java",
+      "application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java"
+    ],
+    "rank": 113,
+    "score": 2.8613,
+    "severity": "medium",
+    "title": "73 duplicated lines in V4_2_2_3Migration and V4_3_1_3Migration",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10602,11 +10900,97 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/SmsDeliveryMethodNotificationTemplate.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/WebDeliveryMethodNotificationTemplate.java"
     ],
-    "rank": 107,
+    "rank": 114,
     "score": 2.8561,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop DeliveryMethodNotificationTemplate → EmailDeliveryMethodNotificationTemplate → DeliveryMethodNotificationTemplate",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "58 normalized lines are identical in the same module ts/modules/home/components/widget/lib (strings masked, blank lines, comments and imports ignored)",
+        "RoundSwitchComponent lines 247–334 and SwitchComponent lines 281–368",
+        "changes in the last year: RoundSwitchComponent 2, SwitchComponent 2",
+        "the newer copy's file was first committed on 2020-02-17"
+      ],
+      "metrics": {
+        "churn": 4,
+        "lines": 58,
+        "loc": 58,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts:247:ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts:281",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 334,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts#L247-L334",
+        "start_line": 247
+      },
+      {
+        "end_line": 368,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts#L281-L368",
+        "start_line": 281
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
+      "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts"
+    ],
+    "rank": 115,
+    "score": 2.8236,
+    "severity": "medium",
+    "title": "58 duplicated lines in RoundSwitchComponent and SwitchComponent",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "46 normalized lines are identical in the same module ts/modules/home/components/widget/lib (strings masked, blank lines, comments and imports ignored)",
+        "RoundSwitchComponent lines 126–192 and SwitchComponent lines 148–214",
+        "changes in the last year: RoundSwitchComponent 2, SwitchComponent 2",
+        "the newer copy's file was first committed on 2020-02-17"
+      ],
+      "metrics": {
+        "churn": 4,
+        "lines": 46,
+        "loc": 46,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts:126:ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts:148",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 192,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts#L126-L192",
+        "start_line": 126
+      },
+      {
+        "end_line": 214,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts#L148-L214",
+        "start_line": 148
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
+      "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts"
+    ],
+    "rank": 116,
+    "score": 2.7932,
+    "severity": "medium",
+    "title": "46 duplicated lines in RoundSwitchComponent and SwitchComponent",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10647,7 +11031,7 @@
     "nodes": [
       "common/data/src/main/java/org/thingsboard/server/common/data/permission/Resource.java"
     ],
-    "rank": 108,
+    "rank": 117,
     "score": 2.7586,
     "severity": "medium",
     "title": "Resource: 105 dependents, 296 LOC, changed 1× in the last year",
@@ -10704,7 +11088,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/event/RuleNodeDebugEventFilter.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/event/StatisticsEventFilter.java"
     ],
-    "rank": 109,
+    "rank": 118,
     "score": 2.7467,
     "severity": "medium",
     "title": "11 classes in one dependency cycle; shortest loop EventFilter → ErrorEventFilter → EventFilter",
@@ -10759,7 +11143,7 @@
     "nodes": [
       "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java"
     ],
-    "rank": 110,
+    "rank": 119,
     "score": 2.6758,
     "severity": "medium",
     "title": "LwM2mClient: 52 dependents, 402 LOC, changed 0× in the last year",
@@ -10808,7 +11192,7 @@
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts",
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts"
     ],
-    "rank": 111,
+    "rank": 120,
     "score": 2.5889,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MapSettingsComponent → MapDataLayersComponent → MapSettingsComponent",
@@ -10861,7 +11245,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/RollBackStepState.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/RunJobStepState.java"
     ],
-    "rank": 112,
+    "rank": 121,
     "score": 2.5824,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop AgentAppStepState → BackupVolumesStepState → AgentAppStepState",
@@ -10910,7 +11294,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/EdgeUtils.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/group/EntityGroup.java"
     ],
-    "rank": 113,
+    "rank": 122,
     "score": 2.4575,
     "severity": "medium",
     "title": "EntityGroup and EdgeUtils depend on each other",
@@ -10959,7 +11343,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/EscalatedNotificationRuleRecipientsConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/NotificationRuleRecipientsConfig.java"
     ],
-    "rank": 114,
+    "rank": 123,
     "score": 2.4463,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop NotificationRuleRecipientsConfig → DefaultNotificationRuleRecipientsConfig → NotificationRuleRecipientsConfig",
@@ -11008,7 +11392,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/timescale/ts/TimescaleTsKvEntity.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/timescale/AggregationRepository.java"
     ],
-    "rank": 115,
+    "rank": 124,
     "score": 2.4463,
     "severity": "medium",
     "title": "TimescaleTsKvEntity and AggregationRepository depend on each other",
@@ -11068,7 +11452,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/RPKClientCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/X509ClientCredential.java"
     ],
-    "rank": 116,
+    "rank": 125,
     "score": 2.433,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop LwM2MClientCredential → NoSecClientCredential → AbstractLwM2MClientCredential → LwM2MClientCredential",
@@ -11119,7 +11503,7 @@
       "common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinitionSerializer.java",
       "common/util/src/main/java/org/thingsboard/common/util/geo/PolygonPerimeterDefinition.java"
     ],
-    "rank": 117,
+    "rank": 126,
     "score": 2.4133,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop PerimeterDefinition → PerimeterDefinitionDeserializer → PerimeterDefinition",
@@ -11173,7 +11557,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/WeeklyRepeat.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/YearlyRepeat.java"
     ],
-    "rank": 118,
+    "rank": 127,
     "score": 2.3812,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop SchedulerRepeat → DailyRepeat → SchedulerRepeat",
@@ -11232,7 +11616,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/RPKLwM2MBootstrapServerCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/X509LwM2MBootstrapServerCredential.java"
     ],
-    "rank": 119,
+    "rank": 128,
     "score": 2.3754,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop AbstractLwM2MBootstrapServerCredential → LwM2MBootstrapServerCredential → NoSecLwM2MBootstrapServerCredential → AbstractLwM2MBootstrapServerCredential",
@@ -11281,7 +11665,7 @@
       "application/src/main/java/org/thingsboard/server/service/ai/transport/TbAiChannelPool.java",
       "application/src/main/java/org/thingsboard/server/service/ai/transport/TbAiPooledConnection.java"
     ],
-    "rank": 120,
+    "rank": 129,
     "score": 2.373,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbAiPooledConnection → TbAiChannelExchange → TbAiPooledConnection",
@@ -11333,7 +11717,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/service/RateLimitValidator.java",
       "dao/src/main/java/org/thingsboard/server/dao/service/StringLengthValidator.java"
     ],
-    "rank": 121,
+    "rank": 130,
     "score": 2.3663,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop ConstraintValidator → JsonSchemaValidator → ConstraintValidator",
@@ -11385,7 +11769,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/RPKBootstrapClientCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/X509BootstrapClientCredential.java"
     ],
-    "rank": 122,
+    "rank": 131,
     "score": 2.3633,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop LwM2MBootstrapClientCredential → NoSecBootstrapClientCredential → LwM2MBootstrapClientCredential",
@@ -11434,7 +11818,7 @@
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-panel.component.ts",
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts"
     ],
-    "rank": 123,
+    "rank": 132,
     "score": 2.2742,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop DynamicFormPropertiesComponent → DynamicFormPropertyRowComponent → DynamicFormPropertiesComponent",
@@ -11495,7 +11879,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/impl/TelemetryQueryingSnmpCommunicationConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/impl/ToDeviceRpcRequestSnmpCommunicationConfig.java"
     ],
-    "rank": 124,
+    "rank": 133,
     "score": 2.2621,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop MultipleMappingsSnmpCommunicationConfig → SnmpCommunicationConfig → ToServerRpcRequestSnmpCommunicationConfig → MultipleMappingsSnmpCommunicationConfig",
@@ -11546,7 +11930,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/V2CaptchaParams.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/V3CaptchaParams.java"
     ],
-    "rank": 125,
+    "rank": 134,
     "score": 2.2409,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop CaptchaParams → EnterpriseCaptchaParams → CaptchaParams",
@@ -11597,7 +11981,7 @@
       "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/JsonHandlerConfiguration.java",
       "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/TextHandlerConfiguration.java"
     ],
-    "rank": 126,
+    "rank": 135,
     "score": 2.1779,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop HandlerConfiguration → BinaryHandlerConfiguration → HandlerConfiguration",
@@ -11647,11 +12031,269 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/RepeatingAlarmCondition.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/SimpleAlarmCondition.java"
     ],
-    "rank": 127,
+    "rank": 136,
     "score": 2.1596,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmCondition → DurationAlarmCondition → AlarmCondition",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "79 normalized lines are identical in the same module java/report (strings masked, blank lines, comments and imports ignored)",
+        "TbBarRenderer lines 434–537 and TbXYBarRenderer lines 796–899",
+        "changes in the last year: TbBarRenderer 0, TbXYBarRenderer 0",
+        "the newer copy's file was first committed on 2026-09-28"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 79,
+        "loc": 79,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java:434:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java:796",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 537,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java#L434-L537",
+        "start_line": 434
+      },
+      {
+        "end_line": 899,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java#L796-L899",
+        "start_line": 796
+      }
+    ],
+    "nodes": [
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java"
+    ],
+    "rank": 137,
+    "score": 2.1521,
+    "severity": "medium",
+    "title": "79 duplicated lines in TbBarRenderer and TbXYBarRenderer",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "70 normalized lines are identical in the same module java/report (strings masked, blank lines, comments and imports ignored)",
+        "TbBarRenderer lines 60–181 and TbXYBarRenderer lines 267–388",
+        "changes in the last year: TbBarRenderer 0, TbXYBarRenderer 0",
+        "the newer copy's file was first committed on 2026-09-28"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 70,
+        "loc": 70,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java:60:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java:267",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 181,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java#L60-L181",
+        "start_line": 60
+      },
+      {
+        "end_line": 388,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java#L267-L388",
+        "start_line": 267
+      }
+    ],
+    "nodes": [
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java"
+    ],
+    "rank": 138,
+    "score": 2.1353,
+    "severity": "medium",
+    "title": "70 duplicated lines in TbBarRenderer and TbXYBarRenderer",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "65 normalized lines are identical in the same module java/queue (strings masked, blank lines, comments and imports ignored)",
+        "KafkaMonolithQueueFactory lines 771–857 and KafkaTbCoreQueueFactory lines 644–730",
+        "changes in the last year: KafkaMonolithQueueFactory 0, KafkaTbCoreQueueFactory 0",
+        "the newer copy's file was first committed on 2020-03-16"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 65,
+        "loc": 65,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java:771:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java:644",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 857,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java#L771-L857",
+        "start_line": 771
+      },
+      {
+        "end_line": 730,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java#L644-L730",
+        "start_line": 644
+      }
+    ],
+    "nodes": [
+      "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+      "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java"
+    ],
+    "rank": 139,
+    "score": 2.1259,
+    "severity": "medium",
+    "title": "65 duplicated lines in KafkaMonolithQueueFactory and KafkaTbCoreQueueFactory",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "51 normalized lines are identical in the same module java/report (strings masked, blank lines, comments and imports ignored)",
+        "TbXYBarRenderer lines 308–399 and TbXYLineAndShapeRenderer lines 321–412",
+        "changes in the last year: TbXYBarRenderer 0, TbXYLineAndShapeRenderer 0",
+        "the newer copy's file was first committed on 2026-09-28"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 51,
+        "loc": 51,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java:308:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java:321",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 399,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java#L308-L399",
+        "start_line": 308
+      },
+      {
+        "end_line": 412,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java#L321-L412",
+        "start_line": 321
+      }
+    ],
+    "nodes": [
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java"
+    ],
+    "rank": 140,
+    "score": 2.0995,
+    "severity": "medium",
+    "title": "51 duplicated lines in TbXYBarRenderer and TbXYLineAndShapeRenderer",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "47 normalized lines are identical in the same module java/report (strings masked, blank lines, comments and imports ignored)",
+        "TbBarRenderer lines 101–181 and TbXYLineAndShapeRenderer lines 321–401",
+        "changes in the last year: TbBarRenderer 0, TbXYLineAndShapeRenderer 0",
+        "the newer copy's file was first committed on 2026-09-28"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 47,
+        "loc": 47,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java:101:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java:321",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 181,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java#L101-L181",
+        "start_line": 101
+      },
+      {
+        "end_line": 401,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java#L321-L401",
+        "start_line": 321
+      }
+    ],
+    "nodes": [
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+      "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java"
+    ],
+    "rank": 141,
+    "score": 2.0919,
+    "severity": "medium",
+    "title": "47 duplicated lines in TbBarRenderer and TbXYLineAndShapeRenderer",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "46 normalized lines are identical in the same module java/queue (strings masked, blank lines, comments and imports ignored)",
+        "KafkaMonolithQueueFactory lines 340–400 and KafkaTbCoreQueueFactory lines 291–351",
+        "changes in the last year: KafkaMonolithQueueFactory 0, KafkaTbCoreQueueFactory 0",
+        "the newer copy's file was first committed on 2020-03-16"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 46,
+        "loc": 46,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java:340:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java:291",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 400,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java#L340-L400",
+        "start_line": 340
+      },
+      {
+        "end_line": 351,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java#L291-L351",
+        "start_line": 291
+      }
+    ],
+    "nodes": [
+      "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+      "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java"
+    ],
+    "rank": 142,
+    "score": 2.0899,
+    "severity": "medium",
+    "title": "46 duplicated lines in KafkaMonolithQueueFactory and KafkaTbCoreQueueFactory",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -11697,7 +12339,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/schedule/CustomTimeSchedule.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/schedule/SpecificTimeSchedule.java"
     ],
-    "rank": 128,
+    "rank": 143,
     "score": 1.9971,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmSchedule → AnyTimeSchedule → AlarmSchedule",
@@ -11746,7 +12388,7 @@
       "ui-ngx/src/app/modules/home/components/group/entity-group.component.ts",
       "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts"
     ],
-    "rank": 129,
+    "rank": 144,
     "score": 1.7367,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop EntityGroupsTableConfig → EntityGroupTabsComponent → EntityGroupsTableConfig",
@@ -11796,7 +12438,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/CustomTimeSchedule.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SpecificTimeSchedule.java"
     ],
-    "rank": 130,
+    "rank": 145,
     "score": 1.7026,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmSchedule → AnyTimeSchedule → AlarmSchedule",
@@ -11846,7 +12488,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sms/config/SmsProviderConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sms/config/TwilioSmsProviderConfiguration.java"
     ],
-    "rank": 131,
+    "rank": 146,
     "score": 1.6818,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop SmsProviderConfiguration → AwsSnsSmsProviderConfiguration → SmsProviderConfiguration",
@@ -11895,7 +12537,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/AttributesOutputStrategy.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/AttributesRuleChainOutputStrategy.java"
     ],
-    "rank": 132,
+    "rank": 147,
     "score": 1.6555,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AttributesOutputStrategy → AttributesImmediateOutputStrategy → AttributesOutputStrategy",
@@ -11951,7 +12593,7 @@
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/adaptors/ProtoMqttAdaptor.java",
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/session/DeviceSessionCtx.java"
     ],
-    "rank": 133,
+    "rank": 148,
     "score": 1.649,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MqttTransportContext → ProtoMqttAdaptor → DeviceSessionCtx → MqttTransportContext",
@@ -12000,7 +12642,7 @@
       "netty-mqtt/src/main/java/org/thingsboard/mqtt/MqttClient.java",
       "netty-mqtt/src/main/java/org/thingsboard/mqtt/MqttClientImpl.java"
     ],
-    "rank": 134,
+    "rank": 149,
     "score": 1.644,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MqttClient → MqttClientImpl → MqttClient",
@@ -12049,7 +12691,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/SimpleAlarmConditionExpression.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/TbelAlarmConditionExpression.java"
     ],
-    "rank": 135,
+    "rank": 150,
     "score": 1.637,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AlarmConditionExpression → SimpleAlarmConditionExpression → AlarmConditionExpression",
@@ -12098,7 +12740,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/Output.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesOutput.java"
     ],
-    "rank": 136,
+    "rank": 151,
     "score": 1.598,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop Output → AttributesOutput → Output",
@@ -12147,7 +12789,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/CurrentOwnerDynamicSourceConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/RelationPathQueryDynamicSourceConfiguration.java"
     ],
-    "rank": 137,
+    "rank": 152,
     "score": 1.5886,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CfArgumentDynamicSourceConfiguration → CurrentOwnerDynamicSourceConfiguration → CfArgumentDynamicSourceConfiguration",
@@ -12196,7 +12838,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesOutputStrategy.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesRuleChainOutputStrategy.java"
     ],
-    "rank": 138,
+    "rank": 153,
     "score": 1.5831,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TimeSeriesImmediateOutputStrategy → TimeSeriesOutputStrategy → TimeSeriesImmediateOutputStrategy",
@@ -12246,7 +12888,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/PlatformUsersNotificationTargetConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/slack/SlackNotificationTargetConfig.java"
     ],
-    "rank": 139,
+    "rank": 154,
     "score": 1.5483,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop PlatformUsersNotificationTargetConfig → NotificationTargetConfig → PlatformUsersNotificationTargetConfig",
@@ -12296,7 +12938,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/JobConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/ReportJobConfiguration.java"
     ],
-    "rank": 140,
+    "rank": 155,
     "score": 1.5057,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop JobConfiguration → CfReprocessingJobConfiguration → JobConfiguration",
@@ -12345,7 +12987,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggInput.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggKeyInput.java"
     ],
-    "rank": 141,
+    "rank": 156,
     "score": 1.482,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AggKeyInput → AggInput → AggKeyInput",
@@ -12394,7 +13036,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/settings/NotificationDeliveryMethodConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/settings/SlackNotificationDeliveryMethodConfig.java"
     ],
-    "rank": 142,
+    "rank": 157,
     "score": 1.4256,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MobileAppNotificationDeliveryMethodConfig → NotificationDeliveryMethodConfig → MobileAppNotificationDeliveryMethodConfig",
@@ -12443,7 +13085,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DefaultCoapDeviceTypeConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/EfentoCoapDeviceTypeConfiguration.java"
     ],
-    "rank": 143,
+    "rank": 158,
     "score": 1.4194,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CoapDeviceTypeConfiguration → DefaultCoapDeviceTypeConfiguration → CoapDeviceTypeConfiguration",
@@ -12492,7 +13134,7 @@
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/font/TbCompositeFontMetrics.java",
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/graphics/TbGraphics2D.java"
     ],
-    "rank": 144,
+    "rank": 159,
     "score": 1.4055,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbCompositeFont → TbGraphics2D → TbCompositeFont",
@@ -12542,7 +13184,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/JobResult.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/ReportJobResult.java"
     ],
-    "rank": 145,
+    "rank": 160,
     "score": 1.3986,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop JobResult → CfReprocessingJobResult → JobResult",
@@ -12591,7 +13233,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/ProtoTransportPayloadConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/TransportPayloadTypeConfiguration.java"
     ],
-    "rank": 146,
+    "rank": 161,
     "score": 1.3975,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TransportPayloadTypeConfiguration → JsonTransportPayloadConfiguration → TransportPayloadTypeConfiguration",
@@ -12640,7 +13282,7 @@
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ScheduleValueStrategyGenerator.java",
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/TelemetryGeneratorFactory.java"
     ],
-    "rank": 147,
+    "rank": 162,
     "score": 1.393,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TelemetryGeneratorFactory → CompositeValueStrategyGenerator → TelemetryGeneratorFactory",
@@ -12690,7 +13332,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/query/AliasEntityIdImpl.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/query/AliasEntityIdSerializer.java"
     ],
-    "rank": 148,
+    "rank": 163,
     "score": 1.3086,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AliasEntityId → AliasEntityIdDeserializer → AliasEntityId",
@@ -12739,7 +13381,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/create/SingleEntityVersionCreateRequest.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/create/VersionCreateRequest.java"
     ],
-    "rank": 149,
+    "rank": 164,
     "score": 1.2512,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop VersionCreateRequest → ComplexVersionCreateRequest → VersionCreateRequest",
@@ -12788,7 +13430,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/load/SingleEntityVersionLoadRequest.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/load/VersionLoadRequest.java"
     ],
-    "rank": 150,
+    "rank": 165,
     "score": 1.2512,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop VersionLoadRequest → EntityTypeVersionLoadRequest → VersionLoadRequest",
@@ -12844,7 +13486,7 @@
       "common/actor/src/main/java/org/thingsboard/server/actors/TbActorCreator.java",
       "common/actor/src/main/java/org/thingsboard/server/actors/TbActorCtx.java"
     ],
-    "rank": 151,
+    "rank": 166,
     "score": 1.2344,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbActorCtx → TbActorCreator → TbActor → TbActorCtx",
@@ -12893,7 +13535,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportRangeChartSettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportTimeSeriesChartSettings.java"
     ],
-    "rank": 152,
+    "rank": 167,
     "score": 1.2199,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ReportTimeSeriesChartSettings → ReportBarChartWithLabelsSettings → ReportTimeSeriesChartSettings",
@@ -12943,7 +13585,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/DefaultDataKeySettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/TimeSeriesChartKeySettings.java"
     ],
-    "rank": 153,
+    "rank": 168,
     "score": 1.1887,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop TimeSeriesChartKeySettings → DataKeySettings → TimeSeriesChartKeySettings",
@@ -12993,7 +13635,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/RepeatingAlarmConditionSpec.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SimpleAlarmConditionSpec.java"
     ],
-    "rank": 154,
+    "rank": 169,
     "score": 1.1826,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmConditionSpec → DurationAlarmConditionSpec → AlarmConditionSpec",
@@ -13043,7 +13685,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportLatestChartSettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportPieChartSettings.java"
     ],
-    "rank": 155,
+    "rank": 170,
     "score": 1.1536,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ReportLatestChartSettings → ReportBarChartSettings → ReportLatestChartSettings",
@@ -13093,7 +13735,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/menu/HomeMenuItem.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/menu/MenuItem.java"
     ],
-    "rank": 156,
+    "rank": 171,
     "score": 1.1406,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop MenuItem → CustomMenuItem → MenuItem",
@@ -13150,7 +13792,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/SelfRegistrationParams.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/WebSelfRegistrationParams.java"
     ],
-    "rank": 157,
+    "rank": 172,
     "score": 1.1328,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop MobileSelfRegistrationParams → AbstractSelfRegistrationParams → SelfRegistrationParams → MobileSelfRegistrationParams",
@@ -13200,7 +13842,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/analytics/latest/ParentEntitiesRelationsQuery.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/analytics/latest/ParentEntitiesSingleEntity.java"
     ],
-    "rank": 158,
+    "rank": 173,
     "score": 1.1293,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ParentEntitiesQuery → ParentEntitiesGroup → ParentEntitiesQuery",
@@ -13250,7 +13892,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/strategy/ProcessingStrategy.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/strategy/SkipProcessingStrategy.java"
     ],
-    "rank": 159,
+    "rank": 174,
     "score": 1.1017,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ProcessingStrategy → DeduplicateProcessingStrategy → ProcessingStrategy",
@@ -13299,7 +13941,7 @@
       "common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/loriot/credentials/LoriotCredentials.java",
       "common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/loriot/credentials/LoriotTokenCredentials.java"
     ],
-    "rank": 160,
+    "rank": 175,
     "score": 1.0926,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop LoriotCredentials → LoriotBasicCredentials → LoriotCredentials",
@@ -13356,7 +13998,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/PdfReportTemplateConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/ReportTemplateConfig.java"
     ],
-    "rank": 161,
+    "rank": 176,
     "score": 1.088,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ReportTemplateConfig → CsvReportTemplateConfig → AbstractReportTemplateConfig → ReportTemplateConfig",
@@ -13405,7 +14047,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/settings/ProcessingSettings.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/settings/TimeseriesProcessingSettings.java"
     ],
-    "rank": 162,
+    "rank": 177,
     "score": 1.077,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AttributesProcessingSettings → ProcessingSettings → AttributesProcessingSettings",
@@ -13454,7 +14096,7 @@
       "common/integration/opcua-integrations/src/main/java/org/thingsboard/integration/opcua/IdentityProviderConfiguration.java",
       "common/integration/opcua-integrations/src/main/java/org/thingsboard/integration/opcua/UsernameIdentityProviderConfiguration.java"
     ],
-    "rank": 163,
+    "rank": 178,
     "score": 1.0431,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop IdentityProviderConfiguration → AnonymousIdentityProviderConfiguration → IdentityProviderConfiguration",
@@ -13503,7 +14145,7 @@
       "common/integration/apache-pulsar/src/main/java/org/thingsboard/integration/apache/pulsar/credentials/PulsarCredentials.java",
       "common/integration/apache-pulsar/src/main/java/org/thingsboard/integration/apache/pulsar/credentials/TokenPulsarCredentials.java"
     ],
-    "rank": 164,
+    "rank": 179,
     "score": 1.0334,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop PulsarCredentials → AnonymousPulsarCredentials → PulsarCredentials",
@@ -13552,7 +14194,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/geofencing/GeofencingPresenceStatus.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/geofencing/GeofencingTransitionEvent.java"
     ],
-    "rank": 165,
+    "rank": 180,
     "score": 1.0129,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop GeofencingPresenceStatus → GeofencingEvent → GeofencingPresenceStatus",

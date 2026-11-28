@@ -1,6 +1,6 @@
 # Code quality report: keycloak/keycloak
 
-Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59aa79f5a2dbd5d55621c9436717) from 2026-11-27 · 6,516 files · 530,207 lines of code · 120 modules · 37,909 dependencies
+Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59aa79f5a2dbd5d55621c9436717) from 2026-11-27 · 6,516 files · 530,207 lines of code · 120 modules · 37,909 dependencies · 7.4% duplicated code (1108 clones)
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -272,10 +272,11 @@ Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 406,308 → 
 | Test lines added per code line: 0.63 → 1.56 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 3.5% | Neutral |  |
 | 44 of the 318 largest files (≥ 282 LOC) were created after 2025-03-01 | Neutral |  |
+| Duplicated code: 8.6% → 7.4% | Improvement |  |
 
 ## More findings
 
-74 × Class cycle, 24 × God class, 20 × Hotspot, 1 × Layer violation, 1 × Module cycle.
+74 × Class cycle, 15 × Duplication, 24 × God class, 20 × Hotspot, 1 × Layer violation, 1 × Module cycle.
 
 | # | Severity | Type | Finding | Where |
 |---|---|---|---|---|
@@ -300,7 +301,7 @@ Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 406,308 → 
 | 29 | MEDIUM | God class | RepresentationToModel: 45 dependents, 1,592 LOC, changed 30× in the last year | [`RepresentationToModel.java:153-2021`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java#L153-L2021) |
 | 30 | MEDIUM | Layer violation | 3 DTO classes depend on services, repositories or the web layer | [`ResourceTypeRepresentation.java:19`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/scim/core/src/main/java/org/keycloak/scim/resource/ResourceTypeRepresentation.java#L19) |
 
-100 more in `findings.json`.
+115 more in `findings.json`.
 
 ## LLM usage for this analysis
 

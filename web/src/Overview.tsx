@@ -78,6 +78,13 @@ function Compare({ repos }: { repos: IndexEntry[] }) {
     ["Largest class cycle", (r) => `${fmt.format(r.signals.largest_class_cycle)} classes`],
     ["Class cycles", (r) => fmt.format(r.signals.class_cycles)],
     ["God classes", (r) => fmt.format(r.signals.god_classes)],
+    [
+      "Duplicated code",
+      (r) =>
+        r.signals.duplication_share == null
+          ? "not measured"
+          : `${(r.signals.duplication_share * 100).toFixed(1)}% (${fmt.format(r.signals.duplicated_lines ?? 0)} lines)`,
+    ],
     ["Most changed large file", (r) => r.signals.hottest ?? "none"],
     [
       "Commits naming an AI tool",

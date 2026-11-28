@@ -8,6 +8,7 @@ const TYPE_NAME: Record<Finding["type"], string> = {
   "god-class": "God class",
   hotspot: "Hotspot",
   "layer-violation": "Layer violation",
+  duplication: "Duplication",
 };
 const SEVERITIES: Finding["severity"][] = ["high", "medium", "low"];
 

@@ -1,6 +1,6 @@
 # Code quality report: ls1intum/Artemis
 
-Commit [`d8fc451956`](https://github.com/ls1intum/Artemis/commit/d8fc4519563de28366e80edd77d2020a2c7a5157) from 2026-11-27 · 8,399 files · 681,086 lines of code · 76 modules · 41,050 dependencies
+Commit [`d8fc451956`](https://github.com/ls1intum/Artemis/commit/d8fc4519563de28366e80edd77d2020a2c7a5157) from 2026-11-27 · 8,399 files · 681,086 lines of code · 76 modules · 41,050 dependencies · 0.7% duplicated code (221 clones)
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -202,21 +202,21 @@ The 15 largest of 76 modules. Depends on / used by count other modules; instabil
 
 | Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `java/hyperion` |  | 411 | 41,906 | 19 | 4 | 0.83 | 365 |
-| `ts/course` |  | 158 | 31,209 | 30 | 26 | 0.54 | 500 |
-| `ts/exercise` |  | 204 | 29,808 | 22 | 26 | 0.46 | 490 |
-| `ts/programming` |  | 195 | 29,705 | 20 | 17 | 0.54 | 462 |
-| `java/core` |  | 530 | 28,613 | 25 | 33 | 0.43 | 579 |
-| `ts/exam` |  | 139 | 24,895 | 18 | 14 | 0.56 | 329 |
-| `java/programming` |  | 267 | 24,740 | 21 | 22 | 0.49 | 549 |
-| `ts/communication` |  | 119 | 23,092 | 15 | 9 | 0.62 | 280 |
-| `ts/quiz` |  | 115 | 21,057 | 14 | 7 | 0.67 | 253 |
-| `java/exercise` |  | 248 | 19,985 | 24 | 27 | 0.47 | 447 |
-| `ts/admin` |  | 127 | 18,327 | 15 | 10 | 0.60 | 247 |
-| `ts/lecture` |  | 81 | 17,590 | 14 | 7 | 0.67 | 237 |
-| `java/assessment` |  | 216 | 15,987 | 17 | 22 | 0.44 | 273 |
-| `java/atlas` |  | 216 | 15,010 | 15 | 17 | 0.47 | 361 |
-| `ts/hyperion` |  | 64 | 14,844 | 14 | 8 | 0.64 | 82 |
+| `java/hyperion` | Provides services and data structures for generation jobs, prompts, and specification-fidelity and agent-verification reports. | 411 | 41,906 | 19 | 4 | 0.83 | 365 |
+| `ts/course` | Provides course models, management services, and course interface components. | 158 | 31,209 | 30 | 26 | 0.54 | 500 |
+| `ts/exercise` | Provides exercise, submission, result, and participation models, services, and components. | 204 | 29,808 | 22 | 26 | 0.46 | 490 |
+| `ts/programming` | Provides models, services, and components for programming exercises, submissions, configuration, and code editing. | 195 | 29,705 | 20 | 17 | 0.54 | 462 |
+| `java/core` | Provides shared domain types, configuration, services, repositories, and exceptions. | 530 | 28,613 | 25 | 33 | 0.43 | 579 |
+| `ts/exam` | Provides exam models, management and participation services, and user-interface components for exam workflows. | 139 | 24,895 | 18 | 14 | 0.56 | 329 |
+| `java/programming` | Manages programming exercises, submissions, participations, repositories, build configurations, and test cases. | 267 | 24,740 | 21 | 22 | 0.49 | 549 |
+| `ts/communication` | Provides conversation and post models, communication services, and components. | 119 | 23,092 | 15 | 9 | 0.62 | 280 |
+| `ts/quiz` | Provides models, services, and components for quiz exercises, question types, answers, and submissions. | 115 | 21,057 | 14 | 7 | 0.67 | 253 |
+| `java/exercise` | Manages exercises, participation, submissions, teams, and their related services and data transfer objects. | 248 | 19,985 | 24 | 27 | 0.47 | 447 |
+| `ts/admin` | Provides administrative interfaces and services for organizations, metrics, notifications, legal documents, and other management data. | 127 | 18,327 | 15 | 10 | 0.60 | 247 |
+| `ts/lecture` | Provides lecture and lecture-unit models, services, and components for lecture content. | 81 | 17,590 | 14 | 7 | 0.67 | 237 |
+| `java/assessment` | Models assessment results, feedback, grading criteria and scales, example submissions, and related repositories, services, and web endpoints. | 216 | 15,987 | 17 | 22 | 0.44 | 273 |
+| `java/atlas` | Manages course competencies, taxonomies, prerequisites, learning-object links and progress through domain models, APIs, repositories, and services. | 216 | 15,010 | 15 | 17 | 0.47 | 361 |
+| `ts/hyperion` | Provides services and components for AI-assisted exercise generation and related quiz-generation workflows. | 64 | 14,844 | 14 | 8 | 0.64 | 82 |
 
 Module descriptions are written by an LLM from class names, roles and dependencies only.
 
@@ -273,10 +273,11 @@ Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 346,505 → 
 | Test lines added per code line: 0.65 → 0.97 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 3.0% | Neutral |  |
 | 137 of the 339 largest files (≥ 381 LOC) were created after 2025-03-01 | Neutral |  |
+| Duplicated code: 2.6% → 0.7% | Improvement |  |
 
 ## More findings
 
-35 × Class cycle, 21 × God class, 37 × Hotspot, 4 × Layer violation.
+35 × Class cycle, 5 × Duplication, 21 × God class, 37 × Hotspot, 4 × Layer violation.
 
 | # | Severity | Type | Finding | Where |
 |---|---|---|---|---|
@@ -301,7 +302,7 @@ Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 346,505 → 
 | 29 | HIGH | God class | ExerciseRepository: 90 dependents, 630 LOC, changed 14× in the last year | [`ExerciseRepository.java:41-996`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java#L41-L996) |
 | 30 | HIGH | God class | Exercise: 293 dependents, 620 LOC, changed 14× in the last year | [`Exercise.java:75-960`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java#L75-L960) |
 
-77 more in `findings.json`.
+82 more in `findings.json`.
 
 ## LLM usage for this analysis
 

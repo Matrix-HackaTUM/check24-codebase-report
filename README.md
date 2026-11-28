@@ -70,7 +70,7 @@ Details of each step follow below.
 | Analyze Java and TypeScript deeply (plus Angular templates), not every language | correct, typed dependencies need per-language import resolution; Java + TS + templates are about 92% of the application code in our repos | CSS, build scripts and tooling code (Python, plain JS) are counted for size but not modeled |
 | Files are the class-level nodes; Angular components include their template and styles | one class per file in Java; components are one unit of change | no separate node for nested classes |
 | Modules come from the code's own folders and packages, split automatically when one holds more than 20% of a language | works on any repo without configuration; newcomers recognise the names | module boundaries are folders, not declared architecture |
-| Few finding types with full evidence: cycles, god classes, hotspots, layer violations | "two judge dimensions with real evidence beat nine with vague LLM text" | no security, documentation or duplication findings |
+| Few finding types with full evidence: cycles, god classes, hotspots, layer violations, duplication | "two judge dimensions with real evidence beat nine with vague LLM text" | no security or documentation findings: a credible security check needs data-flow analysis, and a shallow one would mostly produce false alarms |
 | Layer rules are judged against the repo's own habits | a rule most classes break is a convention to confirm, not 600 warnings (Artemis: 70% of web classes use repositories directly) | a codebase-wide bad habit is reported once, as low severity |
 | Hotspots use the last 12 months and skip commits touching more than 100 files | hotspots should show where work happens now, not mass refactors or license headers | very large real feature commits also do not count toward churn |
 | Cohesion is reported as TCC and narrowly used dependencies, not only LCOM4 | LCOM4 was 1 for almost every large service (cross-cutting fields link everything); TCC and narrow dependencies name concrete extraction candidates | no single "cohesion score" ranking |
@@ -141,7 +141,8 @@ stage then compares it with the analyzed commit and writes `out/<repo>/drift.jso
   year before its own commit), including files that did not exist before.
 - **Change activity:** monthly averages for the 24 months before vs since the cutoff (commits,
   code added, commit size p90, commits over 1,000 lines, test lines per code line, commits naming
-  an AI tool) and how many of the largest files were created after the cutoff.
+  an AI tool), how many of the largest files were created after the cutoff, and duplicated code
+  before vs now (it fell in all three repos, e.g. Artemis 2.6% → 0.7%).
 - **Measured verdicts** follow fixed rules (a cycle that grew is a degradation, more test lines per
   code line an improvement, growth alone is neutral).
 - **Against the pull requests' goals:** for up to 9 items per repo, the pull requests that changed
@@ -259,6 +260,7 @@ Findings (all thresholds are per-language percentiles, so they adapt to each rep
 | `class-cycle`  | strongly connected component in the class graph with ≥ 3 classes or spanning ≥ 2 modules; shows the shortest cycle through the most used class with the import line of every edge | high if ≥ 20 classes or ≥ 3 modules, medium if ≥ 2 modules or ≥ 5 classes |
 | `god-class`    | LOC ≥ p95 and fan-in ≥ p97 | high if both ≥ p99 |
 | `hotspot`      | hotspot percentile ≥ 0.99 (god classes already carry their hotspot facts) | high if ≥ 0.997 |
+| `duplication` | clones of at least 20 normalized lines (10-line windows hashed after masking strings and dropping blank lines, comments, imports, annotations, lone braces and identifier lists), with both line ranges; repo-wide duplicated share in the report and overview | high if ≥ 80 lines, medium if ≥ 35 |
 | `layer-violation` | dependencies against the layering, from class roles: web → repository (bypassing services), service → web, repository → service/web, domain → service/repository/web, DTO → service/repository/web, TS model → component/service; TypeScript `import type` ignored | high if ≥ 10 classes; **low** if most classes of the layer do it (≥ 50%: a team convention to confirm, not a slip) |
 
 Ranking: `score = severity_weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + churn/10))` with

@@ -2,10 +2,10 @@ import argparse
 import time
 from pathlib import Path
 
-from analyzer import clone, describe, drift, export, findings, graph, history, inventory, judge, parse
+from analyzer import clone, describe, drift, duplication, export, findings, graph, history, inventory, judge, parse
 from analyzer.llm import LLMError
 
-STAGES = ("clone", "inventory", "parse", "history", "graph", "findings", "judge", "describe", "drift", "export")
+STAGES = ("clone", "inventory", "parse", "history", "graph", "duplication", "findings", "judge", "describe", "drift", "export")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> None:
         "parse": lambda: parse.run(out, args.jobs),
         "history": lambda: history.run(out),
         "graph": lambda: graph.run(out),
+        "duplication": lambda: duplication.run(out),
         "findings": lambda: findings.run(out),
         "judge": lambda: judge.run(out, args.dry_run),
         "describe": lambda: describe.run(out, args.dry_run),

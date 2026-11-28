@@ -48,7 +48,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
         "cutoff": history["window"]["ai_era_cutoff"],
         "architecture": _architecture(a_mod, b_mod, after, after_findings, before_findings),
         "hotspots": _emerging_hotspots(after, before),
-        "signals": _signals(history, after, after_meta),
+        "signals": _signals(history, after, after_meta) + _duplication_signal(out, before_dir, history),
     }
     judged = _with_pr_context(drift, after, before, after_meta, history, out, dry_run)
     write_json(out / "drift.json", drift)
@@ -273,6 +273,28 @@ def _emerging_hotspots(after: dict, before: dict) -> list[dict]:
         items.append(_item("emerging-hotspot", f, title, "degradation", facts, [f],
                            {"rank_before": rb.get(f), "rank_after": ra[f], "churn": n["churn"], "loc": n["loc"]}))
     return items
+
+
+def _duplication_signal(out: Path, before_dir: Path, history: dict) -> list[dict]:
+    if not (out / "duplication.json").is_file() or not (before_dir / "duplication.json").is_file():
+        return []
+    a, b = read_json(out / "duplication.json"), read_json(before_dir / "duplication.json")
+    cutoff = history["window"]["ai_era_cutoff"]
+    first = {f: v.get("first", "") for f, v in history["files"].items()}
+    new_clones = [c for c in a["clones"] if max(first.get(c["a"]["file"], ""), first.get(c["b"]["file"], "")) >= cutoff]
+    verdict = "degradation" if a["share"] > b["share"] * 1.1 else "improvement" if a["share"] < b["share"] * 0.9 else "neutral"
+    return [{
+        "id": "signal:duplication", "kind": "signal",
+        "title": f"Duplicated code: {b['share']:.1%} → {a['share']:.1%}",
+        "verdict": verdict,
+        "facts": [
+            f"{b['duplicated_lines']:,} of {b['normalized_lines']:,} lines before, "
+            f"{a['duplicated_lines']:,} of {a['normalized_lines']:,} now",
+            f"{len(new_clones)} of {len(a['clones'])} current clones involve a file created after {cutoff}",
+        ],
+        "nodes": [],
+        "metrics": {"before": b["share"], "after": a["share"], "new_clones": len(new_clones)},
+    }]
 
 
 def _signals(history: dict, after: dict, meta: dict) -> list[dict]:

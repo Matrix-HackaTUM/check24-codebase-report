@@ -55,6 +55,13 @@ const PATHS: Record<Finding["type"], ReactNode> = {
   hotspot: (
     <path d="M8 14.5c-2.8 0-4.5-1.9-4.5-4.3 0-2.6 2.2-3.6 2.6-6.7 1.9 1.1 2.4 3 2.2 4.4 1-.4 1.5-1.3 1.6-2.4 1.6 1.4 2.6 3 2.6 4.7 0 2.4-1.7 4.3-4.5 4.3Z" />
   ),
+  duplication: (
+    <>
+      <rect x="1.5" y="1.5" width="8.5" height="10" rx="1" />
+      <path d="M6 14.5h7.5a1 1 0 0 0 1-1V5" />
+      <path d="M4 5h3.5M4 8h3.5" />
+    </>
+  ),
   "layer-violation": (
     <>
       <path d="M1.5 4h8M1.5 8h6M1.5 12h8" />
@@ -70,6 +77,7 @@ const TITLES: Record<Finding["type"], string> = {
   "god-class": "God class",
   hotspot: "Hotspot",
   "layer-violation": "Layer violation",
+  duplication: "Duplication",
 };
 
 export function TypeIcon({ type, className }: { type: Finding["type"]; className?: string }) {

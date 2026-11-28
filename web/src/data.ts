@@ -8,7 +8,7 @@ export type Location = {
 export type Finding = {
   id: string;
   rank: number;
-  type: "module-cycle" | "class-cycle" | "god-class" | "hotspot" | "layer-violation";
+  type: "module-cycle" | "class-cycle" | "god-class" | "hotspot" | "layer-violation" | "duplication";
   level: "module" | "class";
   severity: "high" | "medium" | "low";
   title: string;
@@ -120,6 +120,8 @@ export type IndexEntry = {
     commits: number;
     ai_commits: number;
     first_agent_file: string | null;
+    duplication_share?: number | null;
+    duplicated_lines?: number | null;
   };
   llm_usage?: { requests: number; prompt_tokens: number; completion_tokens: number; cost_usd: number } | null;
 };

@@ -1,7 +1,7 @@
 [
   {
     "commit_date": "2026-11-27T14:07:06+01:00",
-    "findings": 107,
+    "findings": 112,
     "high": 29,
     "llm_usage": {
       "completion_tokens": 12691,
@@ -17,6 +17,8 @@
       "ai_commits": 96,
       "class_cycles": 38,
       "commits": 12703,
+      "duplicated_lines": 2279,
+      "duplication_share": 0.0068,
       "first_agent_file": "2025-12-12",
       "god_classes": 21,
       "hottest": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year",
@@ -50,8 +52,8 @@
   },
   {
     "commit_date": "2026-11-27T15:23:47-03:00",
-    "findings": 130,
-    "high": 24,
+    "findings": 145,
+    "high": 25,
     "llm_usage": {
       "completion_tokens": 15568,
       "cost_usd": 0.013957,
@@ -66,6 +68,8 @@
       "ai_commits": 185,
       "class_cycles": 77,
       "commits": 28090,
+      "duplicated_lines": 24402,
+      "duplication_share": 0.0743,
       "first_agent_file": "2026-07-14",
       "god_classes": 25,
       "hottest": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year",
@@ -99,8 +103,8 @@
   },
   {
     "commit_date": "2026-11-27T12:23:46+02:00",
-    "findings": 165,
-    "high": 24,
+    "findings": 180,
+    "high": 26,
     "llm_usage": {
       "completion_tokens": 16650,
       "cost_usd": 0.016109,
@@ -115,6 +119,8 @@
       "ai_commits": 78,
       "class_cycles": 104,
       "commits": 20490,
+      "duplicated_lines": 22625,
+      "duplication_share": 0.0525,
       "first_agent_file": "2026-03-21",
       "god_classes": 34,
       "hottest": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",

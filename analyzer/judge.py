@@ -99,6 +99,10 @@ def _excerpt(root: Path, f: dict, graph: dict) -> tuple[str, set[tuple[str, int]
     if f["type"] in ("god-class", "hotspot"):
         node = graph[f["nodes"][0]]
         lines = _class_outline(root, node)
+    elif f["type"] == "duplication":
+        for loc in f["locations"][:2]:
+            end = min(loc["end_line"], loc["start_line"] + MAX_EXCERPT_LINES // 2 - 1)
+            lines += [(loc["file"], n) for n in range(loc["start_line"], end + 1)]
     else:
         for loc in f["locations"]:
             lines.append((loc["file"], loc["start_line"]))

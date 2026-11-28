@@ -15,6 +15,7 @@ TYPE_LABEL = {
     "god-class": "God class",
     "hotspot": "Hotspot",
     "layer-violation": "Layer violation",
+    "duplication": "Duplication",
 }
 
 
@@ -28,7 +29,8 @@ def run(out: Path) -> dict:
     write_json(out / "treemap.json", treemap)
     usage = read_json(out / "usage.json") if (out / "usage.json").exists() else None
     drift = read_json(out / "drift.json") if (out / "drift.json").exists() else None
-    report = _report(meta, graph, findings, history, usage, drift)
+    dup = read_json(out / "duplication.json") if (out / "duplication.json").exists() else None
+    report = _report(meta, graph, findings, history, usage, drift, dup)
     (out / "report.md").write_text(report)
     index = _write_index(out.parent)
     return {
@@ -62,7 +64,7 @@ def _treemap(graph: dict) -> list[dict]:
 
 
 def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage: dict | None,
-            drift: dict | None = None) -> str:
+            drift: dict | None = None, dup: dict | None = None) -> str:
     repo, sha, url = meta["repo"], meta["sha"], meta.get("url")
     stats = meta["stats"]
     commit = f"[`{sha[:10]}`]({url}/commit/{sha})" if url else f"`{sha[:10]}`"
@@ -73,7 +75,8 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         f"# Code quality report: {repo}",
         "",
         f"Commit {commit} from {meta['commit_date'][:10]} · {stats['files']:,} files · "
-        f"{stats['loc']:,} lines of code · {stats['modules']} modules · {stats['edges']:,} dependencies",
+        f"{stats['loc']:,} lines of code · {stats['modules']} modules · {stats['edges']:,} dependencies"
+        + (f" · {dup['share']:.1%} duplicated code ({len(dup['clones'])} clones)" if dup else ""),
         "",
         "Findings come from static analysis and git history and are ranked by severity, size and recent change "
         "activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.",
@@ -319,7 +322,7 @@ def _escape(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
 
 
-KINDS = (("module-cycle", "class-cycle"), ("hotspot", "god-class"), ("layer-violation",))
+KINDS = (("module-cycle", "class-cycle"), ("hotspot", "god-class"), ("layer-violation", "duplication"))
 
 
 def _top_per_kind(findings: list[dict], count: int = 3) -> list[dict]:
@@ -362,6 +365,7 @@ def _write_index(out_root: Path) -> int:
         findings = read_json(folder / "findings.json")
         history = read_json(folder / "history.json")
         usage = read_json(folder / "usage.json") if (folder / "usage.json").exists() else {}
+        dup = read_json(folder / "duplication.json") if (folder / "duplication.json").exists() else None
         repos.append({
             "name": folder.name,
             "repo": meta["repo"],
@@ -371,7 +375,9 @@ def _write_index(out_root: Path) -> int:
             "findings": len(findings),
             "high": sum(f["severity"] == "high" for f in findings),
             "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in _top_per_kind(findings)],
-            "signals": _signals(findings, history),
+            "signals": {**_signals(findings, history),
+                        "duplication_share": dup["share"] if dup else None,
+                        "duplicated_lines": dup["duplicated_lines"] if dup else None},
             "llm_usage": usage.get("total"),
         })
     write_json(out_root / "index.json", repos)

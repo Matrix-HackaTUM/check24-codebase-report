@@ -1,6 +1,6 @@
 # Code quality report: thingsboard/thingsboard
 
-Commit [`43adee4989`](https://github.com/thingsboard/thingsboard/commit/43adee4989940b39fe78d45081d0e75c5be79371) from 2026-11-27 · 9,883 files · 882,860 lines of code · 177 modules · 53,843 dependencies
+Commit [`43adee4989`](https://github.com/thingsboard/thingsboard/commit/43adee4989940b39fe78d45081d0e75c5be79371) from 2026-11-27 · 9,883 files · 882,860 lines of code · 177 modules · 53,843 dependencies · 5.2% duplicated code (1026 clones)
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -273,10 +273,11 @@ Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 502,879 → 
 | Test lines added per code line: 0.24 → 0.37 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 1.7% | Neutral |  |
 | 103 of the 390 largest files (≥ 434 LOC) were created after 2025-03-01 | Neutral |  |
+| Duplicated code: 5.7% → 5.2% | Neutral |  |
 
 ## More findings
 
-101 × Class cycle, 34 × God class, 17 × Hotspot, 2 × Layer violation, 1 × Module cycle.
+101 × Class cycle, 15 × Duplication, 34 × God class, 17 × Hotspot, 2 × Layer violation, 1 × Module cycle.
 
 | # | Severity | Type | Finding | Where |
 |---|---|---|---|---|
@@ -301,7 +302,7 @@ Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 502,879 → 
 | 29 | MEDIUM | Hotspot | TbIotHubInstallDialogComponent: 681 LOC changed 44× in the last year | [`iot-hub-install-dialog.component.ts:74-415`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts#L74-L415) |
 | 30 | HIGH | Class cycle | 23 classes in one dependency cycle; shortest loop EntityFilter → ApiUsageStateFilter → EntityFilter | [`EntityFilter.java:36`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java#L36) |
 
-135 more in `findings.json`.
+150 more in `findings.json`.
 
 ## LLM usage for this analysis
 

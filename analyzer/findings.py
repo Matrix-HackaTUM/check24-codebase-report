@@ -7,7 +7,10 @@ import networkx as nx
 from analyzer.common import load_meta, read_json, write_json
 
 HEADLINE = 10
-HEADLINE_QUOTA = {"module-cycle": 2, "class-cycle": 3, "god-class": 3, "hotspot": 3, "layer-violation": 2}
+HEADLINE_QUOTA = {"module-cycle": 2, "class-cycle": 3, "god-class": 3, "hotspot": 3, "layer-violation": 2,
+                  "duplication": 1}
+MIN_CLONE_LINES = 20
+MAX_CLONE_FINDINGS = 15
 CONVENTION_SHARE = 0.5
 MAX_VIOLATIONS_LISTED = 60
 LAYER_RULES = (
@@ -45,6 +48,8 @@ def run(out: Path) -> dict:
     findings += gods
     findings += _hotspots(ctx, member_of, crossing, skip={f["nodes"][0] for f in gods})
     findings += layers
+    if (out / "duplication.json").exists():
+        findings += _duplications(ctx, read_json(out / "duplication.json"))
     _rank(findings)
     write_json(out / "findings.json", findings)
     return _summary(findings)
@@ -354,6 +359,49 @@ def _layer_violations(ctx: Context) -> tuple[list[dict], dict[str, list[str]]]:
             locations, "class",
         ))
     return findings, crossing
+
+
+def _duplications(ctx: Context, dup: dict) -> list[dict]:
+    findings = []
+    for clone in dup["clones"]:
+        if len(findings) >= MAX_CLONE_FINDINGS or clone["lines"] < MIN_CLONE_LINES:
+            break
+        a, b = clone["a"], clone["b"]
+        na, nb = ctx.nodes.get(a["file"]), ctx.nodes.get(b["file"])
+        if not na or not nb:
+            continue
+        same_file = a["file"] == b["file"]
+        where = "inside one file" if same_file else (
+            f"in the same module {na['module']}" if na["module"] == nb["module"] else
+            f"across modules {na['module']} and {nb['module']}")
+        facts = [
+            f"{clone['lines']} normalized lines are identical {where} (strings masked, blank lines, comments "
+            f"and imports ignored)",
+            f"{na['label']} lines {a['start_line']}–{a['end_line']} and {nb['label']} lines "
+            f"{b['start_line']}–{b['end_line']}",
+            f"changes in the last year: {na['label']} {na['churn']}"
+            + ("" if same_file else f", {nb['label']} {nb['churn']}"),
+        ]
+        newer = max(na.get("first_commit", ""), nb.get("first_commit", ""))
+        if newer:
+            facts.append(f"the newer copy's file was first committed on {newer}")
+        if clone["lines"] >= 80:
+            severity = "high"
+        elif clone["lines"] >= 35:
+            severity = "medium"
+        else:
+            severity = "low"
+        label = na["label"] if same_file else f"{na['label']} and {nb['label']}"
+        findings.append(_finding(
+            "duplication", f"{a['file']}:{a['start_line']}:{b['file']}:{b['start_line']}", severity,
+            f"{clone['lines']} duplicated lines in {label}",
+            sorted({a["file"], b["file"]}), facts,
+            {"lines": clone["lines"], "loc": clone["lines"], "churn": na["churn"] + (0 if same_file else nb["churn"]),
+             "same_file": same_file},
+            [ctx.link(a["file"], a["start_line"], a["end_line"]), ctx.link(b["file"], b["start_line"], b["end_line"])],
+            "class",
+        ))
+    return findings
 
 
 def verb_singular(verb: str) -> str:

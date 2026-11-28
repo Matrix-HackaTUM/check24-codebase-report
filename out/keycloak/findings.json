@@ -7521,6 +7521,49 @@
   {
     "evidence": {
       "facts": [
+        "147 normalized lines are identical in the same module java/crypto (strings masked, blank lines, comments and imports ignored)",
+        "BCOCSPProvider lines 97–343 and BCFIPSOCSPProvider lines 96–342",
+        "changes in the last year: BCOCSPProvider 1, BCFIPSOCSPProvider 1",
+        "the newer copy's file was first committed on 2022-08-22"
+      ],
+      "metrics": {
+        "churn": 2,
+        "lines": 147,
+        "loc": 147,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java:97:crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java:96",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 343,
+        "file": "crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java#L97-L343",
+        "start_line": 97
+      },
+      {
+        "end_line": 342,
+        "file": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java#L96-L342",
+        "start_line": 96
+      }
+    ],
+    "nodes": [
+      "crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java",
+      "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java"
+    ],
+    "rank": 73,
+    "score": 4.0334,
+    "severity": "high",
+    "title": "147 duplicated lines in BCOCSPProvider and BCFIPSOCSPProvider",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
         "5 classes depend on each other in a cycle across 1 module (537 LOC)",
         "shortest cycle through the most used class: BaseAuthOptionsCmd → BaseConfigCredentialsCmd → BaseAuthOptionsCmd",
         "most used classes in the cycle: BaseAuthOptionsCmd (7 dependents), BaseGlobalOptionsCmd (7 dependents), Globals (6 dependents), BaseConfigCredentialsCmd (3 dependents), ExecutionExceptionHandler (1 dependents)",
@@ -7563,7 +7606,7 @@
       "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/common/ExecutionExceptionHandler.java",
       "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/common/Globals.java"
     ],
-    "rank": 73,
+    "rank": 74,
     "score": 4.0192,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop BaseAuthOptionsCmd → BaseConfigCredentialsCmd → BaseAuthOptionsCmd",
@@ -7612,7 +7655,7 @@
       "core/src/main/java/org/keycloak/representations/RefreshToken.java",
       "core/src/main/java/org/keycloak/util/TokenUtil.java"
     ],
-    "rank": 74,
+    "rank": 75,
     "score": 3.7833,
     "severity": "medium",
     "title": "TokenUtil and RefreshToken depend on each other",
@@ -7660,7 +7703,7 @@
     "nodes": [
       "server-spi/src/main/java/org/keycloak/models/IdentityProviderModel.java"
     ],
-    "rank": 75,
+    "rank": 76,
     "score": 3.7585,
     "severity": "medium",
     "title": "IdentityProviderModel: 114 dependents, 321 LOC, changed 6× in the last year",
@@ -7713,7 +7756,7 @@
     "nodes": [
       "js/apps/admin-ui/src/clients/ClientDetails.tsx"
     ],
-    "rank": 76,
+    "rank": 77,
     "score": 3.7414,
     "severity": "medium",
     "title": "clients/ClientDetails.tsx: 31 dependents, 790 LOC, changed 2× in the last year",
@@ -7763,7 +7806,7 @@
       "scim/core/src/main/java/org/keycloak/scim/resource/schema/attribute/AttributeMapper.java",
       "scim/core/src/main/java/org/keycloak/scim/resource/schema/attribute/ComplexAttributeSetter.java"
     ],
-    "rank": 77,
+    "rank": 78,
     "score": 3.7077,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop Attribute → ModelSchema → Attribute",
@@ -7821,7 +7864,7 @@
       "services/src/main/java/org/keycloak/credential/RecoveryAuthnCodesCredentialProvider.java",
       "services/src/main/java/org/keycloak/credential/RecoveryAuthnCodesCredentialProviderFactory.java"
     ],
-    "rank": 78,
+    "rank": 79,
     "score": 3.6569,
     "severity": "medium",
     "title": "4 classes in one dependency cycle; shortest loop RecoveryAuthnCodesFormAuthenticator → RecoveryAuthnCodesCredentialProvider → RecoveryAuthnCodesAction → RecoveryAuthnCodesFormAuthenticator",
@@ -7874,7 +7917,7 @@
     "nodes": [
       "services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java"
     ],
-    "rank": 79,
+    "rank": 80,
     "score": 3.6215,
     "severity": "medium",
     "title": "OIDCAttributeMapperHelper: 32 dependents, 426 LOC, changed 4× in the last year",
@@ -7932,7 +7975,7 @@
       "adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/ServiceProviderAddHandler.java",
       "adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/ServiceProviderDefinition.java"
     ],
-    "rank": 80,
+    "rank": 81,
     "score": 3.5207,
     "severity": "medium",
     "title": "12 classes in one dependency cycle; shortest loop KeycloakSamlExtension → IdentityProviderDefinition → KeycloakSamlExtension",
@@ -7982,7 +8025,7 @@
       "rest/admin-v2/api/src/main/java/org/keycloak/representations/admin/v2/SAMLClientRepresentation.java",
       "rest/admin-v2/api/src/main/java/org/keycloak/representations/admin/v2/validation/ClientSecretNotBlank.java"
     ],
-    "rank": 81,
+    "rank": 82,
     "score": 3.5113,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop BaseClientRepresentation → OIDCClientRepresentation → BaseClientRepresentation",
@@ -8031,7 +8074,7 @@
       "services/src/main/java/org/keycloak/services/clientpolicy/ClientPoliciesUtil.java",
       "services/src/main/java/org/keycloak/utils/FileUtils.java"
     ],
-    "rank": 82,
+    "rank": 83,
     "score": 3.4767,
     "severity": "medium",
     "title": "ClientPoliciesUtil and FileUtils depend on each other",
@@ -8082,7 +8125,7 @@
       "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientScopeEntity.java",
       "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ProtocolMapperEntity.java"
     ],
-    "rank": 83,
+    "rank": 84,
     "score": 3.4389,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop ClientEntity → ClientAttributeEntity → ClientEntity",
@@ -8135,7 +8178,7 @@
       "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserRequiredActionEntity.java",
       "model/jpa/src/main/java/org/keycloak/storage/jpa/JpaHashUtils.java"
     ],
-    "rank": 84,
+    "rank": 85,
     "score": 3.3556,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop UserEntity → CredentialEntity → UserEntity",
@@ -8182,7 +8225,7 @@
     "nodes": [
       "core/src/main/java/org/keycloak/representations/IDToken.java"
     ],
-    "rank": 85,
+    "rank": 86,
     "score": 3.3223,
     "severity": "medium",
     "title": "IDToken: 57 dependents, 275 LOC, changed 4× in the last year",
@@ -8240,7 +8283,7 @@
       "ssf/core/src/main/java/org/keycloak/ssf/subject/SubjectIdJsonDeserializer.java",
       "ssf/core/src/main/java/org/keycloak/ssf/subject/SubjectIds.java"
     ],
-    "rank": 86,
+    "rank": 87,
     "score": 3.2415,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop ComplexSubjectId → SubjectIdJsonDeserializer → SubjectIds → ComplexSubjectId",
@@ -8289,7 +8332,7 @@
       "core/src/main/java/org/keycloak/representations/AuthorizationDetailsJSONRepresentation.java",
       "core/src/main/java/org/keycloak/util/AuthorizationDetailsParser.java"
     ],
-    "rank": 87,
+    "rank": 88,
     "score": 3.1866,
     "severity": "medium",
     "title": "AuthorizationDetailsJSONRepresentation and AuthorizationDetailsParser depend on each other",
@@ -8354,11 +8397,54 @@
       "core/src/main/java/org/keycloak/jose/jws/crypto/RSAProvider.java",
       "core/src/main/java/org/keycloak/jose/jws/crypto/SignatureProvider.java"
     ],
-    "rank": 88,
+    "rank": 89,
     "score": 3.1793,
     "severity": "medium",
     "title": "5 classes in one dependency cycle through JWSInput",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "69 normalized lines are identical in the same module java/representations (strings masked, blank lines, comments and imports ignored)",
+        "IDToken lines 199–336 and UserInfo lines 139–276",
+        "changes in the last year: IDToken 4, UserInfo 2",
+        "the newer copy's file was first committed on 2015-01-16"
+      ],
+      "metrics": {
+        "churn": 6,
+        "lines": 69,
+        "loc": 69,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:core/src/main/java/org/keycloak/representations/IDToken.java:199:core/src/main/java/org/keycloak/representations/UserInfo.java:139",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 336,
+        "file": "core/src/main/java/org/keycloak/representations/IDToken.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/core/src/main/java/org/keycloak/representations/IDToken.java#L199-L336",
+        "start_line": 199
+      },
+      {
+        "end_line": 276,
+        "file": "core/src/main/java/org/keycloak/representations/UserInfo.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/core/src/main/java/org/keycloak/representations/UserInfo.java#L139-L276",
+        "start_line": 139
+      }
+    ],
+    "nodes": [
+      "core/src/main/java/org/keycloak/representations/IDToken.java",
+      "core/src/main/java/org/keycloak/representations/UserInfo.java"
+    ],
+    "rank": 90,
+    "score": 3.1362,
+    "severity": "medium",
+    "title": "69 duplicated lines in IDToken and UserInfo",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -8408,7 +8494,7 @@
     "nodes": [
       "server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java"
     ],
-    "rank": 89,
+    "rank": 91,
     "score": 3.1331,
     "severity": "medium",
     "title": "AuthorizationProvider: 98 dependents, 384 LOC, changed 2× in the last year",
@@ -8459,7 +8545,7 @@
       "server-spi/src/main/java/org/keycloak/userprofile/Attributes.java",
       "server-spi/src/main/java/org/keycloak/userprofile/UserProfileAttributeValidationContext.java"
     ],
-    "rank": 90,
+    "rank": 92,
     "score": 3.1194,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop AttributeMetadata → AttributeContext → AttributeMetadata",
@@ -8505,7 +8591,7 @@
     "nodes": [
       "server-spi/src/main/java/org/keycloak/models/RealmModel.java"
     ],
-    "rank": 91,
+    "rank": 93,
     "score": 3.1108,
     "severity": "medium",
     "title": "RealmModel: 949 dependents, 371 LOC, changed 2× in the last year",
@@ -8554,7 +8640,7 @@
       "services/src/main/java/org/keycloak/provider/ProviderManager.java",
       "services/src/main/java/org/keycloak/services/DefaultKeycloakSessionFactory.java"
     ],
-    "rank": 92,
+    "rank": 94,
     "score": 3.1064,
     "severity": "medium",
     "title": "DefaultKeycloakSessionFactory and ProviderManager depend on each other",
@@ -8603,11 +8689,54 @@
       "services/src/main/java/org/keycloak/authentication/authenticators/x509/CertificateValidator.java",
       "services/src/main/java/org/keycloak/authentication/authenticators/x509/X509AuthenticatorConfigModel.java"
     ],
-    "rank": 93,
+    "rank": 95,
     "score": 3.0747,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AbstractX509ClientCertificateAuthenticator → CertificateValidator → AbstractX509ClientCertificateAuthenticator",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "35 normalized lines are identical across modules java/connections and java/quarkus (strings masked, blank lines, comments and imports ignored)",
+        "LiquibaseJpaUpdaterProvider lines 164–223 and QuarkusJpaUpdaterProvider lines 167–226",
+        "changes in the last year: LiquibaseJpaUpdaterProvider 2, QuarkusJpaUpdaterProvider 4",
+        "the newer copy's file was first committed on 2020-05-13"
+      ],
+      "metrics": {
+        "churn": 6,
+        "lines": 35,
+        "loc": 35,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/LiquibaseJpaUpdaterProvider.java:164:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/QuarkusJpaUpdaterProvider.java:167",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 223,
+        "file": "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/LiquibaseJpaUpdaterProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/LiquibaseJpaUpdaterProvider.java#L164-L223",
+        "start_line": 164
+      },
+      {
+        "end_line": 226,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/QuarkusJpaUpdaterProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/QuarkusJpaUpdaterProvider.java#L167-L226",
+        "start_line": 167
+      }
+    ],
+    "nodes": [
+      "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/LiquibaseJpaUpdaterProvider.java",
+      "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/QuarkusJpaUpdaterProvider.java"
+    ],
+    "rank": 96,
+    "score": 3.0411,
+    "severity": "medium",
+    "title": "35 duplicated lines in LiquibaseJpaUpdaterProvider and QuarkusJpaUpdaterProvider",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -8658,7 +8787,7 @@
       "core/src/main/java/org/keycloak/jose/jwe/enc/AesGcmJWEEncryptionProvider.java",
       "core/src/main/java/org/keycloak/jose/jwe/enc/JWEEncryptionProvider.java"
     ],
-    "rank": 94,
+    "rank": 97,
     "score": 2.9537,
     "severity": "medium",
     "title": "9 classes in one dependency cycle; shortest loop JWEEncryptionProvider → JWE → JWEEncryptionProvider",
@@ -8703,11 +8832,54 @@
     "nodes": [
       "services/src/main/java/org/keycloak/services/ServicesLogger.java"
     ],
-    "rank": 95,
+    "rank": 98,
     "score": 2.8399,
     "severity": "medium",
     "title": "ServicesLogger: 58 dependents, 345 LOC, changed 1× in the last year",
     "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "52 normalized lines are identical in the same module java/models (strings masked, blank lines, comments and imports ignored)",
+        "ClientAdapter lines 420–506 and ClientScopeAdapter lines 134–220",
+        "changes in the last year: ClientAdapter 2, ClientScopeAdapter 2",
+        "the newer copy's file was first committed on 2015-12-11"
+      ],
+      "metrics": {
+        "churn": 4,
+        "lines": 52,
+        "loc": 52,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:model/jpa/src/main/java/org/keycloak/models/jpa/ClientAdapter.java:420:model/jpa/src/main/java/org/keycloak/models/jpa/ClientScopeAdapter.java:134",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 506,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/ClientAdapter.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/models/jpa/ClientAdapter.java#L420-L506",
+        "start_line": 420
+      },
+      {
+        "end_line": 220,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/ClientScopeAdapter.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/models/jpa/ClientScopeAdapter.java#L134-L220",
+        "start_line": 134
+      }
+    ],
+    "nodes": [
+      "model/jpa/src/main/java/org/keycloak/models/jpa/ClientAdapter.java",
+      "model/jpa/src/main/java/org/keycloak/models/jpa/ClientScopeAdapter.java"
+    ],
+    "rank": 99,
+    "score": 2.8084,
+    "severity": "medium",
+    "title": "52 duplicated lines in ClientAdapter and ClientScopeAdapter",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -8750,7 +8922,7 @@
     "nodes": [
       "core/src/main/java/org/keycloak/representations/idm/ClientRepresentation.java"
     ],
-    "rank": 96,
+    "rank": 100,
     "score": 2.8071,
     "severity": "medium",
     "title": "ClientRepresentation: 86 dependents, 325 LOC, changed 1× in the last year",
@@ -8795,7 +8967,7 @@
     "nodes": [
       "saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java"
     ],
-    "rank": 97,
+    "rank": 101,
     "score": 2.7596,
     "severity": "medium",
     "title": "StaxParserUtil: 78 dependents, 462 LOC, changed 0× in the last year",
@@ -8847,11 +9019,53 @@
       "services/src/main/java/org/keycloak/keys/GeneratedHmacKeyProviderFactory.java",
       "services/src/main/java/org/keycloak/keys/SecretKeyProviderUtils.java"
     ],
-    "rank": 98,
+    "rank": 102,
     "score": 2.6618,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop Attributes → GeneratedHmacKeyProviderFactory → Attributes",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "49 normalized lines are identical inside one file (strings masked, blank lines, comments and imports ignored)",
+        "DefaultAuthenticationFlows lines 365–425 and DefaultAuthenticationFlows lines 690–749",
+        "changes in the last year: DefaultAuthenticationFlows 3",
+        "the newer copy's file was first committed on 2015-05-27"
+      ],
+      "metrics": {
+        "churn": 3,
+        "lines": 49,
+        "loc": 49,
+        "same_file": true
+      }
+    },
+    "headline": false,
+    "id": "duplication:server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java:365:server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java:690",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 425,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java#L365-L425",
+        "start_line": 365
+      },
+      {
+        "end_line": 749,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java#L690-L749",
+        "start_line": 690
+      }
+    ],
+    "nodes": [
+      "server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java"
+    ],
+    "rank": 103,
+    "score": 2.6455,
+    "severity": "medium",
+    "title": "49 duplicated lines in DefaultAuthenticationFlows",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -8898,11 +9112,97 @@
       "services/src/main/java/org/keycloak/truststore/SSLSocketFactory.java",
       "services/src/main/java/org/keycloak/truststore/TruststoreProviderSingleton.java"
     ],
-    "rank": 99,
+    "rank": 104,
     "score": 2.5214,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop TruststoreProvider → SSLSocketFactory → TruststoreProvider",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "56 normalized lines are identical in the same module java/crypto (strings masked, blank lines, comments and imports ignored)",
+        "BCOCSPProvider lines 347–441 and BCFIPSOCSPProvider lines 346–440",
+        "changes in the last year: BCOCSPProvider 1, BCFIPSOCSPProvider 1",
+        "the newer copy's file was first committed on 2022-08-22"
+      ],
+      "metrics": {
+        "churn": 2,
+        "lines": 56,
+        "loc": 56,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java:347:crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java:346",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 441,
+        "file": "crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java#L347-L441",
+        "start_line": 347
+      },
+      {
+        "end_line": 440,
+        "file": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java#L346-L440",
+        "start_line": 346
+      }
+    ],
+    "nodes": [
+      "crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java",
+      "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java"
+    ],
+    "rank": 105,
+    "score": 2.4935,
+    "severity": "medium",
+    "title": "56 duplicated lines in BCOCSPProvider and BCFIPSOCSPProvider",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "56 normalized lines are identical in the same module java/crypto (strings masked, blank lines, comments and imports ignored)",
+        "BCUserIdentityExtractorProvider lines 60–168 and BCFIPSUserIdentityExtractorProvider lines 58–166",
+        "changes in the last year: BCUserIdentityExtractorProvider 1, BCFIPSUserIdentityExtractorProvider 1",
+        "the newer copy's file was first committed on 2022-08-22"
+      ],
+      "metrics": {
+        "churn": 2,
+        "lines": 56,
+        "loc": 56,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java:60:crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java:58",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 168,
+        "file": "crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java#L60-L168",
+        "start_line": 60
+      },
+      {
+        "end_line": 166,
+        "file": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java#L58-L166",
+        "start_line": 58
+      }
+    ],
+    "nodes": [
+      "crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java",
+      "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java"
+    ],
+    "rank": 106,
+    "score": 2.4935,
+    "severity": "medium",
+    "title": "56 duplicated lines in BCUserIdentityExtractorProvider and BCFIPSUserIdentityExtractorProvider",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -8948,7 +9248,7 @@
       "server-spi-private/src/main/java/org/keycloak/utils/ClosingLongStream.java",
       "server-spi-private/src/main/java/org/keycloak/utils/ClosingStream.java"
     ],
-    "rank": 100,
+    "rank": 107,
     "score": 2.4835,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ClosingStream → ClosingDoubleStream → ClosingStream",
@@ -9003,7 +9303,7 @@
       "federation/sssd/src/main/java/org/jvnet/libpam/impl/SolarisCLibrary.java",
       "federation/sssd/src/main/java/org/jvnet/libpam/impl/SolarisPasswd.java"
     ],
-    "rank": 101,
+    "rank": 108,
     "score": 2.3944,
     "severity": "medium",
     "title": "9 classes in one dependency cycle; shortest loop CLibrary → BSDCLibrary → CLibrary",
@@ -9052,7 +9352,7 @@
       "js/apps/admin-ui/src/components/role-mapping/RoleMapping.tsx",
       "js/apps/admin-ui/src/components/role-mapping/queries.ts"
     ],
-    "rank": 102,
+    "rank": 109,
     "score": 2.2647,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop role-mapping/RoleMapping.tsx → role-mapping/AddRoleMappingModal.tsx → role-mapping/RoleMapping.tsx",
@@ -9101,7 +9401,7 @@
       "model/jpa/src/main/java/org/keycloak/authentication/jpa/AuthenticationSessionKey.java",
       "model/jpa/src/main/java/org/keycloak/authentication/jpa/RootAuthenticationSessionEntity.java"
     ],
-    "rank": 103,
+    "rank": 110,
     "score": 2.2256,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop RootAuthenticationSessionEntity → AuthenticationSessionEntity → RootAuthenticationSessionEntity",
@@ -9151,7 +9451,7 @@
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/RootAuthenticationSessionAdapter.java",
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/events/AbstractAuthSessionClusterListener.java"
     ],
-    "rank": 104,
+    "rank": 111,
     "score": 2.2153,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop InfinispanAuthenticationSessionProvider → InfinispanAuthenticationSessionProviderFactory → InfinispanAuthenticationSessionProvider",
@@ -9216,7 +9516,7 @@
       "services/src/main/java/org/keycloak/credential/WebAuthnPasswordlessCredentialProvider.java",
       "services/src/main/java/org/keycloak/credential/WebAuthnPasswordlessCredentialProviderFactory.java"
     ],
-    "rank": 105,
+    "rank": 112,
     "score": 2.1668,
     "severity": "medium",
     "title": "4 classes in one dependency cycle through WebAuthnPasswordlessRegisterFactory",
@@ -9265,11 +9565,269 @@
       "js/libs/ui-shared/src/controls/select-control/SingleSelectControl.tsx",
       "js/libs/ui-shared/src/controls/select-control/TypeaheadSelectControl.tsx"
     ],
-    "rank": 106,
+    "rank": 113,
     "score": 2.1594,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop select-control/SelectControl.tsx → select-control/SingleSelectControl.tsx → select-control/SelectControl.tsx",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "46 normalized lines are identical in the same module java/utils (strings masked, blank lines, comments and imports ignored)",
+        "ServicesUtils lines 36–128 and ServicesUtils lines 37–129",
+        "changes in the last year: ServicesUtils 0, ServicesUtils 0",
+        "the newer copy's file was first committed on 2022-02-18"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 46,
+        "loc": 46,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:model/storage/src/main/java/org/keycloak/utils/ServicesUtils.java:36:services/src/main/java/org/keycloak/utils/ServicesUtils.java:37",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 128,
+        "file": "model/storage/src/main/java/org/keycloak/utils/ServicesUtils.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage/src/main/java/org/keycloak/utils/ServicesUtils.java#L36-L128",
+        "start_line": 36
+      },
+      {
+        "end_line": 129,
+        "file": "services/src/main/java/org/keycloak/utils/ServicesUtils.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/utils/ServicesUtils.java#L37-L129",
+        "start_line": 37
+      }
+    ],
+    "nodes": [
+      "model/storage/src/main/java/org/keycloak/utils/ServicesUtils.java",
+      "services/src/main/java/org/keycloak/utils/ServicesUtils.java"
+    ],
+    "rank": 114,
+    "score": 2.0899,
+    "severity": "medium",
+    "title": "46 duplicated lines in ServicesUtils and ServicesUtils",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "40 normalized lines are identical in the same module java/dom (strings masked, blank lines, comments and imports ignored)",
+        "AuthenticatorTransportProtocolType lines 99–271 and OriginalAuthenticatorTransportProtocolType lines 70–242",
+        "changes in the last year: AuthenticatorTransportProtocolType 0, OriginalAuthenticatorTransportProtocolType 0",
+        "the newer copy's file was first committed on 2015-04-03"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 40,
+        "loc": 40,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AuthenticatorTransportProtocolType.java:99:saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OriginalAuthenticatorTransportProtocolType.java:70",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 271,
+        "file": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AuthenticatorTransportProtocolType.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AuthenticatorTransportProtocolType.java#L99-L271",
+        "start_line": 99
+      },
+      {
+        "end_line": 242,
+        "file": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OriginalAuthenticatorTransportProtocolType.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OriginalAuthenticatorTransportProtocolType.java#L70-L242",
+        "start_line": 70
+      }
+    ],
+    "nodes": [
+      "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AuthenticatorTransportProtocolType.java",
+      "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OriginalAuthenticatorTransportProtocolType.java"
+    ],
+    "rank": 115,
+    "score": 2.0784,
+    "severity": "medium",
+    "title": "40 duplicated lines in AuthenticatorTransportProtocolType and OriginalAuthenticatorTransportProtocolType",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "38 normalized lines are identical in the same module java/saml (strings masked, blank lines, comments and imports ignored)",
+        "SecurityActions lines 29–122 and SecurityActions lines 25–118",
+        "changes in the last year: SecurityActions 0, SecurityActions 0",
+        "the newer copy's file was first committed on 2015-04-03"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 38,
+        "loc": 38,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java:29:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java:25",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 122,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java#L29-L122",
+        "start_line": 29
+      },
+      {
+        "end_line": 118,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java#L25-L118",
+        "start_line": 25
+      }
+    ],
+    "nodes": [
+      "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java",
+      "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java"
+    ],
+    "rank": 116,
+    "score": 2.0746,
+    "severity": "medium",
+    "title": "38 duplicated lines in SecurityActions and SecurityActions",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "38 normalized lines are identical in the same module java/saml (strings masked, blank lines, comments and imports ignored)",
+        "SecurityActions lines 29–122 and SecurityActions lines 28–121",
+        "changes in the last year: SecurityActions 0, SecurityActions 0",
+        "the newer copy's file was first committed on 2015-04-03"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 38,
+        "loc": 38,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java:29:saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java:28",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 122,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java#L29-L122",
+        "start_line": 29
+      },
+      {
+        "end_line": 121,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java#L28-L121",
+        "start_line": 28
+      }
+    ],
+    "nodes": [
+      "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java",
+      "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java"
+    ],
+    "rank": 117,
+    "score": 2.0746,
+    "severity": "medium",
+    "title": "38 duplicated lines in SecurityActions and SecurityActions",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "38 normalized lines are identical in the same module java/saml (strings masked, blank lines, comments and imports ignored)",
+        "SecurityActions lines 25–118 and SecurityActions lines 28–121",
+        "changes in the last year: SecurityActions 0, SecurityActions 0",
+        "the newer copy's file was first committed on 2015-04-03"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 38,
+        "loc": 38,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java:25:saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java:28",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 118,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java#L25-L118",
+        "start_line": 25
+      },
+      {
+        "end_line": 121,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java#L28-L121",
+        "start_line": 28
+      }
+    ],
+    "nodes": [
+      "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java",
+      "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java"
+    ],
+    "rank": 118,
+    "score": 2.0746,
+    "severity": "medium",
+    "title": "38 duplicated lines in SecurityActions and SecurityActions",
+    "type": "duplication"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "35 normalized lines are identical across modules java/connections and java/quarkus (strings masked, blank lines, comments and imports ignored)",
+        "KeycloakLogger lines 30–98 and KeycloakLogger lines 30–98",
+        "changes in the last year: KeycloakLogger 0, KeycloakLogger 0",
+        "the newer copy's file was first committed on 2022-02-09"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 35,
+        "loc": 35,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java:30:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java:30",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 98,
+        "file": "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java#L30-L98",
+        "start_line": 30
+      },
+      {
+        "end_line": 98,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java#L30-L98",
+        "start_line": 30
+      }
+    ],
+    "nodes": [
+      "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java",
+      "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java"
+    ],
+    "rank": 119,
+    "score": 2.0688,
+    "severity": "medium",
+    "title": "35 duplicated lines in KeycloakLogger and KeycloakLogger",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -9315,7 +9873,7 @@
       "model/jpa/src/main/java/org/keycloak/connections/jpa/OracleAsyncCommitIntegrator.java",
       "model/jpa/src/main/java/org/keycloak/connections/jpa/PostgreSQLAsyncCommitIntegrator.java"
     ],
-    "rank": 107,
+    "rank": 120,
     "score": 1.9408,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AsyncCommitIntegrator → MSSQLAsyncCommitIntegrator → AsyncCommitIntegrator",
@@ -9364,7 +9922,7 @@
       "server-spi-private/src/main/java/org/keycloak/models/workflow/Workflow.java",
       "server-spi-private/src/main/java/org/keycloak/models/workflow/WorkflowProvider.java"
     ],
-    "rank": 108,
+    "rank": 121,
     "score": 1.9385,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop Workflow → WorkflowProvider → Workflow",
@@ -9413,7 +9971,7 @@
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserLoginFailureProviderFactory.java",
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/UserLoginFailureAdapter.java"
     ],
-    "rank": 109,
+    "rank": 122,
     "score": 1.9144,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop InfinispanUserLoginFailureProvider → InfinispanUserLoginFailureProviderFactory → InfinispanUserLoginFailureProvider",
@@ -9462,7 +10020,7 @@
       "saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java",
       "saml-core/src/main/java/org/keycloak/saml/common/util/TransformerUtil.java"
     ],
-    "rank": 110,
+    "rank": 123,
     "score": 1.8714,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop StaxParserUtil → TransformerUtil → StaxParserUtil",
@@ -9511,7 +10069,7 @@
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/ImmutableSession.java",
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/ImmutableUserSessionModel.java"
     ],
-    "rank": 111,
+    "rank": 124,
     "score": 1.8703,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ImmutableSession → ImmutableClientSession → ImmutableSession",
@@ -9575,7 +10133,7 @@
       "services/src/main/java/org/keycloak/authentication/authenticators/browser/WebAuthnConditionalUIAuthenticator.java",
       "services/src/main/java/org/keycloak/authentication/authenticators/browser/WebAuthnPasswordlessAuthenticator.java"
     ],
-    "rank": 112,
+    "rank": 125,
     "score": 1.7807,
     "severity": "low",
     "title": "4 classes in one dependency cycle through WebAuthnConditionalUIAuthenticator",
@@ -9625,7 +10183,7 @@
       "integration/admin-client-core/src/main/java/org/keycloak/admin/client/resource/DPoPAuthFilter.java",
       "integration/admin-client-core/src/main/java/org/keycloak/admin/client/token/TokenManager.java"
     ],
-    "rank": 113,
+    "rank": 126,
     "score": 1.7246,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop TokenManager → Keycloak → TokenManager",
@@ -9674,7 +10232,7 @@
       "federation/kerberos/src/main/java/org/keycloak/federation/kerberos/KerberosFederationProviderFactory.java",
       "federation/kerberos/src/main/java/org/keycloak/federation/kerberos/ReadOnlyKerberosUserModelDelegate.java"
     ],
-    "rank": 114,
+    "rank": 127,
     "score": 1.705,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop KerberosFederationProvider → KerberosFederationProviderFactory → KerberosFederationProvider",
@@ -9723,7 +10281,7 @@
       "js/libs/ui-shared/src/select/SingleSelect.tsx",
       "js/libs/ui-shared/src/select/TypeaheadSelect.tsx"
     ],
-    "rank": 115,
+    "rank": 128,
     "score": 1.629,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop select/KeycloakSelect.tsx → select/SingleSelect.tsx → select/KeycloakSelect.tsx",
@@ -9772,7 +10330,7 @@
       "model/infinispan/src/main/java/org/keycloak/connections/infinispan/NodeInfo.java",
       "model/infinispan/src/main/java/org/keycloak/connections/infinispan/TopologyInfo.java"
     ],
-    "rank": 116,
+    "rank": 129,
     "score": 1.6261,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop InfinispanConnectionProvider → NodeInfo → InfinispanConnectionProvider",
@@ -9821,7 +10379,7 @@
       "model/jpa/src/main/java/org/keycloak/events/jpa/JpaEventQuery.java",
       "model/jpa/src/main/java/org/keycloak/events/jpa/JpaEventStoreProvider.java"
     ],
-    "rank": 117,
+    "rank": 130,
     "score": 1.5618,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop JpaEventStoreProvider → JpaAdminEventQuery → JpaEventStoreProvider",
@@ -9878,7 +10436,7 @@
       "core/src/main/java/org/keycloak/representations/idm/authorization/ResourceRepresentation.java",
       "core/src/main/java/org/keycloak/representations/idm/authorization/ScopeRepresentation.java"
     ],
-    "rank": 118,
+    "rank": 131,
     "score": 1.4817,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop PolicyRepresentation → AbstractPolicyRepresentation → ScopeRepresentation → PolicyRepresentation",
@@ -9927,7 +10485,7 @@
       "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SsfUserSubjectFormats.java",
       "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/StreamConfig.java"
     ],
-    "rank": 119,
+    "rank": 132,
     "score": 1.4248,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop StreamConfig → SsfSignatureAlgorithms → StreamConfig",
@@ -9976,7 +10534,7 @@
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/entities/AuthenticatedClientSessionEntity.java",
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/entities/SessionEntity.java"
     ],
-    "rank": 120,
+    "rank": 133,
     "score": 1.4027,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop SessionEntityWrapper → SessionEntity → SessionEntityWrapper",
@@ -10025,7 +10583,7 @@
       "federation/sssd/src/main/java/org/keycloak/federation/sssd/SSSDFederationProvider.java",
       "federation/sssd/src/main/java/org/keycloak/federation/sssd/SSSDFederationProviderFactory.java"
     ],
-    "rank": 121,
+    "rank": 134,
     "score": 1.3759,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop SSSDFederationProvider → ReadonlySSSDUserModelDelegate → SSSDFederationProvider",
@@ -10074,7 +10632,7 @@
       "authz/client/src/main/java/org/keycloak/authorization/client/util/HttpMethodAuthenticator.java",
       "authz/client/src/main/java/org/keycloak/authorization/client/util/HttpMethodResponse.java"
     ],
-    "rank": 122,
+    "rank": 135,
     "score": 1.2647,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop HttpMethod → HttpMethodAuthenticator → HttpMethod",
@@ -10124,7 +10682,7 @@
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/remote/updater/UpdaterFactory.java",
       "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/transaction/RemoteChangeLogTransaction.java"
     ],
-    "rank": 123,
+    "rank": 136,
     "score": 1.2078,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop Updater → RemoteChangeLogTransaction → Updater",
@@ -10180,7 +10738,7 @@
       "core/src/main/java/org/keycloak/sdjwt/DecoyEntry.java",
       "core/src/main/java/org/keycloak/sdjwt/DisclosureSpec.java"
     ],
-    "rank": 124,
+    "rank": 137,
     "score": 1.1621,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop DisclosureSpec → DecoyClaim → DecoyEntry → DisclosureSpec",
@@ -10229,11 +10787,54 @@
       "ssf/core/src/main/java/org/keycloak/ssf/event/SsfEventProviderFactory.java",
       "ssf/core/src/main/java/org/keycloak/ssf/event/SsfEventRegistry.java"
     ],
-    "rank": 125,
+    "rank": 138,
     "score": 1.157,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop SsfEventRegistry → SsfEventProvider → SsfEventRegistry",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "34 normalized lines are identical across modules java/representations and java/events (strings masked, blank lines, comments and imports ignored)",
+        "EventRepresentation lines 42–112 and EventEntity lines 73–138",
+        "changes in the last year: EventRepresentation 0, EventEntity 1",
+        "the newer copy's file was first committed on 2016-02-05"
+      ],
+      "metrics": {
+        "churn": 1,
+        "lines": 34,
+        "loc": 34,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:core/src/main/java/org/keycloak/representations/idm/EventRepresentation.java:42:model/jpa/src/main/java/org/keycloak/events/jpa/EventEntity.java:73",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 112,
+        "file": "core/src/main/java/org/keycloak/representations/idm/EventRepresentation.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/core/src/main/java/org/keycloak/representations/idm/EventRepresentation.java#L42-L112",
+        "start_line": 42
+      },
+      {
+        "end_line": 138,
+        "file": "model/jpa/src/main/java/org/keycloak/events/jpa/EventEntity.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/events/jpa/EventEntity.java#L73-L138",
+        "start_line": 73
+      }
+    ],
+    "nodes": [
+      "core/src/main/java/org/keycloak/representations/idm/EventRepresentation.java",
+      "model/jpa/src/main/java/org/keycloak/events/jpa/EventEntity.java"
+    ],
+    "rank": 139,
+    "score": 1.1319,
+    "severity": "low",
+    "title": "34 duplicated lines in EventRepresentation and EventEntity",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10285,7 +10886,7 @@
       "services/src/main/java/org/keycloak/keys/ImportedRsaKeyProvider.java",
       "services/src/main/java/org/keycloak/keys/ImportedRsaKeyProviderFactory.java"
     ],
-    "rank": 126,
+    "rank": 140,
     "score": 1.1249,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ImportedRsaKeyProvider → AbstractRsaKeyProvider → ImportedRsaKeyProviderFactory → ImportedRsaKeyProvider",
@@ -10335,7 +10936,7 @@
       "server-spi/src/main/java/org/keycloak/validate/ValidatorFactory.java",
       "server-spi/src/main/java/org/keycloak/validate/Validators.java"
     ],
-    "rank": 127,
+    "rank": 141,
     "score": 1.1151,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ValidationContext → Validator → ValidationContext",
@@ -10384,7 +10985,7 @@
       "ssf/core/src/main/java/org/keycloak/ssf/stream/PollDeliveryMethodRepresentation.java",
       "ssf/core/src/main/java/org/keycloak/ssf/stream/PushDeliveryMethodRepresentation.java"
     ],
-    "rank": 128,
+    "rank": 142,
     "score": 1.0816,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AbstractDeliveryMethodRepresentation → PollDeliveryMethodRepresentation → AbstractDeliveryMethodRepresentation",
@@ -10433,7 +11034,7 @@
       "js/libs/keycloak-admin-client/src/defs/resourceServerRepresentation.ts",
       "js/libs/keycloak-admin-client/src/defs/scopeRepresentation.ts"
     ],
-    "rank": 129,
+    "rank": 143,
     "score": 1.0658,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ResourceRepresentation → ResourceServerRepresentation → ResourceRepresentation",
@@ -10482,10 +11083,53 @@
       "server-spi-private/src/main/java/org/keycloak/compatibility/ProviderCompatibleResult.java",
       "server-spi-private/src/main/java/org/keycloak/compatibility/ProviderIncompatibleResult.java"
     ],
-    "rank": 130,
+    "rank": 144,
     "score": 1.0611,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CompatibilityResult → ProviderCompatibleResult → CompatibilityResult",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "34 normalized lines are identical in the same module java/broker (strings masked, blank lines, comments and imports ignored)",
+        "AdvancedAttributeToGroupMapper lines 82–145 and AdvancedAttributeToRoleMapper lines 90–153",
+        "changes in the last year: AdvancedAttributeToGroupMapper 0, AdvancedAttributeToRoleMapper 0",
+        "the newer copy's file was first committed on 2023-01-18"
+      ],
+      "metrics": {
+        "churn": 0,
+        "lines": 34,
+        "loc": 34,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToGroupMapper.java:82:services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToRoleMapper.java:90",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 145,
+        "file": "services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToGroupMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToGroupMapper.java#L82-L145",
+        "start_line": 82
+      },
+      {
+        "end_line": 153,
+        "file": "services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToRoleMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToRoleMapper.java#L90-L153",
+        "start_line": 90
+      }
+    ],
+    "nodes": [
+      "services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToGroupMapper.java",
+      "services/src/main/java/org/keycloak/broker/saml/mappers/AdvancedAttributeToRoleMapper.java"
+    ],
+    "rank": 145,
+    "score": 1.0334,
+    "severity": "low",
+    "title": "34 duplicated lines in AdvancedAttributeToGroupMapper and AdvancedAttributeToRoleMapper",
+    "type": "duplication"
   }
 ]

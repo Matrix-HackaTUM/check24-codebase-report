@@ -5,7 +5,7 @@ from analyzer import cli
 from analyzer.common import git, load_meta
 from analyzer.history import AI_ERA_CUTOFF
 
-BEFORE_STAGES = ("clone", "inventory", "parse", "history", "graph", "findings")
+BEFORE_STAGES = ("clone", "inventory", "parse", "history", "graph", "duplication", "findings")
 
 
 def main(name: str) -> None:
