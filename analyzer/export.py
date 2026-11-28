@@ -1,0 +1,229 @@
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from analyzer.common import load_meta, read_json, write_json
+
+TOP_MODULES = 15
+MORE_FINDINGS = 20
+MAX_LOCATIONS = 3
+SEVERITY_LABEL = {"high": "HIGH", "medium": "MEDIUM", "low": "LOW"}
+TYPE_LABEL = {
+    "module-cycle": "Module cycle",
+    "class-cycle": "Class cycle",
+    "god-class": "God class",
+    "hotspot": "Hotspot",
+}
+
+
+def run(out: Path) -> dict:
+    meta = load_meta(out)
+    graph = read_json(out / "graph.json")
+    findings = read_json(out / "findings.json")
+    history = read_json(out / "history.json")
+
+    treemap = _treemap(graph)
+    write_json(out / "treemap.json", treemap)
+    report = _report(meta, graph, findings, history)
+    (out / "report.md").write_text(report)
+    index = _write_index(out.parent)
+    return {
+        "treemap_modules": len(treemap),
+        "report_lines": report.count("\n"),
+        "index_repos": index,
+    }
+
+
+def _treemap(graph: dict) -> list[dict]:
+    by_module = defaultdict(list)
+    for n in graph["nodes"]:
+        by_module[n["module"]].append({
+            "file": n["id"],
+            "label": n["label"],
+            "loc": n["loc"],
+            "hotspot": n["hotspot"],
+            "churn": n["churn"],
+        })
+    modules = {m["id"]: m for m in graph["modules"]}
+    return [
+        {
+            "module": name,
+            "lang": modules[name]["lang"],
+            "loc": modules[name]["loc"],
+            "hotspot": modules[name]["hotspot"],
+            "children": sorted(children, key=lambda c: c["file"]),
+        }
+        for name, children in sorted(by_module.items())
+    ]
+
+
+def _report(meta: dict, graph: dict, findings: list[dict], history: dict) -> str:
+    repo, sha, url = meta["repo"], meta["sha"], meta.get("url")
+    stats = meta["stats"]
+    commit = f"[`{sha[:10]}`]({url}/commit/{sha})" if url else f"`{sha[:10]}`"
+    headline = [f for f in findings if f["headline"]]
+    rest = [f for f in findings if not f["headline"]]
+
+    lines = [
+        f"# Code quality report: {repo}",
+        "",
+        f"Commit {commit} from {meta['commit_date'][:10]} · {stats['files']:,} files · "
+        f"{stats['loc']:,} lines of code · {stats['modules']} modules · {stats['edges']:,} dependencies",
+        "",
+        "Findings come from static analysis and git history and are ranked by severity, size and recent change "
+        "activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.",
+        "",
+        "## Fix first",
+        "",
+    ]
+    for f in headline:
+        lines += _finding_section(f)
+
+    lines += _modules_section(graph)
+    lines += _history_section(history)
+
+    lines += ["## More findings", ""]
+    counts = Counter(f["type"] for f in rest)
+    lines.append(", ".join(f"{n} × {TYPE_LABEL.get(t, t)}" for t, n in sorted(counts.items())) + ".")
+    lines += ["", "| # | Severity | Type | Finding | Where |", "|---|---|---|---|---|"]
+    for f in rest[:MORE_FINDINGS]:
+        loc = f["locations"][0] if f["locations"] else None
+        where = _link(loc) if loc else ""
+        lines.append(
+            f"| {f['rank']} | {SEVERITY_LABEL[f['severity']]} | {TYPE_LABEL.get(f['type'], f['type'])} | "
+            f"{_escape(f['title'])} | {where} |"
+        )
+    if len(rest) > MORE_FINDINGS:
+        lines += ["", f"{len(rest) - MORE_FINDINGS} more in `findings.json`."]
+    lines += [
+        "",
+        "## How this was produced",
+        "",
+        "- Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.",
+        "- Dependencies: tree-sitter parse of Java and TypeScript imports, resolved to files.",
+        "- History: one `git log --numstat` pass, renames followed.",
+        "- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); "
+        "the top 10 holds at most 2 module cycles and 3 of each other type.",
+        "- Rerunning on the same commit gives the same report.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _finding_section(f: dict) -> list[str]:
+    lines = [
+        f"### {f['rank']}. {_escape(f['title'])}",
+        "",
+        f"**{SEVERITY_LABEL[f['severity']]}** · {TYPE_LABEL.get(f['type'], f['type'])} · score {f['score']:.1f}",
+        "",
+    ]
+    lines += [f"- {_escape(fact)}" for fact in f["evidence"]["facts"]]
+    lines.append("")
+    if f.get("llm_assessment"):
+        lines.append(f"> **Assessment ({f.get('llm_model') or 'LLM'}):** {_escape(f['llm_assessment'])}")
+        if f.get("llm_citations"):
+            lines += [">", "> Cited: " + ", ".join(_link(c) for c in f["llm_citations"])]
+        lines.append("")
+    if f["locations"]:
+        lines.append("Code: " + ", ".join(_link(loc) for loc in f["locations"][:MAX_LOCATIONS]))
+        if len(f["locations"]) > MAX_LOCATIONS:
+            lines[-1] += f" and {len(f['locations']) - MAX_LOCATIONS} more"
+        lines.append("")
+    return lines
+
+
+def _modules_section(graph: dict) -> list[str]:
+    modules = sorted(graph["modules"], key=lambda m: (-m["loc"], m["id"]))
+    lines = [
+        "## Main modules",
+        "",
+        f"The {min(TOP_MODULES, len(modules))} largest of {len(modules)} modules. Depends on / used by count other "
+        "modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf.",
+        "",
+        "| Module | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for m in modules[:TOP_MODULES]:
+        lines.append(
+            f"| `{m['id']}` | {m['files']:,} | {m['loc']:,} | {m['fan_out']} | {m['fan_in']} | "
+            f"{m['instability']:.2f} | {m['churn']:,} |"
+        )
+    lines.append("")
+    return lines
+
+
+def _history_section(history: dict) -> list[str]:
+    cutoff = history["window"]["ai_era_cutoff"][:7]
+    before = [m for m in history["monthly"] if m["month"] < cutoff][-24:]
+    after = [m for m in history["monthly"] if m["month"] >= cutoff]
+    if not before or not after:
+        return []
+
+    def avg(rows, key):
+        return sum(r[key] for r in rows) / len(rows)
+
+    rows = [
+        ("Commits per month", "commits", "{:,.0f}"),
+        ("Code lines added per month", "code_added", "{:,.0f}"),
+        ("Test lines added per month", "test_added", "{:,.0f}"),
+        ("Commit size, 90th percentile (lines)", "p90_commit_lines", "{:,.0f}"),
+        ("Commits over 1,000 lines per month", "large_commits", "{:,.1f}"),
+    ]
+    ai = history["ai"]
+    lines = [
+        "## Change activity",
+        "",
+        f"Monthly averages for the 24 months before {history['window']['ai_era_cutoff']} and the "
+        f"{len(after)} months since. Details and drift analysis on the bonus page.",
+        "",
+        "| | Before | Since |",
+        "|---|---:|---:|",
+    ]
+    for label, key, fmt in rows:
+        lines.append(f"| {label} | {fmt.format(avg(before, key))} | {fmt.format(avg(after, key))} |")
+    tools = ", ".join(f"{t} {n}" for t, n in sorted(ai["by_tool"].items(), key=lambda kv: (-kv[1], kv[0])))
+    lines += [
+        "",
+        f"{len(ai['attributed_commits'])} of {history['commits']:,} commits name an AI tool in their metadata"
+        f"{f' ({tools})' if tools else ''}. That is a lower bound: most AI-assisted commits carry no marker.",
+    ]
+    if ai["instruction_files"]:
+        first = ai["instruction_files"][0]
+        lines.append(
+            f"Agent instruction files: {len(ai['instruction_files'])}, the first (`{first['path']}`) "
+            f"added {first['first_date']}."
+        )
+    lines.append("")
+    return lines
+
+
+def _link(loc: dict) -> str:
+    name = loc["file"].rsplit("/", 1)[-1]
+    span = f"{loc['start_line']}" if loc["start_line"] == loc["end_line"] else f"{loc['start_line']}-{loc['end_line']}"
+    text = f"`{name}:{span}`"
+    return f"[{text}]({loc['permalink']})" if loc.get("permalink") else text
+
+
+def _escape(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def _write_index(out_root: Path) -> int:
+    repos = []
+    for meta_path in sorted(out_root.glob("*/meta.json")):
+        folder = meta_path.parent
+        if not (folder / "findings.json").exists():
+            continue
+        meta = read_json(meta_path)
+        findings = read_json(folder / "findings.json")
+        repos.append({
+            "name": folder.name,
+            "repo": meta["repo"],
+            "sha": meta["sha"],
+            "commit_date": meta["commit_date"],
+            "stats": meta["stats"],
+            "findings": len(findings),
+            "high": sum(f["severity"] == "high" for f in findings),
+            "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in findings[:3]],
+        })
+    write_json(out_root / "index.json", repos)
+    return len(repos)

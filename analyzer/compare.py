@@ -6,6 +6,8 @@ VOLATILE_KEYS = {"analyzed_at"}
 
 
 def _canonical(path: Path) -> str:
+    if path.suffix != ".json":
+        return path.read_text()
     data = json.loads(path.read_text())
     if isinstance(data, dict):
         data = {k: v for k, v in data.items() if k not in VOLATILE_KEYS}
@@ -14,7 +16,7 @@ def _canonical(path: Path) -> str:
 
 def main(a: str, b: str) -> int:
     left, right = Path(a), Path(b)
-    names = sorted({p.name for p in left.glob("*.json")} | {p.name for p in right.glob("*.json")})
+    names = sorted({p.name for p in [*left.glob("*.json"), *left.glob("*.md"), *right.glob("*.json"), *right.glob("*.md")]})
     failed = []
     for name in names:
         if not (left / name).exists() or not (right / name).exists():

@@ -31,7 +31,7 @@ def run(out: Path) -> dict:
         primary = _primary_type(path, f["types"])
         nodes[path] = {
             "id": path,
-            "label": primary["name"] if primary else path.rsplit("/", 1)[-1],
+            "label": primary["name"] if primary else "/".join(path.split("/")[-2:]),
             "lang": f["lang"],
             "module": module_of[path],
             "loc": inv.get("code", 0),

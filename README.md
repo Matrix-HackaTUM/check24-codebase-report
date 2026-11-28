@@ -32,7 +32,7 @@ make setup
 python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
 ```
 
-- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`, `judge`); default is all.
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`, `judge`, `export`); default is all.
   Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
 - `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
 - `--dry-run` makes `judge` build its prompts (written to `cache/judge-prompts/`) without calling the LLM.
@@ -60,6 +60,7 @@ make rerun-check REPO=thingsboard     # cold run vs warm run, outputs must be id
 | `graph`     | `graph.json`     | file/class dependency graph plus module graph with size, churn, hotspot, fan-in/out |
 | `findings`  | `findings.json`  | deterministic findings, ranked; top 10 are the headline |
 | `judge`     | `findings.json`  | LLM assessment for the 10 headline findings only |
+| `export`    | `treemap.json`, `report.md`, `../index.json` | treemap data, the per-repo quality report, and an index of all analyzed repos |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports
 with their resolved target. Import `kind` is `import`, `static`, `same_package` (Java types
@@ -116,12 +117,18 @@ findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metri
                  locations[{file, start_line, end_line, permalink}], llm_assessment,
                  level, score, headline, llm_citations, llm_confidence, llm_model,
                  llm_dropped_citations}]
-treemap.json   [{module, children:[{file, loc, hotspot}]}]
+treemap.json   [{module, children:[{file, loc, hotspot, label, churn}], lang, loc, hotspot}]
+index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}]}]
+               (one file in out/, lists every analyzed repo for the overview page)
 ```
 
 Graph nodes are files (one per class in Java); `id` is the repo-relative path, `churn` is
 commits in the last 365 days, `weight` counts resolved imports. Everything after the first
 line of each entry is an additive extension of the original contract.
+
+`report.md` is the readable quality report per repo: the 10 findings to fix first with their
+facts, LLM assessment and permalinks, the main modules, change activity before/after
+2025-03-01, and the next 20 findings. Example: `out/artemis/report.md` after `make run-artemis`.
 
 All outputs are sorted, so reruns are byte-identical except `analyzed_at`.
 Tell the team before changing this contract.

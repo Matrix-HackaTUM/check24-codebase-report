@@ -163,7 +163,7 @@ def _class_cycles(ctx: Context) -> tuple[list[dict], dict[str, str]]:
         labels = [ctx.nodes[c]["label"] for c in cycle]
         top = sorted(members, key=lambda m: (-ctx.nodes[m]["fan_in"], m))[:5]
         facts = [
-            f"{len(members)} classes depend on each other in a cycle across {len(modules)} module(s) ({loc:,} LOC)",
+            f"{len(members):,} classes depend on each other in a cycle across {_count(len(modules), 'module', 'modules')} ({loc:,} LOC)",
             "shortest cycle through the most used class: " + " → ".join(labels + [labels[0]]),
             "most used classes in the cycle: " + ", ".join(
                 f"{ctx.nodes[m]['label']} ({ctx.nodes[m]['fan_in']} dependents)" for m in top),
