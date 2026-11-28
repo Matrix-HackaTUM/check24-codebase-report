@@ -6,7 +6,23 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 ## Fix first
 
-### 1. 56 Java modules in one dependency cycle; cheapest cut: dao.model → dao.sql (1 import)
+### 1. 65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)
+
+**HIGH** · Module cycle · score 145.1
+
+- 65 of 75 ts modules form one dependency cycle (485,563 LOC, 99.4% of ts code)
+- 76 module pairs import each other in both directions
+- cheapest cut: ts/shared/components → ts/shared has only 1 import, while ts/shared → ts/shared/components has 166 (other use dependency)
+- cheapest cut: ts/shared/models → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/shared/models has 154 (field dependency)
+- cheapest cut: ts/core → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/core has 106 (field dependency)
+
+> **Assessment (gpt-6-luna):** The evidence points to a highly coupled module architecture: 65 of 75 TypeScript modules are in one dependency cycle, including imports from shared models into home widget configuration. This makes changes harder to isolate and increases the risk of cascading breakage; start by examining the single shared/components → shared edge through EntityConflictDialog’s SharedModule import and replace it with narrower dependencies if feasible.
+>
+> Cited: `entity-conflict-dialog.component.ts:5-22`, `widget.models.ts:37`
+
+Code: [`entity-conflict-dialog.component.ts:5`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts#L5), [`widget.models.ts:37`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget.models.ts#L37), [`widget.service.ts:29`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/widget.service.ts#L29) and 2 more
+
+### 2. 56 Java modules in one dependency cycle; cheapest cut: dao.model → dao.sql (1 import)
 
 **HIGH** · Module cycle · score 132.2
 
@@ -22,33 +38,17 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 Code: [`BaseSqlEntity.java:17`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/model/BaseSqlEntity.java#L17), [`AccessValidator.java:74`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/security/AccessValidator.java#L74), [`WebSocketConfiguration.java:15`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/WebSocketConfiguration.java#L15) and 2 more
 
-### 2. 65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)
-
-**HIGH** · Module cycle · score 129.3
-
-- 65 of 75 ts modules form one dependency cycle (327,740 LOC, 99.2% of ts code)
-- 76 module pairs import each other in both directions
-- cheapest cut: ts/shared/components → ts/shared has only 1 import, while ts/shared → ts/shared/components has 166 (other use dependency)
-- cheapest cut: ts/shared/models → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/shared/models has 154 (field dependency)
-- cheapest cut: ts/core → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/core has 106 (field dependency)
-
-> **Assessment (gpt-6-luna):** The evidence points to a broad module-boundary cycle, with shared code depending on home/widget configuration and shared components importing the shared module; this makes changes to either area harder to isolate and increases the risk of cascading impact. Start by examining the reported cheapest cut, the shared-components dependency on SharedModule, and replace it with a narrower dependency or move the needed declarations to a lower-level module. The excerpt shows this dependency in the entity-conflict dialog and a shared model’s dependency on widget configuration.
->
-> Cited: `entity-conflict-dialog.component.ts:5-22`, `widget.models.ts:37`
-
-Code: [`entity-conflict-dialog.component.ts:5`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts#L5), [`widget.models.ts:37`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget.models.ts#L37), [`widget.service.ts:29`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/widget.service.ts#L29) and 2 more
-
 ### 3. 1,041 classes in one dependency cycle; shortest loop core/core.state.ts → AuthEffects → core/core.state.ts
 
-**HIGH** · Class cycle · score 111.4
+**HIGH** · Class cycle · score 121.3
 
-- 1,041 classes depend on each other in a cycle across 36 modules (192,977 LOC)
+- 1,041 classes depend on each other in a cycle across 36 modules (249,140 LOC)
 - shortest cycle through the most used class: core/core.state.ts → AuthEffects → core/core.state.ts
 - most used classes in the cycle: core/core.state.ts (828 dependents), core/utils.ts (687 dependents), models/entity-type.models.ts (373 dependents), WidgetSettingsComponent (365 dependents), EntityId (245 dependents)
 - modules involved: ts/shared/models (230), ts/modules/home/components/widget/lib (210), ts/shared/components (148), ts/core (116), ts/modules/home/components/profile (40), ts/modules/home/components/(other) (34)
 - 6,678 dependencies inside the cycle: 380 inheritance, 68 interface implementation, 877 injection, 1,420 field, 772 template use, 3,157 other use, 4 type-only
 
-> **Assessment (gpt-6-luna):** The evidence points to a reciprocal dependency between `core.state.ts` and `AuthEffects`, within a much larger cycle spanning 36 modules. This makes changes to shared state or authentication more likely to affect a broad, tightly coupled codebase; the excerpt does not show enough to assess the wider cycle’s structure. First, break the direct cycle by moving the `AppState` contract out of `core.state.ts` into a dependency-neutral module, then have `AuthEffects` depend on that contract instead of the core state module.
+> **Assessment (gpt-6-luna):** The evidence points to a large, tightly coupled dependency cycle, with a direct reciprocal dependency between `core.state.ts` and `AuthEffects`. This makes changes harder to isolate because modifications can propagate through many dependent classes; the excerpt does not establish how much of the wider cycle this pair accounts for. First, move the `AppState` contract out of `core.state.ts` into a dependency-light module and update the imports, then verify whether this breaks the direct cycle.
 >
 > Cited: `auth.effects.ts:6-16`, `core.state.ts:20-37`
 
@@ -117,12 +117,12 @@ Code: [`TbWebSocketHandler.java:378`](https://github.com/thingsboard/thingsboard
 
 Code: [`BaseEdgeProcessor.java:71`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java#L71), [`EdgeContextComponent.java:78`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/EdgeContextComponent.java#L78), [`ConverterEdgeProcessor.java:17`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/converter/ConverterEdgeProcessor.java#L17)
 
-### 8. TbDeviceInstallDialogComponent: 2,369 LOC changed 95× in the last year
+### 8. TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year
 
-**HIGH** · Hotspot · score 22.3
+**HIGH** · Hotspot · score 24.7
 
-- changed in 95 commits in the last 12 months (6,696 lines touched)
-- 2,369 lines of code, cyclomatic complexity 248
+- changed in 101 commits in the last 12 months (9,789 lines touched)
+- 3,127 lines of code, cyclomatic complexity 248
 - 6 authors over its lifetime, used by 2 classes
 - part of the 1,041-class dependency cycle through core/core.state.ts
 - hotspot #1 of 7,768 files (changes × size)
@@ -130,47 +130,48 @@ Code: [`BaseEdgeProcessor.java:71`](https://github.com/thingsboard/thingsboard/b
 - 6 of its 17 injected dependencies serve at most 2 methods: destroyRef only in generateDashboardWithAi; dialogService only in checkConnection; resourcesService only in addDefaultConverters
 - usually changes together with DefaultIotHubService (21×), iot-hub/iot-hub-installed-item.models.ts (18×), IotHubApiService (17×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion hotspot: this component combines wizard navigation with package planning and entity-resolution logic, while methods share little state. Because it changes frequently and has high complexity, unrelated changes are harder to isolate and regression-test; first, extract package planning and entity matching into a focused service, leaving wizard flow in the component.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, high-complexity dialog combining wizard navigation, template resolution, and package planning in one class (ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:623-674, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:941-1016, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:2358-2481). With frequent changes and little shared state between methods, edits to one concern can increase regression risk in others; a concrete first step is to extract package/entity planning, starting with planPackage and its related helpers, into a service and leave the component to coordinate the UI.
 >
-> Cited: `device-install-dialog.component.ts:623-674`, `device-install-dialog.component.ts:1541-1670`, `device-install-dialog.component.ts:2358-2533`
+> Cited: `device-install-dialog.component.ts:623-674`, `device-install-dialog.component.ts:941-1016`, `device-install-dialog.component.ts:2358-2481`
 
 Code: [`device-install-dialog.component.ts:368-2616`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L368-L2616)
 
-### 9. DefaultIotHubService: 1,163 LOC changed 76× in the last year
+### 9. TbIotHubBrowseComponent: 1,606 LOC changed 62× in the last year
+
+**HIGH** · Hotspot · score 17.5
+
+- changed in 62 commits in the last 12 months (5,419 lines touched)
+- 1,606 lines of code, cyclomatic complexity 140
+- 5 authors over its lifetime, used by 3 classes
+- part of the 1,041-class dependency cycle through core/core.state.ts
+- hotspot #2 of 7,768 files (changes × size)
+- methods share little state: 14% of method pairs use a common field (TCC); 24 of 54 fields are used by at most 2 of 66 methods
+- 4 of its 6 injected dependencies serve at most 2 methods: route only in ngOnInit; router only in navigateToCreator; translate only in getSubtypeLabel
+- usually changes together with TbIotHubHomeComponent (23×), TbIotHubItemDetailDialogComponent (18×), TbIotHubSearchComponent (16×)
+
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion component that combines browsing, filtering and pagination with installed-item actions and navigation (ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:255-479; ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:533-596). Its size, complexity and frequent changes make modifications harder to isolate and validate; a concrete first step is to extract filter state and operations into a focused unit, then test that boundary before splitting further.
+>
+> Cited: `iot-hub-browse.component.ts:255-479`, `iot-hub-browse.component.ts:533-596`
+
+Code: [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724)
+
+### 10. DefaultIotHubService: 1,163 LOC changed 76× in the last year
 
 **HIGH** · Hotspot · score 16.8
 
 - changed in 76 commits in the last 12 months (3,446 lines touched)
 - 1,163 lines of code, cyclomatic complexity 325
 - 6 authors over its lifetime, used by 1 class
-- hotspot #2 of 7,768 files (changes × size)
+- hotspot #3 of 7,768 files (changes × size)
 - methods share little state: 11% of method pairs use a common field (TCC); 13 of 26 fields are used by at most 2 of 37 methods
 - 11 of its 24 injected dependencies serve at most 2 methods: accessControlService only in checkEntityGroup; assetProfileService only in setAsDefaultRuleChain; converterService only in findDevicePackageEntity
 - usually changes together with TbDeviceInstallDialogComponent (21×), IotHubService (20×), IotHubApiService (17×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion service combining installation and update flows, device-package lifecycle operations, and install-plan orchestration; the sparse shared-field use and rarely used dependencies reinforce that these responsibilities are not strongly cohesive (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:162-407; application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:863-1034). With high churn and complexity concentrated in this class, changes to one responsibility are harder to isolate and more likely to create regressions in others. First, extract install-plan resolution, execution, and rollback into a focused service (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1089-1345).
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion service combining item installation and updates, device-package/entity management, deletion, and install-plan orchestration, alongside high complexity and frequent churn; changing one workflow therefore risks regressions in other behaviors that share the class. Start by extracting the install-plan and rollback workflow into a dedicated collaborator, then test it independently of the item lifecycle operations.
 >
-> Cited: `DefaultIotHubService.java:162-407`, `DefaultIotHubService.java:863-1034`, `DefaultIotHubService.java:1089-1345`
+> Cited: `DefaultIotHubService.java:162-407`, `DefaultIotHubService.java:1089-1345`
 
 Code: [`DefaultIotHubService.java:108-1353`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L108-L1353)
-
-### 10. RestClient: 5,799 LOC changed 12× in the last year
-
-**HIGH** · Hotspot · score 15.6
-
-- changed in 12 commits in the last 12 months (303 lines touched)
-- 5,799 lines of code, cyclomatic complexity 845
-- 30 authors over its lifetime, used by 3 classes
-- hotspot #3 of 7,768 files (changes × size)
-- methods share little state: 92% of method pairs use a common field (TCC); 8 of 11 fields are used by at most 2 of 572 methods
-- 1 of its 2 injected dependencies serve at most 2 methods: loginRestTemplate only in doLogin, refreshToken
-- usually changes together with EdgeController (12×), DeviceController (8×), BaseController (5×)
-
-> **Assessment (gpt-6-luna):** The evidence points to an oversized REST facade spanning many API domains, with high change activity and complexity despite most fields being used by few methods. This makes changes harder to isolate and increases the risk of regressions across unrelated operations; the first step is to group methods by domain and extract one cohesive domain-specific client. The excerpt shows the single class declaration and methods from distinct domains, but does not show their implementations, so the precise extraction boundaries are uncertain.
->
-> Cited: `RestClient.java:304-315`, `RestClient.java:617`, `RestClient.java:6386`
-
-Code: [`RestClient.java:304-6563`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java#L304-L6563)
 
 ## Main modules
 
@@ -178,21 +179,21 @@ The 15 largest of 177 modules. Depends on / used by count other modules; instabi
 
 | Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `ts/modules/home/components/widget/lib` | Provides shared widget-library components and models for visual settings, data keys, charts, maps, and tables. | 440 | 77,592 | 17 | 17 | 0.50 | 225 |
+| `ts/modules/home/components/widget/lib` | Provides shared widget-library components and models for settings, keys, charts, maps, and tables. | 440 | 125,506 | 17 | 17 | 0.50 | 361 |
+| `ts/shared/components` | Provides reusable UI components, dialogs, and related services for shared interfaces. | 182 | 41,881 | 14 | 59 | 0.19 | 186 |
 | `ts/shared/models` | Provides shared models for entities, security, pagination, telemetry, and widget settings. | 260 | 35,891 | 11 | 61 | 0.15 | 206 |
 | `java/controller` | Provides web controllers and WebSocket message handling for application entities and operations. | 107 | 29,867 | 67 | 3 | 0.96 | 336 |
-| `ts/shared/components` | Provides reusable UI components, dialogs, and related services for shared interfaces. | 182 | 27,966 | 14 | 59 | 0.19 | 125 |
-| `ts/core` | Provides core application services, models, utilities, and state used by shared components and home modules. | 153 | 26,230 | 12 | 62 | 0.16 | 179 |
+| `ts/core` | Provides shared core services, state, utilities, authentication selectors, notification actions, and widget and entity support. | 153 | 26,230 | 12 | 62 | 0.16 | 179 |
 | `java/dao.sql` | Provides SQL repositories, execution components, and entity mappings. | 282 | 25,837 | 38 | 17 | 0.69 | 121 |
 | `java/transport` | Provides transport components and services for LwM2M and MQTT device communication. | 265 | 23,118 | 14 | 2 | 0.88 | 114 |
+| `ts/modules/home/components/widget/config` | Provides components for configuring widget datasources, time windows, data keys, and actions. | 60 | 21,007 | 11 | 8 | 0.58 | 62 |
 | `java/org.thingsboard.rule` | Defines rule nodes, their contexts and configurations, message handling, save requests, and related services. | 332 | 19,694 | 36 | 18 | 0.67 | 90 |
 | `java/dao.(other)` | Smaller folders grouped together because their parent folder has too many to show. | 254 | 18,096 | 38 | 40 | 0.49 | 145 |
 | `java/service.(other)` | Smaller folders grouped together because their parent folder has too many to show. | 164 | 16,180 | 64 | 25 | 0.72 | 71 |
+| `ts/modules/home/pages/agent` | Provides agent pages, profile and application wizards, event-progress components, metrics components, and related utilities and services. | 77 | 16,047 | 18 | 4 | 0.82 | 28 |
+| `ts/modules/home/components/rule-node` | Provides rule-node configuration components and models for mappings, relations, credentials, alarms, and timeseries. | 117 | 15,706 | 10 | 3 | 0.77 | 108 |
 | `java/org.thingsboard.integration` | Defines integration messages, metadata, callbacks, and context, with web and service components. | 222 | 14,259 | 19 | 7 | 0.73 | 48 |
 | `java/report` | Provides report data services, report components, chart utilities, and rendering support. | 112 | 14,180 | 13 | 3 | 0.81 | 6 |
-| `java/service.edge` | Provides edge processing, event fetching, session management, and RPC services. | 164 | 14,087 | 48 | 5 | 0.91 | 262 |
-| `java/dao.model` | Defines domain entities and related model types. | 174 | 11,383 | 23 | 14 | 0.62 | 60 |
-| `java/queue` | Provides queue messages, producers, consumers, topics, partitioning, and related components and services. | 159 | 10,896 | 9 | 34 | 0.21 | 40 |
 
 Module descriptions are written by an LLM from class names, roles and dependencies only.
 
@@ -213,32 +214,32 @@ Agent instruction files: 1, the first (`ui-ngx/CLAUDE.md`) added 2026-03-21.
 
 ## More findings
 
-101 × Class cycle, 36 × God class, 14 × Hotspot, 2 × Layer violation, 1 × Module cycle.
+101 × Class cycle, 34 × God class, 17 × Hotspot, 2 × Layer violation, 1 × Module cycle.
 
 | # | Severity | Type | Finding | Where |
 |---|---|---|---|---|
 | 11 | HIGH | Module cycle | 14 Java modules in one dependency cycle; cheapest cut: common.data.id → common.data.(other) (1 import) | [`EntityIdFactory.java:7`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/id/EntityIdFactory.java#L7) |
-| 12 | HIGH | Hotspot | SwaggerConfiguration: 1,068 LOC changed 57× in the last year | [`SwaggerConfiguration.java:88-1321`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L88-L1321) |
-| 13 | HIGH | Class cycle | 57 classes in one dependency cycle; shortest loop TenantId → EntityId → TenantId | [`TenantId.java:16`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/id/TenantId.java#L16) |
-| 14 | HIGH | Hotspot | DefaultSolutionService: 1,935 LOC changed 29× in the last year | [`DefaultSolutionService.java:190-2221`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L190-L2221) |
-| 15 | HIGH | God class | BaseController: 90 dependents, 1,496 LOC, changed 13× in the last year | [`BaseController.java:311-1776`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/BaseController.java#L311-L1776) |
-| 16 | MEDIUM | Class cycle | 9 classes in one dependency cycle; shortest loop DefaultActorService → AppActor → DefaultActorService | [`DefaultActorService.java:20`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/actors/service/DefaultActorService.java#L20) |
-| 17 | MEDIUM | Class cycle | 11 classes in one dependency cycle; shortest loop MqttTransportHandler → SparkplugNodeSessionHandler → MqttTransportHandler | [`MqttTransportHandler.java:98`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/MqttTransportHandler.java#L98) |
-| 18 | HIGH | Class cycle | 25 classes in one dependency cycle; shortest loop TransportType → TransportHealthChecker → TransportType | [`TransportType.java:7`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/monitoring/src/main/java/org/thingsboard/monitoring/config/transport/TransportType.java#L7) |
-| 19 | HIGH | Class cycle | 46 classes in one dependency cycle; shortest loop TenantRepo → EntityData → TenantRepo | [`TenantRepo.java:40`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/edqs/src/main/java/org/thingsboard/server/edqs/repo/TenantRepo.java#L40) |
-| 20 | MEDIUM | God class | services/menu.models.ts: 65 dependents, 2,562 LOC, changed 17× in the last year | [`menu.models.ts:1-2585`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/menu.models.ts#L1-L2585) |
-| 21 | MEDIUM | Hotspot | TbIotHubBrowseComponent: 632 LOC changed 54× in the last year | [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724) |
-| 22 | HIGH | God class | ModelConstants: 202 dependents, 817 LOC, changed 11× in the last year | [`ModelConstants.java:15-1172`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java#L15-L1172) |
-| 23 | MEDIUM | Class cycle | 4 classes in one dependency cycle through HomeComponentsModule | [`home-components.module.ts:223`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/home-components.module.ts#L223) |
-| 24 | HIGH | Class cycle | 23 classes in one dependency cycle; shortest loop EntityFilter → ApiUsageStateFilter → EntityFilter | [`EntityFilter.java:36`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java#L36) |
-| 25 | MEDIUM | Hotspot | DashboardPageComponent: 1,792 LOC changed 16× in the last year | [`dashboard-page.component.ts:154-1986`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L154-L1986) |
-| 26 | MEDIUM | Layer violation | 5 repository classes depend on services or the web layer | [`TbResourceDao.java:8`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/resource/TbResourceDao.java#L8) |
-| 27 | MEDIUM | Class cycle | 12 classes in one dependency cycle; shortest loop ArgumentsBasedCalculatedFieldConfiguration → CalculatedFieldConfiguration → AlarmCalculatedFieldConfiguration → ArgumentsBasedCalculatedFieldConfiguration | [`ArgumentsBasedCalculatedFieldConfiguration.java:17`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/ArgumentsBasedCalculatedFieldConfiguration.java#L17) |
-| 28 | MEDIUM | Class cycle | 12 classes in one dependency cycle; shortest loop AiChatModelConfig → AmazonBedrockChatModelConfig → AiChatModelConfig | [`AiChatModelConfig.java:14`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/AiChatModelConfig.java#L14) |
-| 29 | MEDIUM | Hotspot | RuleChainPageComponent: 2,050 LOC changed 13× in the last year | [`rulechain-page.component.ts:104-1979`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L104-L1979) |
-| 30 | HIGH | Class cycle | 33 classes in one dependency cycle; shortest loop LwM2mClient → LwM2MTransportUtil → LwM2mClient | [`LwM2mClient.java:56`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java#L56) |
+| 12 | HIGH | Hotspot | TbIotHubHomeComponent: 1,412 LOC changed 52× in the last year | [`iot-hub-home.component.ts:55-555`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts#L55-L555) |
+| 13 | HIGH | Hotspot | DashboardPageComponent: 2,474 LOC changed 28× in the last year | [`dashboard-page.component.ts:154-1986`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L154-L1986) |
+| 14 | HIGH | Hotspot | RestClient: 5,799 LOC changed 12× in the last year | [`RestClient.java:304-6563`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java#L304-L6563) |
+| 15 | HIGH | Hotspot | TbIotHubItemDetailDialogComponent: 1,170 LOC changed 57× in the last year | [`iot-hub-item-detail-dialog.component.ts:40-324`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts#L40-L324) |
+| 16 | HIGH | Class cycle | 57 classes in one dependency cycle; shortest loop TenantId → EntityId → TenantId | [`TenantId.java:16`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/id/TenantId.java#L16) |
+| 17 | HIGH | God class | BaseController: 90 dependents, 1,496 LOC, changed 13× in the last year | [`BaseController.java:311-1776`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/BaseController.java#L311-L1776) |
+| 18 | MEDIUM | Hotspot | SwaggerConfiguration: 1,068 LOC changed 57× in the last year | [`SwaggerConfiguration.java:88-1321`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L88-L1321) |
+| 19 | MEDIUM | Class cycle | 9 classes in one dependency cycle; shortest loop DefaultActorService → AppActor → DefaultActorService | [`DefaultActorService.java:20`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/actors/service/DefaultActorService.java#L20) |
+| 20 | MEDIUM | Class cycle | 11 classes in one dependency cycle; shortest loop MqttTransportHandler → SparkplugNodeSessionHandler → MqttTransportHandler | [`MqttTransportHandler.java:98`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/MqttTransportHandler.java#L98) |
+| 21 | MEDIUM | Hotspot | DefaultSolutionService: 1,935 LOC changed 29× in the last year | [`DefaultSolutionService.java:190-2221`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L190-L2221) |
+| 22 | HIGH | Class cycle | 25 classes in one dependency cycle; shortest loop TransportType → TransportHealthChecker → TransportType | [`TransportType.java:7`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/monitoring/src/main/java/org/thingsboard/monitoring/config/transport/TransportType.java#L7) |
+| 23 | HIGH | Class cycle | 46 classes in one dependency cycle; shortest loop TenantRepo → EntityData → TenantRepo | [`TenantRepo.java:40`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/edqs/src/main/java/org/thingsboard/server/edqs/repo/TenantRepo.java#L40) |
+| 24 | MEDIUM | Hotspot | RuleChainPageComponent: 2,913 LOC changed 17× in the last year | [`rulechain-page.component.ts:104-1979`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L104-L1979) |
+| 25 | MEDIUM | God class | services/menu.models.ts: 65 dependents, 2,562 LOC, changed 17× in the last year | [`menu.models.ts:1-2585`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/menu.models.ts#L1-L2585) |
+| 26 | MEDIUM | Hotspot | DashboardWidgetSelectComponent: 1,916 LOC changed 22× in the last year | [`dashboard-widget-select.component.ts:95-946`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts#L95-L946) |
+| 27 | HIGH | God class | ModelConstants: 202 dependents, 817 LOC, changed 11× in the last year | [`ModelConstants.java:15-1172`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java#L15-L1172) |
+| 28 | MEDIUM | Class cycle | 4 classes in one dependency cycle through HomeComponentsModule | [`home-components.module.ts:223`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/home-components.module.ts#L223) |
+| 29 | MEDIUM | Hotspot | TbIotHubInstallDialogComponent: 681 LOC changed 44× in the last year | [`iot-hub-install-dialog.component.ts:74-415`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts#L74-L415) |
+| 30 | HIGH | Class cycle | 23 classes in one dependency cycle; shortest loop EntityFilter → ApiUsageStateFilter → EntityFilter | [`EntityFilter.java:36`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java#L36) |
 
-134 more in `findings.json`.
+135 more in `findings.json`.
 
 ## LLM usage for this analysis
 
@@ -246,9 +247,9 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,289 | 5,305 (3,178) | $0.0052 |
-| Module descriptions | 18 | 24,288 | 9,103 (4,488) | $0.0091 |
-| Total | 28 | 38,577 | 14,408 (7,666) | $0.0143 |
+| Headline assessments | 10 | 14,212 | 5,600 (3,546) | $0.0054 |
+| Module descriptions | 18 | 24,281 | 8,957 (4,312) | $0.0090 |
+| Total | 28 | 38,493 | 14,557 (7,858) | $0.0144 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

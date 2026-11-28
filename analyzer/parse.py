@@ -7,9 +7,9 @@ from pathlib import Path
 from analyzer.common import git, load_meta, read_json, write_json
 from analyzer.parsers import parse_file
 from analyzer.resolve import JavaResolver, TsResolver
-from analyzer.templates import TemplateIndex, template_edges
+from analyzer.templates import TemplateIndex, companions, template_edges
 
-PARSER_VERSION = 6
+PARSER_VERSION = 7
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 
@@ -57,6 +57,10 @@ def run(out: Path, jobs: int | None = None) -> dict:
                   "relations": _relations(f, info["types"], edges, type_names)}
         if lang == "java":
             record["package"] = info["package"]
+        else:
+            parts = companions(f, info["types"], repo_paths)
+            if parts:
+                record["companions"] = parts
         records.append(record)
     write_json(out / "parse.json", {"files": records}, compact=True)
     return _summary(records, hits, len(misses))

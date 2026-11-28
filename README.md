@@ -39,9 +39,9 @@ that analysis), plus `out/index.json` across repos. Intermediate files (`parse.j
 
 | Repository | Commit | LOC | Findings | LLM requests | Input tokens | Output tokens | Cost |
 |---|---|---:|---:|---:|---:|---:|---:|
-| [ls1intum/Artemis](out/artemis/report.md) | `d8fc451` | 681,086 | 106 (29 high) | 18 | 25,400 | 8,912 | $0.009 |
+| [ls1intum/Artemis](out/artemis/report.md) | `d8fc451` | 681,086 | 107 (29 high) | 18 | 24,004 | 9,253 | $0.009 |
 | [keycloak/keycloak](out/keycloak/report.md) | `94ec569` | 530,207 | 130 (24 high) | 22 | 30,100 | 13,103 | $0.011 |
-| [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 882,860 | 164 (23 high) | 28 | 38,577 | 14,408 | $0.014 |
+| [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 882,860 | 165 (24 high) | 28 | 38,493 | 14,557 | $0.014 |
 
 Token usage counts every request behind the analysis (10 headline assessments and the module
 descriptions), whether it was answered fresh or from the cache, so it is the same on every rerun.
@@ -175,6 +175,12 @@ examples. On large services LCOM4 is usually 1 because cross-cutting fields and 
 link everything, so god-class and hotspot findings report TCC and the narrowly used
 dependencies instead, which name concrete extraction candidates (e.g. "18 of its 25 injected
 dependencies serve at most 2 methods: bonusService only in calculateStudentBonus; ...").
+An Angular component is sized as one unit: its TypeScript class plus its `templateUrl` and
+`styleUrl(s)` files (node `loc`, with `own_loc` and `companions`), and its churn counts the unique
+commits that touched any of those files, so a change to `.ts` and `.html` in one commit counts
+once. Without this, template-heavy components looked small (Artemis' IrisBaseChatbotComponent is
+1,216 TS + 1,143 template/style lines).
+
 Angular templates (`templateUrl` files and inline `template`s) are scanned for the element tags,
 attribute directives and pipes of the repo's own components, directives and pipes (selectors and
 pipe names come from their decorators; compound selectors such as `input[ngModel][jhiX]` must
@@ -226,7 +232,7 @@ graph.json     {schema_version,
                 nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                         label, lang, complexity, commits, churn_lines, authors, first_commit,
                         instability, hotspot_raw, start_line, end_line,
-                        kind, role, methods, public_methods, fields,
+                        kind, role, methods, public_methods, fields, companions?, own_loc?,
                         cohesion{lcom4, stateful_groups, methods, fields, tcc, narrow_fields,
                                  dependencies, narrow_dependencies, narrow_examples[], groups[]}}],
                 edges:[{source, target, weight, line, file?, kinds[]}],

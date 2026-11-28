@@ -2,6 +2,195 @@
   {
     "evidence": {
       "facts": [
+        "65 of 75 ts modules form one dependency cycle (485,563 LOC, 99.4% of ts code)",
+        "76 module pairs import each other in both directions",
+        "cheapest cut: ts/shared/components → ts/shared has only 1 import, while ts/shared → ts/shared/components has 166 (other use dependency)",
+        "cheapest cut: ts/shared/models → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/shared/models has 154 (field dependency)",
+        "cheapest cut: ts/core → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/core has 106 (field dependency)"
+      ],
+      "metrics": {
+        "bidirectional_pairs": 76,
+        "churn": 3068,
+        "cuts": [
+          {
+            "from": "ts/shared/components",
+            "imports": 1,
+            "kinds": [
+              "uses"
+            ],
+            "reverse_imports": 166,
+            "to": "ts/shared"
+          },
+          {
+            "from": "ts/shared/models",
+            "imports": 1,
+            "kinds": [
+              "field"
+            ],
+            "reverse_imports": 154,
+            "to": "ts/modules/home/components/widget/config"
+          },
+          {
+            "from": "ts/core",
+            "imports": 1,
+            "kinds": [
+              "field"
+            ],
+            "reverse_imports": 106,
+            "to": "ts/modules/home/components/widget/config"
+          },
+          {
+            "from": "ts/shared/models",
+            "imports": 1,
+            "kinds": [
+              "field"
+            ],
+            "reverse_imports": 99,
+            "to": "ts/modules/home/components/profile"
+          },
+          {
+            "from": "ts/shared/pipe",
+            "imports": 1,
+            "kinds": [
+              "uses"
+            ],
+            "reverse_imports": 95,
+            "to": "ts/modules/home/components/widget/lib"
+          }
+        ],
+        "loc": 485563,
+        "module_edges": 734,
+        "modules": 65
+      }
+    },
+    "headline": true,
+    "id": "module-cycle:ts/app",
+    "level": "module",
+    "llm_assessment": "The evidence points to a highly coupled module architecture: 65 of 75 TypeScript modules are in one dependency cycle, including imports from shared models into home widget configuration. This makes changes harder to isolate and increases the risk of cascading breakage; start by examining the single shared/components → shared edge through EntityConflictDialog’s SharedModule import and replace it with narrower dependencies if feasible.",
+    "llm_citations": [
+      {
+        "end_line": 22,
+        "file": "ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts",
+        "start_line": 5
+      },
+      {
+        "end_line": 37,
+        "file": "ui-ngx/src/app/shared/models/widget.models.ts",
+        "start_line": 37
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_unverified_numbers": [],
+    "locations": [
+      {
+        "end_line": 5,
+        "file": "ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts#L5",
+        "start_line": 5
+      },
+      {
+        "end_line": 37,
+        "file": "ui-ngx/src/app/shared/models/widget.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget.models.ts#L37",
+        "start_line": 37
+      },
+      {
+        "end_line": 29,
+        "file": "ui-ngx/src/app/core/http/widget.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/widget.service.ts#L29",
+        "start_line": 29
+      },
+      {
+        "end_line": 25,
+        "file": "ui-ngx/src/app/shared/models/device.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/device.models.ts#L25",
+        "start_line": 25
+      },
+      {
+        "end_line": 4,
+        "file": "ui-ngx/src/app/shared/pipe/selectable-columns.pipe.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/pipe/selectable-columns.pipe.ts#L4",
+        "start_line": 4
+      }
+    ],
+    "nodes": [
+      "ts/app",
+      "ts/core",
+      "ts/modules/action",
+      "ts/modules/common",
+      "ts/modules/dashboard",
+      "ts/modules/home",
+      "ts/modules/home/components",
+      "ts/modules/home/components/(other)",
+      "ts/modules/home/components/agent",
+      "ts/modules/home/components/ai",
+      "ts/modules/home/components/alarm",
+      "ts/modules/home/components/alarm-rules",
+      "ts/modules/home/components/calculated-fields",
+      "ts/modules/home/components/converter",
+      "ts/modules/home/components/dashboard-page",
+      "ts/modules/home/components/device",
+      "ts/modules/home/components/entity",
+      "ts/modules/home/components/filter",
+      "ts/modules/home/components/group",
+      "ts/modules/home/components/integration",
+      "ts/modules/home/components/iot-hub",
+      "ts/modules/home/components/profile",
+      "ts/modules/home/components/role",
+      "ts/modules/home/components/rule-node",
+      "ts/modules/home/components/scheduler",
+      "ts/modules/home/components/vc",
+      "ts/modules/home/components/widget",
+      "ts/modules/home/components/widget/action",
+      "ts/modules/home/components/widget/config",
+      "ts/modules/home/components/widget/dialog",
+      "ts/modules/home/components/widget/lib",
+      "ts/modules/home/dialogs",
+      "ts/modules/home/menu",
+      "ts/modules/home/models",
+      "ts/modules/home/pages",
+      "ts/modules/home/pages/(other)",
+      "ts/modules/home/pages/admin",
+      "ts/modules/home/pages/agent",
+      "ts/modules/home/pages/ai-solution-creator",
+      "ts/modules/home/pages/custom-menu",
+      "ts/modules/home/pages/custom-translation",
+      "ts/modules/home/pages/customer",
+      "ts/modules/home/pages/dashboard",
+      "ts/modules/home/pages/device",
+      "ts/modules/home/pages/edge",
+      "ts/modules/home/pages/integration",
+      "ts/modules/home/pages/iot-hub",
+      "ts/modules/home/pages/mobile",
+      "ts/modules/home/pages/notification",
+      "ts/modules/home/pages/reporting",
+      "ts/modules/home/pages/rulechain",
+      "ts/modules/home/pages/scada-symbol",
+      "ts/modules/home/pages/security",
+      "ts/modules/home/pages/user",
+      "ts/modules/home/pages/widget",
+      "ts/modules/login",
+      "ts/modules/setup",
+      "ts/modules/signup",
+      "ts/shared",
+      "ts/shared/components",
+      "ts/shared/directives",
+      "ts/shared/import-export",
+      "ts/shared/models",
+      "ts/shared/pipe",
+      "ts/ui-ngx/src"
+    ],
+    "rank": 1,
+    "score": 145.1011,
+    "severity": "high",
+    "title": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)",
+    "type": "module-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
         "56 of 102 java modules form one dependency cycle (310,247 LOC, 80.9% of java code)",
         "73 module pairs import each other in both directions",
         "cheapest cut: java/dao.model → java/dao.sql has only 1 import, while java/dao.sql → java/dao.model has 330 (other use dependency)",
@@ -174,7 +363,7 @@
       "java/transport",
       "java/utils"
     ],
-    "rank": 1,
+    "rank": 2,
     "score": 132.1884,
     "severity": "high",
     "title": "56 Java modules in one dependency cycle; cheapest cut: dao.model → dao.sql (1 import)",
@@ -183,217 +372,28 @@
   {
     "evidence": {
       "facts": [
-        "65 of 75 ts modules form one dependency cycle (327,740 LOC, 99.2% of ts code)",
-        "76 module pairs import each other in both directions",
-        "cheapest cut: ts/shared/components → ts/shared has only 1 import, while ts/shared → ts/shared/components has 166 (other use dependency)",
-        "cheapest cut: ts/shared/models → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/shared/models has 154 (field dependency)",
-        "cheapest cut: ts/core → ts/modules/home/components/widget/config has only 1 import, while ts/modules/home/components/widget/config → ts/core has 106 (field dependency)"
-      ],
-      "metrics": {
-        "bidirectional_pairs": 76,
-        "churn": 2082,
-        "cuts": [
-          {
-            "from": "ts/shared/components",
-            "imports": 1,
-            "kinds": [
-              "uses"
-            ],
-            "reverse_imports": 166,
-            "to": "ts/shared"
-          },
-          {
-            "from": "ts/shared/models",
-            "imports": 1,
-            "kinds": [
-              "field"
-            ],
-            "reverse_imports": 154,
-            "to": "ts/modules/home/components/widget/config"
-          },
-          {
-            "from": "ts/core",
-            "imports": 1,
-            "kinds": [
-              "field"
-            ],
-            "reverse_imports": 106,
-            "to": "ts/modules/home/components/widget/config"
-          },
-          {
-            "from": "ts/shared/models",
-            "imports": 1,
-            "kinds": [
-              "field"
-            ],
-            "reverse_imports": 99,
-            "to": "ts/modules/home/components/profile"
-          },
-          {
-            "from": "ts/shared/pipe",
-            "imports": 1,
-            "kinds": [
-              "uses"
-            ],
-            "reverse_imports": 95,
-            "to": "ts/modules/home/components/widget/lib"
-          }
-        ],
-        "loc": 327740,
-        "module_edges": 734,
-        "modules": 65
-      }
-    },
-    "headline": true,
-    "id": "module-cycle:ts/app",
-    "level": "module",
-    "llm_assessment": "The evidence points to a broad module-boundary cycle, with shared code depending on home/widget configuration and shared components importing the shared module; this makes changes to either area harder to isolate and increases the risk of cascading impact. Start by examining the reported cheapest cut, the shared-components dependency on SharedModule, and replace it with a narrower dependency or move the needed declarations to a lower-level module. The excerpt shows this dependency in the entity-conflict dialog and a shared model’s dependency on widget configuration.",
-    "llm_citations": [
-      {
-        "end_line": 22,
-        "file": "ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts",
-        "start_line": 5
-      },
-      {
-        "end_line": 37,
-        "file": "ui-ngx/src/app/shared/models/widget.models.ts",
-        "start_line": 37
-      }
-    ],
-    "llm_confidence": "high",
-    "llm_dropped_citations": 0,
-    "llm_model": "gpt-6-luna",
-    "llm_unverified_numbers": [],
-    "locations": [
-      {
-        "end_line": 5,
-        "file": "ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts#L5",
-        "start_line": 5
-      },
-      {
-        "end_line": 37,
-        "file": "ui-ngx/src/app/shared/models/widget.models.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget.models.ts#L37",
-        "start_line": 37
-      },
-      {
-        "end_line": 29,
-        "file": "ui-ngx/src/app/core/http/widget.service.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/widget.service.ts#L29",
-        "start_line": 29
-      },
-      {
-        "end_line": 25,
-        "file": "ui-ngx/src/app/shared/models/device.models.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/device.models.ts#L25",
-        "start_line": 25
-      },
-      {
-        "end_line": 4,
-        "file": "ui-ngx/src/app/shared/pipe/selectable-columns.pipe.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/pipe/selectable-columns.pipe.ts#L4",
-        "start_line": 4
-      }
-    ],
-    "nodes": [
-      "ts/app",
-      "ts/core",
-      "ts/modules/action",
-      "ts/modules/common",
-      "ts/modules/dashboard",
-      "ts/modules/home",
-      "ts/modules/home/components",
-      "ts/modules/home/components/(other)",
-      "ts/modules/home/components/agent",
-      "ts/modules/home/components/ai",
-      "ts/modules/home/components/alarm",
-      "ts/modules/home/components/alarm-rules",
-      "ts/modules/home/components/calculated-fields",
-      "ts/modules/home/components/converter",
-      "ts/modules/home/components/dashboard-page",
-      "ts/modules/home/components/device",
-      "ts/modules/home/components/entity",
-      "ts/modules/home/components/filter",
-      "ts/modules/home/components/group",
-      "ts/modules/home/components/integration",
-      "ts/modules/home/components/iot-hub",
-      "ts/modules/home/components/profile",
-      "ts/modules/home/components/role",
-      "ts/modules/home/components/rule-node",
-      "ts/modules/home/components/scheduler",
-      "ts/modules/home/components/vc",
-      "ts/modules/home/components/widget",
-      "ts/modules/home/components/widget/action",
-      "ts/modules/home/components/widget/config",
-      "ts/modules/home/components/widget/dialog",
-      "ts/modules/home/components/widget/lib",
-      "ts/modules/home/dialogs",
-      "ts/modules/home/menu",
-      "ts/modules/home/models",
-      "ts/modules/home/pages",
-      "ts/modules/home/pages/(other)",
-      "ts/modules/home/pages/admin",
-      "ts/modules/home/pages/agent",
-      "ts/modules/home/pages/ai-solution-creator",
-      "ts/modules/home/pages/custom-menu",
-      "ts/modules/home/pages/custom-translation",
-      "ts/modules/home/pages/customer",
-      "ts/modules/home/pages/dashboard",
-      "ts/modules/home/pages/device",
-      "ts/modules/home/pages/edge",
-      "ts/modules/home/pages/integration",
-      "ts/modules/home/pages/iot-hub",
-      "ts/modules/home/pages/mobile",
-      "ts/modules/home/pages/notification",
-      "ts/modules/home/pages/reporting",
-      "ts/modules/home/pages/rulechain",
-      "ts/modules/home/pages/scada-symbol",
-      "ts/modules/home/pages/security",
-      "ts/modules/home/pages/user",
-      "ts/modules/home/pages/widget",
-      "ts/modules/login",
-      "ts/modules/setup",
-      "ts/modules/signup",
-      "ts/shared",
-      "ts/shared/components",
-      "ts/shared/directives",
-      "ts/shared/import-export",
-      "ts/shared/models",
-      "ts/shared/pipe",
-      "ts/ui-ngx/src"
-    ],
-    "rank": 2,
-    "score": 129.3131,
-    "severity": "high",
-    "title": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)",
-    "type": "module-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "1,041 classes depend on each other in a cycle across 36 modules (192,977 LOC)",
+        "1,041 classes depend on each other in a cycle across 36 modules (249,140 LOC)",
         "shortest cycle through the most used class: core/core.state.ts → AuthEffects → core/core.state.ts",
         "most used classes in the cycle: core/core.state.ts (828 dependents), core/utils.ts (687 dependents), models/entity-type.models.ts (373 dependents), WidgetSettingsComponent (365 dependents), EntityId (245 dependents)",
         "modules involved: ts/shared/models (230), ts/modules/home/components/widget/lib (210), ts/shared/components (148), ts/core (116), ts/modules/home/components/profile (40), ts/modules/home/components/(other) (34)",
         "6,678 dependencies inside the cycle: 380 inheritance, 68 interface implementation, 877 injection, 1,420 field, 772 template use, 3,157 other use, 4 type-only"
       ],
       "metrics": {
-        "churn": 1363,
+        "churn": 1799,
         "classes": 1041,
         "cycle": [
           "ui-ngx/src/app/core/core.state.ts",
           "ui-ngx/src/app/core/auth/auth.effects.ts"
         ],
         "edges": 6678,
-        "loc": 192977,
+        "loc": 249140,
         "modules": 36
       }
     },
     "headline": true,
     "id": "class-cycle:ui-ngx/src/app/core/core.state.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a reciprocal dependency between `core.state.ts` and `AuthEffects`, within a much larger cycle spanning 36 modules. This makes changes to shared state or authentication more likely to affect a broad, tightly coupled codebase; the excerpt does not show enough to assess the wider cycle’s structure. First, break the direct cycle by moving the `AppState` contract out of `core.state.ts` into a dependency-neutral module, then have `AuthEffects` depend on that contract instead of the core state module.",
+    "llm_assessment": "The evidence points to a large, tightly coupled dependency cycle, with a direct reciprocal dependency between `core.state.ts` and `AuthEffects`. This makes changes harder to isolate because modifications can propagate through many dependent classes; the excerpt does not establish how much of the wider cycle this pair accounts for. First, move the `AppState` contract out of `core.state.ts` into a dependency-light module and update the imports, then verify whether this breaks the direct cycle.",
     "llm_citations": [
       {
         "end_line": 16,
@@ -406,7 +406,7 @@
         "start_line": 20
       }
     ],
-    "llm_confidence": "medium",
+    "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_unverified_numbers": [],
@@ -1468,7 +1468,7 @@
       "ui-ngx/src/app/shared/shared.module.ts"
     ],
     "rank": 3,
-    "score": 111.3558,
+    "score": 121.2694,
     "severity": "high",
     "title": "1,041 classes in one dependency cycle; shortest loop core/core.state.ts → AuthEffects → core/core.state.ts",
     "type": "class-cycle"
@@ -4435,8 +4435,8 @@
   {
     "evidence": {
       "facts": [
-        "changed in 95 commits in the last 12 months (6,696 lines touched)",
-        "2,369 lines of code, cyclomatic complexity 248",
+        "changed in 101 commits in the last 12 months (9,789 lines touched)",
+        "3,127 lines of code, cyclomatic complexity 248",
         "6 authors over its lifetime, used by 2 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #1 of 7,768 files (changes × size)",
@@ -4446,23 +4446,23 @@
       ],
       "metrics": {
         "authors": 6,
-        "churn": 95,
-        "churn_lines": 6696,
-        "commits": 95,
+        "churn": 101,
+        "churn_lines": 9789,
+        "commits": 101,
         "complexity": 248,
         "dependent_modules": 1,
         "fan_in": 2,
         "fan_out": 28,
         "hotspot": 1.0,
         "instability": 0.933,
-        "loc": 2369,
+        "loc": 3127,
         "module": "ts/modules/home/components/iot-hub"
       }
     },
     "headline": true,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion hotspot: this component combines wizard navigation with package planning and entity-resolution logic, while methods share little state. Because it changes frequently and has high complexity, unrelated changes are harder to isolate and regression-test; first, extract package planning and entity matching into a focused service, leaving wizard flow in the component.",
+    "llm_assessment": "The evidence points to a low-cohesion, high-complexity dialog combining wizard navigation, template resolution, and package planning in one class (ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:623-674, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:941-1016, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:2358-2481). With frequent changes and little shared state between methods, edits to one concern can increase regression risk in others; a concrete first step is to extract package/entity planning, starting with planPackage and its related helpers, into a service and leave the component to coordinate the UI.",
     "llm_citations": [
       {
         "end_line": 674,
@@ -4470,12 +4470,12 @@
         "start_line": 623
       },
       {
-        "end_line": 1670,
+        "end_line": 1016,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
-        "start_line": 1541
+        "start_line": 941
       },
       {
-        "end_line": 2533,
+        "end_line": 2481,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
         "start_line": 2358
       }
@@ -4496,9 +4496,73 @@
       "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts"
     ],
     "rank": 8,
-    "score": 22.266,
+    "score": 24.7094,
     "severity": "high",
-    "title": "TbDeviceInstallDialogComponent: 2,369 LOC changed 95× in the last year",
+    "title": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",
+    "type": "hotspot"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 62 commits in the last 12 months (5,419 lines touched)",
+        "1,606 lines of code, cyclomatic complexity 140",
+        "5 authors over its lifetime, used by 3 classes",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "hotspot #2 of 7,768 files (changes × size)",
+        "methods share little state: 14% of method pairs use a common field (TCC); 24 of 54 fields are used by at most 2 of 66 methods",
+        "4 of its 6 injected dependencies serve at most 2 methods: route only in ngOnInit; router only in navigateToCreator; translate only in getSubtypeLabel",
+        "usually changes together with TbIotHubHomeComponent (23×), TbIotHubItemDetailDialogComponent (18×), TbIotHubSearchComponent (16×)"
+      ],
+      "metrics": {
+        "authors": 5,
+        "churn": 62,
+        "churn_lines": 5419,
+        "commits": 62,
+        "complexity": 140,
+        "dependent_modules": 2,
+        "fan_in": 3,
+        "fan_out": 10,
+        "hotspot": 0.9996,
+        "instability": 0.769,
+        "loc": 1606,
+        "module": "ts/modules/home/components/iot-hub"
+      }
+    },
+    "headline": true,
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+    "level": "class",
+    "llm_assessment": "The evidence points to a low-cohesion component that combines browsing, filtering and pagination with installed-item actions and navigation (ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:255-479; ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:533-596). Its size, complexity and frequent changes make modifications harder to isolate and validate; a concrete first step is to extract filter state and operations into a focused unit, then test that boundary before splitting further.",
+    "llm_citations": [
+      {
+        "end_line": 479,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+        "start_line": 255
+      },
+      {
+        "end_line": 596,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+        "start_line": 533
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_unverified_numbers": [],
+    "locations": [
+      {
+        "end_line": 724,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724",
+        "start_line": 38
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts"
+    ],
+    "rank": 9,
+    "score": 17.4681,
+    "severity": "high",
+    "title": "TbIotHubBrowseComponent: 1,606 LOC changed 62× in the last year",
     "type": "hotspot"
   },
   {
@@ -4507,7 +4571,7 @@
         "changed in 76 commits in the last 12 months (3,446 lines touched)",
         "1,163 lines of code, cyclomatic complexity 325",
         "6 authors over its lifetime, used by 1 class",
-        "hotspot #2 of 7,768 files (changes × size)",
+        "hotspot #3 of 7,768 files (changes × size)",
         "methods share little state: 11% of method pairs use a common field (TCC); 13 of 26 fields are used by at most 2 of 37 methods",
         "11 of its 24 injected dependencies serve at most 2 methods: accessControlService only in checkEntityGroup; assetProfileService only in setAsDefaultRuleChain; converterService only in findDevicePackageEntity",
         "usually changes together with TbDeviceInstallDialogComponent (21×), IotHubService (20×), IotHubApiService (17×)"
@@ -4521,7 +4585,7 @@
         "dependent_modules": 1,
         "fan_in": 1,
         "fan_out": 87,
-        "hotspot": 0.9995,
+        "hotspot": 0.9991,
         "instability": 0.989,
         "loc": 1163,
         "module": "java/service.iot_hub"
@@ -4530,17 +4594,12 @@
     "headline": true,
     "id": "hotspot:application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion service combining installation and update flows, device-package lifecycle operations, and install-plan orchestration; the sparse shared-field use and rarely used dependencies reinforce that these responsibilities are not strongly cohesive (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:162-407; application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:863-1034). With high churn and complexity concentrated in this class, changes to one responsibility are harder to isolate and more likely to create regressions in others. First, extract install-plan resolution, execution, and rollback into a focused service (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1089-1345).",
+    "llm_assessment": "The evidence points to a low-cohesion service combining item installation and updates, device-package/entity management, deletion, and install-plan orchestration, alongside high complexity and frequent churn; changing one workflow therefore risks regressions in other behaviors that share the class. Start by extracting the install-plan and rollback workflow into a dedicated collaborator, then test it independently of the item lifecycle operations.",
     "llm_citations": [
       {
         "end_line": 407,
         "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
         "start_line": 162
-      },
-      {
-        "end_line": 1034,
-        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
-        "start_line": 863
       },
       {
         "end_line": 1345,
@@ -4563,78 +4622,10 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java"
     ],
-    "rank": 9,
+    "rank": 10,
     "score": 16.75,
     "severity": "high",
     "title": "DefaultIotHubService: 1,163 LOC changed 76× in the last year",
-    "type": "hotspot"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "changed in 12 commits in the last 12 months (303 lines touched)",
-        "5,799 lines of code, cyclomatic complexity 845",
-        "30 authors over its lifetime, used by 3 classes",
-        "hotspot #3 of 7,768 files (changes × size)",
-        "methods share little state: 92% of method pairs use a common field (TCC); 8 of 11 fields are used by at most 2 of 572 methods",
-        "1 of its 2 injected dependencies serve at most 2 methods: loginRestTemplate only in doLogin, refreshToken",
-        "usually changes together with EdgeController (12×), DeviceController (8×), BaseController (5×)"
-      ],
-      "metrics": {
-        "authors": 30,
-        "churn": 12,
-        "churn_lines": 303,
-        "commits": 155,
-        "complexity": 845,
-        "dependent_modules": 2,
-        "fan_in": 3,
-        "fan_out": 249,
-        "hotspot": 0.999,
-        "instability": 0.988,
-        "loc": 5799,
-        "module": "java/org.thingsboard.rest"
-      }
-    },
-    "headline": true,
-    "id": "hotspot:rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
-    "level": "class",
-    "llm_assessment": "The evidence points to an oversized REST facade spanning many API domains, with high change activity and complexity despite most fields being used by few methods. This makes changes harder to isolate and increases the risk of regressions across unrelated operations; the first step is to group methods by domain and extract one cohesive domain-specific client. The excerpt shows the single class declaration and methods from distinct domains, but does not show their implementations, so the precise extraction boundaries are uncertain.",
-    "llm_citations": [
-      {
-        "end_line": 315,
-        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
-        "start_line": 304
-      },
-      {
-        "end_line": 617,
-        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
-        "start_line": 617
-      },
-      {
-        "end_line": 6386,
-        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
-        "start_line": 6386
-      }
-    ],
-    "llm_confidence": "high",
-    "llm_dropped_citations": 0,
-    "llm_model": "gpt-6-luna",
-    "llm_unverified_numbers": [],
-    "locations": [
-      {
-        "end_line": 6563,
-        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java#L304-L6563",
-        "start_line": 304
-      }
-    ],
-    "nodes": [
-      "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java"
-    ],
-    "rank": 10,
-    "score": 15.6496,
-    "severity": "high",
-    "title": "RestClient: 5,799 LOC changed 12× in the last year",
     "type": "hotspot"
   },
   {
@@ -4768,48 +4759,190 @@
   {
     "evidence": {
       "facts": [
-        "changed in 57 commits in the last 12 months (1,768 lines touched)",
-        "1,068 lines of code, cyclomatic complexity 336",
-        "12 authors over its lifetime, used by 0 classes",
+        "changed in 52 commits in the last 12 months (4,370 lines touched)",
+        "1,412 lines of code, cyclomatic complexity 122",
+        "4 authors over its lifetime, used by 2 classes",
         "hotspot #4 of 7,768 files (changes × size)",
-        "methods share little state: 1% of method pairs use a common field (TCC); 19 of 19 fields are used by at most 2 of 27 methods",
-        "methods fall into 2 groups that share no fields (LCOM4 6): 19 methods using apiPath, excludeApiPath, groupName; 4 methods using appVersion, contactEmail, contactName",
-        "usually changes together with AdminController (6×), DashboardController (5×), EntityRelationController (5×)"
+        "methods share little state: 9% of method pairs use a common field (TCC); 23 of 41 fields are used by at most 2 of 37 methods",
+        "2 of its 5 injected dependencies serve at most 2 methods: translate only in getItemTypeLabel; breakpointObserver only in ngOnInit, updateCardCounts",
+        "usually changes together with TbIotHubBrowseComponent (23×), TbIotHubSearchComponent (16×), TbIotHubItemDetailDialogComponent (14×)"
       ],
       "metrics": {
-        "authors": 12,
-        "churn": 57,
-        "churn_lines": 1768,
-        "commits": 83,
-        "complexity": 336,
-        "dependent_modules": 0,
-        "fan_in": 0,
-        "fan_out": 9,
-        "hotspot": 0.9984,
-        "instability": 1.0,
-        "loc": 1068,
-        "module": "java/config"
+        "authors": 4,
+        "churn": 52,
+        "churn_lines": 4370,
+        "commits": 52,
+        "complexity": 122,
+        "dependent_modules": 1,
+        "fan_in": 2,
+        "fan_out": 13,
+        "hotspot": 0.9987,
+        "instability": 0.867,
+        "loc": 1412,
+        "module": "ts/modules/home/pages/iot-hub"
       }
     },
     "headline": false,
-    "id": "hotspot:application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+    "id": "hotspot:ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
     "level": "class",
     "llm_assessment": null,
     "locations": [
       {
-        "end_line": 1321,
-        "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L88-L1321",
-        "start_line": 88
+        "end_line": 555,
+        "file": "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts#L55-L555",
+        "start_line": 55
       }
     ],
     "nodes": [
-      "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java"
+      "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts"
     ],
     "rank": 12,
-    "score": 15.0322,
+    "score": 15.9343,
     "severity": "high",
-    "title": "SwaggerConfiguration: 1,068 LOC changed 57× in the last year",
+    "title": "TbIotHubHomeComponent: 1,412 LOC changed 52× in the last year",
+    "type": "hotspot"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 28 commits in the last 12 months (1,062 lines touched)",
+        "2,474 lines of code, cyclomatic complexity 356",
+        "15 authors over its lifetime, used by 10 classes",
+        "hotspot #6 of 7,768 files (changes × size)",
+        "methods share little state: 30% of method pairs use a common field (TCC); 32 of 98 fields are used by at most 2 of 112 methods",
+        "10 of its 30 injected dependencies serve at most 2 methods: breakpointObserver only in ngOnInit; document only in cleanupDashboardCss; entityService only in init",
+        "usually changes together with DashboardUtilsService (26×), LayoutWidgetsArray (23×), DashboardLayoutComponent (20×)"
+      ],
+      "metrics": {
+        "authors": 15,
+        "churn": 28,
+        "churn_lines": 1062,
+        "commits": 211,
+        "complexity": 356,
+        "dependent_modules": 8,
+        "fan_in": 10,
+        "fan_out": 80,
+        "hotspot": 0.9978,
+        "instability": 0.889,
+        "loc": 2474,
+        "module": "ts/modules/home/components/dashboard-page"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 1986,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L154-L1986",
+        "start_line": 154
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts"
+    ],
+    "rank": 13,
+    "score": 15.7284,
+    "severity": "high",
+    "title": "DashboardPageComponent: 2,474 LOC changed 28× in the last year",
+    "type": "hotspot"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 12 commits in the last 12 months (303 lines touched)",
+        "5,799 lines of code, cyclomatic complexity 845",
+        "30 authors over its lifetime, used by 3 classes",
+        "hotspot #5 of 7,768 files (changes × size)",
+        "methods share little state: 92% of method pairs use a common field (TCC); 8 of 11 fields are used by at most 2 of 572 methods",
+        "1 of its 2 injected dependencies serve at most 2 methods: loginRestTemplate only in doLogin, refreshToken",
+        "usually changes together with EdgeController (12×), DeviceController (8×), BaseController (5×)"
+      ],
+      "metrics": {
+        "authors": 30,
+        "churn": 12,
+        "churn_lines": 303,
+        "commits": 155,
+        "complexity": 845,
+        "dependent_modules": 2,
+        "fan_in": 3,
+        "fan_out": 249,
+        "hotspot": 0.9982,
+        "instability": 0.988,
+        "loc": 5799,
+        "module": "java/org.thingsboard.rest"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 6563,
+        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java#L304-L6563",
+        "start_line": 304
+      }
+    ],
+    "nodes": [
+      "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java"
+    ],
+    "rank": 14,
+    "score": 15.6496,
+    "severity": "high",
+    "title": "RestClient: 5,799 LOC changed 12× in the last year",
+    "type": "hotspot"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 57 commits in the last 12 months (4,896 lines touched)",
+        "1,170 lines of code, cyclomatic complexity 81",
+        "6 authors over its lifetime, used by 2 classes",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "hotspot #7 of 7,768 files (changes × size)",
+        "methods share little state: 64% of method pairs use a common field (TCC); 6 of 21 fields are used by at most 2 of 32 methods",
+        "2 of its 8 injected dependencies serve at most 2 methods: dialog only in openSolutionInstructions; router only in navigateToCreator, openEntityDetails",
+        "usually changes together with TbIotHubBrowseComponent (18×), TbIotHubHomeComponent (14×), TbIotHubInstallDialogComponent (12×)"
+      ],
+      "metrics": {
+        "authors": 6,
+        "churn": 57,
+        "churn_lines": 4896,
+        "commits": 57,
+        "complexity": 81,
+        "dependent_modules": 1,
+        "fan_in": 2,
+        "fan_out": 16,
+        "hotspot": 0.9973,
+        "instability": 0.889,
+        "loc": 1170,
+        "module": "ts/modules/home/components/iot-hub"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 324,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts#L40-L324",
+        "start_line": 40
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts"
+    ],
+    "rank": 15,
+    "score": 15.4513,
+    "severity": "high",
+    "title": "TbIotHubItemDetailDialogComponent: 1,170 LOC changed 57× in the last year",
     "type": "hotspot"
   },
   {
@@ -4909,58 +5042,11 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/id/WidgetTypeId.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/id/WidgetsBundleId.java"
     ],
-    "rank": 13,
+    "rank": 16,
     "score": 14.7597,
     "severity": "high",
     "title": "57 classes in one dependency cycle; shortest loop TenantId → EntityId → TenantId",
     "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "changed in 29 commits in the last 12 months (3,947 lines touched)",
-        "1,935 lines of code, cyclomatic complexity 354",
-        "3 authors over its lifetime, used by 0 classes",
-        "hotspot #5 of 7,768 files (changes × size)",
-        "methods share little state: 4% of method pairs use a common field (TCC); 30 of 43 fields are used by at most 2 of 75 methods",
-        "24 of its 37 injected dependencies serve at most 2 methods: calculatedFieldReprocessingService only in reprocessCf; deviceConnectivityService only in prepareDockerComposeFile; deviceCredentialsService only in provisionDevices",
-        "usually changes together with DefaultIotHubService (10×), TbIotHubInstallDialogComponent (9×)"
-      ],
-      "metrics": {
-        "authors": 3,
-        "churn": 29,
-        "churn_lines": 3947,
-        "commits": 29,
-        "complexity": 354,
-        "dependent_modules": 0,
-        "fan_in": 0,
-        "fan_out": 136,
-        "hotspot": 0.9979,
-        "instability": 1.0,
-        "loc": 1935,
-        "module": "java/service.solutions"
-      }
-    },
-    "headline": false,
-    "id": "hotspot:application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 2221,
-        "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L190-L2221",
-        "start_line": 190
-      }
-    ],
-    "nodes": [
-      "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java"
-    ],
-    "rank": 14,
-    "score": 14.7092,
-    "severity": "high",
-    "title": "DefaultSolutionService: 1,935 LOC changed 29× in the last year",
-    "type": "hotspot"
   },
   {
     "evidence": {
@@ -4970,7 +5056,7 @@
         "depends on 251 classes itself (instability 0.736)",
         "changed in 13 commits in the last 12 months by 30 authors overall",
         "part of the 3-class dependency cycle through BaseController",
-        "also hotspot #12 of 7,768 files (changes × size)",
+        "also hotspot #18 of 7,768 files (changes × size)",
         "methods share little state: 1% of method pairs use a common field (TCC); 53 of 88 fields are used by at most 2 of 120 methods",
         "52 of its 84 injected dependencies serve at most 2 methods: agentAppEventService only in checkAgentAppEventId; agentAppService only in checkAgentAppId; agentAppUnitService only in checkAgentAppUnitId",
         "usually changes together with DeviceController (45×), RuleChainController (25×), AlarmController (22×)"
@@ -4984,7 +5070,7 @@
         "dependent_modules": 2,
         "fan_in": 90,
         "fan_out": 251,
-        "hotspot": 0.9943,
+        "hotspot": 0.9924,
         "instability": 0.736,
         "loc": 1496,
         "module": "java/controller"
@@ -5005,11 +5091,58 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/controller/BaseController.java"
     ],
-    "rank": 15,
+    "rank": 17,
     "score": 10.5284,
     "severity": "high",
     "title": "BaseController: 90 dependents, 1,496 LOC, changed 13× in the last year",
     "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 57 commits in the last 12 months (1,768 lines touched)",
+        "1,068 lines of code, cyclomatic complexity 336",
+        "12 authors over its lifetime, used by 0 classes",
+        "hotspot #8 of 7,768 files (changes × size)",
+        "methods share little state: 1% of method pairs use a common field (TCC); 19 of 19 fields are used by at most 2 of 27 methods",
+        "methods fall into 2 groups that share no fields (LCOM4 6): 19 methods using apiPath, excludeApiPath, groupName; 4 methods using appVersion, contactEmail, contactName",
+        "usually changes together with AdminController (6×), DashboardController (5×), EntityRelationController (5×)"
+      ],
+      "metrics": {
+        "authors": 12,
+        "churn": 57,
+        "churn_lines": 1768,
+        "commits": 83,
+        "complexity": 336,
+        "dependent_modules": 0,
+        "fan_in": 0,
+        "fan_out": 9,
+        "hotspot": 0.9969,
+        "instability": 1.0,
+        "loc": 1068,
+        "module": "java/config"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 1321,
+        "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L88-L1321",
+        "start_line": 88
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java"
+    ],
+    "rank": 18,
+    "score": 10.0215,
+    "severity": "medium",
+    "title": "SwaggerConfiguration: 1,068 LOC changed 57× in the last year",
+    "type": "hotspot"
   },
   {
     "evidence": {
@@ -5060,7 +5193,7 @@
       "application/src/main/java/org/thingsboard/server/actors/service/DefaultActorService.java",
       "application/src/main/java/org/thingsboard/server/actors/tenant/TenantActor.java"
     ],
-    "rank": 16,
+    "rank": 19,
     "score": 9.9416,
     "severity": "medium",
     "title": "9 classes in one dependency cycle; shortest loop DefaultActorService → AppActor → DefaultActorService",
@@ -5117,11 +5250,58 @@
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/session/SparkplugDeviceSessionContext.java",
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/session/SparkplugNodeSessionHandler.java"
     ],
-    "rank": 17,
+    "rank": 20,
     "score": 9.8981,
     "severity": "medium",
     "title": "11 classes in one dependency cycle; shortest loop MqttTransportHandler → SparkplugNodeSessionHandler → MqttTransportHandler",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 29 commits in the last 12 months (3,947 lines touched)",
+        "1,935 lines of code, cyclomatic complexity 354",
+        "3 authors over its lifetime, used by 0 classes",
+        "hotspot #9 of 7,768 files (changes × size)",
+        "methods share little state: 4% of method pairs use a common field (TCC); 30 of 43 fields are used by at most 2 of 75 methods",
+        "24 of its 37 injected dependencies serve at most 2 methods: calculatedFieldReprocessingService only in reprocessCf; deviceConnectivityService only in prepareDockerComposeFile; deviceCredentialsService only in provisionDevices",
+        "usually changes together with DefaultIotHubService (10×), TbIotHubInstallDialogComponent (9×)"
+      ],
+      "metrics": {
+        "authors": 3,
+        "churn": 29,
+        "churn_lines": 3947,
+        "commits": 29,
+        "complexity": 354,
+        "dependent_modules": 0,
+        "fan_in": 0,
+        "fan_out": 136,
+        "hotspot": 0.9964,
+        "instability": 1.0,
+        "loc": 1935,
+        "module": "java/service.solutions"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 2221,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L190-L2221",
+        "start_line": 190
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java"
+    ],
+    "rank": 21,
+    "score": 9.8061,
+    "severity": "medium",
+    "title": "DefaultSolutionService: 1,935 LOC changed 29× in the last year",
+    "type": "hotspot"
   },
   {
     "evidence": {
@@ -5188,7 +5368,7 @@
       "monitoring/src/main/java/org/thingsboard/monitoring/service/transport/impl/Lwm2mTransportHealthChecker.java",
       "monitoring/src/main/java/org/thingsboard/monitoring/service/transport/impl/MqttTransportHealthChecker.java"
     ],
-    "rank": 18,
+    "rank": 22,
     "score": 9.733,
     "severity": "high",
     "title": "25 classes in one dependency cycle; shortest loop TransportType → TransportHealthChecker → TransportType",
@@ -5280,11 +5460,58 @@
       "common/edqs/src/main/java/org/thingsboard/server/edqs/repo/TenantRepo.java",
       "common/edqs/src/main/java/org/thingsboard/server/edqs/util/RepositoryUtils.java"
     ],
-    "rank": 19,
+    "rank": 23,
     "score": 9.5091,
     "severity": "high",
     "title": "46 classes in one dependency cycle; shortest loop TenantRepo → EntityData → TenantRepo",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 17 commits in the last 12 months (656 lines touched)",
+        "2,913 lines of code, cyclomatic complexity 239",
+        "12 authors over its lifetime, used by 3 classes",
+        "hotspot #10 of 7,768 files (changes × size)",
+        "methods share little state: 22% of method pairs use a common field (TCC); 26 of 69 fields are used by at most 2 of 67 methods",
+        "7 of its 14 injected dependencies serve at most 2 methods: changeDetector only in ngAfterViewChecked; popoverService only in toggleVersionControl; renderer only in toggleVersionControl",
+        "usually changes together with RuleNodeConfigurationComponent (24×), RuleNodeDetailsComponent (23×), RuleChainModule (9×)"
+      ],
+      "metrics": {
+        "authors": 12,
+        "churn": 17,
+        "churn_lines": 656,
+        "commits": 110,
+        "complexity": 239,
+        "dependent_modules": 2,
+        "fan_in": 3,
+        "fan_out": 36,
+        "hotspot": 0.996,
+        "instability": 0.923,
+        "loc": 2913,
+        "module": "ts/modules/home/pages/rulechain"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 1979,
+        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L104-L1979",
+        "start_line": 104
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts"
+    ],
+    "rank": 24,
+    "score": 9.4253,
+    "severity": "medium",
+    "title": "RuleChainPageComponent: 2,913 LOC changed 17× in the last year",
+    "type": "hotspot"
   },
   {
     "evidence": {
@@ -5294,7 +5521,7 @@
         "depends on 9 classes itself (instability 0.122)",
         "changed in 17 commits in the last 12 months by 8 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "also hotspot #6 of 7,768 files (changes × size)",
+        "also hotspot #11 of 7,768 files (changes × size)",
         "usually changes together with MenuService (10×), HomePagesModule (7×), AdminRoutingModule (6×)"
       ],
       "metrics": {
@@ -5306,7 +5533,7 @@
         "dependent_modules": 23,
         "fan_in": 65,
         "fan_out": 9,
-        "hotspot": 0.9974,
+        "hotspot": 0.9955,
         "instability": 0.122,
         "loc": 2562,
         "module": "ts/core"
@@ -5327,7 +5554,7 @@
     "nodes": [
       "ui-ngx/src/app/core/services/menu.models.ts"
     ],
-    "rank": 20,
+    "rank": 25,
     "score": 9.0506,
     "severity": "medium",
     "title": "services/menu.models.ts: 65 dependents, 2,562 LOC, changed 17× in the last year",
@@ -5336,49 +5563,48 @@
   {
     "evidence": {
       "facts": [
-        "changed in 54 commits in the last 12 months (1,949 lines touched)",
-        "632 lines of code, cyclomatic complexity 140",
+        "changed in 22 commits in the last 12 months (3,136 lines touched)",
+        "1,916 lines of code, cyclomatic complexity 212",
         "5 authors over its lifetime, used by 3 classes",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "hotspot #7 of 7,768 files (changes × size)",
-        "methods share little state: 14% of method pairs use a common field (TCC); 24 of 54 fields are used by at most 2 of 66 methods",
-        "4 of its 6 injected dependencies serve at most 2 methods: route only in ngOnInit; router only in navigateToCreator; translate only in getSubtypeLabel",
-        "usually changes together with TbIotHubHomeComponent (23×), TbIotHubItemDetailDialogComponent (18×), TbIotHubSearchComponent (16×)"
+        "hotspot #12 of 7,768 files (changes × size)",
+        "methods share little state: 5% of method pairs use a common field (TCC); 19 of 60 fields are used by at most 2 of 64 methods",
+        "4 of its 8 injected dependencies serve at most 2 methods: cd only in reloadIotHubWidgets; iotHubBuiltInService only in selectBuiltInWidget; iotHubActions only in onIotHubWidgetClicked, selectBuiltInWidget",
+        "usually changes together with WidgetService (10×), TbIotHubBrowseComponent (10×), DashboardPageComponent (9×)"
       ],
       "metrics": {
         "authors": 5,
-        "churn": 54,
-        "churn_lines": 1949,
-        "commits": 54,
-        "complexity": 140,
-        "dependent_modules": 2,
+        "churn": 22,
+        "churn_lines": 3136,
+        "commits": 59,
+        "complexity": 212,
+        "dependent_modules": 3,
         "fan_in": 3,
-        "fan_out": 10,
-        "hotspot": 0.9969,
-        "instability": 0.769,
-        "loc": 632,
-        "module": "ts/modules/home/components/iot-hub"
+        "fan_out": 29,
+        "hotspot": 0.9951,
+        "instability": 0.906,
+        "loc": 1916,
+        "module": "ts/modules/home/components/dashboard-page"
       }
     },
     "headline": false,
-    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
     "level": "class",
     "llm_assessment": null,
     "locations": [
       {
-        "end_line": 724,
-        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724",
-        "start_line": 38
+        "end_line": 946,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts#L95-L946",
+        "start_line": 95
       }
     ],
     "nodes": [
-      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts"
+      "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts"
     ],
-    "rank": 21,
-    "score": 8.5107,
+    "rank": 26,
+    "score": 8.9564,
     "severity": "medium",
-    "title": "TbIotHubBrowseComponent: 632 LOC changed 54× in the last year",
+    "title": "DashboardWidgetSelectComponent: 1,916 LOC changed 22× in the last year",
     "type": "hotspot"
   },
   {
@@ -5399,7 +5625,7 @@
         "dependent_modules": 13,
         "fan_in": 202,
         "fan_out": 4,
-        "hotspot": 0.9833,
+        "hotspot": 0.983,
         "instability": 0.019,
         "loc": 817,
         "module": "java/dao.model"
@@ -5420,7 +5646,7 @@
     "nodes": [
       "dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java"
     ],
-    "rank": 22,
+    "rank": 27,
     "score": 8.3466,
     "severity": "high",
     "title": "ModelConstants: 202 dependents, 817 LOC, changed 11× in the last year",
@@ -5485,11 +5711,59 @@
       "ui-ngx/src/app/modules/home/components/home-components.module.ts",
       "ui-ngx/src/app/modules/home/components/public-api.ts"
     ],
-    "rank": 23,
+    "rank": 28,
     "score": 8.196,
     "severity": "medium",
     "title": "4 classes in one dependency cycle through HomeComponentsModule",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 44 commits in the last 12 months (1,815 lines touched)",
+        "681 lines of code, cyclomatic complexity 60",
+        "5 authors over its lifetime, used by 2 classes",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "hotspot #13 of 7,768 files (changes × size)",
+        "methods share little state: 32% of method pairs use a common field (TCC); 16 of 28 fields are used by at most 2 of 21 methods",
+        "8 of its 12 injected dependencies serve at most 2 methods: assetProfileService only in resolveOverwrite; destroyRef only in initRuleChainForm; deviceProfileService only in resolveOverwrite",
+        "usually changes together with DefaultIotHubService (17×), TbIotHubItemDetailDialogComponent (12×), TbIotHubUpdateDialogComponent (12×)"
+      ],
+      "metrics": {
+        "authors": 5,
+        "churn": 44,
+        "churn_lines": 1815,
+        "commits": 44,
+        "complexity": 60,
+        "dependent_modules": 1,
+        "fan_in": 2,
+        "fan_out": 18,
+        "hotspot": 0.9946,
+        "instability": 0.9,
+        "loc": 681,
+        "module": "ts/modules/home/components/iot-hub"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 415,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts#L74-L415",
+        "start_line": 74
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts"
+    ],
+    "rank": 29,
+    "score": 8.1634,
+    "severity": "medium",
+    "title": "TbIotHubInstallDialogComponent: 681 LOC changed 44× in the last year",
+    "type": "hotspot"
   },
   {
     "evidence": {
@@ -5554,58 +5828,11 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/query/StateEntityFilter.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/query/StateEntityOwnerFilter.java"
     ],
-    "rank": 24,
+    "rank": 30,
     "score": 8.0705,
     "severity": "high",
     "title": "23 classes in one dependency cycle; shortest loop EntityFilter → ApiUsageStateFilter → EntityFilter",
     "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "changed in 16 commits in the last 12 months (227 lines touched)",
-        "1,792 lines of code, cyclomatic complexity 356",
-        "15 authors over its lifetime, used by 10 classes",
-        "hotspot #8 of 7,768 files (changes × size)",
-        "methods share little state: 30% of method pairs use a common field (TCC); 32 of 98 fields are used by at most 2 of 112 methods",
-        "10 of its 30 injected dependencies serve at most 2 methods: breakpointObserver only in ngOnInit; document only in cleanupDashboardCss; entityService only in init",
-        "usually changes together with DashboardUtilsService (26×), LayoutWidgetsArray (23×), DashboardLayoutComponent (20×)"
-      ],
-      "metrics": {
-        "authors": 15,
-        "churn": 16,
-        "churn_lines": 227,
-        "commits": 168,
-        "complexity": 356,
-        "dependent_modules": 8,
-        "fan_in": 10,
-        "fan_out": 80,
-        "hotspot": 0.9963,
-        "instability": 0.889,
-        "loc": 1792,
-        "module": "ts/modules/home/components/dashboard-page"
-      }
-    },
-    "headline": false,
-    "id": "hotspot:ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 1986,
-        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L154-L1986",
-        "start_line": 154
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts"
-    ],
-    "rank": 25,
-    "score": 7.9267,
-    "severity": "medium",
-    "title": "DashboardPageComponent: 1,792 LOC changed 16× in the last year",
-    "type": "hotspot"
   },
   {
     "evidence": {
@@ -5726,7 +5953,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/BaseAbstractSqlTimeseriesDao.java"
     ],
-    "rank": 26,
+    "rank": 31,
     "score": 7.8416,
     "severity": "medium",
     "title": "5 repository classes depend on services or the web layer",
@@ -5791,7 +6018,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/single/EntityAggregationCalculatedFieldConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/geofencing/GeofencingCalculatedFieldConfiguration.java"
     ],
-    "rank": 27,
+    "rank": 32,
     "score": 7.825,
     "severity": "medium",
     "title": "12 classes in one dependency cycle; shortest loop ArgumentsBasedCalculatedFieldConfiguration → CalculatedFieldConfiguration → AlarmCalculatedFieldConfiguration → ArgumentsBasedCalculatedFieldConfiguration",
@@ -5849,58 +6076,11 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/OllamaChatModelConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/OpenAiChatModelConfig.java"
     ],
-    "rank": 28,
+    "rank": 33,
     "score": 7.7942,
     "severity": "medium",
     "title": "12 classes in one dependency cycle; shortest loop AiChatModelConfig → AmazonBedrockChatModelConfig → AiChatModelConfig",
     "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "changed in 13 commits in the last 12 months (438 lines touched)",
-        "2,050 lines of code, cyclomatic complexity 239",
-        "12 authors over its lifetime, used by 3 classes",
-        "hotspot #9 of 7,768 files (changes × size)",
-        "methods share little state: 22% of method pairs use a common field (TCC); 26 of 69 fields are used by at most 2 of 67 methods",
-        "7 of its 14 injected dependencies serve at most 2 methods: changeDetector only in ngAfterViewChecked; popoverService only in toggleVersionControl; renderer only in toggleVersionControl",
-        "usually changes together with RuleNodeConfigurationComponent (24×), RuleNodeDetailsComponent (23×), RuleChainModule (9×)"
-      ],
-      "metrics": {
-        "authors": 12,
-        "churn": 13,
-        "churn_lines": 438,
-        "commits": 75,
-        "complexity": 239,
-        "dependent_modules": 2,
-        "fan_in": 3,
-        "fan_out": 36,
-        "hotspot": 0.9958,
-        "instability": 0.923,
-        "loc": 2050,
-        "module": "ts/modules/home/pages/rulechain"
-      }
-    },
-    "headline": false,
-    "id": "hotspot:ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 1979,
-        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L104-L1979",
-        "start_line": 104
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts"
-    ],
-    "rank": 29,
-    "score": 7.7537,
-    "severity": "medium",
-    "title": "RuleChainPageComponent: 2,050 LOC changed 13× in the last year",
-    "type": "hotspot"
   },
   {
     "evidence": {
@@ -5975,7 +6155,7 @@
       "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/uplink/LwM2mUplinkMsgHandler.java",
       "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/utils/LwM2MTransportUtil.java"
     ],
-    "rank": 30,
+    "rank": 34,
     "score": 7.7046,
     "severity": "high",
     "title": "33 classes in one dependency cycle; shortest loop LwM2mClient → LwM2MTransportUtil → LwM2mClient",
@@ -5984,48 +6164,146 @@
   {
     "evidence": {
       "facts": [
-        "changed in 46 commits in the last 12 months (1,599 lines touched)",
-        "474 lines of code, cyclomatic complexity 122",
-        "4 authors over its lifetime, used by 2 classes",
-        "hotspot #10 of 7,768 files (changes × size)",
-        "methods share little state: 9% of method pairs use a common field (TCC); 23 of 41 fields are used by at most 2 of 37 methods",
-        "2 of its 5 injected dependencies serve at most 2 methods: translate only in getItemTypeLabel; breakpointObserver only in ngOnInit, updateCardCounts",
-        "usually changes together with TbIotHubBrowseComponent (23×), TbIotHubSearchComponent (16×), TbIotHubItemDetailDialogComponent (14×)"
+        "changed in 37 commits in the last 12 months (1,958 lines touched)",
+        "664 lines of code, cyclomatic complexity 77",
+        "6 authors over its lifetime, used by 3 classes",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "hotspot #14 of 7,768 files (changes × size)",
+        "methods share little state: 13% of method pairs use a common field (TCC); 19 of 31 fields are used by at most 2 of 26 methods",
+        "3 of its 7 injected dependencies serve at most 2 methods: cd only in loadUpdatesCount; router only in openEntity; translate only in getItemTypeLabel, openLabel",
+        "methods fall into 2 groups that share no fields (LCOM4 6): 19 methods using cd, countRun, dataSource; 3 methods using translate",
+        "usually changes together with iot-hub/iot-hub-installed-item.models.ts (12×), IotHubApiService (10×), TbDeviceInstallDialogComponent (10×)"
       ],
       "metrics": {
-        "authors": 4,
-        "churn": 46,
-        "churn_lines": 1599,
-        "commits": 46,
-        "complexity": 122,
-        "dependent_modules": 1,
-        "fan_in": 2,
-        "fan_out": 13,
-        "hotspot": 0.9953,
-        "instability": 0.867,
-        "loc": 474,
-        "module": "ts/modules/home/pages/iot-hub"
+        "authors": 6,
+        "churn": 37,
+        "churn_lines": 1958,
+        "commits": 37,
+        "complexity": 77,
+        "dependent_modules": 2,
+        "fan_in": 3,
+        "fan_out": 9,
+        "hotspot": 0.9942,
+        "instability": 0.75,
+        "loc": 664,
+        "module": "ts/modules/home/components/iot-hub"
       }
     },
     "headline": false,
-    "id": "hotspot:ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
     "level": "class",
     "llm_assessment": null,
     "locations": [
       {
-        "end_line": 555,
-        "file": "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts#L55-L555",
-        "start_line": 55
+        "end_line": 396,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts#L47-L396",
+        "start_line": 47
       }
     ],
     "nodes": [
-      "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts"
+      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts"
     ],
-    "rank": 31,
-    "score": 7.5583,
+    "rank": 35,
+    "score": 7.6897,
     "severity": "medium",
-    "title": "TbIotHubHomeComponent: 474 LOC changed 46× in the last year",
+    "title": "TbIotHubInstalledItemsTableComponent: 664 LOC changed 37× in the last year",
+    "type": "hotspot"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 40 commits in the last 12 months (1,959 lines touched)",
+        "594 lines of code, cyclomatic complexity 32",
+        "5 authors over its lifetime, used by 4 classes",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "hotspot #15 of 7,768 files (changes × size)",
+        "methods share little state: 78% of method pairs use a common field (TCC); 11 of 17 fields are used by at most 2 of 16 methods",
+        "2 of its 2 injected dependencies serve at most 2 methods: iotHubApiService only in getPreviewUrl; translate only in getSubtypeLabel",
+        "usually changes together with TbIotHubBrowseComponent (15×), TbIotHubItemDetailDialogComponent (12×), IotHubApiService (7×)"
+      ],
+      "metrics": {
+        "authors": 5,
+        "churn": 40,
+        "churn_lines": 1959,
+        "commits": 40,
+        "complexity": 32,
+        "dependent_modules": 2,
+        "fan_in": 4,
+        "fan_out": 7,
+        "hotspot": 0.9937,
+        "instability": 0.636,
+        "loc": 594,
+        "module": "ts/modules/home/components/iot-hub"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 160,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts#L17-L160",
+        "start_line": 17
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts"
+    ],
+    "rank": 36,
+    "score": 7.6522,
+    "severity": "medium",
+    "title": "TbIotHubItemCardComponent: 594 LOC changed 40× in the last year",
+    "type": "hotspot"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 25 commits in the last 12 months (3,013 lines touched)",
+        "812 lines of code, cyclomatic complexity 66",
+        "2 authors over its lifetime, used by 3 classes",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "hotspot #17 of 7,768 files (changes × size)",
+        "methods share little state: 10% of method pairs use a common field (TCC); 30 of 41 fields are used by at most 2 of 37 methods",
+        "3 of its 5 injected dependencies serve at most 2 methods: router only in navigateToCreator; translate only in getTypeLabel; zone only in observeGridWidth",
+        "usually changes together with TbIotHubBrowseComponent (16×), TbIotHubHomeComponent (16×), TbIotHubItemDetailDialogComponent (9×)"
+      ],
+      "metrics": {
+        "authors": 2,
+        "churn": 25,
+        "churn_lines": 3013,
+        "commits": 25,
+        "complexity": 66,
+        "dependent_modules": 2,
+        "fan_in": 3,
+        "fan_out": 11,
+        "hotspot": 0.9928,
+        "instability": 0.786,
+        "loc": 812,
+        "module": "ts/modules/home/components/iot-hub"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 447,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts#L34-L447",
+        "start_line": 34
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts"
+    ],
+    "rank": 37,
+    "score": 7.1838,
+    "severity": "medium",
+    "title": "TbIotHubSearchComponent: 812 LOC changed 25× in the last year",
     "type": "hotspot"
   },
   {
@@ -6034,7 +6312,7 @@
         "changed in 21 commits in the last 12 months (1,669 lines touched)",
         "978 lines of code, cyclomatic complexity 362",
         "2 authors over its lifetime, used by 0 classes",
-        "hotspot #11 of 7,768 files (changes × size)",
+        "hotspot #16 of 7,768 files (changes × size)",
         "methods share little state: 3% of method pairs use a common field (TCC); 16 of 18 fields are used by at most 2 of 32 methods",
         "14 of its 16 injected dependencies serve at most 2 methods: attributesService only in saveConnector; converterService only in saveConverter; deviceProfileService only in saveDeviceProfile",
         "usually changes together with TbDeviceInstallDialogComponent (15×), DevicePackageRequest (9×), iot-hub/iot-hub-installed-item.models.ts (9×)"
@@ -6048,7 +6326,7 @@
         "dependent_modules": 0,
         "fan_in": 0,
         "fan_out": 74,
-        "hotspot": 0.9948,
+        "hotspot": 0.9933,
         "instability": 1.0,
         "loc": 978,
         "module": "java/service.iot_hub"
@@ -6069,7 +6347,7 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java"
     ],
-    "rank": 32,
+    "rank": 38,
     "score": 7.1704,
     "severity": "medium",
     "title": "DefaultDevicePackageService: 978 LOC changed 21× in the last year",
@@ -6131,7 +6409,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/edqs/fields/TenantFields.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/edqs/fields/UserFields.java"
     ],
-    "rank": 33,
+    "rank": 39,
     "score": 7.0295,
     "severity": "medium",
     "title": "16 classes in one dependency cycle; shortest loop FieldsUtil → AssetFields → FieldsUtil",
@@ -6145,7 +6423,7 @@
         "depends on 50 classes itself (instability 0.575)",
         "changed in 24 commits in the last 12 months by 5 authors overall",
         "part of the 28-class dependency cycle through ActorSystemContext",
-        "also hotspot #13 of 7,768 files (changes × size)",
+        "also hotspot #19 of 7,768 files (changes × size)",
         "methods share little state: 15% of method pairs use a common field (TCC); 18 of 39 fields are used by at most 2 of 39 methods",
         "1 of its 4 injected dependencies serve at most 2 methods: tbelInvokeService only in initEngine, initTbelExpression",
         "usually changes together with CalculatedFieldEntityMessageProcessor (46×), CalculatedFieldManagerMessageProcessor (46×), DefaultCalculatedFieldProcessingService (31×)"
@@ -6159,7 +6437,7 @@
         "dependent_modules": 4,
         "fan_in": 37,
         "fan_out": 50,
-        "hotspot": 0.9937,
+        "hotspot": 0.9919,
         "instability": 0.575,
         "loc": 719,
         "module": "java/service.cf"
@@ -6180,7 +6458,7 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java"
     ],
-    "rank": 34,
+    "rank": 40,
     "score": 6.857,
     "severity": "medium",
     "title": "CalculatedFieldCtx: 37 dependents, 719 LOC, changed 24× in the last year",
@@ -6193,7 +6471,7 @@
         "271 lines of code, cyclomatic complexity 27",
         "6 authors over its lifetime, used by 21 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "hotspot #18 of 7,768 files (changes × size)",
+        "hotspot #23 of 7,768 files (changes × size)",
         "methods share little state: 60% of method pairs use a common field (TCC); 1 of 2 fields are used by at most 2 of 32 methods",
         "1 of its 2 injected dependencies serve at most 2 methods: store only in baseUrl",
         "usually changes together with IotHubController (21×), DefaultIotHubService (17×), TbDeviceInstallDialogComponent (17×)"
@@ -6207,7 +6485,7 @@
         "dependent_modules": 4,
         "fan_in": 21,
         "fan_out": 12,
-        "hotspot": 0.9911,
+        "hotspot": 0.9901,
         "instability": 0.364,
         "loc": 271,
         "module": "ts/core"
@@ -6228,58 +6506,10 @@
     "nodes": [
       "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
     ],
-    "rank": 35,
+    "rank": 41,
     "score": 6.7953,
     "severity": "medium",
     "title": "IotHubApiService: 271 LOC changed 47× in the last year",
-    "type": "hotspot"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "changed in 39 commits in the last 12 months (1,177 lines touched)",
-        "358 lines of code, cyclomatic complexity 60",
-        "5 authors over its lifetime, used by 2 classes",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "hotspot #15 of 7,768 files (changes × size)",
-        "methods share little state: 32% of method pairs use a common field (TCC); 16 of 28 fields are used by at most 2 of 21 methods",
-        "8 of its 12 injected dependencies serve at most 2 methods: assetProfileService only in resolveOverwrite; destroyRef only in initRuleChainForm; deviceProfileService only in resolveOverwrite",
-        "usually changes together with DefaultIotHubService (17×), TbIotHubItemDetailDialogComponent (12×), TbIotHubUpdateDialogComponent (12×)"
-      ],
-      "metrics": {
-        "authors": 5,
-        "churn": 39,
-        "churn_lines": 1177,
-        "commits": 39,
-        "complexity": 60,
-        "dependent_modules": 1,
-        "fan_in": 2,
-        "fan_out": 18,
-        "hotspot": 0.9927,
-        "instability": 0.9,
-        "loc": 358,
-        "module": "ts/modules/home/components/iot-hub"
-      }
-    },
-    "headline": false,
-    "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 415,
-        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts#L74-L415",
-        "start_line": 74
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts"
-    ],
-    "rank": 36,
-    "score": 6.7631,
-    "severity": "medium",
-    "title": "TbIotHubInstallDialogComponent: 358 LOC changed 39× in the last year",
     "type": "hotspot"
   },
   {
@@ -6344,7 +6574,7 @@
       "common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/efento/CoapEfentoTransportResource.java",
       "common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/efento/adaptor/EfentoCoapAdaptor.java"
     ],
-    "rank": 37,
+    "rank": 42,
     "score": 6.6789,
     "severity": "medium",
     "title": "15 classes in one dependency cycle; shortest loop CoapTransportContext → JsonCoapAdaptor → CoapTransportResource → CoapTransportContext",
@@ -6353,106 +6583,11 @@
   {
     "evidence": {
       "facts": [
-        "160 classes depend on it, from 7 modules",
-        "1,312 lines of code, cyclomatic complexity 364",
-        "depends on 12 classes itself (instability 0.07)",
-        "changed in 2 commits in the last 12 months by 7 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "methods share little state: 47% of method pairs use a common field (TCC); 2 of 4 fields are used by at most 2 of 6 methods",
-        "0 of its 2 injected dependencies serve at most 2 methods",
-        "usually changes together with BatteryLevelWidgetComponent (8×), TbCanvasDigitalGauge (7×), ColorSettingsPanelComponent (6×)"
-      ],
-      "metrics": {
-        "authors": 7,
-        "churn": 2,
-        "churn_lines": 103,
-        "commits": 49,
-        "complexity": 364,
-        "dependent_modules": 7,
-        "fan_in": 160,
-        "fan_out": 12,
-        "hotspot": 0.9399,
-        "instability": 0.07,
-        "loc": 1312,
-        "module": "ts/shared/models"
-      }
-    },
-    "headline": false,
-    "id": "god-class:ui-ngx/src/app/shared/models/widget-settings.models.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 710,
-        "file": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget-settings.models.ts#L617-L710",
-        "start_line": 617
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/shared/models/widget-settings.models.ts"
-    ],
-    "rank": 38,
-    "score": 6.5197,
-    "severity": "high",
-    "title": "GradientColorProcessor: 160 dependents, 1,312 LOC, changed 2× in the last year",
-    "type": "god-class"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "changed in 18 commits in the last 12 months (1,222 lines touched)",
-        "822 lines of code, cyclomatic complexity 212",
-        "5 authors over its lifetime, used by 3 classes",
-        "hotspot #14 of 7,768 files (changes × size)",
-        "methods share little state: 5% of method pairs use a common field (TCC); 19 of 60 fields are used by at most 2 of 64 methods",
-        "4 of its 8 injected dependencies serve at most 2 methods: cd only in reloadIotHubWidgets; iotHubBuiltInService only in selectBuiltInWidget; iotHubActions only in onIotHubWidgetClicked, selectBuiltInWidget",
-        "usually changes together with WidgetService (10×), TbIotHubBrowseComponent (10×), DashboardPageComponent (9×)"
-      ],
-      "metrics": {
-        "authors": 5,
-        "churn": 18,
-        "churn_lines": 1222,
-        "commits": 44,
-        "complexity": 212,
-        "dependent_modules": 3,
-        "fan_in": 3,
-        "fan_out": 29,
-        "hotspot": 0.9932,
-        "instability": 0.906,
-        "loc": 822,
-        "module": "ts/modules/home/components/dashboard-page"
-      }
-    },
-    "headline": false,
-    "id": "hotspot:ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 946,
-        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts#L95-L946",
-        "start_line": 95
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts"
-    ],
-    "rank": 39,
-    "score": 6.4945,
-    "severity": "medium",
-    "title": "DashboardWidgetSelectComponent: 822 LOC changed 18× in the last year",
-    "type": "hotspot"
-  },
-  {
-    "evidence": {
-      "facts": [
         "changed in 6 commits in the last 12 months (163 lines touched)",
         "2,305 lines of code, cyclomatic complexity 446",
         "13 authors over its lifetime, used by 2 classes",
         "part of the 3-class dependency cycle through EntityKeyMapping",
-        "hotspot #16 of 7,768 files (changes × size)",
+        "hotspot #20 of 7,768 files (changes × size)",
         "methods share little state: 1% of method pairs use a common field (TCC); 25 of 28 fields are used by at most 2 of 60 methods",
         "14 of its 16 injected dependencies serve at most 2 methods: alarmRepository only in getOwnerId; assetRepository only in getOwnerId; blobEntityRepository only in getOwnerId",
         "usually changes together with EntityKeyMapping (29×), DefaultTbEntityDataSubscriptionService (6×), EntityFilterType (6×)"
@@ -6466,7 +6601,7 @@
         "dependent_modules": 1,
         "fan_in": 2,
         "fan_out": 89,
-        "hotspot": 0.9922,
+        "hotspot": 0.9915,
         "instability": 0.978,
         "loc": 2305,
         "module": "java/dao.sql"
@@ -6487,7 +6622,7 @@
     "nodes": [
       "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java"
     ],
-    "rank": 40,
+    "rank": 43,
     "score": 6.4546,
     "severity": "medium",
     "title": "DefaultEntityQueryRepository: 2,305 LOC changed 6× in the last year",
@@ -6500,7 +6635,7 @@
         "1,254 lines of code, cyclomatic complexity 314",
         "11 authors over its lifetime, used by 26 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "hotspot #17 of 7,768 files (changes × size)",
+        "hotspot #21 of 7,768 files (changes × size)",
         "methods share little state: 2% of method pairs use a common field (TCC); 2 of 5 fields are used by at most 2 of 55 methods",
         "2 of its 4 injected dependencies serve at most 2 methods: entityGroupService only in createSingleEntityFilter; translate only in getBreakpointName",
         "methods fall into 2 groups that share no fields (LCOM4 16): 31 methods using timeService, utils; 6 methods using systemBreakpoints",
@@ -6515,7 +6650,7 @@
         "dependent_modules": 10,
         "fan_in": 26,
         "fan_out": 17,
-        "hotspot": 0.9916,
+        "hotspot": 0.991,
         "instability": 0.395,
         "loc": 1254,
         "module": "ts/core"
@@ -6536,7 +6671,7 @@
     "nodes": [
       "ui-ngx/src/app/core/services/dashboard-utils.service.ts"
     ],
-    "rank": 41,
+    "rank": 44,
     "score": 6.3152,
     "severity": "medium",
     "title": "DashboardUtilsService: 1,254 LOC changed 11× in the last year",
@@ -6546,10 +6681,10 @@
     "evidence": {
       "facts": [
         "changed in 7 commits in the last 12 months (64 lines touched)",
-        "1,767 lines of code, cyclomatic complexity 327",
+        "1,835 lines of code, cyclomatic complexity 327",
         "14 authors over its lifetime, used by 18 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "hotspot #19 of 7,768 files (changes × size)",
+        "hotspot #22 of 7,768 files (changes × size)",
         "methods share little state: 46% of method pairs use a common field (TCC); 43 of 64 fields are used by at most 2 of 48 methods",
         "26 of its 31 injected dependencies serve at most 2 methods: alarmDataService only in ngOnInit; dashboardPageComponent only in openDashboardStateInPopover; dashboardService only in ngOnInit",
         "usually changes together with WidgetSettingsComponent (38×), WidgetSubscriptionContext (35×), WidgetContext (35×)"
@@ -6558,14 +6693,14 @@
         "authors": 14,
         "churn": 7,
         "churn_lines": 64,
-        "commits": 143,
+        "commits": 148,
         "complexity": 327,
         "dependent_modules": 4,
         "fan_in": 18,
         "fan_out": 40,
         "hotspot": 0.9906,
         "instability": 0.69,
-        "loc": 1767,
+        "loc": 1835,
         "module": "ts/modules/home/components/widget"
       }
     },
@@ -6584,56 +6719,10 @@
     "nodes": [
       "ui-ngx/src/app/modules/home/components/widget/widget.component.ts"
     ],
-    "rank": 42,
-    "score": 6.1769,
+    "rank": 45,
+    "score": 6.2512,
     "severity": "medium",
-    "title": "WidgetComponent: 1,767 LOC changed 7× in the last year",
-    "type": "hotspot"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "changed in 8 commits in the last 12 months (228 lines touched)",
-        "1,521 lines of code, cyclomatic complexity 194",
-        "7 authors over its lifetime, used by 47 classes",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "hotspot #20 of 7,768 files (changes × size)",
-        "usually changes together with TbMap (30×), MapDataLayerDialogComponent (19×), TbMapDataLayer (17×)"
-      ],
-      "metrics": {
-        "authors": 7,
-        "churn": 8,
-        "churn_lines": 228,
-        "commits": 57,
-        "complexity": 194,
-        "dependent_modules": 3,
-        "fan_in": 47,
-        "fan_out": 8,
-        "hotspot": 0.9901,
-        "instability": 0.145,
-        "loc": 1521,
-        "module": "ts/shared/models"
-      }
-    },
-    "headline": false,
-    "id": "hotspot:ui-ngx/src/app/shared/models/widget/maps/map.models.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 1731,
-        "file": "ui-ngx/src/app/shared/models/widget/maps/map.models.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget/maps/map.models.ts#L1-L1731",
-        "start_line": 1
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/shared/models/widget/maps/map.models.ts"
-    ],
-    "rank": 43,
-    "score": 6.1119,
-    "severity": "medium",
-    "title": "maps/map.models.ts: 1,521 LOC changed 8× in the last year",
+    "title": "WidgetComponent: 1,835 LOC changed 7× in the last year",
     "type": "hotspot"
   },
   {
@@ -6684,7 +6773,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/WidgetTypeExportData.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/WidgetsBundleExportData.java"
     ],
-    "rank": 44,
+    "rank": 46,
     "score": 6.0979,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop EntityExportData → DeviceExportData → EntityExportData",
@@ -6763,7 +6852,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/info/UserActivatedNotificationInfo.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/info/UserRegisteredNotificationInfo.java"
     ],
-    "rank": 45,
+    "rank": 47,
     "score": 6.032,
     "severity": "high",
     "title": "26 classes in one dependency cycle; shortest loop RuleOriginatedNotificationInfo → NotificationInfo → AlarmAssignmentNotificationInfo → RuleOriginatedNotificationInfo",
@@ -6788,7 +6877,7 @@
         "dependent_modules": 46,
         "fan_in": 105,
         "fan_out": 202,
-        "hotspot": 0.9885,
+        "hotspot": 0.9883,
         "instability": 0.658,
         "loc": 867,
         "module": "ts/shared"
@@ -6809,7 +6898,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/shared.module.ts"
     ],
-    "rank": 46,
+    "rank": 48,
     "score": 5.9545,
     "severity": "medium",
     "title": "SharedModule: 105 dependents, 867 LOC, changed 13× in the last year",
@@ -6834,7 +6923,7 @@
         "dependent_modules": 8,
         "fan_in": 52,
         "fan_out": 13,
-        "hotspot": 0.988,
+        "hotspot": 0.9874,
         "instability": 0.2,
         "loc": 976,
         "module": "ts/shared/models"
@@ -6855,10 +6944,59 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/calculated-field.models.ts"
     ],
-    "rank": 47,
+    "rank": 49,
     "score": 5.8567,
     "severity": "medium",
     "title": "models/calculated-field.models.ts: 52 dependents, 976 LOC, changed 11× in the last year",
+    "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "59 classes depend on it, from 4 modules",
+        "1,413 lines of code, cyclomatic complexity 212",
+        "depends on 43 classes itself (instability 0.422)",
+        "changed in 7 commits in the last 12 months by 8 authors overall",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "methods share little state: 32% of method pairs use a common field (TCC); 26 of 55 fields are used by at most 2 of 49 methods",
+        "7 of its 10 injected dependencies serve at most 2 methods: cd only in setupBasicModeConfig; destroyRef only in ngOnInit; timeService only in setupDefaultConfig",
+        "methods fall into 2 groups that share no fields (LCOM4 4): 39 methods using actionsSettings, actionsSettingsSubscription, advancedSettings; 8 methods using aliasController, dashboard, dialog",
+        "usually changes together with WidgetSettingsComponent (25×), DashboardPageComponent (13×), DataKeysComponent (12×)"
+      ],
+      "metrics": {
+        "authors": 8,
+        "churn": 7,
+        "churn_lines": 50,
+        "commits": 134,
+        "complexity": 212,
+        "dependent_modules": 4,
+        "fan_in": 59,
+        "fan_out": 43,
+        "hotspot": 0.9847,
+        "instability": 0.422,
+        "loc": 1413,
+        "module": "ts/modules/home/components/widget"
+      }
+    },
+    "headline": false,
+    "id": "god-class:ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 1061,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts#L101-L1061",
+        "start_line": 101
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts"
+    ],
+    "rank": 50,
+    "score": 5.7578,
+    "severity": "medium",
+    "title": "WidgetConfigComponent: 59 dependents, 1,413 LOC, changed 7× in the last year",
     "type": "god-class"
   },
   {
@@ -6878,7 +7016,7 @@
         "dependent_modules": 1,
         "fan_in": 46,
         "fan_out": 96,
-        "hotspot": 0.9854,
+        "hotspot": 0.9856,
         "instability": 0.676,
         "loc": 1005,
         "module": "java/service.edge"
@@ -6899,7 +7037,7 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java"
     ],
-    "rank": 48,
+    "rank": 51,
     "score": 5.7419,
     "severity": "medium",
     "title": "EdgeMsgConstructorUtils: 46 dependents, 1,005 LOC, changed 10× in the last year",
@@ -6948,7 +7086,7 @@
       "application/src/main/java/org/thingsboard/server/controller/DashboardController.java",
       "application/src/main/java/org/thingsboard/server/controller/UserController.java"
     ],
-    "rank": 49,
+    "rank": 52,
     "score": 5.7052,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop BaseController → UserController → BaseController",
@@ -6973,7 +7111,7 @@
         "dependent_modules": 51,
         "fan_in": 687,
         "fan_out": 7,
-        "hotspot": 0.9812,
+        "hotspot": 0.9807,
         "instability": 0.01,
         "loc": 1169,
         "module": "ts/core"
@@ -6994,10 +7132,58 @@
     "nodes": [
       "ui-ngx/src/app/core/utils.ts"
     ],
-    "rank": 50,
+    "rank": 53,
     "score": 5.4315,
     "severity": "medium",
     "title": "core/utils.ts: 687 dependents, 1,169 LOC, changed 7× in the last year",
+    "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "48 classes depend on it, from 22 modules",
+        "1,277 lines of code, cyclomatic complexity 168",
+        "depends on 27 classes itself (instability 0.36)",
+        "changed in 6 commits in the last 12 months by 6 authors overall",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "methods share little state: 44% of method pairs use a common field (TCC); 28 of 54 fields are used by at most 2 of 39 methods",
+        "6 of its 14 injected dependencies serve at most 2 methods: dialog only in addEntity; domSanitizer only in cellContent; elementRef only in ngOnInit",
+        "usually changes together with EntityTableConfig (16×), AlarmsTableWidgetComponent (10×), EntitiesTableWidgetComponent (10×)"
+      ],
+      "metrics": {
+        "authors": 6,
+        "churn": 6,
+        "churn_lines": 130,
+        "commits": 113,
+        "complexity": 168,
+        "dependent_modules": 22,
+        "fan_in": 48,
+        "fan_out": 27,
+        "hotspot": 0.9785,
+        "instability": 0.36,
+        "loc": 1277,
+        "module": "ts/modules/home/components/entity"
+      }
+    },
+    "headline": false,
+    "id": "god-class:ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 854,
+        "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts#L74-L854",
+        "start_line": 74
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts"
+    ],
+    "rank": 54,
+    "score": 5.3592,
+    "severity": "medium",
+    "title": "EntitiesTableComponent: 48 dependents, 1,277 LOC, changed 6× in the last year",
     "type": "god-class"
   },
   {
@@ -7056,7 +7242,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/trigger/config/RuleEngineComponentLifecycleEventNotificationRuleTriggerConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/trigger/config/TaskProcessingFailureNotificationRuleTriggerConfig.java"
     ],
-    "rank": 51,
+    "rank": 55,
     "score": 5.2882,
     "severity": "medium",
     "title": "16 classes in one dependency cycle; shortest loop NotificationRuleTriggerConfig → AlarmAssignmentNotificationRuleTriggerConfig → NotificationRuleTriggerConfig",
@@ -7083,7 +7269,7 @@
         "dependent_modules": 1,
         "fan_in": 43,
         "fan_out": 64,
-        "hotspot": 0.977,
+        "hotspot": 0.9767,
         "instability": 0.598,
         "loc": 579,
         "module": "java/service.edge"
@@ -7104,7 +7290,7 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java"
     ],
-    "rank": 52,
+    "rank": 56,
     "score": 5.2108,
     "severity": "medium",
     "title": "BaseEdgeProcessor: 43 dependents, 579 LOC, changed 12× in the last year",
@@ -7157,7 +7343,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/predicate/SimpleKeyFilterPredicate.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/predicate/StringFilterPredicate.java"
     ],
-    "rank": 53,
+    "rank": 57,
     "score": 5.1837,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop KeyFilterPredicate → ComplexFilterPredicate → KeyFilterPredicate",
@@ -7206,7 +7392,7 @@
       "application/src/main/java/org/thingsboard/server/config/WebSocketConfiguration.java",
       "application/src/main/java/org/thingsboard/server/controller/plugin/TbWebSocketHandler.java"
     ],
-    "rank": 54,
+    "rank": 58,
     "score": 4.9794,
     "severity": "medium",
     "title": "WebSocketConfiguration and TbWebSocketHandler depend on each other",
@@ -7234,7 +7420,7 @@
         "dependent_modules": 7,
         "fan_in": 44,
         "fan_out": 151,
-        "hotspot": 0.9713,
+        "hotspot": 0.9677,
         "instability": 0.774,
         "loc": 895,
         "module": "java/actors"
@@ -7255,7 +7441,7 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java"
     ],
-    "rank": 55,
+    "rank": 59,
     "score": 4.8193,
     "severity": "medium",
     "title": "ActorSystemContext: 44 dependents, 895 LOC, changed 6× in the last year",
@@ -7308,7 +7494,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/iot_hub/SolutionTemplateInstalledItemDescriptor.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/iot_hub/WidgetInstalledItemDescriptor.java"
     ],
-    "rank": 56,
+    "rank": 60,
     "score": 4.7739,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop IotHubInstalledItemDescriptor → AlarmRuleInstalledItemDescriptor → IotHubInstalledItemDescriptor",
@@ -7333,7 +7519,7 @@
         "dependent_modules": 22,
         "fan_in": 95,
         "fan_out": 4,
-        "hotspot": 0.9624,
+        "hotspot": 0.9565,
         "instability": 0.04,
         "loc": 1433,
         "module": "ts/shared/models"
@@ -7354,7 +7540,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/time/time.models.ts"
     ],
-    "rank": 57,
+    "rank": 61,
     "score": 4.7695,
     "severity": "medium",
     "title": "IntervalMath: 95 dependents, 1,433 LOC, changed 3× in the last year",
@@ -7378,7 +7564,7 @@
         "dependent_modules": 1,
         "fan_in": 83,
         "fan_out": 0,
-        "hotspot": 0.9551,
+        "hotspot": 0.9466,
         "instability": 0.0,
         "loc": 1750,
         "module": "java/controller"
@@ -7399,7 +7585,7 @@
     "nodes": [
       "application/src/main/java/org/thingsboard/server/controller/ControllerConstants.java"
     ],
-    "rank": 58,
+    "rank": 62,
     "score": 4.7567,
     "severity": "medium",
     "title": "ControllerConstants: 83 dependents, 1,750 LOC, changed 2× in the last year",
@@ -7423,7 +7609,7 @@
         "dependent_modules": 19,
         "fan_in": 42,
         "fan_out": 93,
-        "hotspot": 0.954,
+        "hotspot": 0.9453,
         "instability": 0.689,
         "loc": 1724,
         "module": "java/common.util"
@@ -7444,7 +7630,7 @@
     "nodes": [
       "common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java"
     ],
-    "rank": 59,
+    "rank": 63,
     "score": 4.7343,
     "severity": "medium",
     "title": "ProtoUtils: 42 dependents, 1,724 LOC, changed 2× in the last year",
@@ -7507,7 +7693,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/single/interval/WeekSunSatInterval.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/single/interval/YearInterval.java"
     ],
-    "rank": 60,
+    "rank": 64,
     "score": 4.6586,
     "severity": "medium",
     "title": "10 classes in one dependency cycle; shortest loop BaseAggInterval → AggInterval → CustomInterval → BaseAggInterval",
@@ -7579,7 +7765,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/components/TimeseriesChartComponent.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/components/TimeseriesTableComponent.java"
     ],
-    "rank": 61,
+    "rank": 65,
     "score": 4.5941,
     "severity": "high",
     "title": "26 classes in one dependency cycle; shortest loop ReportComponent → PageBreakComponent → ReportComponent",
@@ -7607,7 +7793,7 @@
         "dependent_modules": 19,
         "fan_in": 67,
         "fan_out": 74,
-        "hotspot": 0.9206,
+        "hotspot": 0.9026,
         "instability": 0.525,
         "loc": 1988,
         "module": "ts/core"
@@ -7628,7 +7814,7 @@
     "nodes": [
       "ui-ngx/src/app/core/http/entity.service.ts"
     ],
-    "rank": 62,
+    "rank": 66,
     "score": 4.5885,
     "severity": "medium",
     "title": "EntityService: 67 dependents, 1,988 LOC, changed 1× in the last year",
@@ -7680,7 +7866,7 @@
       "common/transport/snmp/src/main/java/org/thingsboard/server/transport/snmp/service/SnmpTransportService.java",
       "common/transport/snmp/src/main/java/org/thingsboard/server/transport/snmp/session/DeviceSessionContext.java"
     ],
-    "rank": 63,
+    "rank": 67,
     "score": 4.5062,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop DeviceSessionContext → SnmpTransportContext → DeviceSessionContext",
@@ -7732,7 +7918,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/MqttDeviceProfileTransportConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SnmpDeviceProfileTransportConfiguration.java"
     ],
-    "rank": 64,
+    "rank": 68,
     "score": 4.4993,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop DeviceProfileTransportConfiguration → CoapDeviceProfileTransportConfiguration → DeviceProfileTransportConfiguration",
@@ -7760,7 +7946,7 @@
         "dependent_modules": 11,
         "fan_in": 160,
         "fan_out": 50,
-        "hotspot": 0.9572,
+        "hotspot": 0.9484,
         "instability": 0.238,
         "loc": 737,
         "module": "ts/modules/home/models"
@@ -7781,7 +7967,7 @@
     "nodes": [
       "ui-ngx/src/app/modules/home/models/widget-component.models.ts"
     ],
-    "rank": 65,
+    "rank": 69,
     "score": 4.363,
     "severity": "medium",
     "title": "WidgetContext: 160 dependents, 737 LOC, changed 5× in the last year",
@@ -7830,11 +8016,59 @@
       "dao/src/main/java/org/thingsboard/server/dao/sql/query/EntityDataAdapter.java",
       "dao/src/main/java/org/thingsboard/server/dao/sql/query/EntityKeyMapping.java"
     ],
-    "rank": 66,
+    "rank": 70,
     "score": 4.3478,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop EntityKeyMapping → DefaultEntityQueryRepository → EntityKeyMapping",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "160 classes depend on it, from 7 modules",
+        "1,312 lines of code, cyclomatic complexity 364",
+        "depends on 12 classes itself (instability 0.07)",
+        "changed in 2 commits in the last 12 months by 7 authors overall",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "methods share little state: 47% of method pairs use a common field (TCC); 2 of 4 fields are used by at most 2 of 6 methods",
+        "0 of its 2 injected dependencies serve at most 2 methods",
+        "usually changes together with BatteryLevelWidgetComponent (8×), TbCanvasDigitalGauge (7×), ColorSettingsPanelComponent (6×)"
+      ],
+      "metrics": {
+        "authors": 7,
+        "churn": 2,
+        "churn_lines": 103,
+        "commits": 49,
+        "complexity": 364,
+        "dependent_modules": 7,
+        "fan_in": 160,
+        "fan_out": 12,
+        "hotspot": 0.9264,
+        "instability": 0.07,
+        "loc": 1312,
+        "module": "ts/shared/models"
+      }
+    },
+    "headline": false,
+    "id": "god-class:ui-ngx/src/app/shared/models/widget-settings.models.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 710,
+        "file": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget-settings.models.ts#L617-L710",
+        "start_line": 617
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/shared/models/widget-settings.models.ts"
+    ],
+    "rank": 71,
+    "score": 4.3465,
+    "severity": "medium",
+    "title": "GradientColorProcessor: 160 dependents, 1,312 LOC, changed 2× in the last year",
+    "type": "god-class"
   },
   {
     "evidence": {
@@ -7855,7 +8089,7 @@
         "dependent_modules": 44,
         "fan_in": 373,
         "fan_out": 3,
-        "hotspot": 0.9488,
+        "hotspot": 0.9385,
         "instability": 0.008,
         "loc": 1041,
         "module": "ts/shared/models"
@@ -7876,7 +8110,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/entity-type.models.ts"
     ],
-    "rank": 67,
+    "rank": 72,
     "score": 4.326,
     "severity": "medium",
     "title": "models/entity-type.models.ts: 373 dependents, 1,041 LOC, changed 3× in the last year",
@@ -7928,11 +8162,59 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/data/MqttDeviceTransportConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/data/SnmpDeviceTransportConfiguration.java"
     ],
-    "rank": 68,
+    "rank": 73,
     "score": 4.325,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop DeviceTransportConfiguration → CoapDeviceTransportConfiguration → DeviceTransportConfiguration",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "87 classes depend on it, from 22 modules",
+        "853 lines of code, cyclomatic complexity 95",
+        "depends on 7 classes itself (instability 0.074)",
+        "changed in 4 commits in the last 12 months by 5 authors overall",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "methods share little state: 12% of method pairs use a common field (TCC); 27 of 45 fields are used by at most 2 of 26 methods",
+        "4 of its 5 injected dependencies serve at most 2 methods: animationBuilder only in resize; directionality only in ngOnInit; injector only in show",
+        "usually changes together with TbPopoverService (8×), SharedModule (6×), ModulesMap (5×)"
+      ],
+      "metrics": {
+        "authors": 5,
+        "churn": 4,
+        "churn_lines": 84,
+        "commits": 32,
+        "complexity": 95,
+        "dependent_modules": 22,
+        "fan_in": 87,
+        "fan_out": 7,
+        "hotspot": 0.9444,
+        "instability": 0.074,
+        "loc": 853,
+        "module": "ts/shared/components"
+      }
+    },
+    "headline": false,
+    "id": "god-class:ui-ngx/src/app/shared/components/popover.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 724,
+        "file": "ui-ngx/src/app/shared/components/popover.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/popover.component.ts#L366-L724",
+        "start_line": 366
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/shared/components/popover.component.ts"
+    ],
+    "rank": 74,
+    "score": 4.3216,
+    "severity": "medium",
+    "title": "TbPopoverComponent: 87 dependents, 853 LOC, changed 4× in the last year",
+    "type": "god-class"
   },
   {
     "evidence": {
@@ -7986,7 +8268,7 @@
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategyDefinition.java",
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategySchedule.java"
     ],
-    "rank": 69,
+    "rank": 75,
     "score": 4.1871,
     "severity": "medium",
     "title": "12 classes in one dependency cycle; shortest loop ValueStrategyDefinition → CompositeValueStrategyDefinition → ValueStrategyDefinition",
@@ -8011,7 +8293,7 @@
         "dependent_modules": 18,
         "fan_in": 91,
         "fan_out": 12,
-        "hotspot": 0.9426,
+        "hotspot": 0.9309,
         "instability": 0.117,
         "loc": 920,
         "module": "ts/shared/models"
@@ -8032,7 +8314,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/query/query.models.ts"
     ],
-    "rank": 70,
+    "rank": 76,
     "score": 4.1717,
     "severity": "medium",
     "title": "query/query.models.ts: 91 dependents, 920 LOC, changed 3× in the last year",
@@ -8058,7 +8340,7 @@
         "dependent_modules": 2,
         "fan_in": 56,
         "fan_out": 30,
-        "hotspot": 0.942,
+        "hotspot": 0.9296,
         "instability": 0.349,
         "loc": 303,
         "module": "java/common.data.sync"
@@ -8079,7 +8361,7 @@
     "nodes": [
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java"
     ],
-    "rank": 71,
+    "rank": 77,
     "score": 4.1528,
     "severity": "medium",
     "title": "EntityExportData: 56 dependents, 303 LOC, changed 9× in the last year",
@@ -8103,7 +8385,7 @@
         "dependent_modules": 45,
         "fan_in": 381,
         "fan_out": 4,
-        "hotspot": 0.9436,
+        "hotspot": 0.9318,
         "instability": 0.01,
         "loc": 697,
         "module": "java/org.thingsboard.common"
@@ -8124,7 +8406,7 @@
     "nodes": [
       "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java"
     ],
-    "rank": 72,
+    "rank": 78,
     "score": 4.0866,
     "severity": "medium",
     "title": "JacksonUtil: 381 dependents, 697 LOC, changed 4× in the last year",
@@ -8178,7 +8460,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/task/Task.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/task/TaskResult.java"
     ],
-    "rank": 73,
+    "rank": 79,
     "score": 4.045,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop TaskResult → CfReprocessingTaskResult → TaskResult",
@@ -8205,7 +8487,7 @@
         "dependent_modules": 19,
         "fan_in": 365,
         "fan_out": 25,
-        "hotspot": 0.9222,
+        "hotspot": 0.9071,
         "instability": 0.064,
         "loc": 1029,
         "module": "ts/shared/models"
@@ -8226,7 +8508,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/widget.models.ts"
     ],
-    "rank": 74,
+    "rank": 80,
     "score": 4.0377,
     "severity": "medium",
     "title": "WidgetSettingsComponent: 365 dependents, 1,029 LOC, changed 2× in the last year",
@@ -8277,108 +8559,11 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/credentials/ClientCredentials.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/mqtt/azure/AzureIotHubSasCredentials.java"
     ],
-    "rank": 75,
+    "rank": 81,
     "score": 4.0338,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop ClientCredentials → AnonymousCredentials → ClientCredentials",
     "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "59 classes depend on it, from 4 modules",
-        "971 lines of code, cyclomatic complexity 212",
-        "depends on 43 classes itself (instability 0.422)",
-        "changed in 2 commits in the last 12 months by 8 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "methods share little state: 32% of method pairs use a common field (TCC); 26 of 55 fields are used by at most 2 of 49 methods",
-        "7 of its 10 injected dependencies serve at most 2 methods: cd only in setupBasicModeConfig; destroyRef only in ngOnInit; timeService only in setupDefaultConfig",
-        "methods fall into 2 groups that share no fields (LCOM4 4): 39 methods using actionsSettings, actionsSettingsSubscription, advancedSettings; 8 methods using aliasController, dashboard, dialog",
-        "usually changes together with WidgetSettingsComponent (25×), DashboardPageComponent (13×), DataKeysComponent (12×)"
-      ],
-      "metrics": {
-        "authors": 8,
-        "churn": 2,
-        "churn_lines": 28,
-        "commits": 90,
-        "complexity": 212,
-        "dependent_modules": 4,
-        "fan_in": 59,
-        "fan_out": 43,
-        "hotspot": 0.918,
-        "instability": 0.422,
-        "loc": 971,
-        "module": "ts/modules/home/components/widget"
-      }
-    },
-    "headline": false,
-    "id": "god-class:ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 1061,
-        "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts#L101-L1061",
-        "start_line": 101
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts"
-    ],
-    "rank": 76,
-    "score": 3.9692,
-    "severity": "medium",
-    "title": "WidgetConfigComponent: 59 dependents, 971 LOC, changed 2× in the last year",
-    "type": "god-class"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "48 classes depend on it, from 22 modules",
-        "766 lines of code, cyclomatic complexity 168",
-        "depends on 27 classes itself (instability 0.36)",
-        "changed in 3 commits in the last 12 months by 6 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "methods share little state: 44% of method pairs use a common field (TCC); 28 of 54 fields are used by at most 2 of 39 methods",
-        "6 of its 14 injected dependencies serve at most 2 methods: dialog only in addEntity; domSanitizer only in cellContent; elementRef only in ngOnInit",
-        "usually changes together with EntityTableConfig (16×), AlarmsTableWidgetComponent (10×), EntitiesTableWidgetComponent (10×)"
-      ],
-      "metrics": {
-        "authors": 6,
-        "churn": 3,
-        "churn_lines": 12,
-        "commits": 72,
-        "complexity": 168,
-        "dependent_modules": 22,
-        "fan_in": 48,
-        "fan_out": 27,
-        "hotspot": 0.9332,
-        "instability": 0.36,
-        "loc": 766,
-        "module": "ts/modules/home/components/entity"
-      }
-    },
-    "headline": false,
-    "id": "god-class:ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 854,
-        "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts#L74-L854",
-        "start_line": 74
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts"
-    ],
-    "rank": 77,
-    "score": 3.9606,
-    "severity": "medium",
-    "title": "EntitiesTableComponent: 48 dependents, 766 LOC, changed 3× in the last year",
-    "type": "god-class"
   },
   {
     "evidence": {
@@ -8432,7 +8617,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/UserRoleFilter.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/UsersFilter.java"
     ],
-    "rank": 78,
+    "rank": 82,
     "score": 3.941,
     "severity": "medium",
     "title": "12 classes in one dependency cycle; shortest loop UsersFilter → AffectedTenantAdministratorsFilter → UsersFilter",
@@ -8487,7 +8672,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/TenantEntitiesDeletionHousekeeperTask.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/TsHistoryDeletionHousekeeperTask.java"
     ],
-    "rank": 79,
+    "rank": 83,
     "score": 3.9204,
     "severity": "medium",
     "title": "9 classes in one dependency cycle; shortest loop HousekeeperTask → AlarmCommentsDeletionHousekeeperTask → HousekeeperTask",
@@ -8543,7 +8728,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/OllamaProviderConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/OpenAiProviderConfig.java"
     ],
-    "rank": 80,
+    "rank": 84,
     "score": 3.9035,
     "severity": "medium",
     "title": "10 classes in one dependency cycle; shortest loop AiProviderConfig → AmazonBedrockProviderConfig → AiProviderConfig",
@@ -8567,7 +8752,7 @@
         "dependent_modules": 11,
         "fan_in": 60,
         "fan_out": 6,
-        "hotspot": 0.9102,
+        "hotspot": 0.8883,
         "instability": 0.091,
         "loc": 875,
         "module": "ts/shared/models"
@@ -8588,10 +8773,57 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/integration.models.ts"
     ],
-    "rank": 81,
+    "rank": 85,
     "score": 3.8511,
     "severity": "medium",
     "title": "models/integration.models.ts: 60 dependents, 875 LOC, changed 2× in the last year",
+    "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "110 classes depend on it, from 28 modules",
+        "689 lines of code, cyclomatic complexity 54",
+        "depends on 4 classes itself (instability 0.035)",
+        "changed in 3 commits in the last 12 months by 3 authors overall",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "methods share little state: 17% of method pairs use a common field (TCC); 18 of 30 fields are used by at most 2 of 21 methods",
+        "3 of its 5 injected dependencies serve at most 2 methods: breakpointObserver only in ngOnInit; platform only in updateToggleHeaderScrollPosition; zone only in startObservePagination"
+      ],
+      "metrics": {
+        "authors": 3,
+        "churn": 3,
+        "churn_lines": 43,
+        "commits": 24,
+        "complexity": 54,
+        "dependent_modules": 28,
+        "fan_in": 110,
+        "fan_out": 4,
+        "hotspot": 0.908,
+        "instability": 0.035,
+        "loc": 689,
+        "module": "ts/shared/components"
+      }
+    },
+    "headline": false,
+    "id": "god-class:ui-ngx/src/app/shared/components/toggle-header.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 422,
+        "file": "ui-ngx/src/app/shared/components/toggle-header.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/toggle-header.component.ts#L135-L422",
+        "start_line": 135
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/shared/components/toggle-header.component.ts"
+    ],
+    "rank": 86,
+    "score": 3.848,
+    "severity": "medium",
+    "title": "ToggleHeaderComponent: 110 dependents, 689 LOC, changed 3× in the last year",
     "type": "god-class"
   },
   {
@@ -8640,59 +8872,11 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TotpTwoFaAccountConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TwoFaAccountConfig.java"
     ],
-    "rank": 82,
+    "rank": 87,
     "score": 3.8359,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TwoFaAccountConfig → BackupCodeTwoFaAccountConfig → TwoFaAccountConfig",
     "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "87 classes depend on it, from 22 modules",
-        "633 lines of code, cyclomatic complexity 95",
-        "depends on 7 classes itself (instability 0.074)",
-        "changed in 3 commits in the last 12 months by 5 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "methods share little state: 12% of method pairs use a common field (TCC); 27 of 45 fields are used by at most 2 of 26 methods",
-        "4 of its 5 injected dependencies serve at most 2 methods: animationBuilder only in resize; directionality only in ngOnInit; injector only in show",
-        "usually changes together with TbPopoverService (8×), SharedModule (6×), ModulesMap (5×)"
-      ],
-      "metrics": {
-        "authors": 5,
-        "churn": 3,
-        "churn_lines": 50,
-        "commits": 28,
-        "complexity": 95,
-        "dependent_modules": 22,
-        "fan_in": 87,
-        "fan_out": 7,
-        "hotspot": 0.9164,
-        "instability": 0.074,
-        "loc": 633,
-        "module": "ts/shared/components"
-      }
-    },
-    "headline": false,
-    "id": "god-class:ui-ngx/src/app/shared/components/popover.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 724,
-        "file": "ui-ngx/src/app/shared/components/popover.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/popover.component.ts#L366-L724",
-        "start_line": 366
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/shared/components/popover.component.ts"
-    ],
-    "rank": 83,
-    "score": 3.7629,
-    "severity": "medium",
-    "title": "TbPopoverComponent: 87 dependents, 633 LOC, changed 3× in the last year",
-    "type": "god-class"
   },
   {
     "evidence": {
@@ -8742,7 +8926,7 @@
       "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/MinAggEntry.java",
       "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/SumAggEntry.java"
     ],
-    "rank": 84,
+    "rank": 88,
     "score": 3.7333,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop AggEntry → CountAggEntry → AggEntry",
@@ -8868,7 +9052,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/timescale/AggregationRepository.java"
     ],
-    "rank": 85,
+    "rank": 89,
     "score": 3.6439,
     "severity": "medium",
     "title": "5 domain classes depend on services, repositories or the web layer",
@@ -8919,7 +9103,7 @@
       "application/src/main/java/org/thingsboard/server/service/security/auth/jwt/JwtTokenAuthenticationProcessingFilter.java",
       "application/src/main/java/org/thingsboard/server/service/security/auth/pat/ApiKeyTokenAuthenticationProcessingFilter.java"
     ],
-    "rank": 86,
+    "rank": 90,
     "score": 3.6099,
     "severity": "medium",
     "title": "4 classes in one dependency cycle; shortest loop ThingsboardSecurityConfiguration → SystemSetupFilter → ThingsboardSecurityConfiguration",
@@ -8945,7 +9129,7 @@
         "dependent_modules": 18,
         "fan_in": 206,
         "fan_out": 14,
-        "hotspot": 0.9018,
+        "hotspot": 0.8798,
         "instability": 0.064,
         "loc": 402,
         "module": "java/common.msg"
@@ -8966,7 +9150,7 @@
     "nodes": [
       "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java"
     ],
-    "rank": 87,
+    "rank": 91,
     "score": 3.5761,
     "severity": "medium",
     "title": "TbMsg: 206 dependents, 402 LOC, changed 4× in the last year",
@@ -9025,7 +9209,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/MobilePage.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/WebViewPage.java"
     ],
-    "rank": 88,
+    "rank": 92,
     "score": 3.4918,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop AbstractMobilePage → MobilePage → CustomMobilePage → AbstractMobilePage",
@@ -9073,7 +9257,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts"
     ],
-    "rank": 89,
+    "rank": 93,
     "score": 3.4667,
     "severity": "medium",
     "title": "TelemetrySubscriber: 146 dependents, 1,082 LOC, changed 0× in the last year",
@@ -9082,49 +9266,106 @@
   {
     "evidence": {
       "facts": [
-        "118 classes depend on it, from 12 modules",
-        "535 lines of code, cyclomatic complexity 16",
-        "depends on 8 classes itself (instability 0.063)",
-        "changed in 2 commits in the last 12 months by 14 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "methods share little state: 2% of method pairs use a common field (TCC); 4 of 10 fields are used by at most 2 of 14 methods",
-        "1 of its 1 injected dependencies serve at most 2 methods: destroyRef only in setupConfiguration",
-        "usually changes together with RuleChainPageComponent (24×), RuleNodeDetailsComponent (16×), models/constants.ts (16×)"
+        "3 classes depend on each other in a cycle across 2 modules (570 LOC)",
+        "shortest cycle through the most used class: HomeDialogsService → ManageOwnerAndGroupsDialogComponent → OwnerAndGroupsComponent → HomeDialogsService",
+        "most used classes in the cycle: HomeDialogsService (23 dependents), OwnerAndGroupsComponent (5 dependents), ManageOwnerAndGroupsDialogComponent (2 dependents)",
+        "modules involved: ts/modules/home/components/group (2), ts/modules/home/dialogs (1)",
+        "3 dependencies inside the cycle: 1 injection, 1 template use, 1 other use"
       ],
       "metrics": {
-        "authors": 14,
         "churn": 2,
-        "churn_lines": 16,
-        "commits": 66,
-        "complexity": 16,
-        "dependent_modules": 12,
-        "fan_in": 118,
-        "fan_out": 8,
-        "hotspot": 0.8663,
-        "instability": 0.063,
-        "loc": 535,
-        "module": "ts/shared/models"
+        "classes": 3,
+        "cycle": [
+          "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
+          "ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts",
+          "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts"
+        ],
+        "edges": 3,
+        "loc": 570,
+        "modules": 2
       }
     },
     "headline": false,
-    "id": "god-class:ui-ngx/src/app/shared/models/rule-node.models.ts",
+    "id": "class-cycle:ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
     "level": "class",
     "llm_assessment": null,
     "locations": [
       {
-        "end_line": 201,
-        "file": "ui-ngx/src/app/shared/models/rule-node.models.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/rule-node.models.ts#L76-L201",
-        "start_line": 76
+        "end_line": 33,
+        "file": "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts#L33",
+        "start_line": 33
+      },
+      {
+        "end_line": 23,
+        "file": "ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts#L23",
+        "start_line": 23
+      },
+      {
+        "end_line": 21,
+        "file": "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts#L21",
+        "start_line": 21
       }
     ],
     "nodes": [
-      "ui-ngx/src/app/shared/models/rule-node.models.ts"
+      "ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts",
+      "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts",
+      "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts"
     ],
-    "rank": 90,
-    "score": 3.378,
+    "rank": 94,
+    "score": 3.4313,
     "severity": "medium",
-    "title": "RuleNodeConfigurationComponent: 118 dependents, 535 LOC, changed 2× in the last year",
+    "title": "3 classes in one dependency cycle; shortest loop HomeDialogsService → ManageOwnerAndGroupsDialogComponent → OwnerAndGroupsComponent → HomeDialogsService",
+    "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "69 classes depend on it, from 12 modules",
+        "708 lines of code, cyclomatic complexity 115",
+        "depends on 18 classes itself (instability 0.207)",
+        "changed in 1 commits in the last 12 months by 5 authors overall",
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "methods share little state: 36% of method pairs use a common field (TCC); 35 of 51 fields are used by at most 2 of 26 methods",
+        "8 of its 10 injected dependencies serve at most 2 methods: popoverService only in editModules; raf only in onAceEditorResize; renderer only in editModules",
+        "usually changes together with CustomActionPrettyResourcesTabsComponent (7×), JsonContentComponent (7×), Range (6×)"
+      ],
+      "metrics": {
+        "authors": 5,
+        "churn": 1,
+        "churn_lines": 2,
+        "commits": 58,
+        "complexity": 115,
+        "dependent_modules": 12,
+        "fan_in": 69,
+        "fan_out": 18,
+        "hotspot": 0.7716,
+        "instability": 0.207,
+        "loc": 708,
+        "module": "ts/shared/components"
+      }
+    },
+    "headline": false,
+    "id": "god-class:ui-ngx/src/app/shared/components/js-func.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 657,
+        "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/js-func.component.ts#L61-L657",
+        "start_line": 61
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/shared/components/js-func.component.ts"
+    ],
+    "rank": 95,
+    "score": 3.3633,
+    "severity": "medium",
+    "title": "JsFuncComponent: 69 dependents, 708 LOC, changed 1× in the last year",
     "type": "god-class"
   },
   {
@@ -9173,67 +9414,10 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TotpTwoFaProviderConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TwoFaProviderConfig.java"
     ],
-    "rank": 91,
+    "rank": 96,
     "score": 3.3558,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TwoFaProviderConfig → BackupCodeTwoFaProviderConfig → TwoFaProviderConfig",
-    "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "3 classes depend on each other in a cycle across 2 modules (502 LOC)",
-        "shortest cycle through the most used class: HomeDialogsService → ManageOwnerAndGroupsDialogComponent → OwnerAndGroupsComponent → HomeDialogsService",
-        "most used classes in the cycle: HomeDialogsService (23 dependents), OwnerAndGroupsComponent (5 dependents), ManageOwnerAndGroupsDialogComponent (2 dependents)",
-        "modules involved: ts/modules/home/components/group (2), ts/modules/home/dialogs (1)",
-        "3 dependencies inside the cycle: 1 injection, 1 template use, 1 other use"
-      ],
-      "metrics": {
-        "churn": 2,
-        "classes": 3,
-        "cycle": [
-          "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
-          "ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts",
-          "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts"
-        ],
-        "edges": 3,
-        "loc": 502,
-        "modules": 2
-      }
-    },
-    "headline": false,
-    "id": "class-cycle:ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 33,
-        "file": "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts#L33",
-        "start_line": 33
-      },
-      {
-        "end_line": 23,
-        "file": "ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts#L23",
-        "start_line": 23
-      },
-      {
-        "end_line": 21,
-        "file": "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts#L21",
-        "start_line": 21
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts",
-      "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts",
-      "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts"
-    ],
-    "rank": 92,
-    "score": 3.3266,
-    "severity": "medium",
-    "title": "3 classes in one dependency cycle; shortest loop HomeDialogsService → ManageOwnerAndGroupsDialogComponent → OwnerAndGroupsComponent → HomeDialogsService",
     "type": "class-cycle"
   },
   {
@@ -9282,7 +9466,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/query/SimpleKeyFilterPredicate.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/query/StringFilterPredicate.java"
     ],
-    "rank": 93,
+    "rank": 97,
     "score": 3.2706,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop KeyFilterPredicate → ComplexFilterPredicate → KeyFilterPredicate",
@@ -9308,7 +9492,7 @@
         "dependent_modules": 15,
         "fan_in": 43,
         "fan_out": 11,
-        "hotspot": 0.8522,
+        "hotspot": 0.8201,
         "instability": 0.204,
         "loc": 316,
         "module": "java/cache"
@@ -9329,7 +9513,7 @@
     "nodes": [
       "common/cache/src/main/java/org/thingsboard/server/cache/RedisTbTransactionalCache.java"
     ],
-    "rank": 94,
+    "rank": 98,
     "score": 3.218,
     "severity": "medium",
     "title": "RedisTbTransactionalCache: 43 dependents, 316 LOC, changed 3× in the last year",
@@ -9375,58 +9559,10 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/device.models.ts"
     ],
-    "rank": 95,
+    "rank": 99,
     "score": 3.2021,
     "severity": "medium",
     "title": "DeviceInfoQuery: 67 dependents, 824 LOC, changed 0× in the last year",
-    "type": "god-class"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "69 classes depend on it, from 12 modules",
-        "586 lines of code, cyclomatic complexity 115",
-        "depends on 18 classes itself (instability 0.207)",
-        "changed in 1 commits in the last 12 months by 5 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "methods share little state: 36% of method pairs use a common field (TCC); 35 of 51 fields are used by at most 2 of 26 methods",
-        "8 of its 10 injected dependencies serve at most 2 methods: popoverService only in editModules; raf only in onAceEditorResize; renderer only in editModules",
-        "usually changes together with CustomActionPrettyResourcesTabsComponent (7×), JsonContentComponent (7×), Range (6×)"
-      ],
-      "metrics": {
-        "authors": 5,
-        "churn": 1,
-        "churn_lines": 2,
-        "commits": 44,
-        "complexity": 115,
-        "dependent_modules": 12,
-        "fan_in": 69,
-        "fan_out": 18,
-        "hotspot": 0.7896,
-        "instability": 0.207,
-        "loc": 586,
-        "module": "ts/shared/components"
-      }
-    },
-    "headline": false,
-    "id": "god-class:ui-ngx/src/app/shared/components/js-func.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 657,
-        "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/js-func.component.ts#L61-L657",
-        "start_line": 61
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/shared/components/js-func.component.ts"
-    ],
-    "rank": 96,
-    "score": 3.201,
-    "severity": "medium",
-    "title": "JsFuncComponent: 69 dependents, 586 LOC, changed 1× in the last year",
     "type": "god-class"
   },
   {
@@ -9474,7 +9610,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DisabledDeviceProfileProvisionConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/X509CertificateChainProvisionConfiguration.java"
     ],
-    "rank": 97,
+    "rank": 100,
     "score": 3.1961,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop DeviceProfileProvisionConfiguration → AllowCreateNewDevicesDeviceProfileProvisionConfiguration → DeviceProfileProvisionConfiguration",
@@ -9543,7 +9679,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/StatefulStep.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/template/AgentAppTemplate.java"
     ],
-    "rank": 98,
+    "rank": 101,
     "score": 3.176,
     "severity": "medium",
     "title": "16 classes in one dependency cycle; shortest loop AgentApplication → AgentAppTemplate → AgentAppStep → AgentApplication",
@@ -9592,7 +9728,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java"
     ],
-    "rank": 99,
+    "rank": 102,
     "score": 3.1445,
     "severity": "medium",
     "title": "TsKvLatestEntity and SearchTsKvLatestRepository depend on each other",
@@ -9639,7 +9775,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/unit.models.ts"
     ],
-    "rank": 100,
+    "rank": 103,
     "score": 3.0435,
     "severity": "medium",
     "title": "Converter: 147 dependents, 685 LOC, changed 0× in the last year",
@@ -9693,7 +9829,7 @@
       "common/message/src/main/java/org/thingsboard/server/common/msg/queue/PartitionChangeMsg.java",
       "common/message/src/main/java/org/thingsboard/server/common/msg/queue/QueueToRuleEngineMsg.java"
     ],
-    "rank": 101,
+    "rank": 104,
     "score": 3.0392,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop MsgType → ComponentLifecycleMsg → MsgType",
@@ -9744,58 +9880,11 @@
       "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/CertPemClientCredentials.java",
       "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/MqttClientCredentials.java"
     ],
-    "rank": 102,
+    "rank": 105,
     "score": 3.0309,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop MqttClientCredentials → AzureIotHubSasCredentials → MqttClientCredentials",
     "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "49 classes depend on it, from 19 modules",
-        "463 lines of code, cyclomatic complexity 42",
-        "depends on 12 classes itself (instability 0.197)",
-        "changed in 1 commits in the last 12 months by 1 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts",
-        "methods share little state: 6% of method pairs use a common field (TCC); 17 of 36 fields are used by at most 2 of 62 methods",
-        "2 of its 4 injected dependencies serve at most 2 methods: menuService only in wlChanged; store only in notifyWlChanged"
-      ],
-      "metrics": {
-        "authors": 1,
-        "churn": 1,
-        "churn_lines": 2,
-        "commits": 1,
-        "complexity": 42,
-        "dependent_modules": 19,
-        "fan_in": 49,
-        "fan_out": 12,
-        "hotspot": 0.7493,
-        "instability": 0.197,
-        "loc": 463,
-        "module": "ts/core"
-      }
-    },
-    "headline": false,
-    "id": "god-class:ui-ngx/src/app/core/http/white-labeling.service.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 546,
-        "file": "ui-ngx/src/app/core/http/white-labeling.service.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/white-labeling.service.ts#L72-L546",
-        "start_line": 72
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/core/http/white-labeling.service.ts"
-    ],
-    "rank": 103,
-    "score": 3.0241,
-    "severity": "medium",
-    "title": "WhiteLabelingService: 49 dependents, 463 LOC, changed 1× in the last year",
-    "type": "god-class"
   },
   {
     "evidence": {
@@ -9843,7 +9932,7 @@
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfSingleValueArg.java",
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfTsRollingArg.java"
     ],
-    "rank": 104,
+    "rank": 106,
     "score": 2.9433,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TbelCfArg → TbelCfGeofencingArg → TbelCfArg",
@@ -9896,56 +9985,11 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/SmsDeliveryMethodNotificationTemplate.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/WebDeliveryMethodNotificationTemplate.java"
     ],
-    "rank": 105,
+    "rank": 107,
     "score": 2.8561,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop DeliveryMethodNotificationTemplate → EmailDeliveryMethodNotificationTemplate → DeliveryMethodNotificationTemplate",
     "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "79 classes depend on it, from 23 modules",
-        "529 lines of code, cyclomatic complexity 75",
-        "depends on 14 classes itself (instability 0.151)",
-        "changed in 0 commits in the last 12 months by 0 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts"
-      ],
-      "metrics": {
-        "authors": 0,
-        "churn": 0,
-        "churn_lines": 0,
-        "commits": 0,
-        "complexity": 75,
-        "dependent_modules": 23,
-        "fan_in": 79,
-        "fan_out": 14,
-        "hotspot": 0.0,
-        "instability": 0.151,
-        "loc": 529,
-        "module": "ts/shared/models"
-      }
-    },
-    "headline": false,
-    "id": "god-class:ui-ngx/src/app/shared/models/entity-group.models.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 568,
-        "file": "ui-ngx/src/app/shared/models/entity-group.models.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/entity-group.models.ts#L1-L568",
-        "start_line": 1
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/shared/models/entity-group.models.ts"
-    ],
-    "rank": 106,
-    "score": 2.8492,
-    "severity": "medium",
-    "title": "models/entity-group.models.ts: 79 dependents, 529 LOC, changed 0× in the last year",
-    "type": "god-class"
   },
   {
     "evidence": {
@@ -9965,7 +10009,7 @@
         "dependent_modules": 13,
         "fan_in": 105,
         "fan_out": 3,
-        "hotspot": 0.6642,
+        "hotspot": 0.6012,
         "instability": 0.028,
         "loc": 296,
         "module": "java/common.data.(other)"
@@ -9986,7 +10030,7 @@
     "nodes": [
       "common/data/src/main/java/org/thingsboard/server/common/data/permission/Resource.java"
     ],
-    "rank": 107,
+    "rank": 108,
     "score": 2.7586,
     "severity": "medium",
     "title": "Resource: 105 dependents, 296 LOC, changed 1× in the last year",
@@ -10043,7 +10087,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/event/RuleNodeDebugEventFilter.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/event/StatisticsEventFilter.java"
     ],
-    "rank": 108,
+    "rank": 109,
     "score": 2.7467,
     "severity": "medium",
     "title": "11 classes in one dependency cycle; shortest loop EventFilter → ErrorEventFilter → EventFilter",
@@ -10091,11 +10135,60 @@
     "nodes": [
       "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java"
     ],
-    "rank": 109,
+    "rank": 110,
     "score": 2.6758,
     "severity": "medium",
     "title": "LwM2mClient: 52 dependents, 402 LOC, changed 0× in the last year",
     "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "3 classes depend on each other in a cycle across 1 module (1,321 LOC)",
+        "shortest cycle through the most used class: MapSettingsComponent → MapDataLayersComponent → MapSettingsComponent",
+        "most used classes in the cycle: MapSettingsComponent (5 dependents), MapDataLayerRowComponent (2 dependents), MapDataLayersComponent (2 dependents)",
+        "4 dependencies inside the cycle: 2 injection, 2 template use"
+      ],
+      "metrics": {
+        "churn": 5,
+        "classes": 3,
+        "cycle": [
+          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts",
+          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts"
+        ],
+        "edges": 4,
+        "loc": 1321,
+        "modules": 1
+      }
+    },
+    "headline": false,
+    "id": "class-cycle:ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 48,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.html",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.html#L48",
+        "start_line": 48
+      },
+      {
+        "end_line": 25,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts#L25",
+        "start_line": 25
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layer-row.component.ts",
+      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts",
+      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts"
+    ],
+    "rank": 111,
+    "score": 2.5889,
+    "severity": "low",
+    "title": "3 classes in one dependency cycle; shortest loop MapSettingsComponent → MapDataLayersComponent → MapSettingsComponent",
+    "type": "class-cycle"
   },
   {
     "evidence": {
@@ -10144,7 +10237,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/RollBackStepState.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/RunJobStepState.java"
     ],
-    "rank": 110,
+    "rank": 112,
     "score": 2.5824,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop AgentAppStepState → BackupVolumesStepState → AgentAppStepState",
@@ -10193,7 +10286,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/EdgeUtils.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/group/EntityGroup.java"
     ],
-    "rank": 111,
+    "rank": 113,
     "score": 2.4575,
     "severity": "medium",
     "title": "EntityGroup and EdgeUtils depend on each other",
@@ -10242,7 +10335,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/EscalatedNotificationRuleRecipientsConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/NotificationRuleRecipientsConfig.java"
     ],
-    "rank": 112,
+    "rank": 114,
     "score": 2.4463,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop NotificationRuleRecipientsConfig → DefaultNotificationRuleRecipientsConfig → NotificationRuleRecipientsConfig",
@@ -10291,7 +10384,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/timescale/ts/TimescaleTsKvEntity.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/timescale/AggregationRepository.java"
     ],
-    "rank": 113,
+    "rank": 115,
     "score": 2.4463,
     "severity": "medium",
     "title": "TimescaleTsKvEntity and AggregationRepository depend on each other",
@@ -10351,7 +10444,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/RPKClientCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/X509ClientCredential.java"
     ],
-    "rank": 114,
+    "rank": 116,
     "score": 2.433,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop LwM2MClientCredential → NoSecClientCredential → AbstractLwM2MClientCredential → LwM2MClientCredential",
@@ -10402,7 +10495,7 @@
       "common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinitionSerializer.java",
       "common/util/src/main/java/org/thingsboard/common/util/geo/PolygonPerimeterDefinition.java"
     ],
-    "rank": 115,
+    "rank": 117,
     "score": 2.4133,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop PerimeterDefinition → PerimeterDefinitionDeserializer → PerimeterDefinition",
@@ -10456,7 +10549,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/WeeklyRepeat.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/YearlyRepeat.java"
     ],
-    "rank": 116,
+    "rank": 118,
     "score": 2.3812,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop SchedulerRepeat → DailyRepeat → SchedulerRepeat",
@@ -10515,7 +10608,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/RPKLwM2MBootstrapServerCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/X509LwM2MBootstrapServerCredential.java"
     ],
-    "rank": 117,
+    "rank": 119,
     "score": 2.3754,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop AbstractLwM2MBootstrapServerCredential → LwM2MBootstrapServerCredential → NoSecLwM2MBootstrapServerCredential → AbstractLwM2MBootstrapServerCredential",
@@ -10564,7 +10657,7 @@
       "application/src/main/java/org/thingsboard/server/service/ai/transport/TbAiChannelPool.java",
       "application/src/main/java/org/thingsboard/server/service/ai/transport/TbAiPooledConnection.java"
     ],
-    "rank": 118,
+    "rank": 120,
     "score": 2.373,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbAiPooledConnection → TbAiChannelExchange → TbAiPooledConnection",
@@ -10616,7 +10709,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/service/RateLimitValidator.java",
       "dao/src/main/java/org/thingsboard/server/dao/service/StringLengthValidator.java"
     ],
-    "rank": 119,
+    "rank": 121,
     "score": 2.3663,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop ConstraintValidator → JsonSchemaValidator → ConstraintValidator",
@@ -10668,10 +10761,59 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/RPKBootstrapClientCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/X509BootstrapClientCredential.java"
     ],
-    "rank": 120,
+    "rank": 122,
     "score": 2.3633,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop LwM2MBootstrapClientCredential → NoSecBootstrapClientCredential → LwM2MBootstrapClientCredential",
+    "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "3 classes depend on each other in a cycle across 1 module (1,518 LOC)",
+        "shortest cycle through the most used class: DynamicFormPropertiesComponent → DynamicFormPropertyRowComponent → DynamicFormPropertiesComponent",
+        "most used classes in the cycle: DynamicFormPropertiesComponent (5 dependents), DynamicFormPropertyPanelComponent (2 dependents), DynamicFormPropertyRowComponent (2 dependents)",
+        "4 dependencies inside the cycle: 1 injection, 1 field, 1 template use, 1 other use"
+      ],
+      "metrics": {
+        "churn": 2,
+        "classes": 3,
+        "cycle": [
+          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
+          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts"
+        ],
+        "edges": 4,
+        "loc": 1518,
+        "modules": 1
+      }
+    },
+    "headline": false,
+    "id": "class-cycle:ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 35,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts#L35",
+        "start_line": 35
+      },
+      {
+        "end_line": 41,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts#L41",
+        "start_line": 41
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
+      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-panel.component.ts",
+      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts"
+    ],
+    "rank": 123,
+    "score": 2.2742,
+    "severity": "low",
+    "title": "3 classes in one dependency cycle; shortest loop DynamicFormPropertiesComponent → DynamicFormPropertyRowComponent → DynamicFormPropertiesComponent",
     "type": "class-cycle"
   },
   {
@@ -10729,7 +10871,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/impl/TelemetryQueryingSnmpCommunicationConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/impl/ToDeviceRpcRequestSnmpCommunicationConfig.java"
     ],
-    "rank": 121,
+    "rank": 124,
     "score": 2.2621,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop MultipleMappingsSnmpCommunicationConfig → SnmpCommunicationConfig → ToServerRpcRequestSnmpCommunicationConfig → MultipleMappingsSnmpCommunicationConfig",
@@ -10780,7 +10922,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/V2CaptchaParams.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/V3CaptchaParams.java"
     ],
-    "rank": 122,
+    "rank": 125,
     "score": 2.2409,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop CaptchaParams → EnterpriseCaptchaParams → CaptchaParams",
@@ -10831,7 +10973,7 @@
       "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/JsonHandlerConfiguration.java",
       "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/TextHandlerConfiguration.java"
     ],
-    "rank": 123,
+    "rank": 126,
     "score": 2.1779,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop HandlerConfiguration → BinaryHandlerConfiguration → HandlerConfiguration",
@@ -10881,59 +11023,10 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/RepeatingAlarmCondition.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/SimpleAlarmCondition.java"
     ],
-    "rank": 124,
+    "rank": 127,
     "score": 2.1596,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmCondition → DurationAlarmCondition → AlarmCondition",
-    "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "3 classes depend on each other in a cycle across 1 module (749 LOC)",
-        "shortest cycle through the most used class: MapSettingsComponent → MapDataLayersComponent → MapSettingsComponent",
-        "most used classes in the cycle: MapSettingsComponent (5 dependents), MapDataLayerRowComponent (2 dependents), MapDataLayersComponent (2 dependents)",
-        "4 dependencies inside the cycle: 2 injection, 2 template use"
-      ],
-      "metrics": {
-        "churn": 4,
-        "classes": 3,
-        "cycle": [
-          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts",
-          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts"
-        ],
-        "edges": 4,
-        "loc": 749,
-        "modules": 1
-      }
-    },
-    "headline": false,
-    "id": "class-cycle:ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 48,
-        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.html",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.html#L48",
-        "start_line": 48
-      },
-      {
-        "end_line": 25,
-        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts#L25",
-        "start_line": 25
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layer-row.component.ts",
-      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts",
-      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts"
-    ],
-    "rank": 125,
-    "score": 2.0836,
-    "severity": "low",
-    "title": "3 classes in one dependency cycle; shortest loop MapSettingsComponent → MapDataLayersComponent → MapSettingsComponent",
     "type": "class-cycle"
   },
   {
@@ -10980,10 +11073,59 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/schedule/CustomTimeSchedule.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/schedule/SpecificTimeSchedule.java"
     ],
-    "rank": 126,
+    "rank": 128,
     "score": 1.9971,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmSchedule → AnyTimeSchedule → AlarmSchedule",
+    "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "3 classes depend on each other in a cycle across 1 module (796 LOC)",
+        "shortest cycle through the most used class: EntityGroupsTableConfig → EntityGroupTabsComponent → EntityGroupsTableConfig",
+        "most used classes in the cycle: EntityGroupsTableConfig (5 dependents), EntityGroupTabsComponent (3 dependents), EntityGroupComponent (3 dependents)",
+        "4 dependencies inside the cycle: 4 other use"
+      ],
+      "metrics": {
+        "churn": 1,
+        "classes": 3,
+        "cycle": [
+          "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts",
+          "ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts"
+        ],
+        "edges": 4,
+        "loc": 796,
+        "modules": 1
+      }
+    },
+    "headline": false,
+    "id": "class-cycle:ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 24,
+        "file": "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts#L24",
+        "start_line": 24
+      },
+      {
+        "end_line": 9,
+        "file": "ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts#L9",
+        "start_line": 9
+      }
+    ],
+    "nodes": [
+      "ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts",
+      "ui-ngx/src/app/modules/home/components/group/entity-group.component.ts",
+      "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts"
+    ],
+    "rank": 129,
+    "score": 1.7367,
+    "severity": "low",
+    "title": "3 classes in one dependency cycle; shortest loop EntityGroupsTableConfig → EntityGroupTabsComponent → EntityGroupsTableConfig",
     "type": "class-cycle"
   },
   {
@@ -11030,59 +11172,10 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/CustomTimeSchedule.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SpecificTimeSchedule.java"
     ],
-    "rank": 127,
+    "rank": 130,
     "score": 1.7026,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmSchedule → AnyTimeSchedule → AlarmSchedule",
-    "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "3 classes depend on each other in a cycle across 1 module (739 LOC)",
-        "shortest cycle through the most used class: DynamicFormPropertiesComponent → DynamicFormPropertyRowComponent → DynamicFormPropertiesComponent",
-        "most used classes in the cycle: DynamicFormPropertiesComponent (5 dependents), DynamicFormPropertyPanelComponent (2 dependents), DynamicFormPropertyRowComponent (2 dependents)",
-        "4 dependencies inside the cycle: 1 injection, 1 field, 1 template use, 1 other use"
-      ],
-      "metrics": {
-        "churn": 1,
-        "classes": 3,
-        "cycle": [
-          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
-          "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts"
-        ],
-        "edges": 4,
-        "loc": 739,
-        "modules": 1
-      }
-    },
-    "headline": false,
-    "id": "class-cycle:ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 35,
-        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts#L35",
-        "start_line": 35
-      },
-      {
-        "end_line": 41,
-        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts#L41",
-        "start_line": 41
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-properties.component.ts",
-      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-panel.component.ts",
-      "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts"
-    ],
-    "rank": 128,
-    "score": 1.7014,
-    "severity": "low",
-    "title": "3 classes in one dependency cycle; shortest loop DynamicFormPropertiesComponent → DynamicFormPropertyRowComponent → DynamicFormPropertiesComponent",
     "type": "class-cycle"
   },
   {
@@ -11129,7 +11222,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sms/config/SmsProviderConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sms/config/TwilioSmsProviderConfiguration.java"
     ],
-    "rank": 129,
+    "rank": 131,
     "score": 1.6818,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop SmsProviderConfiguration → AwsSnsSmsProviderConfiguration → SmsProviderConfiguration",
@@ -11178,7 +11271,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/AttributesOutputStrategy.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/AttributesRuleChainOutputStrategy.java"
     ],
-    "rank": 130,
+    "rank": 132,
     "score": 1.6555,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AttributesOutputStrategy → AttributesImmediateOutputStrategy → AttributesOutputStrategy",
@@ -11234,7 +11327,7 @@
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/adaptors/ProtoMqttAdaptor.java",
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/session/DeviceSessionCtx.java"
     ],
-    "rank": 131,
+    "rank": 133,
     "score": 1.649,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MqttTransportContext → ProtoMqttAdaptor → DeviceSessionCtx → MqttTransportContext",
@@ -11283,7 +11376,7 @@
       "netty-mqtt/src/main/java/org/thingsboard/mqtt/MqttClient.java",
       "netty-mqtt/src/main/java/org/thingsboard/mqtt/MqttClientImpl.java"
     ],
-    "rank": 132,
+    "rank": 134,
     "score": 1.644,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MqttClient → MqttClientImpl → MqttClient",
@@ -11332,59 +11425,10 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/SimpleAlarmConditionExpression.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/TbelAlarmConditionExpression.java"
     ],
-    "rank": 133,
+    "rank": 135,
     "score": 1.637,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AlarmConditionExpression → SimpleAlarmConditionExpression → AlarmConditionExpression",
-    "type": "class-cycle"
-  },
-  {
-    "evidence": {
-      "facts": [
-        "3 classes depend on each other in a cycle across 1 module (601 LOC)",
-        "shortest cycle through the most used class: EntityGroupsTableConfig → EntityGroupTabsComponent → EntityGroupsTableConfig",
-        "most used classes in the cycle: EntityGroupsTableConfig (5 dependents), EntityGroupTabsComponent (3 dependents), EntityGroupComponent (3 dependents)",
-        "4 dependencies inside the cycle: 4 other use"
-      ],
-      "metrics": {
-        "churn": 1,
-        "classes": 3,
-        "cycle": [
-          "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts",
-          "ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts"
-        ],
-        "edges": 4,
-        "loc": 601,
-        "modules": 1
-      }
-    },
-    "headline": false,
-    "id": "class-cycle:ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 24,
-        "file": "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts#L24",
-        "start_line": 24
-      },
-      {
-        "end_line": 9,
-        "file": "ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts",
-        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts#L9",
-        "start_line": 9
-      }
-    ],
-    "nodes": [
-      "ui-ngx/src/app/modules/home/components/group/entity-group-tabs.component.ts",
-      "ui-ngx/src/app/modules/home/components/group/entity-group.component.ts",
-      "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts"
-    ],
-    "rank": 134,
-    "score": 1.6108,
-    "severity": "low",
-    "title": "3 classes in one dependency cycle; shortest loop EntityGroupsTableConfig → EntityGroupTabsComponent → EntityGroupsTableConfig",
     "type": "class-cycle"
   },
   {
@@ -11430,7 +11474,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/Output.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesOutput.java"
     ],
-    "rank": 135,
+    "rank": 136,
     "score": 1.598,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop Output → AttributesOutput → Output",
@@ -11479,7 +11523,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/CurrentOwnerDynamicSourceConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/RelationPathQueryDynamicSourceConfiguration.java"
     ],
-    "rank": 136,
+    "rank": 137,
     "score": 1.5886,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CfArgumentDynamicSourceConfiguration → CurrentOwnerDynamicSourceConfiguration → CfArgumentDynamicSourceConfiguration",
@@ -11528,7 +11572,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesOutputStrategy.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesRuleChainOutputStrategy.java"
     ],
-    "rank": 137,
+    "rank": 138,
     "score": 1.5831,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TimeSeriesImmediateOutputStrategy → TimeSeriesOutputStrategy → TimeSeriesImmediateOutputStrategy",
@@ -11578,7 +11622,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/PlatformUsersNotificationTargetConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/slack/SlackNotificationTargetConfig.java"
     ],
-    "rank": 138,
+    "rank": 139,
     "score": 1.5483,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop PlatformUsersNotificationTargetConfig → NotificationTargetConfig → PlatformUsersNotificationTargetConfig",
@@ -11628,7 +11672,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/JobConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/ReportJobConfiguration.java"
     ],
-    "rank": 139,
+    "rank": 140,
     "score": 1.5057,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop JobConfiguration → CfReprocessingJobConfiguration → JobConfiguration",
@@ -11677,7 +11721,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggInput.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggKeyInput.java"
     ],
-    "rank": 140,
+    "rank": 141,
     "score": 1.482,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AggKeyInput → AggInput → AggKeyInput",
@@ -11726,7 +11770,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/settings/NotificationDeliveryMethodConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/settings/SlackNotificationDeliveryMethodConfig.java"
     ],
-    "rank": 141,
+    "rank": 142,
     "score": 1.4256,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MobileAppNotificationDeliveryMethodConfig → NotificationDeliveryMethodConfig → MobileAppNotificationDeliveryMethodConfig",
@@ -11775,7 +11819,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DefaultCoapDeviceTypeConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/EfentoCoapDeviceTypeConfiguration.java"
     ],
-    "rank": 142,
+    "rank": 143,
     "score": 1.4194,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CoapDeviceTypeConfiguration → DefaultCoapDeviceTypeConfiguration → CoapDeviceTypeConfiguration",
@@ -11824,7 +11868,7 @@
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/font/TbCompositeFontMetrics.java",
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/graphics/TbGraphics2D.java"
     ],
-    "rank": 143,
+    "rank": 144,
     "score": 1.4055,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbCompositeFont → TbGraphics2D → TbCompositeFont",
@@ -11874,7 +11918,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/JobResult.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/ReportJobResult.java"
     ],
-    "rank": 144,
+    "rank": 145,
     "score": 1.3986,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop JobResult → CfReprocessingJobResult → JobResult",
@@ -11923,7 +11967,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/ProtoTransportPayloadConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/TransportPayloadTypeConfiguration.java"
     ],
-    "rank": 145,
+    "rank": 146,
     "score": 1.3975,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TransportPayloadTypeConfiguration → JsonTransportPayloadConfiguration → TransportPayloadTypeConfiguration",
@@ -11972,7 +12016,7 @@
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ScheduleValueStrategyGenerator.java",
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/TelemetryGeneratorFactory.java"
     ],
-    "rank": 146,
+    "rank": 147,
     "score": 1.393,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TelemetryGeneratorFactory → CompositeValueStrategyGenerator → TelemetryGeneratorFactory",
@@ -12022,7 +12066,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/query/AliasEntityIdImpl.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/query/AliasEntityIdSerializer.java"
     ],
-    "rank": 147,
+    "rank": 148,
     "score": 1.3086,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AliasEntityId → AliasEntityIdDeserializer → AliasEntityId",
@@ -12071,7 +12115,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/create/SingleEntityVersionCreateRequest.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/create/VersionCreateRequest.java"
     ],
-    "rank": 148,
+    "rank": 149,
     "score": 1.2512,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop VersionCreateRequest → ComplexVersionCreateRequest → VersionCreateRequest",
@@ -12120,7 +12164,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/load/SingleEntityVersionLoadRequest.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/load/VersionLoadRequest.java"
     ],
-    "rank": 149,
+    "rank": 150,
     "score": 1.2512,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop VersionLoadRequest → EntityTypeVersionLoadRequest → VersionLoadRequest",
@@ -12176,7 +12220,7 @@
       "common/actor/src/main/java/org/thingsboard/server/actors/TbActorCreator.java",
       "common/actor/src/main/java/org/thingsboard/server/actors/TbActorCtx.java"
     ],
-    "rank": 150,
+    "rank": 151,
     "score": 1.2344,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbActorCtx → TbActorCreator → TbActor → TbActorCtx",
@@ -12225,7 +12269,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportRangeChartSettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportTimeSeriesChartSettings.java"
     ],
-    "rank": 151,
+    "rank": 152,
     "score": 1.2199,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ReportTimeSeriesChartSettings → ReportBarChartWithLabelsSettings → ReportTimeSeriesChartSettings",
@@ -12275,7 +12319,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/DefaultDataKeySettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/TimeSeriesChartKeySettings.java"
     ],
-    "rank": 152,
+    "rank": 153,
     "score": 1.1887,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop TimeSeriesChartKeySettings → DataKeySettings → TimeSeriesChartKeySettings",
@@ -12325,7 +12369,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/RepeatingAlarmConditionSpec.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SimpleAlarmConditionSpec.java"
     ],
-    "rank": 153,
+    "rank": 154,
     "score": 1.1826,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmConditionSpec → DurationAlarmConditionSpec → AlarmConditionSpec",
@@ -12375,7 +12419,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportLatestChartSettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportPieChartSettings.java"
     ],
-    "rank": 154,
+    "rank": 155,
     "score": 1.1536,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ReportLatestChartSettings → ReportBarChartSettings → ReportLatestChartSettings",
@@ -12425,7 +12469,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/menu/HomeMenuItem.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/menu/MenuItem.java"
     ],
-    "rank": 155,
+    "rank": 156,
     "score": 1.1406,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop MenuItem → CustomMenuItem → MenuItem",
@@ -12482,7 +12526,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/SelfRegistrationParams.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/WebSelfRegistrationParams.java"
     ],
-    "rank": 156,
+    "rank": 157,
     "score": 1.1328,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop MobileSelfRegistrationParams → AbstractSelfRegistrationParams → SelfRegistrationParams → MobileSelfRegistrationParams",
@@ -12532,7 +12576,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/analytics/latest/ParentEntitiesRelationsQuery.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/analytics/latest/ParentEntitiesSingleEntity.java"
     ],
-    "rank": 157,
+    "rank": 158,
     "score": 1.1293,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ParentEntitiesQuery → ParentEntitiesGroup → ParentEntitiesQuery",
@@ -12582,7 +12626,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/strategy/ProcessingStrategy.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/strategy/SkipProcessingStrategy.java"
     ],
-    "rank": 158,
+    "rank": 159,
     "score": 1.1017,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ProcessingStrategy → DeduplicateProcessingStrategy → ProcessingStrategy",
@@ -12631,7 +12675,7 @@
       "common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/loriot/credentials/LoriotCredentials.java",
       "common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/loriot/credentials/LoriotTokenCredentials.java"
     ],
-    "rank": 159,
+    "rank": 160,
     "score": 1.0926,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop LoriotCredentials → LoriotBasicCredentials → LoriotCredentials",
@@ -12688,7 +12732,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/PdfReportTemplateConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/ReportTemplateConfig.java"
     ],
-    "rank": 160,
+    "rank": 161,
     "score": 1.088,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ReportTemplateConfig → CsvReportTemplateConfig → AbstractReportTemplateConfig → ReportTemplateConfig",
@@ -12737,7 +12781,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/settings/ProcessingSettings.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/settings/TimeseriesProcessingSettings.java"
     ],
-    "rank": 161,
+    "rank": 162,
     "score": 1.077,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AttributesProcessingSettings → ProcessingSettings → AttributesProcessingSettings",
@@ -12786,7 +12830,7 @@
       "common/integration/opcua-integrations/src/main/java/org/thingsboard/integration/opcua/IdentityProviderConfiguration.java",
       "common/integration/opcua-integrations/src/main/java/org/thingsboard/integration/opcua/UsernameIdentityProviderConfiguration.java"
     ],
-    "rank": 162,
+    "rank": 163,
     "score": 1.0431,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop IdentityProviderConfiguration → AnonymousIdentityProviderConfiguration → IdentityProviderConfiguration",
@@ -12835,7 +12879,7 @@
       "common/integration/apache-pulsar/src/main/java/org/thingsboard/integration/apache/pulsar/credentials/PulsarCredentials.java",
       "common/integration/apache-pulsar/src/main/java/org/thingsboard/integration/apache/pulsar/credentials/TokenPulsarCredentials.java"
     ],
-    "rank": 163,
+    "rank": 164,
     "score": 1.0334,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop PulsarCredentials → AnonymousPulsarCredentials → PulsarCredentials",
@@ -12884,7 +12928,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/geofencing/GeofencingPresenceStatus.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/geofencing/GeofencingTransitionEvent.java"
     ],
-    "rank": 164,
+    "rank": 165,
     "score": 1.0129,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop GeofencingPresenceStatus → GeofencingEvent → GeofencingPresenceStatus",

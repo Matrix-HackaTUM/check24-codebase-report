@@ -528,7 +528,7 @@ def _inject_call(src: bytes, call) -> list[str]:
 
 
 ANGULAR_DECORATORS = {"Component", "Directive", "Pipe"}
-ANGULAR_KEYS = {"selector", "templateUrl", "template", "name"}
+ANGULAR_KEYS = {"selector", "templateUrl", "template", "name", "styleUrl"}
 
 
 def _angular_metadata(src: bytes, decorators: list) -> dict | None:
@@ -546,6 +546,9 @@ def _angular_metadata(src: bytes, decorators: list) -> dict | None:
                 continue
             key = pair.child_by_field_name("key")
             value = pair.child_by_field_name("value")
+            if key is not None and value is not None and value.type == "array" and _text(src, key) == "styleUrls":
+                meta["styleUrls"] = [_text(src, v)[1:-1] for v in value.named_children if v.type == "string"]
+                continue
             if key is None or value is None or value.type not in ("string", "template_string"):
                 continue
             name = _text(src, key).strip("'\"")

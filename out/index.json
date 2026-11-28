@@ -1,13 +1,13 @@
 [
   {
     "commit_date": "2026-11-27T14:07:06+01:00",
-    "findings": 106,
+    "findings": 107,
     "high": 29,
     "llm_usage": {
-      "completion_tokens": 8912,
-      "cost_usd": 0.009026,
-      "prompt_tokens": 25400,
-      "reasoning_tokens": 5081,
+      "completion_tokens": 9253,
+      "cost_usd": 0.009021,
+      "prompt_tokens": 24004,
+      "reasoning_tokens": 5379,
       "requests": 18
     },
     "name": "artemis",
@@ -18,8 +18,8 @@
       "class_cycles": 38,
       "commits": 12703,
       "first_agent_file": "2025-12-12",
-      "god_classes": 24,
-      "hottest": "ProgrammingExerciseUpdateComponent: 1,435 LOC changed 29× in the last year",
+      "god_classes": 21,
+      "hottest": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year",
       "largest_class_cycle": 1052,
       "largest_module_cycle": "34 TypeScript modules in one dependency cycle; cheapest cut: foundation → exam (1 import)"
     },
@@ -36,14 +36,14 @@
         "title": "33 Java modules in one dependency cycle; cheapest cut: core → text (1 import)"
       },
       {
-        "rank": 5,
+        "rank": 6,
         "severity": "high",
         "title": "19 domain classes depend on services, repositories or the web layer"
       },
       {
-        "rank": 8,
+        "rank": 7,
         "severity": "high",
-        "title": "ProgrammingExerciseUpdateComponent: 1,435 LOC changed 29× in the last year"
+        "title": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year"
       }
     ]
   },
@@ -97,13 +97,13 @@
   },
   {
     "commit_date": "2026-11-27T12:23:46+02:00",
-    "findings": 164,
-    "high": 23,
+    "findings": 165,
+    "high": 24,
     "llm_usage": {
-      "completion_tokens": 14408,
-      "cost_usd": 0.014319,
-      "prompt_tokens": 38577,
-      "reasoning_tokens": 7666,
+      "completion_tokens": 14557,
+      "cost_usd": 0.014397,
+      "prompt_tokens": 38493,
+      "reasoning_tokens": 7858,
       "requests": 28
     },
     "name": "thingsboard",
@@ -114,8 +114,8 @@
       "class_cycles": 104,
       "commits": 20490,
       "first_agent_file": "2026-03-21",
-      "god_classes": 36,
-      "hottest": "TbDeviceInstallDialogComponent: 2,369 LOC changed 95× in the last year",
+      "god_classes": 34,
+      "hottest": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",
       "largest_class_cycle": 1041,
       "largest_module_cycle": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)"
     },
@@ -129,7 +129,7 @@
       {
         "rank": 1,
         "severity": "high",
-        "title": "56 Java modules in one dependency cycle; cheapest cut: dao.model → dao.sql (1 import)"
+        "title": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)"
       },
       {
         "rank": 4,
@@ -139,7 +139,7 @@
       {
         "rank": 8,
         "severity": "high",
-        "title": "TbDeviceInstallDialogComponent: 2,369 LOC changed 95× in the last year"
+        "title": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year"
       }
     ]
   }

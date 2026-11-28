@@ -1,24 +1,24 @@
 {
   "describe": {
-    "completion_tokens": 9103,
-    "cost_usd": 0.009095,
-    "prompt_tokens": 24288,
-    "reasoning_tokens": 4488,
+    "completion_tokens": 8957,
+    "cost_usd": 0.009007,
+    "prompt_tokens": 24281,
+    "reasoning_tokens": 4312,
     "requests": 18
   },
   "judge": {
-    "completion_tokens": 5305,
-    "cost_usd": 0.005224,
-    "prompt_tokens": 14289,
-    "reasoning_tokens": 3178,
+    "completion_tokens": 5600,
+    "cost_usd": 0.00539,
+    "prompt_tokens": 14212,
+    "reasoning_tokens": 3546,
     "requests": 10
   },
   "model": "gpt-6-luna",
   "total": {
-    "completion_tokens": 14408,
-    "cost_usd": 0.014319,
-    "prompt_tokens": 38577,
-    "reasoning_tokens": 7666,
+    "completion_tokens": 14557,
+    "cost_usd": 0.014397,
+    "prompt_tokens": 38493,
+    "reasoning_tokens": 7858,
     "requests": 28
   }
 }

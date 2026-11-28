@@ -17,7 +17,7 @@ RECENT_DAYS = 365
 MAX_COCHANGE_FILES = 30
 BULK_COMMIT_FILES = 100
 HISTORY_JOBS = 6
-HISTORY_VERSION = "1"
+HISTORY_VERSION = "2"
 HISTORY_CACHE = Path("cache/history")
 MIN_COCHANGE = 5
 LARGE_COMMIT_LINES = 1000
@@ -74,23 +74,37 @@ def run(out: Path) -> dict:
     meta = load_meta(out)
     root = Path(meta["checkout"])
     tracked = {f["file"] for f in read_json(out / "inventory.json")["files"]}
-    cache = _cache_path(meta["sha"], tracked)
+    units = _component_units(out)
+    cache = _cache_path(meta["sha"], tracked, units)
     if cache.is_file():
         cached = read_json(cache)
         write_json(out / "history.json", cached["history"], compact=True)
         return {**cached["summary"], "cache": "hit"}
-    history, summary = _analyze(root, meta["sha"], tracked)
+    history, summary = _analyze(root, meta["sha"], tracked, units)
     write_json(out / "history.json", history, compact=True)
     write_json(cache, {"history": history, "summary": summary}, compact=True)
     return {**summary, "cache": "miss"}
 
 
-def _cache_path(sha: str, tracked: set[str]) -> Path:
-    key = hashlib.sha256("\n".join([HISTORY_VERSION, sha, *sorted(tracked)]).encode()).hexdigest()
+def _component_units(out: Path) -> dict[str, list[str]]:
+    parse_path = out / "parse.json"
+    if not parse_path.is_file():
+        return {}
+    return {f["file"]: f["companions"] for f in read_json(parse_path)["files"] if f.get("companions")}
+
+
+def _cache_path(sha: str, tracked: set[str], units: dict[str, list[str]]) -> Path:
+    unit_lines = [f"{owner}={','.join(parts)}" for owner, parts in sorted(units.items())]
+    key = hashlib.sha256("\n".join([HISTORY_VERSION, sha, *sorted(tracked), *unit_lines]).encode()).hexdigest()
     return HISTORY_CACHE / f"{key}.json"
 
 
-def _analyze(root: Path, sha: str, tracked: set[str]) -> tuple[dict, dict]:
+def _analyze(root: Path, sha: str, tracked: set[str], units: dict[str, list[str]]) -> tuple[dict, dict]:
+    part_of = {owner: owner for owner in units}
+    for owner, parts in units.items():
+        for part in parts:
+            part_of.setdefault(part, owner)
+    unit_stats: dict[str, dict] = {owner: {"commits": 0, "recent_commits": 0, "recent_lines": 0} for owner in units}
     head_ts = int(git(root, "show", "-s", "--format=%at", sha))
     recent_since = head_ts - RECENT_DAYS * 86400
     cutoff_ts = int(datetime.fromisoformat(AI_ERA_CUTOFF).replace(tzinfo=timezone.utc).timestamp())
@@ -125,6 +139,7 @@ def _analyze(root: Path, sha: str, tracked: set[str]) -> tuple[dict, dict]:
                 "subject": commit.body.strip().split("\n", 1)[0][:120],
             })
         touched = []
+        unit_lines: dict[str, int] = {}
         code_lines = 0
         _implicit_moves(commit.changes, tracked, seen, alias)
         for path, old, lines, added, deleted in commit.changes:
@@ -144,6 +159,8 @@ def _analyze(root: Path, sha: str, tracked: set[str]) -> tuple[dict, dict]:
                 month.test_deleted += deleted
             if current in tracked:
                 touched.append(current)
+                if not bulk and current in part_of:
+                    unit_lines[part_of[current]] = unit_lines.get(part_of[current], 0) + lines
                 _record(files[current], commit, date, lines, commit_tools, recent_since, cutoff_ts, bulk)
 
         if code_lines:
@@ -153,11 +170,20 @@ def _analyze(root: Path, sha: str, tracked: set[str]) -> tuple[dict, dict]:
         if commit_tools:
             month.ai_code_lines += code_lines
             ai_commits.append({"sha": commit.sha, "date": date, "tools": sorted(commit_tools), "code_lines": code_lines})
+        for owner, changed in unit_lines.items():
+            stats = unit_stats[owner]
+            stats["commits"] += 1
+            if commit.ts >= recent_since:
+                stats["recent_commits"] += 1
+                stats["recent_lines"] += changed
         unique = sorted(set(touched))
         if 2 <= len(unique) <= MAX_COCHANGE_FILES:
             pairs.update(combinations(unique, 2))
 
     file_out = {path: _file_json(s) for path, s in files.items()}
+    for owner, stats in unit_stats.items():
+        if owner in file_out:
+            file_out[owner]["component"] = stats
     cochange = [
         {"a": a, "b": b, "count": n, "confidence": round(n / min(files[a].commits, files[b].commits), 3)}
         for (a, b), n in pairs.items()

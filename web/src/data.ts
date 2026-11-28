@@ -35,6 +35,8 @@ export type ClassNode = {
   commits: number;
   authors: number;
   first_commit?: string;
+  companions?: string[];
+  own_loc?: number;
   kind?: string;
   role?: string;
   methods?: number;

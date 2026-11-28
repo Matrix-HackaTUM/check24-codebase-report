@@ -222,6 +222,13 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
         <dt>Size</dt>
         <dd>
           {n.loc.toLocaleString("en")} lines, complexity {n.complexity}
+          {n.companions && n.own_loc !== undefined && (
+            <span className="muted">
+              {" "}
+              ({n.own_loc.toLocaleString("en")} TypeScript + {(n.loc - n.own_loc).toLocaleString("en")} in{" "}
+              {n.companions.map((c) => c.split("/").pop()).join(", ")})
+            </span>
+          )}
         </dd>
         {n.methods !== undefined && (
           <>

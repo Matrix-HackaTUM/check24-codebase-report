@@ -77,3 +77,17 @@ def template_edges(file: str, types: list[dict], index: TemplateIndex, root: Pat
                 edges.append({"spec": token, "line": line, "kind": "template", "status": "internal",
                               "target": target, "file": html_path})
     return edges
+
+
+def companions(file: str, types: list[dict], repo_paths: set[str]) -> list[str]:
+    found = set()
+    for t in types:
+        meta = t.get("angular")
+        if not meta or meta["decorator"] != "Component":
+            continue
+        urls = [meta.get("templateUrl"), meta.get("styleUrl"), *meta.get("styleUrls", [])]
+        for url in filter(None, urls):
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(file), url))
+            if path in repo_paths and path != file:
+                found.add(path)
+    return sorted(found)

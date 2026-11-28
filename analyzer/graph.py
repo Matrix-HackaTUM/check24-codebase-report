@@ -31,16 +31,18 @@ def run(out: Path) -> dict:
         inv = inventory.get(path, {})
         hist = history.get(path, {})
         primary = _primary_type(path, f["types"])
+        parts = f.get("companions", [])
+        unit = hist.get("component")
         nodes[path] = {
             "id": path,
             "label": primary["name"] if primary else "/".join(path.split("/")[-2:]),
             "lang": f["lang"],
             "module": module_of[path],
-            "loc": inv.get("code", 0),
+            "loc": inv.get("code", 0) + sum(inventory.get(p, {}).get("code", 0) for p in parts),
             "complexity": inv.get("complexity", 0),
-            "commits": hist.get("commits", 0),
-            "churn": hist.get("recent_commits", 0),
-            "churn_lines": hist.get("recent_lines", 0),
+            "commits": unit["commits"] if unit else hist.get("commits", 0),
+            "churn": unit["recent_commits"] if unit else hist.get("recent_commits", 0),
+            "churn_lines": unit["recent_lines"] if unit else hist.get("recent_lines", 0),
             "authors": hist.get("authors", 0),
             "first_commit": hist.get("first", ""),
             "start_line": primary["start_line"] if primary else 1,
@@ -51,6 +53,9 @@ def run(out: Path) -> dict:
             "public_methods": sum(t.get("public_methods", 0) for t in f["types"]),
             "fields": sum(t.get("field_count", 0) for t in f["types"]),
         }
+        if parts:
+            nodes[path]["companions"] = parts
+            nodes[path]["own_loc"] = inv.get("code", 0)
         cohesion = (primary or {}).get("cohesion")
         if cohesion:
             nodes[path]["cohesion"] = cohesion
