@@ -56,12 +56,14 @@ class Context:
         self.g.add_nodes_from(self.nodes)
         self.g.add_weighted_edges_from((e["source"], e["target"], e["weight"]) for e in graph["edges"])
         self.kinds = {(e["source"], e["target"]): e.get("kinds", ["uses"]) for e in graph["edges"]}
+        self.template_refs = {(e["source"], e["target"]): (e["file"], e["line"]) for e in graph["edges"] if "file" in e}
         self.mg = nx.DiGraph()
         self.mg.add_weighted_edges_from((e["source"], e["target"], e["weight"]) for e in graph["module_edges"])
         self.import_lines: dict[tuple[str, str], list[int]] = defaultdict(list)
         for f in parsed:
             for imp in f["imports"]:
-                if imp["status"] == "internal" and imp.get("target") in self.nodes and imp["target"] != f["file"]:
+                if (imp["status"] == "internal" and imp["kind"] != "template" and imp.get("target") in self.nodes
+                        and imp["target"] != f["file"]):
                     self.import_lines[(f["file"], imp["target"])].append(imp["line"])
         ranked = sorted(self.nodes.values(), key=lambda n: (-n["hotspot_raw"], n["id"]))
         self.hotspot_rank = {n["id"]: i for i, n in enumerate(ranked, start=1)}
@@ -80,6 +82,9 @@ class Context:
         }
 
     def import_location(self, src: str, dst: str) -> dict:
+        if (src, dst) in self.template_refs:
+            file, line = self.template_refs[(src, dst)]
+            return self.link(file, line, line)
         line = min(self.import_lines[(src, dst)])
         return self.link(src, line, line)
 
@@ -317,10 +322,14 @@ def _layer_violations(ctx: Context) -> list[dict]:
         for a, b in edges:
             first_edge.setdefault(a, (a, b))
         locations = [ctx.import_location(*first_edge[a]) for a in top_sources[:MAX_LOCATIONS]]
-        violations = [
-            {"source": a, "target": b, "kinds": ctx.kinds.get((a, b), ["uses"]), "line": min(ctx.import_lines[(a, b)])}
-            for a, b in edges if a in set(top_sources[:MAX_VIOLATIONS_LISTED])
-        ][:MAX_VIOLATIONS_LISTED * 3]
+        listed = set(top_sources[:MAX_VIOLATIONS_LISTED])
+        violations = []
+        for a, b in edges:
+            if a in listed:
+                loc = ctx.import_location(a, b)
+                violations.append({"source": a, "target": b, "kinds": ctx.kinds.get((a, b), ["uses"]),
+                                   "file": loc["file"], "line": loc["start_line"]})
+        violations = violations[:MAX_VIOLATIONS_LISTED * 3]
         findings.append(_finding(
             "layer-violation", f"{lang}:{rule}", severity, title,
             sorted(set(sources) | {b for _, b in edges}), facts,
@@ -388,12 +397,13 @@ def _add_cochange(ctx: Context, file: str, facts: list[str]) -> None:
             f"{ctx.nodes[p['file']]['label']} ({p['count']}×)" for p in partners))
 
 
-KIND_ORDER = ("extends", "implements", "injects", "field", "uses", "type")
+KIND_ORDER = ("extends", "implements", "injects", "field", "template", "uses", "type")
 KIND_TEXT = {
     "extends": "inheritance",
     "implements": "interface implementation",
     "injects": "injection",
     "field": "field",
+    "template": "template use",
     "uses": "other use",
     "type": "type-only",
 }

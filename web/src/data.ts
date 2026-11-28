@@ -60,7 +60,14 @@ export type ModuleNode = {
   instability: number;
 };
 
-export type Edge = { source: string; target: string; weight: number; line?: number; kinds?: string[] };
+export type Edge = {
+  source: string;
+  target: string;
+  weight: number;
+  line?: number;
+  file?: string;
+  kinds?: string[];
+};
 
 export type Graph = {
   nodes: ClassNode[];

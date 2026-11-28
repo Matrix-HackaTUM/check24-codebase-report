@@ -57,13 +57,17 @@ def run(out: Path) -> dict:
 
     weights: Counter = Counter()
     first_line: dict[tuple[str, str], int] = {}
+    template_ref: dict[tuple[str, str], tuple[str, int]] = {}
     for f in parsed:
         for imp in f["imports"]:
             target = imp.get("target")
             if imp["status"] == "internal" and target in nodes and target != f["file"]:
-                weights[(f["file"], target)] += 1
                 key = (f["file"], target)
-                first_line[key] = min(first_line.get(key, imp["line"]), imp["line"])
+                weights[key] += 1
+                if imp["kind"] == "template":
+                    template_ref[key] = min(template_ref.get(key, (imp["file"], imp["line"])), (imp["file"], imp["line"]))
+                else:
+                    first_line[key] = min(first_line.get(key, imp["line"]), imp["line"])
 
     g = nx.DiGraph()
     g.add_nodes_from(nodes)
@@ -78,10 +82,7 @@ def run(out: Path) -> dict:
     modules, module_edges = _module_graph(nodes, weights)
     node_list = sorted(nodes.values(), key=lambda n: n["id"])
     relations = {f["file"]: f.get("relations", {}) for f in parsed}
-    edge_list = [
-        {"source": a, "target": b, "weight": w, "line": first_line[(a, b)], "kinds": relations[a].get(b, ["uses"])}
-        for (a, b), w in sorted(weights.items())
-    ]
+    edge_list = [_edge(a, b, w, first_line, template_ref, relations) for (a, b), w in sorted(weights.items())]
     write_json(out / "graph.json", {
         "nodes": node_list,
         "edges": edge_list,
@@ -166,6 +167,15 @@ def _primary_type(path: str, types: list[dict]) -> dict | None:
     if not classes:
         return None
     return min(classes, key=lambda t: (t["start_line"] - t["end_line"], t["start_line"]))
+
+
+def _edge(a: str, b: str, weight: int, first_line: dict, template_ref: dict, relations: dict) -> dict:
+    edge = {"source": a, "target": b, "weight": weight, "kinds": relations[a].get(b, ["uses"])}
+    if (a, b) in first_line:
+        edge["line"] = first_line[(a, b)]
+    else:
+        edge["file"], edge["line"] = template_ref[(a, b)]
+    return edge
 
 
 def _instability(fan_in: int, fan_out: int) -> float:

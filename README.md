@@ -115,6 +115,7 @@ typed `kinds`, strongest first:
 | `implements` | implements the target interface |
 | `injects` | receives the target through constructor or field injection |
 | `field` | holds the target as a field (or record component) |
+| `template` | Angular template uses the target's element tag, attribute directive or pipe |
 | `uses` | any other use (method bodies, parameters, static calls) |
 | `type` | TypeScript `import type`, no runtime dependency |
 
@@ -131,6 +132,13 @@ examples. On large services LCOM4 is usually 1 because cross-cutting fields and 
 link everything, so god-class and hotspot findings report TCC and the narrowly used
 dependencies instead, which name concrete extraction candidates (e.g. "18 of its 25 injected
 dependencies serve at most 2 methods: bonusService only in calculateStudentBonus; ...").
+Angular templates (`templateUrl` files and inline `template`s) are scanned for the element tags,
+attribute directives and pipes of the repo's own components, directives and pipes (selectors and
+pipe names come from their decorators; compound selectors such as `input[ngModel][jhiX]` must
+match fully). This recovers dependencies that imports miss: NgModule apps declare components in
+modules (ThingsBoard: 2,431 of 2,598 template usages had no import edge), and standalone apps
+often import shared modules or barrels instead of the component itself (Artemis: 1,227). A
+template edge links to the HTML line that uses the target (`file` + `line` on the edge).
 Class cycles report how many of their internal edges are
 inheritance, injection, field or other use, and module-cycle cuts say what kind of dependency
 the cut is.
@@ -174,7 +182,7 @@ graph.json     {schema_version,
                         kind, role, methods, public_methods, fields,
                         cohesion{lcom4, stateful_groups, methods, fields, tcc, narrow_fields,
                                  dependencies, narrow_dependencies, narrow_examples[], groups[]}}],
-                edges:[{source, target, weight, line, kinds[]}],
+                edges:[{source, target, weight, line, file?, kinds[]}],
                 modules:[{id, lang, files, loc, churn, hotspot, hotspot_raw,
                           fan_in, fan_out, instability}],
                 module_edges:[{source, target, weight, file_edges}],

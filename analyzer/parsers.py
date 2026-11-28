@@ -443,7 +443,9 @@ def _ts_type_detail(src: bytes, node) -> dict:
             hidden = access is not None and _text(src, access) in ("private", "protected")
             if not hidden and not (name is not None and _text(src, name).startswith("#")):
                 public_methods += 1
+    angular = _angular_metadata(src, decorators)
     return {
+        **({"angular": angular} if angular else {}),
         "annotations": _unique([_decorator_name(src, d) for d in decorators]),
         "extends": _unique(extends),
         "implements": _unique(implements),
@@ -523,6 +525,36 @@ def _inject_call(src: bytes, call) -> list[str]:
     if fn is None or _text(src, fn) != "inject" or args is None or not args.named_children:
         return []
     return [_text(src, args.named_children[0]).rsplit(".", 1)[-1]]
+
+
+ANGULAR_DECORATORS = {"Component", "Directive", "Pipe"}
+ANGULAR_KEYS = {"selector", "templateUrl", "template", "name"}
+
+
+def _angular_metadata(src: bytes, decorators: list) -> dict | None:
+    for decorator in decorators:
+        if _decorator_name(src, decorator) not in ANGULAR_DECORATORS:
+            continue
+        call = decorator.named_children[0] if decorator.named_children else None
+        args = call.child_by_field_name("arguments") if call is not None and call.type == "call_expression" else None
+        config = args.named_children[0] if args is not None and args.named_children else None
+        if config is None or config.type != "object":
+            return None
+        meta = {"decorator": _decorator_name(src, decorator)}
+        for pair in config.named_children:
+            if pair.type != "pair":
+                continue
+            key = pair.child_by_field_name("key")
+            value = pair.child_by_field_name("value")
+            if key is None or value is None or value.type not in ("string", "template_string"):
+                continue
+            name = _text(src, key).strip("'\"")
+            if name in ANGULAR_KEYS:
+                meta[name] = _text(src, value)[1:-1]
+                if name == "template":
+                    meta["template_line"] = _line(value)
+        return meta
+    return None
 
 
 def _decorator_name(src: bytes, decorator) -> str:

@@ -7,8 +7,9 @@ from pathlib import Path
 from analyzer.common import git, load_meta, read_json, write_json
 from analyzer.parsers import parse_file
 from analyzer.resolve import JavaResolver, TsResolver
+from analyzer.templates import TemplateIndex, template_edges
 
-PARSER_VERSION = 5
+PARSER_VERSION = 6
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 
@@ -43,11 +44,15 @@ def run(out: Path, jobs: int | None = None) -> dict:
     ts_resolver = TsResolver(root, set(ts), repo_paths)
 
     type_names = {f: [t["name"] for t in parsed[f]["types"] if "." not in t["name"]] for f in files}
+    template_index = TemplateIndex(ts)
     records = []
     for f in files:
         info = parsed[f]
         lang = language_of(f)
-        edges = java_resolver.resolve(f, info) if lang == "java" else ts_resolver.resolve(f, info)
+        if lang == "java":
+            edges = java_resolver.resolve(f, info)
+        else:
+            edges = ts_resolver.resolve(f, info) + template_edges(f, info["types"], template_index, root, repo_paths)
         record = {"file": f, "lang": lang, "types": info["types"], "imports": edges,
                   "relations": _relations(f, info["types"], edges, type_names)}
         if lang == "java":
@@ -58,6 +63,7 @@ def run(out: Path, jobs: int | None = None) -> dict:
 
 
 RELATION_FIELDS = (("extends", "extends"), ("implements", "implements"), ("injects", "injects"), ("fields", "field"))
+KIND_ORDER = ("extends", "implements", "injects", "field", "template", "uses", "type")
 
 
 def _relations(file: str, types: list[dict], edges: list[dict], type_names: dict[str, list[str]]) -> dict[str, list[str]]:
@@ -71,6 +77,9 @@ def _relations(file: str, types: list[dict], edges: list[dict], type_names: dict
             name_map[name] = target
         for name in type_names.get(target, []):
             name_map.setdefault(name, target)
+        if e["kind"] == "template":
+            base.setdefault(target, set()).add("template")
+            continue
         base.setdefault(target, set()).add("type" if e.get("type_only") else "uses")
 
     specific: dict[str, set] = {}
@@ -84,7 +93,9 @@ def _relations(file: str, types: list[dict], edges: list[dict], type_names: dict
     relations = {}
     for target, kinds in base.items():
         found = specific.get(target)
-        relations[target] = sorted(found) if found else (["uses"] if "uses" in kinds else ["type"])
+        if not found:
+            found = kinds - {"type"} if len(kinds) > 1 else kinds
+        relations[target] = sorted(found, key=KIND_ORDER.index)
     return dict(sorted(relations.items()))
 
 

@@ -85,7 +85,8 @@ export function GraphView({ data, finding, mode, onMode, onSelectFinding }: Prop
     cy.on("dbltap", "node[kind = 'module']", (e) => onMode({ kind: "module", id: e.target.id() }));
     cy.on("tap", "edge[line]", (e) => {
       const base = data.meta.permalink_base;
-      if (base) window.open(`${base}${e.target.data("source")}#L${e.target.data("line")}`, "_blank", "noreferrer");
+      const file = e.target.data("file") ?? e.target.data("source");
+      if (base) window.open(`${base}${file}#L${e.target.data("line")}`, "_blank", "noreferrer");
     });
     cy.on("tap", (e) => {
       if (e.target === cy) setInspected(null);
@@ -355,7 +356,7 @@ function moduleClasses(data: RepoData, index: Index, moduleId: string, finding: 
   const neighbors = new Map<string, number>();
   for (const e of data.graph.edges) {
     const s = keep.has(e.source), t = keep.has(e.target);
-    if (s && t) items.push(edge(e.source, e.target, e.weight, "", e.line));
+    if (s && t) items.push(edge(e.source, e.target, e.weight, "", e.line, e.file));
     else if (s || t) {
       const other = index.classes.get(s ? e.target : e.source)!;
       const key = `${s ? "out" : "in"}:${other.module}`;
@@ -440,7 +441,7 @@ function findingClasses(data: RepoData, index: Index, finding: Finding) {
     if (keep.has(e.source) && keep.has(e.target)) {
       const key = `${e.source}>${e.target}`;
       const marked = cycleEdges.has(key) || violating.has(key);
-      items.push(edge(e.source, e.target, e.weight, marked ? "cycle" : "", e.line));
+      items.push(edge(e.source, e.target, e.weight, marked ? "cycle" : "", e.line, e.file));
     }
   }
   const total = finding.nodes.length;
@@ -477,9 +478,17 @@ function classNode(n: ClassNode, i: number, total: number, highlighted: Set<stri
   };
 }
 
-function edge(source: string, target: string, weight: number, classes: string, line?: number): ElementDefinition {
+function edge(
+  source: string,
+  target: string,
+  weight: number,
+  classes: string,
+  line?: number,
+  file?: string,
+): ElementDefinition {
   const width = Math.min(6, 0.6 + Math.log2(1 + weight));
-  return { data: { id: `${source}>${target}`, source, target, width, ...(line ? { line } : {}) }, classes };
+  const extra = { ...(line ? { line } : {}), ...(file ? { file } : {}) };
+  return { data: { id: `${source}>${target}`, source, target, width, ...extra }, classes };
 }
 
 function circle(i: number, n: number, r: number) {
