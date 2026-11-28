@@ -21,6 +21,12 @@ const ROW = 95;
 const BAND_GAP = 70;
 const UP = "#B5361D";
 const MIN_LABEL_PX = 11;
+const USES = "#2457C5";
+const USED_BY = "#B07A00";
+const FOCUS_MS = 350;
+const INSPECTOR_SPACE = 330;
+const FOCUS_PAD = 50;
+const MAX_FOCUS_ZOOM = 1.6;
 const MIN_CLASS_LABEL_PX = 8;
 const LABEL_ALL = 60;
 const NAMED = 30;
@@ -43,6 +49,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
   const [inspected, setInspected] = useState<Inspected>(null);
   const [chosenLang, setChosenLang] = useState<string | null>(null);
   const [layered, setLayered] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const index = useMemo(() => {
     const classes = new Map(data.graph.nodes.map((n) => [n.id, n]));
@@ -106,12 +113,52 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
     readable();
     cy.on("zoom", readable);
 
+    let current: cytoscape.NodeSingular | null = null;
+    const unfocus = () => cy.elements().removeClass("dimmed near uses used-by focused");
+    const focusOn = (node: cytoscape.NodeSingular) => {
+      current = node;
+      const around = node.closedNeighborhood();
+      cy.batch(() => {
+        unfocus();
+        cy.elements().not(around).addClass("dimmed");
+        around.nodes().addClass("near");
+        node.addClass("focused");
+        node.outgoers("edge").addClass("uses");
+        node.incomers("edge").addClass("used-by");
+      });
+      const box = around.nodes("[kind != 'neighbor']").boundingBox();
+      const room = Math.max(200, cy.width() - INSPECTOR_SPACE);
+      const fits = Math.min(
+        (room - 2 * FOCUS_PAD) / Math.max(1, box.w),
+        (cy.height() - 2 * FOCUS_PAD) / Math.max(1, box.h),
+      );
+      const zoom = Math.min(MAX_FOCUS_ZOOM, Math.max(fits, cy.zoom()));
+      cy.animate({
+        zoom,
+        pan: { x: room / 2 - zoom * (box.x1 + box.w / 2), y: cy.height() / 2 - zoom * (box.y1 + box.h / 2) },
+        duration: FOCUS_MS,
+      });
+      setFocused(true);
+    };
+    const clearFocus = () => {
+      if (!current) return;
+      current = null;
+      unfocus();
+      cy.animate({ fit: { eles: cy.elements(), padding: 30 }, duration: FOCUS_MS });
+      setFocused(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") clearFocus();
+    };
+    window.addEventListener("keydown", onKey);
+
     cy.on("tap", "node", (e) => {
       const id = e.target.id() as string;
       const kind = e.target.data("kind");
       if (kind === "module") setInspected({ kind: "module", node: index.modules.get(id)! });
       else if (kind === "class") setInspected({ kind: "class", node: index.classes.get(id)! });
       else if (kind === "neighbor") onMode({ kind: "module", id: e.target.data("module") });
+      if (kind === "module" || kind === "class") focusOn(e.target);
     });
     cy.on("dbltap", "node[kind = 'module']", (e) => onMode({ kind: "module", id: e.target.id() }));
     cy.on("tap", "edge[line]", (e) => {
@@ -120,9 +167,15 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
       if (base) window.open(`${base}${file}#L${e.target.data("line")}`, "_blank", "noreferrer");
     });
     cy.on("tap", (e) => {
-      if (e.target === cy) setInspected(null);
+      if (e.target !== cy) return;
+      setInspected(null);
+      clearFocus();
     });
     cy.on("mouseover", "node", (e) => {
+      if (current) {
+        e.target.closedNeighborhood().nodes().addClass("hover");
+        return;
+      }
       cy.elements().addClass("faded");
       e.target.closedNeighborhood().removeClass("faded");
       e.target.connectedEdges().addClass("show");
@@ -132,7 +185,11 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
 
     cyRef.current = cy;
     setInspected(null);
-    return () => cy.destroy();
+    setFocused(false);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      cy.destroy();
+    };
   }, [elements, index, mode.kind, onMode, data.meta.permalink_base]);
 
   const moduleName = mode.kind === "module" ? mode.id : null;
@@ -169,7 +226,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
         <p className="graph-hint muted">{elements.hint}</p>
       </div>
       <div ref={container} className="cy" role="img" aria-label={elements.hint} />
-      <Legend layered={layered} />
+      <Legend layered={layered} focused={focused} />
       {inspected && (
         <Inspector
           repo={repo}
@@ -183,9 +240,21 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
   );
 }
 
-function Legend({ layered }: { layered: boolean }) {
+function Legend({ layered, focused }: { layered: boolean; focused: boolean }) {
   return (
     <div className="legend" aria-hidden="true">
+      {focused && (
+        <>
+          <div>
+            <span className="swatch-line" style={{ background: USES }} />
+            <span className="legend-text">Selected uses</span>
+          </div>
+          <div>
+            <span className="swatch-line" style={{ background: USED_BY }} />
+            <span className="legend-text">Uses the selected; click empty space or press Esc to zoom back out</span>
+          </div>
+        </>
+      )}
       {layered && (
         <div>
           <span className="swatch-line" style={{ background: UP }} />
@@ -753,7 +822,7 @@ const STYLE: cytoscape.StylesheetJson = [
     },
   },
   { selector: "node.quiet", style: { label: "" } },
-  { selector: "node.quiet.named, node.quiet.hover", style: { label: "data(label)" } },
+  { selector: "node.quiet.named, node.quiet.hover, node.quiet.near", style: { label: "data(label)" } },
   { selector: "node.neighbor", style: { "background-opacity": 0.5, "border-style": "dashed", "font-size": 10 } },
   {
     selector: "edge",
@@ -780,6 +849,12 @@ const STYLE: cytoscape.StylesheetJson = [
   { selector: "edge.up", style: { "line-color": UP, "target-arrow-color": UP, opacity: 0.7 } },
   { selector: "edge.cycle, edge.cut", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 1, width: 4, "z-index": 20 } },
   { selector: ".dim", style: { opacity: 0.18 } },
+  { selector: ".dimmed", style: { opacity: 0.1 } },
+  { selector: "node.near", style: { opacity: 1 } },
+  { selector: "edge.minor.uses, edge.minor.used-by", style: { display: "element" } },
+  { selector: "edge.uses", style: { "line-color": USES, "target-arrow-color": USES, opacity: 0.9, "z-index": 30 } },
+  { selector: "edge.used-by", style: { "line-color": USED_BY, "target-arrow-color": USED_BY, opacity: 0.9, "z-index": 30 } },
+  { selector: "node.focused", style: { "border-width": 3, "border-color": INK, "z-index": 40 } },
   { selector: ".faded", style: { opacity: 0.08 } },
   { selector: "node:selected", style: { "border-width": 3, "border-color": INK } },
 ];
