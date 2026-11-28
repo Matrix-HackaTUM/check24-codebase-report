@@ -101,6 +101,30 @@ severity weights high 3, medium 2, low 1, LOC and churn summed over the finding'
 Ties break by `id`. The top 10 is filled in score order with at most 2 module cycles and 3 of
 each other type, so the headline covers different kinds of problems; the rest follow by score.
 
+### Code model (graph.json, `schema_version` 2)
+
+Each class or interface records its heritage, annotations/decorators, injected types
+(constructor parameters, `@Autowired`/`@Inject` fields, Angular `inject()`), field types and
+member counts. Names are resolved through the file's own imports, so every dependency carries
+typed `kinds`, strongest first:
+
+| Kind | Meaning |
+|------|---------|
+| `extends` | inherits from the target |
+| `implements` | implements the target interface |
+| `injects` | receives the target through constructor or field injection |
+| `field` | holds the target as a field (or record component) |
+| `uses` | any other use (method bodies, parameters, static calls) |
+| `type` | TypeScript `import type`, no runtime dependency |
+
+Every class also gets a `role` from annotations/decorators first, then name suffixes, then
+package names: `web` (`@RestController`, JAX-RS `@Path`, `*Resource`), `service`, `repository`
+(`@Repository`, interfaces extending `*Repository`), `domain` (`@Entity`), `dto`, `config`,
+`component` (`@Component`, `*Provider`), and for TypeScript `component`, `service`, `ui`, `model`,
+`routes`, `module`; otherwise `other`. Class cycles report how many of their internal edges are
+inheritance, injection, field or other use, and module-cycle cuts say what kind of dependency
+the cut is.
+
 TypeScript resolution order: relative path → `tsconfig.json` `paths` (nearest tsconfig,
 `extends` followed) → workspace package `exports` (e.g. `@tumaet/ui-angular`) → npm dependency.
 
@@ -133,10 +157,12 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
 
 ```
 meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, modules, edges}}
-graph.json     {nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
-                        label, lang, complexity, commits, churn_lines, authors,
-                        instability, hotspot_raw, start_line, end_line}],
-                edges:[{source, target, weight, line}],
+graph.json     {schema_version,
+                nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
+                        label, lang, complexity, commits, churn_lines, authors, first_commit,
+                        instability, hotspot_raw, start_line, end_line,
+                        kind, role, methods, public_methods, fields}],
+                edges:[{source, target, weight, line, kinds[]}],
                 modules:[{id, lang, files, loc, churn, hotspot, hotspot_raw,
                           fan_in, fan_out, instability}],
                 module_edges:[{source, target, weight, file_edges}],

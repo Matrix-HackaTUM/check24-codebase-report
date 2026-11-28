@@ -209,10 +209,26 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
       <h3>{n.label}</h3>
       <p className="muted path">{n.id}</p>
       <dl>
+        {n.role && n.role !== "other" && (
+          <>
+            <dt>Role</dt>
+            <dd>
+              {n.role} {n.kind && n.kind !== "class" ? `(${n.kind})` : ""}
+            </dd>
+          </>
+        )}
         <dt>Size</dt>
         <dd>
           {n.loc.toLocaleString("en")} lines, complexity {n.complexity}
         </dd>
+        {n.methods !== undefined && (
+          <>
+            <dt>Members</dt>
+            <dd>
+              {count(n.methods, "method", "methods")} ({n.public_methods} public), {count(n.fields ?? 0, "field", "fields")}
+            </dd>
+          </>
+        )}
         <dt>Used by</dt>
         <dd>{count(n.fan_in, "class", "classes")}</dd>
         <dt>Depends on</dt>

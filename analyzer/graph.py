@@ -4,7 +4,9 @@ from pathlib import Path
 import networkx as nx
 
 from analyzer.common import common_root, read_json, update_stats, write_json
+from analyzer.roles import role_of
 
+SCHEMA_VERSION = 2
 SPLIT_SHARE = 0.2
 MAX_CHILDREN = 20
 
@@ -43,6 +45,11 @@ def run(out: Path) -> dict:
             "first_commit": hist.get("first", ""),
             "start_line": primary["start_line"] if primary else 1,
             "end_line": primary["end_line"] if primary else inv.get("lines", 1),
+            "kind": primary["kind"] if primary else "file",
+            "role": role_of(f["lang"], path, primary, f.get("package", "")),
+            "methods": sum(t.get("methods", 0) for t in f["types"]),
+            "public_methods": sum(t.get("public_methods", 0) for t in f["types"]),
+            "fields": sum(t.get("field_count", 0) for t in f["types"]),
         }
 
     weights: Counter = Counter()
@@ -67,8 +74,10 @@ def run(out: Path) -> dict:
 
     modules, module_edges = _module_graph(nodes, weights)
     node_list = sorted(nodes.values(), key=lambda n: n["id"])
+    relations = {f["file"]: f.get("relations", {}) for f in parsed}
     edge_list = [
-        {"source": a, "target": b, "weight": w, "line": first_line[(a, b)]} for (a, b), w in sorted(weights.items())
+        {"source": a, "target": b, "weight": w, "line": first_line[(a, b)], "kinds": relations[a].get(b, ["uses"])}
+        for (a, b), w in sorted(weights.items())
     ]
     write_json(out / "graph.json", {
         "nodes": node_list,
@@ -76,6 +85,7 @@ def run(out: Path) -> dict:
         "modules": modules,
         "module_edges": module_edges,
         "roots": roots,
+        "schema_version": SCHEMA_VERSION,
     }, compact=True)
     update_stats(out, modules=len(modules), edges=len(edge_list))
     return _summary(node_list, edge_list, modules, module_edges)

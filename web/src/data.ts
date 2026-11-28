@@ -34,6 +34,11 @@ export type ClassNode = {
   commits: number;
   authors: number;
   first_commit?: string;
+  kind?: string;
+  role?: string;
+  methods?: number;
+  public_methods?: number;
+  fields?: number;
   fan_in: number;
   fan_out: number;
   instability: number;
@@ -54,7 +59,7 @@ export type ModuleNode = {
   instability: number;
 };
 
-export type Edge = { source: string; target: string; weight: number; line?: number };
+export type Edge = { source: string; target: string; weight: number; line?: number; kinds?: string[] };
 
 export type Graph = {
   nodes: ClassNode[];

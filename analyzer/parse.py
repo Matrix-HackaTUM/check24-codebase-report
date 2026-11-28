@@ -8,7 +8,7 @@ from analyzer.common import git, load_meta, read_json, write_json
 from analyzer.parsers import parse_file
 from analyzer.resolve import JavaResolver, TsResolver
 
-PARSER_VERSION = 1
+PARSER_VERSION = 2
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 
@@ -42,17 +42,50 @@ def run(out: Path, jobs: int | None = None) -> dict:
     java_resolver = JavaResolver(java, repo_paths)
     ts_resolver = TsResolver(root, set(ts), repo_paths)
 
+    type_names = {f: [t["name"] for t in parsed[f]["types"] if "." not in t["name"]] for f in files}
     records = []
     for f in files:
         info = parsed[f]
         lang = language_of(f)
         edges = java_resolver.resolve(f, info) if lang == "java" else ts_resolver.resolve(f, info)
-        record = {"file": f, "lang": lang, "types": info["types"], "imports": edges}
+        record = {"file": f, "lang": lang, "types": info["types"], "imports": edges,
+                  "relations": _relations(f, info["types"], edges, type_names)}
         if lang == "java":
             record["package"] = info["package"]
         records.append(record)
     write_json(out / "parse.json", {"files": records}, compact=True)
     return _summary(records, hits, len(misses))
+
+
+RELATION_FIELDS = (("extends", "extends"), ("implements", "implements"), ("injects", "injects"), ("fields", "field"))
+
+
+def _relations(file: str, types: list[dict], edges: list[dict], type_names: dict[str, list[str]]) -> dict[str, list[str]]:
+    name_map: dict[str, str] = {}
+    base: dict[str, set] = {}
+    for e in edges:
+        target = e.get("target")
+        if e["status"] != "internal" or not target or target == file:
+            continue
+        for name in e.get("names", []):
+            name_map[name] = target
+        for name in type_names.get(target, []):
+            name_map.setdefault(name, target)
+        base.setdefault(target, set()).add("type" if e.get("type_only") else "uses")
+
+    specific: dict[str, set] = {}
+    for t in types:
+        for field, kind in RELATION_FIELDS:
+            for name in t.get(field, []):
+                target = name_map.get(name)
+                if target and target != file and target in base:
+                    specific.setdefault(target, set()).add(kind)
+
+    relations = {}
+    for target, kinds in base.items():
+        found = specific.get(target)
+        relations[target] = sorted(found) if found else (["uses"] if "uses" in kinds else ["type"])
+    return dict(sorted(relations.items()))
 
 
 def _blob_map(root: Path, sha: str) -> dict[str, str]:
@@ -88,6 +121,7 @@ def _store_cache(blob: str, lang: str, result: dict) -> None:
 
 def _summary(records: list[dict], hits: int, misses: int) -> dict:
     by_lang = Counter(r["lang"] for r in records)
+    relation_kinds = Counter(k for r in records for kinds in r["relations"].values() for k in kinds)
     status = Counter((r["lang"], i["status"]) for r in records for i in r["imports"])
     unresolved_ts = Counter()
     example = {}
@@ -104,6 +138,7 @@ def _summary(records: list[dict], hits: int, misses: int) -> dict:
         "cache": {"hits": hits, "parsed": misses},
         "types": sum(len(r["types"]) for r in records),
         "imports": sum(len(r["imports"]) for r in records),
+        "relation_kinds": dict(sorted(relation_kinds.items())),
         "import_status": {f"{lang}/{s}": n for (lang, s), n in sorted(status.items())},
         "unresolved_ts": sum(unresolved_ts.values()),
         "unresolved_ts_sample": [{"spec": s, "count": n, "example": example[s]} for s, n in top],

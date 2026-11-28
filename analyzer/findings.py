@@ -40,6 +40,7 @@ class Context:
         self.g = nx.DiGraph()
         self.g.add_nodes_from(self.nodes)
         self.g.add_weighted_edges_from((e["source"], e["target"], e["weight"]) for e in graph["edges"])
+        self.kinds = {(e["source"], e["target"]): e.get("kinds", ["uses"]) for e in graph["edges"]}
         self.mg = nx.DiGraph()
         self.mg.add_weighted_edges_from((e["source"], e["target"], e["weight"]) for e in graph["module_edges"])
         self.import_lines: dict[tuple[str, str], list[int]] = defaultdict(list)
@@ -117,8 +118,10 @@ def _module_cycles(ctx: Context) -> list[dict]:
 
         cuts, locations = [], []
         for minor_w, neg_major_w, (src, dst), _ in two_way[:MAX_CUTS]:
-            cuts.append({"from": src, "to": dst, "imports": minor_w, "reverse_imports": -neg_major_w})
-            for s, t in ctx.module_examples(src, dst, limit=2):
+            examples = ctx.module_examples(src, dst, limit=2)
+            kinds = sorted({k for pair in examples for k in ctx.kinds.get(pair, ["uses"])})
+            cuts.append({"from": src, "to": dst, "imports": minor_w, "reverse_imports": -neg_major_w, "kinds": kinds})
+            for s, t in examples:
                 locations.append(ctx.import_location(s, t))
 
         facts = [
@@ -128,7 +131,7 @@ def _module_cycles(ctx: Context) -> list[dict]:
         ]
         facts += [
             f"cheapest cut: {c['from']} → {c['to']} has only {_count(c['imports'], 'import', 'imports')}, "
-            f"while {c['to']} → {c['from']} has {c['reverse_imports']}"
+            f"while {c['to']} → {c['from']} has {c['reverse_imports']} ({_kind_text(c['kinds'])} dependency)"
             for c in cuts[:3]
         ]
         severity = "high" if len(members) >= 3 else "medium"
@@ -170,6 +173,9 @@ def _class_cycles(ctx: Context) -> tuple[list[dict], dict[str, str]]:
         ]
         if len(modules) > 1:
             facts.append("modules involved: " + ", ".join(f"{m} ({n})" for m, n in modules.most_common(6)))
+        inside = Counter(_strongest(ctx.kinds.get(e, ["uses"])) for e in ctx.g.subgraph(comp).edges)
+        facts.append(f"{sum(inside.values()):,} dependencies inside the cycle: " + ", ".join(
+            f"{n:,} {KIND_TEXT[k]}" for k, n in sorted(inside.items(), key=lambda kv: KIND_ORDER.index(kv[0]))))
         locations = [ctx.import_location(a, b) for a, b in zip(cycle, cycle[1:] + cycle[:1])]
 
         if len(members) >= 20 or len(modules) >= 3:
@@ -282,6 +288,25 @@ def _add_cochange(ctx: Context, file: str, facts: list[str]) -> None:
     if partners:
         facts.append("usually changes together with " + ", ".join(
             f"{ctx.nodes[p['file']]['label']} ({p['count']}×)" for p in partners))
+
+
+KIND_ORDER = ("extends", "implements", "injects", "field", "uses", "type")
+KIND_TEXT = {
+    "extends": "inheritance",
+    "implements": "interface implementation",
+    "injects": "injection",
+    "field": "field",
+    "uses": "other use",
+    "type": "type-only",
+}
+
+
+def _strongest(kinds: list[str]) -> str:
+    return min(kinds, key=KIND_ORDER.index)
+
+
+def _kind_text(kinds: list[str]) -> str:
+    return " and ".join(KIND_TEXT[k] for k in sorted(kinds, key=KIND_ORDER.index)) or "other use"
 
 
 def _count(n: int, one: str, many: str) -> str:
