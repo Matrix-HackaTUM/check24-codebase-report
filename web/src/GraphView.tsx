@@ -186,6 +186,7 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
     return (
       <div className="inspector">
         <h3>{m.id}</h3>
+        {m.description && <p className="description">{m.description}</p>}
         <dl>
           <dt>Size</dt>
           <dd>{m.loc.toLocaleString("en")} lines in {m.files} files</dd>

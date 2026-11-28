@@ -472,6 +472,11 @@ button {
   overflow-wrap: anywhere;
 }
 
+.inspector .description {
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
 .inspector dl {
   display: grid;
   grid-template-columns: auto 1fr;

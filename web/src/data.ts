@@ -51,6 +51,7 @@ export type ClassNode = {
 
 export type ModuleNode = {
   id: string;
+  description?: string | null;
   lang: string;
   files: number;
   loc: number;

@@ -21,6 +21,15 @@ printed per run and appended to `cache/llm/usage.jsonl`.
 Configure in `.env` (see `.env.example`): `LLM_API_KEY`, optional `LLM_MODEL` (default
 `gpt-6-luna`), served through the CHECK24 OpenAI-compatible gateway.
 
+## Module descriptions
+
+Code cannot say what a module is for, so `describe` asks the LLM for one sentence per module
+(at most 20 words), giving it only the module's most used class names with their roles and the
+modules it depends on and is used by. Modules are sent in batches of 10, in parallel, and cached
+per request; answers for modules that were not asked or run over 30 words are dropped. Grouped
+`(other)` modules get a fixed description without the LLM. About 10–15 s and under a cent per
+repo on the first run. Shown in the report's module table and the graph inspector.
+
 ## Setup
 
 Requires Python 3.11+, `git` and [`scc`](https://github.com/boyter/scc).
@@ -35,7 +44,7 @@ make setup
 python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
 ```
 
-- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`, `judge`, `export`); default is all.
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`, `judge`, `describe`, `export`); default is all.
   Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
 - `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
 - `--dry-run` makes `judge` build its prompts (written to `cache/judge-prompts/`) without calling the LLM.
@@ -77,6 +86,7 @@ clears the parse and history caches for its first run, so it compares a cold run
 | `graph`     | `graph.json`     | file/class dependency graph plus module graph with size, churn, hotspot, fan-in/out |
 | `findings`  | `findings.json`  | deterministic findings, ranked; top 10 are the headline |
 | `judge`     | `findings.json`  | LLM assessment for the 10 headline findings only |
+| `describe`  | `graph.json`     | one-sentence LLM description per module, from class names, roles and dependencies |
 | `export`    | `treemap.json`, `report.md`, `../index.json` | treemap data, the per-repo quality report, and an index of all analyzed repos |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports
@@ -201,7 +211,7 @@ graph.json     {schema_version,
                                  dependencies, narrow_dependencies, narrow_examples[], groups[]}}],
                 edges:[{source, target, weight, line, file?, kinds[]}],
                 modules:[{id, lang, files, loc, churn, hotspot, hotspot_raw,
-                          fan_in, fan_out, instability}],
+                          fan_in, fan_out, instability, description}],
                 module_edges:[{source, target, weight, file_edges}],
                 roots:{java, ts}}
 findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metrics},

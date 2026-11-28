@@ -101,6 +101,7 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict) -> str
         "",
         "- Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.",
         "- Dependencies: tree-sitter parse of Java and TypeScript imports, resolved to files.",
+        "- Module descriptions: one sentence per module by an LLM, from class names, roles and dependencies only.",
         "- History: one `git log --numstat` pass, renames followed.",
         "- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); "
         "the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of "
@@ -146,14 +147,15 @@ def _modules_section(graph: dict) -> list[str]:
         f"The {min(TOP_MODULES, len(modules))} largest of {len(modules)} modules. Depends on / used by count other "
         "modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf.",
         "",
-        "| Module | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for m in modules[:TOP_MODULES]:
         lines.append(
-            f"| `{m['id']}` | {m['files']:,} | {m['loc']:,} | {m['fan_out']} | {m['fan_in']} | "
-            f"{m['instability']:.2f} | {m['churn']:,} |"
+            f"| `{m['id']}` | {_escape(m.get('description') or '')} | {m['files']:,} | {m['loc']:,} | "
+            f"{m['fan_out']} | {m['fan_in']} | {m['instability']:.2f} | {m['churn']:,} |"
         )
+    lines += ["", "Module descriptions are written by an LLM from class names, roles and dependencies only."]
     lines.append("")
     return lines
 
