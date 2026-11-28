@@ -41,6 +41,8 @@ def exclusion_reason(path: str, language: str) -> str | None:
         if any(p in dirs for p in parts):
             return reason
     filename = path.rsplit("/", 1)[-1]
+    if not production and any("template" in p for p in parts):
+        return "template"
     if TEST_FILE.search(filename) and not (production and filename.endswith(".java")):
         return "test"
     if GENERATED_FILE.search(filename):

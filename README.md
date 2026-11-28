@@ -19,7 +19,7 @@ make setup
 python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
 ```
 
-- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`); default is all.
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`); default is all.
   Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
 - `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
 
@@ -36,6 +36,7 @@ make rerun-check   # cold run vs warm run, outputs must be identical
 | `inventory` | `inventory.json` | `scc --by-file` LOC/complexity; drops tests, generated, vendor, build output, assets, docs, CI, exercise templates |
 | `parse`     | `parse.json`     | tree-sitter (Java + TypeScript) in parallel, cached per git blob SHA in `cache/parse/` |
 | `history`   | `history.json`   | one streamed `git log --numstat` pass up to the analyzed SHA, renames followed |
+| `graph`     | `graph.json`     | file/class dependency graph plus module graph with size, churn, hotspot, fan-in/out |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports
 with their resolved target. Import `kind` is `import`, `static`, `same_package` (Java types
@@ -51,6 +52,12 @@ commits attributed to an AI tool in their metadata (`Co-Authored-By`, "Generated
 agent bot authors) and agent instruction files (`CLAUDE.md`, `AGENTS.md`, `SKILL.md`, …) with
 their first commit. Attribution is a lower bound: most AI-assisted commits carry no marker.
 
+Modules: the deepest Java package (and TS folder) holding ≥ 80% of the files is the root;
+its direct children are the modules, e.g. `java/exercise` for `de.tum.cit.aet.artemis.exercise`
+and `ts/exercise` for `src/main/webapp/app/exercise`. Files outside the root group by their
+first path segments. Hotspot = commits in the last 365 days × LOC, reported as a percentile
+(0–1) for coloring; `hotspot_raw` keeps the product.
+
 TypeScript resolution order: relative path → `tsconfig.json` `paths` (nearest tsconfig,
 `extends` followed) → workspace package `exports` (e.g. `@tumaet/ui-angular`) → npm dependency.
 
@@ -58,12 +65,22 @@ TypeScript resolution order: relative path → `tsconfig.json` `paths` (nearest 
 
 ```
 meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, modules, edges}}
-graph.json     {nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out}],
-                edges:[{source, target, weight}]}
+graph.json     {nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
+                        label, lang, complexity, commits, churn_lines, authors,
+                        instability, hotspot_raw, start_line, end_line}],
+                edges:[{source, target, weight}],
+                modules:[{id, lang, files, loc, churn, hotspot, hotspot_raw,
+                          fan_in, fan_out, instability}],
+                module_edges:[{source, target, weight, file_edges}],
+                roots:{java, ts}}
 findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts},
                  locations[{file, start_line, end_line, permalink}], llm_assessment}]
 treemap.json   [{module, children:[{file, loc, hotspot}]}]
 ```
+
+Graph nodes are files (one per class in Java); `id` is the repo-relative path, `churn` is
+commits in the last 365 days, `weight` counts resolved imports. Everything after the first
+line of each entry is an additive extension of the original contract.
 
 All outputs are sorted, so reruns are byte-identical except `analyzed_at`.
 Tell the team before changing this contract.
