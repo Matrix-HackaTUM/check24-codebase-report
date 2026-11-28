@@ -2,8 +2,11 @@
 
 Deterministic analysis pipeline that turns a repository into JSON for a static frontend:
 ranked architecture findings with GitHub permalinks, a module graph and a treemap.
-Facts come from static analysis and git history; the LLM only writes the assessment
-on top of the top findings.
+Facts come from static analysis and git history; the LLM only writes assessments and summaries
+on top of them.
+
+**Live site: https://matrix-hackatum.github.io/check24-codebase-report/** (rebuilt from the
+committed results in `out/` on every push to `master` by `.github/workflows/pages.yml`).
 
 ## How it works
 
