@@ -280,6 +280,7 @@ def _god_classes(ctx: Context, member_of: dict[str, str], crossing: dict[str, li
         locations = [ctx.class_location(node["id"])]
         _add_functions(ctx, node, facts, locations)
         _add_fixes(node, facts)
+        _add_docs(node, facts)
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         high = node["loc"] >= t["loc_high"] and node["fan_in"] >= t["fan_in_high"]
@@ -428,6 +429,7 @@ def _hotspots(ctx: Context, member_of: dict[str, str], crossing: dict[str, list[
         locations = [ctx.class_location(node["id"])]
         _add_functions(ctx, node, facts, locations)
         _add_fixes(node, facts)
+        _add_docs(node, facts)
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         dependent_modules = {ctx.nodes[p]["module"] for p in ctx.g.predecessors(node["id"])}
@@ -457,6 +459,15 @@ def _add_functions(ctx: "Context", node: dict, facts: list[str], locations: list
     facts.append(f"most complex of its {total} functions: " + "; ".join(
         f"{fn['name']} (complexity {fn['complexity']}, lines {fn['start_line']}–{fn['end_line']})" for fn in complex_ones))
     locations += [ctx.link(node["id"], fn["start_line"], fn["end_line"]) for fn in complex_ones]
+
+
+def _add_docs(node: dict, facts: list[str]) -> None:
+    total = node.get("documentable_methods", 0)
+    if not total:
+        return
+    head = "has a class doc comment" if node.get("doc") else "has no class doc comment"
+    facts.append(f"{head}; {node['documented_methods']} of its {total} public methods are documented "
+                 f"({node['documented_methods'] / total:.0%}, overrides and lifecycle hooks not counted)")
 
 
 def _add_fixes(node: dict, facts: list[str]) -> None:

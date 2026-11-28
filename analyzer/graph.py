@@ -9,6 +9,7 @@ from analyzer.roles import role_of
 SCHEMA_VERSION = 2
 SPLIT_SHARE = 0.2
 MAX_CHILDREN = 20
+CORE_FAN_IN = 0.9
 
 def run(out: Path) -> dict:
     parsed = read_json(out / "parse.json")["files"]
@@ -54,6 +55,9 @@ def run(out: Path) -> dict:
             "methods": sum(t.get("methods", 0) for t in f["types"]),
             "public_methods": sum(t.get("public_methods", 0) for t in f["types"]),
             "fields": sum(t.get("field_count", 0) for t in f["types"]),
+            "doc": bool(primary and primary.get("doc")),
+            "documentable_methods": sum(t.get("documentable_methods", 0) for t in f["types"]),
+            "documented_methods": sum(t.get("documented_methods", 0) for t in f["types"]),
         }
         if parts:
             nodes[path]["companions"] = parts
@@ -90,6 +94,7 @@ def run(out: Path) -> dict:
         node["hotspot_raw"] = node["churn"] * node["loc"]
     _percentile(nodes.values(), "hotspot_raw", "hotspot")
 
+    documentation = _documentation(nodes)
     modules, module_edges = _module_graph(nodes, weights)
     node_list = sorted(nodes.values(), key=lambda n: n["id"])
     relations = {f["file"]: f.get("relations", {}) for f in parsed}
@@ -100,11 +105,13 @@ def run(out: Path) -> dict:
         "modules": modules,
         "module_edges": module_edges,
         "roots": roots,
+        "documentation": documentation,
         "schema_version": SCHEMA_VERSION,
     }, compact=True)
     write_json(out / "functions.json", {k: v for k, v in sorted(all_functions.items()) if v}, compact=True)
     update_stats(out, modules=len(modules), edges=len(edge_list),
-                 functions=sum(len(v) for v in all_functions.values()))
+                 functions=sum(len(v) for v in all_functions.values()),
+                 core_doc_coverage=documentation["core"]["method_share"])
     return _summary(node_list, edge_list, modules, module_edges)
 
 
@@ -212,11 +219,42 @@ def _percentile(items, key: str, target: str) -> None:
         n[target] = round((i + 1) / len(positive), 4)
 
 
+def _documentation(nodes: dict) -> dict:
+    core = set()
+    for lang in sorted({n["lang"] for n in nodes.values()}):
+        used = sorted(n["fan_in"] for n in nodes.values() if n["lang"] == lang and n["fan_in"] > 0)
+        if used:
+            limit = used[int(CORE_FAN_IN * (len(used) - 1))]
+            core |= {n["id"] for n in nodes.values() if n["lang"] == lang and n["fan_in"] >= limit}
+    return {
+        "core_rule": f"fan-in at or above the {CORE_FAN_IN:.0%} percentile of its language",
+        "core": _doc_share([nodes[i] for i in sorted(core)]),
+        "all": _doc_share(list(nodes.values())),
+    }
+
+
+def _doc_share(nodes: list[dict]) -> dict:
+    typed = [n for n in nodes if n["kind"] != "file"]
+    methods = sum(n["documentable_methods"] for n in nodes)
+    documented = sum(n["documented_methods"] for n in nodes)
+    return {
+        "classes": len(typed),
+        "documented_classes": sum(n["doc"] for n in typed),
+        "class_share": round(sum(n["doc"] for n in typed) / len(typed), 4) if typed else 0.0,
+        "methods": methods,
+        "documented_methods": documented,
+        "method_share": round(documented / methods, 4) if methods else 0.0,
+    }
+
+
 def _module_graph(nodes: dict, weights: Counter) -> tuple[list[dict], list[dict]]:
-    agg: dict[str, dict] = defaultdict(lambda: {"files": 0, "loc": 0, "churn": 0, "hotspot_raw": 0, "lang": None})
+    agg: dict[str, dict] = defaultdict(lambda: {"files": 0, "loc": 0, "churn": 0, "hotspot_raw": 0, "lang": None,
+                                                "methods": 0, "documented": 0})
     for n in nodes.values():
         m = agg[n["module"]]
         m["files"] += 1
+        m["methods"] += n["documentable_methods"]
+        m["documented"] += n["documented_methods"]
         m["loc"] += n["loc"]
         m["churn"] += n["churn"]
         m["hotspot_raw"] += n["hotspot_raw"]
@@ -247,6 +285,7 @@ def _module_graph(nodes: dict, weights: Counter) -> tuple[list[dict], list[dict]
             "fan_in": fan_in[name],
             "fan_out": fan_out[name],
             "instability": _instability(fan_in[name], fan_out[name]),
+            "doc_coverage": round(m["documented"] / m["methods"], 4) if m["methods"] else None,
         })
     _percentile(modules, "hotspot_raw", "hotspot")
     modules.sort(key=lambda m: m["id"])

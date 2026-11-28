@@ -6,6 +6,7 @@
   "repo": "keycloak/keycloak",
   "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
   "stats": {
+    "core_doc_coverage": 0.255,
     "edges": 37909,
     "files": 6516,
     "functions": 49335,

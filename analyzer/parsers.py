@@ -1,3 +1,5 @@
+import re
+
 from tree_sitter import Language, Parser
 
 JAVA_TYPES = {
@@ -19,6 +21,7 @@ TS_TYPES = {
 
 INJECT_ANNOTATIONS = {"Autowired", "Inject", "Resource"}
 NARROW_FIELD_METHODS = 2
+INHERITS_DOC = re.compile(r"^ng[A-Z]\w*$|^(?:equals|hashCode|toString|compareTo|run|call|close)$")
 DEPENDENCY_SUFFIXES = ("Service", "Repository", "Api", "Client", "Manager", "Provider", "Gateway", "Template")
 TYPE_NODES = {"type_identifier", "generic_type", "scoped_type_identifier"}
 
@@ -101,6 +104,15 @@ def _java_types(src: bytes, node, prefix: str, out: list) -> None:
             _java_types(src, child, prefix, out)
 
 
+def _has_doc(src: bytes, node) -> bool:
+    if node.parent is not None and node.parent.type == "export_statement":
+        node = node.parent
+    prev = node.prev_named_sibling
+    while prev is not None and prev.type == "decorator":
+        prev = prev.prev_named_sibling
+    return prev is not None and "comment" in prev.type and src[prev.start_byte:prev.start_byte + 3] == b"/**"
+
+
 def _java_type_detail(src: bytes, node) -> dict:
     extends, implements, injects, fields = [], [], [], []
     modifiers = _first_child(node, "modifiers")
@@ -117,7 +129,7 @@ def _java_type_detail(src: bytes, node) -> dict:
     if node.type == "record_declaration" and node.child_by_field_name("parameters") is not None:
         fields += _all_types(src, node.child_by_field_name("parameters"))
 
-    methods = public_methods = field_count = 0
+    methods = public_methods = field_count = documentable = documented = 0
     is_interface = node.type in ("interface_declaration", "annotation_type_declaration")
     body = node.child_by_field_name("body")
     members = list(body.named_children) if body is not None else []
@@ -136,6 +148,10 @@ def _java_type_detail(src: bytes, node) -> dict:
             methods += 1
             if "public" in mods.split() or (is_interface and "private" not in mods.split()):
                 public_methods += 1
+                name = _text(src, member.child_by_field_name("name"))
+                if "@Override" not in mods and not INHERITS_DOC.match(name):
+                    documentable += 1
+                    documented += _has_doc(src, member)
         elif member.type == "constructor_declaration":
             params = member.child_by_field_name("parameters")
             if params is not None:
@@ -151,6 +167,9 @@ def _java_type_detail(src: bytes, node) -> dict:
         "methods": methods,
         "public_methods": public_methods,
         "field_count": field_count,
+        "doc": _has_doc(src, node),
+        "documentable_methods": documentable,
+        "documented_methods": documented,
         **_java_members(src, node, members, is_interface),
     }
 
@@ -502,7 +521,7 @@ def _ts_type_detail(src: bytes, node) -> dict:
         else:
             extends += _head_types(src, clause)
 
-    methods = public_methods = field_count = 0
+    methods = public_methods = field_count = documentable = documented = 0
     body = node.child_by_field_name("body")
     for member in body.named_children if body is not None else []:
         if member.type in ("public_field_definition", "property_signature"):
@@ -523,6 +542,10 @@ def _ts_type_detail(src: bytes, node) -> dict:
             hidden = access is not None and _text(src, access) in ("private", "protected")
             if not hidden and not (name is not None and _text(src, name).startswith("#")):
                 public_methods += 1
+                overrides = _first_child(member, "override_modifier") is not None
+                if not overrides and not (name is not None and INHERITS_DOC.match(_text(src, name))):
+                    documentable += 1
+                    documented += _has_doc(src, member)
     angular = _angular_metadata(src, decorators)
     return {
         **({"angular": angular} if angular else {}),
@@ -534,6 +557,9 @@ def _ts_type_detail(src: bytes, node) -> dict:
         "methods": methods,
         "public_methods": public_methods,
         "field_count": field_count,
+        "doc": _has_doc(src, node),
+        "documentable_methods": documentable,
+        "documented_methods": documented,
         **_ts_members(src, body, node.type in ("class_declaration", "abstract_class_declaration")),
     }
 

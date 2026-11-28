@@ -70,7 +70,7 @@ Details of each step follow below.
 | Analyze Java and TypeScript deeply (plus Angular templates), not every language | correct, typed dependencies need per-language import resolution; Java + TS + templates are about 92% of the application code in our repos | CSS, build scripts and tooling code (Python, plain JS) are counted for size but not modeled |
 | Files are the class-level nodes; Angular components include their template and styles | one class per file in Java; components are one unit of change | no separate node for nested classes |
 | Modules come from the code's own folders and packages, split automatically when one holds more than 20% of a language | works on any repo without configuration; newcomers recognise the names | module boundaries are folders, not declared architecture |
-| Few finding types with full evidence: cycles, god classes, hotspots, layer violations, duplication | "two judge dimensions with real evidence beat nine with vague LLM text" | no security or documentation findings: a credible security check needs data-flow analysis, and a shallow one would mostly produce false alarms |
+| Few finding types with full evidence: cycles, god classes, hotspots, layer violations, duplication | "two judge dimensions with real evidence beat nine with vague LLM text" | no security findings: a credible security check needs data-flow analysis, and a shallow one would mostly produce false alarms. Documentation is a measured fact (coverage per class, module and repo), not a finding type |
 | Layer rules are judged against the repo's own habits | a rule most classes break is a convention to confirm, not 600 warnings (Artemis: 70% of web classes use repositories directly) | a codebase-wide bad habit is reported once, as low severity |
 | Hotspots use the last 12 months and skip commits touching more than 100 files | hotspots should show where work happens now, not mass refactors or license headers | very large real feature commits also do not count toward churn |
 | Cohesion is reported as TCC and narrowly used dependencies, not only LCOM4 | LCOM4 was 1 for almost every large service (cross-cutting fields link everything); TCC and narrow dependencies name concrete extraction candidates | no single "cohesion score" ranking |
@@ -141,8 +141,9 @@ stage then compares it with the analyzed commit and writes `out/<repo>/drift.jso
   year before its own commit), including files that did not exist before.
 - **Change activity:** monthly averages for the 24 months before vs since the cutoff (commits,
   code added, commit size p90, commits over 1,000 lines, test lines per code line, share of
-  bug-fix commits, commits naming an AI tool), how many of the largest files were created after the cutoff, and duplicated code
-  before vs now (it fell in all three repos, e.g. Artemis 2.6% → 0.7%).
+  bug-fix commits, commits naming an AI tool), how many of the largest files were created after the cutoff, duplicated code
+  before vs now (it fell in all three repos, e.g. Artemis 2.6% → 0.7%), and documented public
+  methods in the most-used classes before vs now.
 - **Measured verdicts** follow fixed rules (a cycle that grew is a degradation, more test lines per
   code line an improvement, growth alone is neutral).
 - **Against the pull requests' goals:** for up to 9 items per repo, the pull requests that changed
@@ -249,6 +250,13 @@ Bug fixes stand in for the issue tracker: a commit counts as a fix when its subj
 keeps its bug-fix commits of the last year, so god-class and hotspot findings can say "12 of its
 40 changes in the last year were bug fixes". It reads the repo's own history, needs no tracker
 access and stays deterministic; it misses fixes whose message does not say so.
+
+Documentation coverage: a class or public method counts as documented when a `/** … */` comment
+sits directly above it (decorators skipped). Overrides (`@Override`, `override`), Angular
+lifecycle hooks (`ngOnInit`, …) and `equals`/`hashCode`/`toString` inherit their contract and
+are not counted. Coverage is reported for the whole repo and for the most-used classes (fan-in at
+or above the 90th percentile of their language), since those are the APIs newcomers read first;
+each module, god class and hotspot carries its own share.
 
 Modules: the deepest Java package (and TS folder) holding ≥ 80% of the files is the root;
 its direct children are the modules, e.g. `java/exercise` for `de.tum.cit.aet.artemis.exercise`
@@ -374,20 +382,23 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
 ## Data contract (frontend)
 
 ```
-meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, modules, edges}}
+meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, modules, edges, functions, core_doc_coverage}}
 graph.json     {schema_version,
                 nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                         label, lang, complexity, commits, churn_lines, authors, first_commit,
                         instability, hotspot_raw, start_line, end_line,
                         kind, role, methods, public_methods, fields, companions?, own_loc?,
-                        functions, max_complexity, companions?, own_loc?, companions?, own_loc?,
+                        functions, max_complexity, fixes, doc, documentable_methods,
+                        documented_methods,
                         cohesion{lcom4, stateful_groups, methods, fields, tcc, narrow_fields,
                                  dependencies, narrow_dependencies, narrow_examples[], groups[]}}],
                 edges:[{source, target, weight, line, file?, kinds[]}],
                 modules:[{id, lang, files, loc, churn, hotspot, hotspot_raw,
-                          fan_in, fan_out, instability, description}],
+                          fan_in, fan_out, instability, doc_coverage, description}],
                 module_edges:[{source, target, weight, file_edges}],
-                roots:{java, ts}}
+                roots:{java, ts},
+                documentation:{core_rule, core{classes, documented_classes, class_share,
+                               methods, documented_methods, method_share}, all{...}}}
 findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metrics},
                  locations[{file, start_line, end_line, permalink}], llm_assessment,
                  level, score, headline, llm_citations, llm_confidence, llm_model,

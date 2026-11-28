@@ -36,6 +36,9 @@ export type ClassNode = {
   complexity: number;
   churn: number;
   fixes?: number;
+  doc?: boolean;
+  documentable_methods?: number;
+  documented_methods?: number;
   commits: number;
   authors: number;
   first_commit?: string;
@@ -68,6 +71,7 @@ export type ModuleNode = {
   fan_in: number;
   fan_out: number;
   instability: number;
+  doc_coverage?: number | null;
 };
 
 export type Edge = {
@@ -123,6 +127,8 @@ export type IndexEntry = {
     first_agent_file: string | null;
     duplication_share?: number | null;
     duplicated_lines?: number | null;
+    core_doc_coverage?: number | null;
+    core_classes?: number | null;
   };
   llm_usage?: { requests: number; prompt_tokens: number; completion_tokens: number; cost_usd: number } | null;
 };

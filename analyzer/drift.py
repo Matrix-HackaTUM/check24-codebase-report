@@ -48,7 +48,8 @@ def run(out: Path, dry_run: bool = False) -> dict:
         "cutoff": history["window"]["ai_era_cutoff"],
         "architecture": _architecture(a_mod, b_mod, after, after_findings, before_findings),
         "hotspots": _emerging_hotspots(after, before),
-        "signals": _signals(history, after, after_meta) + _duplication_signal(out, before_dir, history),
+        "signals": _signals(history, after, after_meta) + _duplication_signal(out, before_dir, history)
+        + _doc_signal(before, after),
     }
     judged = _with_pr_context(drift, after, before, after_meta, history, out, dry_run)
     write_json(out / "drift.json", drift)
@@ -273,6 +274,26 @@ def _emerging_hotspots(after: dict, before: dict) -> list[dict]:
         items.append(_item("emerging-hotspot", f, title, "degradation", facts, [f],
                            {"rank_before": rb.get(f), "rank_after": ra[f], "churn": n["churn"], "loc": n["loc"]}))
     return items
+
+
+def _doc_signal(before: dict, after: dict) -> list[dict]:
+    if "documentation" not in before or "documentation" not in after:
+        return []
+    b, a = before["documentation"]["core"], after["documentation"]["core"]
+    verdict = ("improvement" if a["method_share"] > b["method_share"] + 0.02 else
+               "degradation" if a["method_share"] < b["method_share"] - 0.02 else "neutral")
+    return [{
+        "id": "signal:core-doc-coverage", "kind": "signal",
+        "title": f"Documented public methods in the most-used classes: {b['method_share']:.1%} → {a['method_share']:.1%}",
+        "verdict": verdict,
+        "facts": [
+            f"before: {b['documented_methods']:,} of {b['methods']:,} methods in {b['classes']:,} classes",
+            f"now: {a['documented_methods']:,} of {a['methods']:,} methods in {a['classes']:,} classes",
+            f"most-used = {after['documentation']['core_rule']}",
+        ],
+        "nodes": [],
+        "metrics": {"before": b["method_share"], "after": a["method_share"]},
+    }]
 
 
 def _duplication_signal(out: Path, before_dir: Path, history: dict) -> list[dict]:

@@ -4,10 +4,10 @@
     "findings": 112,
     "high": 29,
     "llm_usage": {
-      "completion_tokens": 12311,
-      "cost_usd": 0.011548,
-      "prompt_tokens": 29715,
-      "reasoning_tokens": 7608,
+      "completion_tokens": 12238,
+      "cost_usd": 0.011517,
+      "prompt_tokens": 29796,
+      "reasoning_tokens": 7619,
       "requests": 26
     },
     "name": "artemis",
@@ -17,6 +17,8 @@
       "ai_commits": 96,
       "class_cycles": 38,
       "commits": 12703,
+      "core_classes": 577,
+      "core_doc_coverage": 0.4906,
       "duplicated_lines": 2279,
       "duplication_share": 0.0068,
       "first_agent_file": "2025-12-12",
@@ -26,6 +28,7 @@
       "largest_module_cycle": "34 TypeScript modules in one dependency cycle; cheapest cut: foundation → exam (1 import)"
     },
     "stats": {
+      "core_doc_coverage": 0.4906,
       "edges": 41050,
       "files": 8399,
       "functions": 38115,
@@ -55,10 +58,10 @@
     "findings": 145,
     "high": 25,
     "llm_usage": {
-      "completion_tokens": 15627,
-      "cost_usd": 0.014005,
-      "prompt_tokens": 34654,
-      "reasoning_tokens": 9694,
+      "completion_tokens": 15907,
+      "cost_usd": 0.014181,
+      "prompt_tokens": 34708,
+      "reasoning_tokens": 9942,
       "requests": 31
     },
     "name": "keycloak",
@@ -68,6 +71,8 @@
       "ai_commits": 185,
       "class_cycles": 77,
       "commits": 28090,
+      "core_classes": 491,
+      "core_doc_coverage": 0.255,
       "duplicated_lines": 24402,
       "duplication_share": 0.0743,
       "first_agent_file": "2026-07-14",
@@ -77,6 +82,7 @@
       "largest_module_cycle": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)"
     },
     "stats": {
+      "core_doc_coverage": 0.255,
       "edges": 37909,
       "files": 6516,
       "functions": 49335,
@@ -106,10 +112,10 @@
     "findings": 180,
     "high": 26,
     "llm_usage": {
-      "completion_tokens": 16707,
-      "cost_usd": 0.016156,
-      "prompt_tokens": 42346,
-      "reasoning_tokens": 9308,
+      "completion_tokens": 16601,
+      "cost_usd": 0.016101,
+      "prompt_tokens": 42400,
+      "reasoning_tokens": 9042,
       "requests": 36
     },
     "name": "thingsboard",
@@ -119,6 +125,8 @@
       "ai_commits": 78,
       "class_cycles": 104,
       "commits": 20490,
+      "core_classes": 619,
+      "core_doc_coverage": 0.0383,
       "duplicated_lines": 22625,
       "duplication_share": 0.0525,
       "first_agent_file": "2026-03-21",
@@ -128,6 +136,7 @@
       "largest_module_cycle": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)"
     },
     "stats": {
+      "core_doc_coverage": 0.0383,
       "edges": 53843,
       "files": 9883,
       "functions": 49792,

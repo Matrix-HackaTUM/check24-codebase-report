@@ -263,6 +263,15 @@ function Inspector({ repo, inspected, data, onOpen, onSelectFinding }: Inspector
           {n.churn} in the last year
           {n.first_commit ? `, ${n.commits} since ${n.first_commit.slice(0, 4)}` : `, ${n.commits} in total`}
         </dd>
+        {n.documentable_methods ? (
+          <>
+            <dt>Documented</dt>
+            <dd>
+              {n.documented_methods} of {n.documentable_methods} public methods
+              {n.doc ? ", class has a doc comment" : ", no class doc comment"}
+            </dd>
+          </>
+        ) : null}
         {n.fixes ? (
           <>
             <dt>Bug fixes</dt>

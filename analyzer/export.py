@@ -63,6 +63,15 @@ def _treemap(graph: dict) -> list[dict]:
     ]
 
 
+def _doc_line(graph: dict) -> str:
+    doc = graph.get("documentation")
+    if not doc:
+        return ""
+    core = doc["core"]
+    return (f" · {core['method_share']:.0%} of public methods documented in the {core['classes']:,} most-used classes"
+            f" ({doc['all']['method_share']:.0%} overall)")
+
+
 def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage: dict | None,
             drift: dict | None = None, dup: dict | None = None) -> str:
     repo, sha, url = meta["repo"], meta["sha"], meta.get("url")
@@ -76,7 +85,8 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         "",
         f"Commit {commit} from {meta['commit_date'][:10]} · {stats['files']:,} files · "
         f"{stats['loc']:,} lines of code · {stats['modules']} modules · {stats['edges']:,} dependencies"
-        + (f" · {dup['share']:.1%} duplicated code ({len(dup['clones'])} clones)" if dup else ""),
+        + (f" · {dup['share']:.1%} duplicated code ({len(dup['clones'])} clones)" if dup else "")
+        + _doc_line(graph),
         "",
         "Findings come from static analysis and git history and are ranked by severity, size and recent change "
         "activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.",
@@ -154,15 +164,17 @@ def _modules_section(graph: dict) -> list[str]:
         "## Main modules",
         "",
         f"The {min(TOP_MODULES, len(modules))} largest of {len(modules)} modules. Depends on / used by count other "
-        "modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf.",
+        "modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the "
+        "share of public methods with a doc comment (overrides and lifecycle hooks not counted).",
         "",
-        "| Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) | Documented |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in modules[:TOP_MODULES]:
         lines.append(
             f"| `{m['id']}` | {_escape(m.get('description') or '')} | {m['files']:,} | {m['loc']:,} | "
-            f"{m['fan_out']} | {m['fan_in']} | {m['instability']:.2f} | {m['churn']:,} |"
+            f"{m['fan_out']} | {m['fan_in']} | {m['instability']:.2f} | {m['churn']:,} | "
+            f"{'' if m.get('doc_coverage') is None else format(m['doc_coverage'], '.0%')} |"
         )
     lines += ["", "Module descriptions are written by an LLM from class names, roles and dependencies only."]
     lines.append("")
@@ -366,6 +378,7 @@ def _write_index(out_root: Path) -> int:
         history = read_json(folder / "history.json")
         usage = read_json(folder / "usage.json") if (folder / "usage.json").exists() else {}
         dup = read_json(folder / "duplication.json") if (folder / "duplication.json").exists() else None
+        doc = read_json(folder / "graph.json").get("documentation")
         repos.append({
             "name": folder.name,
             "repo": meta["repo"],
@@ -377,7 +390,9 @@ def _write_index(out_root: Path) -> int:
             "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in _top_per_kind(findings)],
             "signals": {**_signals(findings, history),
                         "duplication_share": dup["share"] if dup else None,
-                        "duplicated_lines": dup["duplicated_lines"] if dup else None},
+                        "duplicated_lines": dup["duplicated_lines"] if dup else None,
+                        "core_doc_coverage": doc["core"]["method_share"] if doc else None,
+                        "core_classes": doc["core"]["classes"] if doc else None},
             "llm_usage": usage.get("total"),
         })
     write_json(out_root / "index.json", repos)

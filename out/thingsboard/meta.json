@@ -6,6 +6,7 @@
   "repo": "thingsboard/thingsboard",
   "sha": "43adee4989940b39fe78d45081d0e75c5be79371",
   "stats": {
+    "core_doc_coverage": 0.0383,
     "edges": 53843,
     "files": 9883,
     "functions": 49792,

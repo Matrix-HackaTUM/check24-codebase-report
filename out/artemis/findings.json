@@ -2018,6 +2018,7 @@
         "hotspot #1 of 6,730 files (changes × size)",
         "most complex of its 71 functions: constructor (complexity 60, lines 523–795); handleKey (complexity 13, lines 1275–1308); filterSessionsBetween (complexity 12, lines 1477–1503)",
         "3 of its 35 changes in the last year were bug fixes (9%, by commit message)",
+        "has no class doc comment; 11 of its 32 public methods are documented (34%, overrides and lifecycle hooks not counted)",
         "methods share little state: 5% of method pairs use a common field (TCC); 44 of 146 fields are used by at most 2 of 70 methods",
         "6 of its 12 injected dependencies serve at most 2 methods: alertService only in onDeleteSession; clipboard only in fallbackCopy; confirmationService only in onDeleteSession",
         "methods fall into 7 groups that share no fields (LCOM4 16): 30 methods using aboutIrisModalVisible, acceptButton, accountService; 17 methods using anchoredMessageId, displayedLiveAssistantDraftText, draftSwapScrollRafId; 6 methods using clipboard, copiedMessageKey, copyResetTimeoutId",
@@ -2042,22 +2043,17 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a high-churn, low-cohesion component combining message copying, live-draft animation and scrolling, and session-history behavior rather than one cohesive responsibility (src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1002-1025; src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1063-1206; src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1407-1522). Because these concerns change frequently in the same large, complex class, edits can have broad regression risk and be difficult to isolate; first extract the live-draft animation and anchored-scrolling behavior into a focused collaborator, then test it independently.",
+    "llm_assessment": "The evidence points to a low-cohesion, oversized hotspot: unrelated behavior groups share little state, while the class is both frequently changed and highly complex. That makes changes harder to reason about and increases the risk of regressions across features; first, extract the message-copy behavior and its clipboard state into a focused unit, since it is concentrated in a small set of methods and uses a dedicated dependency (src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:160-160; src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1002-1025).",
     "llm_citations": [
+      {
+        "end_line": 160,
+        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
+        "start_line": 160
+      },
       {
         "end_line": 1025,
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
         "start_line": 1002
-      },
-      {
-        "end_line": 1206,
-        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
-        "start_line": 1063
-      },
-      {
-        "end_line": 1522,
-        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
-        "start_line": 1407
       }
     ],
     "llm_confidence": "high",
@@ -2111,6 +2107,7 @@
         "hotspot #2 of 6,730 files (changes × size)",
         "most complex of its 93 functions: ngOnInit (complexity 27, lines 603–699); validateExercisePackageName (complexity 17, lines 1541–1598); persistExercise (complexity 15, lines 946–1001)",
         "4 of its 33 changes in the last year were bug fixes (12%, by commit message)",
+        "has no class doc comment; 15 of its 34 public methods are documented (44%, overrides and lifecycle hooks not counted)",
         "methods share little state: 5% of method pairs use a common field (TCC); 67 of 101 fields are used by at most 2 of 85 methods",
         "15 of its 21 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; destroyRef only in revalidateGenerationContents; exerciseService only in loadCourseExerciseCategories",
         "usually changes together with ProgrammingExercise (32×), ProgrammingExerciseService (28×), ModelingExerciseUpdateComponent (25×)"
@@ -2134,20 +2131,20 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
     "level": "class",
-    "llm_assessment": "This is a low-cohesion, oversized update component: its high complexity and churn coexist with many methods sharing little state, while it handles distinct concerns such as lifecycle setup, persistence, and validation [src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:603-603] [src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:946-946] [src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:1337-1531]. Changes to one concern therefore have to be made in a large, frequently modified class, increasing the risk of regressions in other update behavior. First, extract the validation methods into a focused validator and add or move tests around that boundary.",
+    "llm_assessment": "The evidence points to a low-cohesion update component combining lifecycle setup, persistence, and validation, with many injected dependencies and high complexity; these concerns appear together in the class declaration and method inventory (src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:125-139; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:899-946; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:1337-1376). Because this component changes frequently, edits across these responsibilities can make regressions harder to isolate; the first step is to extract the validation methods into a focused service and add tests around the extracted behavior.",
     "llm_citations": [
       {
-        "end_line": 603,
+        "end_line": 139,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
-        "start_line": 603
+        "start_line": 125
       },
       {
         "end_line": 946,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
-        "start_line": 946
+        "start_line": 899
       },
       {
-        "end_line": 1531,
+        "end_line": 1376,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
         "start_line": 1337
       }
@@ -2481,6 +2478,7 @@
         "hotspot #3 of 6,730 files (changes × size)",
         "most complex of its 53 functions: ngOnInit (complexity 19, lines 306–490); save (complexity 17, lines 648–702)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
+        "has no class doc comment; 26 of its 38 public methods are documented (68%, overrides and lifecycle hooks not counted)",
         "methods share little state: 21% of method pairs use a common field (TCC); 44 of 73 fields are used by at most 2 of 51 methods",
         "14 of its 15 injected dependencies serve at most 2 methods: accountService only in ngOnInit; activatedRoute only in ngOnInit; competencyOrchestrationApiService only in ngOnInit",
         "usually changes together with Course (25×), Course (22×), Constants (11×)"
@@ -2504,7 +2502,7 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/course/manage/update/course-update.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a high-churn, oversized, low-cohesion component: its initialization and save flows are complex, while methods share little state and most injected dependencies serve few methods. Changes can therefore require navigating unrelated responsibilities in the same class, making focused edits harder to validate and increasing regression risk. Start by extracting the save orchestration—beginning with `save` and its completion and organization-sync helpers—into a focused collaborator.",
+    "llm_assessment": "The evidence points to a large, low-cohesion component: it is a high-churn hotspot, many fields are rarely shared between methods, and most injected dependencies serve very few methods. This makes changes risky because unrelated course-update responsibilities are concentrated in one frequently modified class; a concrete first step is to extract organization management into a focused component or service, starting with its selection and removal actions.",
     "llm_citations": [
       {
         "end_line": 161,
@@ -2512,16 +2510,16 @@
         "start_line": 148
       },
       {
-        "end_line": 759,
+        "end_line": 973,
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
-        "start_line": 648
+        "start_line": 940
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
     "llm_numbers_checked": 0,
-    "llm_symbols_checked": 1,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -4935,6 +4933,7 @@
         "hotspot #4 of 6,730 files (changes × size)",
         "most complex of its 45 functions: reconcileMappingReferences (complexity 21, lines 813–833); init (complexity 17, lines 383–434); ngOnInit (complexity 16, lines 283–361)",
         "5 of its 25 changes in the last year were bug fixes (20%, by commit message)",
+        "has no class doc comment; 19 of its 35 public methods are documented (54%, overrides and lifecycle hooks not counted)",
         "methods share little state: 3% of method pairs use a common field (TCC); 41 of 78 fields are used by at most 2 of 44 methods",
         "12 of its 15 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; confirmationService only in validateItemLimit; destroyRef only in submitGlobalRefinement",
         "usually changes together with QuizQuestionListEditComponent (6×), HyperionQuizQuestionGenerationService (5×), QuizAiGenerationService (5×)"
@@ -5003,6 +5002,7 @@
         "hotspot #5 of 6,730 files (changes × size)",
         "most complex of its 34 functions: addBreadcrumbForUrlSegment (complexity 34, lines 565–642); addBreadcrumbForNumberSegment (complexity 32, lines 481–557); checkExamActive (complexity 14, lines 975–1008)",
         "3 of its 28 changes in the last year were bug fixes (11%, by commit message)",
+        "has no class doc comment; 5 of its 13 public methods are documented (38%, overrides and lifecycle hooks not counted)",
         "methods share little state: 12% of method pairs use a common field (TCC); 48 of 75 fields are used by at most 2 of 33 methods",
         "13 of its 16 injected dependencies serve at most 2 methods: alertService only in changeLanguage; courseStorageService only in getManagementViewLinkFromRoute; entityTitleService only in addResolvedTitleAsCrumb",
         "usually changes together with manage/course-management.route.ts (18×), manage/exam-management.route.ts (14×), CourseOverviewComponent (9×)"
@@ -5072,6 +5072,7 @@
         "part of the 1,052-class dependency cycle through User",
         "also hotspot #6 of 6,730 files (changes × size)",
         "3 of its 23 changes in the last year were bug fixes (13%, by commit message)",
+        "has a class doc comment; 55 of its 117 public methods are documented (47%, overrides and lifecycle hooks not counted)",
         "usually changes together with ParticipationService (43×), ParticipationResource (30×), ExamService (22×)"
       ],
       "metrics": {
@@ -5121,6 +5122,7 @@
         "part of the 1,052-class dependency cycle through User",
         "also hotspot #7 of 6,730 files (changes × size)",
         "3 of its 33 changes in the last year were bug fixes (9%, by commit message)",
+        "has a class doc comment; 68 of its 145 public methods are documented (47%, overrides and lifecycle hooks not counted)",
         "usually changes together with UserService (38×), User (22×), UserResource (22×)"
       ],
       "metrics": {
@@ -5257,6 +5259,7 @@
         "hotspot #8 of 6,730 files (changes × size)",
         "most complex of its 58 functions: examStarted (complexity 20, lines 518–594); triggerSave (complexity 16, lines 1204–1278); studentFailedToSubmit (complexity 11, lines 794–811)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
+        "has no class doc comment; 20 of its 29 public methods are documented (69%, overrides and lifecycle hooks not counted)",
         "methods share little state: 27% of method pairs use a common field (TCC); 39 of 78 fields are used by at most 2 of 56 methods",
         "15 of its 18 injected dependencies serve at most 2 methods: courseExerciseService only in createParticipationForExercise; courseOverviewTabDataService only in ngOnInit; courseService only in handleNoStudentExam",
         "methods fall into 2 groups that share no fields (LCOM4 2): 54 methods using activeExamPage, alertService, attendanceChecked; 2 methods using isSidebarCollapsed, sidebarToggle",
@@ -5326,6 +5329,7 @@
         "hotspot #9 of 6,730 files (changes × size)",
         "most complex of its 44 functions: updateLiveHeaderInfo (complexity 16, lines 1229–1253); ngOnInit (complexity 15, lines 250–289); subscribeToWebsocketChannels (complexity 12, lines 470–509)",
         "5 of its 24 changes in the last year were bug fixes (21%, by commit message)",
+        "has no class doc comment; 26 of its 33 public methods are documented (79%, overrides and lifecycle hooks not counted)",
         "methods share little state: 43% of method pairs use a common field (TCC); 56 of 100 fields are used by at most 2 of 43 methods",
         "8 of its 13 injected dependencies serve at most 2 methods: durationFromSecondsPipe only in updateLiveHeaderInfo; quizExerciseBatchApi only in joinBatch; router only in ngOnInit",
         "usually changes together with QuizExamSubmissionComponent (9×), CourseExerciseDetailsComponent (8×), QuizSubmissionResource (7×)"
@@ -5446,6 +5450,7 @@
         "hotspot #10 of 6,730 files (changes × size)",
         "most complex of its 76 functions: navigateToVersionedPointOut (complexity 21, lines 1292–1344); handleMessageWebsocketPayload (complexity 13, lines 784–815); handleWebsocketMessage (complexity 12, lines 696–731)",
         "2 of its 28 changes in the last year were bug fixes (7%, by commit message)",
+        "has a class doc comment; 12 of its 29 public methods are documented (41%, overrides and lifecycle hooks not counted)",
         "methods share little state: 11% of method pairs use a common field (TCC); 21 of 63 fields are used by at most 2 of 74 methods",
         "4 of its 9 injected dependencies serve at most 2 methods: alertService only in navigateToVersionedPointOut; userService only in updateLLMUsageConsent; irisStatusService only in handleWebsocketMessage, setCourseId",
         "usually changes together with IrisBaseChatbotComponent (21×), IrisSessionService (9×), AbstractIrisChatSessionService (9×)"
@@ -5514,6 +5519,7 @@
         "hotspot #11 of 6,730 files (changes × size)",
         "most complex of its 47 functions: navigateToLocation (complexity 21, lines 978–1053); startAdaptation (complexity 16, lines 659–714); canRefreshAfterHyperionRepositoryChange (complexity 11, lines 460–468)",
         "1 of its 23 changes in the last year were bug fixes (4%, by commit message)",
+        "has no class doc comment; 13 of its 17 public methods are documented (76%, overrides and lifecycle hooks not counted)",
         "methods share little state: 14% of method pairs use a common field (TCC); 30 of 83 fields are used by at most 2 of 45 methods",
         "8 of its 9 injected dependencies serve at most 2 methods: consistencyCheckService only in checkConsistencies; editorDestroyRef only in startAdaptation; generationActivity only in startAdaptation",
         "usually changes together with CodeEditorInstructorBaseContainerComponent (13×), ProgrammingExerciseEditableInstructionComponent (12×), CodeEditorContainerComponent (10×)"
@@ -5635,6 +5641,7 @@
         "hotspot #12 of 6,730 files (changes × size)",
         "most complex of its 66 functions: getStatsForChecklist (complexity 25, lines 1405–1528); validateForStudentExamGeneration (complexity 19, lines 1306–1386); selectExamResultInputs (complexity 17, lines 605–639)",
         "6 of its 22 changes in the last year were bug fixes (27%, by commit message)",
+        "has a class doc comment; 26 of its 27 public methods are documented (96%, overrides and lifecycle hooks not counted)",
         "methods share little state: 8% of method pairs use a common field (TCC); 22 of 29 fields are used by at most 2 of 56 methods",
         "18 of its 25 injected dependencies serve at most 2 methods: auditEventRepository only in cleanupExam; bonusService only in calculateStudentBonus; courseExamExportService only in archiveExam",
         "usually changes together with ExamResource (63×), StudentExamService (34×), StudentExamResource (32×)"
@@ -5703,6 +5710,7 @@
         "hotspot #13 of 6,730 files (changes × size)",
         "most complex of its 53 functions: ngAfterViewInit (complexity 12, lines 269–301)",
         "4 of its 14 changes in the last year were bug fixes (29%, by commit message)",
+        "has no class doc comment; 41 of its 44 public methods are documented (93%, overrides and lifecycle hooks not counted)",
         "methods share little state: 34% of method pairs use a common field (TCC); 9 of 52 fields are used by at most 2 of 52 methods",
         "0 of its 3 injected dependencies serve at most 2 methods",
         "methods fall into 2 groups that share no fields (LCOM4 4): 48 methods using CLICK_LAYER_DIMENSION, addNewFile, adjustClickLayerWidthSubscription; 2 methods using dropAllowed",
@@ -5813,6 +5821,7 @@
         "part of the 1,052-class dependency cycle through User",
         "also hotspot #31 of 6,730 files (changes × size)",
         "2 of its 20 changes in the last year were bug fixes (10%, by commit message)",
+        "has a class doc comment; 58 of its 107 public methods are documented (54%, overrides and lifecycle hooks not counted)",
         "usually changes together with ProgrammingExerciseService (34×), ParticipationService (20×), ResultRepository (17×)"
       ],
       "metrics": {
@@ -6082,6 +6091,7 @@
         "part of the 1,052-class dependency cycle through User",
         "crosses the layering (1 dependency): depends on services or the web layer",
         "3 of its 14 changes in the last year were bug fixes (21%, by commit message)",
+        "has a class doc comment; 39 of its 62 public methods are documented (63%, overrides and lifecycle hooks not counted)",
         "usually changes together with ExerciseService (28×), ExerciseResource (25×), CourseRepository (19×)"
       ],
       "metrics": {
@@ -6130,6 +6140,7 @@
         "changed in 14 commits in the last 12 months by 72 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "5 of its 14 changes in the last year were bug fixes (36%, by commit message)",
+        "has a class doc comment; 21 of its 101 public methods are documented (21%, overrides and lifecycle hooks not counted)",
         "methods share little state: 2% of method pairs use a common field (TCC); 25 of 37 fields are used by at most 2 of 108 methods",
         "methods fall into 8 groups that share no fields (LCOM4 32): 25 methods using course, exerciseGroup, includedInOverallScore; 23 methods using exampleSubmissions, gradingCriteria, gradingInstructions; 5 methods using createdDate, exerciseVariantGroup",
         "usually changes together with QuizExercise (29×), ParticipationService (28×), ExerciseResource (28×)"
@@ -6179,6 +6190,7 @@
         "depends on 19 classes itself (instability 0.048)",
         "changed in 14 commits in the last 12 months by 45 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "has a class doc comment; 9 of its 126 public methods are documented (7%, overrides and lifecycle hooks not counted)",
         "methods share little state: 1% of method pairs use a common field (TCC); 47 of 54 fields are used by at most 2 of 127 methods",
         "methods fall into 8 groups that share no fields (LCOM4 40): 33 methods using color, courseIcon, description; 8 methods using courseConfiguration; 4 methods using athenaConfig",
         "usually changes together with Course (30×), CourseService (25×), CourseUpdateComponent (25×)"
@@ -6432,6 +6444,7 @@
         "crosses the layering (8 dependencies): uses repositories directly, bypassing services",
         "most complex of its 58 functions: updateExam (complexity 22, lines 302–406); updateExamWorkingTime (complexity 13, lines 416–491); checkExamForDatesConflictsElseThrow (complexity 12, lines 687–709)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
+        "has a class doc comment; 42 of its 42 public methods are documented (100%, overrides and lifecycle hooks not counted)",
         "methods share little state: 42% of method pairs use a common field (TCC); 17 of 27 fields are used by at most 2 of 56 methods",
         "14 of its 23 injected dependencies serve at most 2 methods: assessmentDashboardService only in getExamForAssessmentDashboard; channelRepository only in getExam; examDeletionSummaryService only in getDeletionSummary",
         "usually changes together with ExamService (63×), ExamManagementService (38×), ExamRepository (24×)"
@@ -6500,6 +6513,7 @@
         "hotspot #14 of 6,730 files (changes × size)",
         "most complex of its 55 functions: updateModelingSubmission (complexity 30, lines 398–479)",
         "3 of its 22 changes in the last year were bug fixes (14%, by commit message)",
+        "has no class doc comment; 0 of its 19 public methods are documented (0%, overrides and lifecycle hooks not counted)",
         "methods share little state: 15% of method pairs use a common field (TCC); 25 of 69 fields are used by at most 2 of 55 methods",
         "3 of its 8 injected dependencies serve at most 2 methods: localeConversionService only in feedbackPoints; route only in ngOnInit; translateService only in feedbackPoints, unloadNotification",
         "usually changes together with TextEditorComponent (29×), FileUploadSubmissionComponent (15×), ModelingAssessmentEditorComponent (13×)"
@@ -6556,6 +6570,7 @@
         "hotspot #16 of 6,730 files (changes × size)",
         "most complex of its 51 functions: ngAfterViewInit (complexity 15, lines 502–580); onTabChange (complexity 10, lines 776–812)",
         "6 of its 24 changes in the last year were bug fixes (25%, by commit message)",
+        "has no class doc comment; 22 of its 30 public methods are documented (73%, overrides and lifecycle hooks not counted)",
         "methods share little state: 13% of method pairs use a common field (TCC); 55 of 91 fields are used by at most 2 of 49 methods",
         "7 of its 9 injected dependencies serve at most 2 methods: alertService only in embedFiles; artemisMarkdown only in parseMarkdown; exerciseReviewCommentService only in getReviewCommentManager",
         "usually changes together with MonacoEditorComponent (15×), PostingMarkdownEditorComponent (10×), ProgrammingExerciseEditableInstructionComponent (10×)"
@@ -6618,6 +6633,7 @@
         "hotspot #18 of 6,730 files (changes × size)",
         "most complex of its 29 functions: handleRouteData (complexity 15, lines 285–370); getExerciseDetailsLanguageSection (complexity 13, lines 543–622)",
         "3 of its 22 changes in the last year were bug fixes (14%, by commit message)",
+        "has no class doc comment; 6 of its 19 public methods are documented (32%, overrides and lifecycle hooks not counted)",
         "methods share little state: 28% of method pairs use a common field (TCC); 45 of 86 fields are used by at most 2 of 29 methods",
         "16 of its 19 injected dependencies serve at most 2 methods: accountService only in handleRouteData; activatedRoute only in ngOnInit; consistencyCheckService only in checkAndAlertInconsistencies",
         "usually changes together with ProgrammingExerciseService (25×), ProgrammingExerciseService (16×), ProgrammingExerciseUpdateComponent (14×)"
@@ -6680,6 +6696,7 @@
         "hotspot #17 of 6,730 files (changes × size)",
         "most complex of its 34 functions: loadAll (complexity 28, lines 438–611); getSubmissionWithoutAssessmentForCorrectionRound (complexity 10, lines 778–827)",
         "3 of its 14 changes in the last year were bug fixes (21%, by commit message)",
+        "has no class doc comment; 13 of its 22 public methods are documented (59%, overrides and lifecycle hooks not counted)",
         "methods share little state: 20% of method pairs use a common field (TCC); 59 of 106 fields are used by at most 2 of 34 methods",
         "13 of its 17 injected dependencies serve at most 2 methods: artemisMarkdown only in loadAll; datePipe only in getSubmissionWithoutAssessmentForCorrectionRound; destroyRef only in ngOnInit",
         "usually changes together with AssessmentDashboardComponent (24×), ModelingAssessmentEditorComponent (18×), ExerciseResource (15×)"
@@ -6799,6 +6816,7 @@
         "hotspot #19 of 6,730 files (changes × size)",
         "most complex of its 50 functions: subscribeToQueryParameter (complexity 13, lines 411–469); subscribeToActiveConversation (complexity 11, lines 510–538)",
         "5 of its 20 changes in the last year were bug fixes (25%, by commit message)",
+        "has no class doc comment; 3 of its 32 public methods are documented (9%, overrides and lifecycle hooks not counted)",
         "methods share little state: 26% of method pairs use a common field (TCC); 31 of 64 fields are used by at most 2 of 49 methods",
         "6 of its 14 injected dependencies serve at most 2 methods: alertService only in enableCommunication; courseTabRefreshService only in ngOnInit; eventManager only in enableCommunication",
         "methods fall into 2 groups that share no fields (LCOM4 3): 46 methods using _courseWideSearchConfig, accordionConversationGroups, activatedRoute; 2 methods using pinnedCount, showOnlyPinned",
@@ -6863,6 +6881,7 @@
         "hotspot #20 of 6,730 files (changes × size)",
         "most complex of its 47 functions: getAttachmentIcon (complexity 35, lines 1171–1226); constructor (complexity 23, lines 305–411); isPointOutUnreachable (complexity 14, lines 585–602)",
         "2 of its 17 changes in the last year were bug fixes (12%, by commit message)",
+        "has no class doc comment; 5 of its 9 public methods are documented (56%, overrides and lifecycle hooks not counted)",
         "methods share little state: 10% of method pairs use a common field (TCC); 28 of 77 fields are used by at most 2 of 46 methods",
         "4 of its 10 injected dependencies serve at most 2 methods: attachmentVideoUnitService only in toggleCollapse; chatService only in acknowledgeAsDropped; injector only in openFullscreen",
         "usually changes together with CourseLectureDetailsComponent (10×), FileResource (6×), FileService (5×)"
@@ -6931,6 +6950,7 @@
         "hotspot #21 of 6,730 files (changes × size)",
         "most complex of its 50 functions: subscribeForNewResults (complexity 18, lines 512–577); handleNewExercise (complexity 14, lines 404–444)",
         "6 of its 24 changes in the last year were bug fixes (25%, by commit message)",
+        "has no class doc comment; 5 of its 32 public methods are documented (16%, overrides and lifecycle hooks not counted)",
         "methods share little state: 11% of method pairs use a common field (TCC); 44 of 90 fields are used by at most 2 of 45 methods",
         "11 of its 15 injected dependencies serve at most 2 methods: artemisMarkdown only in showIfExampleSolutionPresent; complaintService only in loadComplaintAndLatestRatedResult; courseStorageService only in propagateParticipationsToCachedCourse",
         "methods fall into 3 groups that share no fields (LCOM4 4): 40 methods using QUIZ_EDITABLE_STATUS, QUIZ_ENDED_STATUS, _allowComplaintsForAutomaticAssessments; 2 methods using splitPanel; 2 methods using isSidebarCollapsed, sidebarToggle",
@@ -6995,6 +7015,7 @@
         "hotspot #23 of 6,730 files (changes × size)",
         "most complex of its 29 functions: authenticateAndAuthorizeGitRequest (complexity 14, lines 175–272); authenticateUser (complexity 12, lines 314–396); checkAccessToStaffRepository (complexity 11, lines 802–838)",
         "4 of its 33 changes in the last year were bug fixes (12%, by commit message)",
+        "has a class doc comment; 12 of its 12 public methods are documented (100%, overrides and lifecycle hooks not counted)",
         "methods share little state: 13% of method pairs use a common field (TCC); 17 of 21 fields are used by at most 2 of 23 methods",
         "13 of its 17 injected dependencies serve at most 2 methods: authenticationManager only in authenticateUser; authorizationCheckService only in checkAccessToStaffRepository; buildAgentAuthenticationService only in authenticateAndAuthorizeGitRequest",
         "usually changes together with ArtemisGitServletService (12×), SshGitLocationResolverService (9×), LocalVCPrePushHook (8×)"
@@ -7114,6 +7135,7 @@
         "hotspot #24 of 6,730 files (changes × size)",
         "most complex of its 40 functions: mapToManagementDTO (complexity 28, lines 1282–1352); startExercise (complexity 21, lines 193–297); startPracticeMode (complexity 11, lines 543–600)",
         "4 of its 21 changes in the last year were bug fixes (19%, by commit message)",
+        "has a class doc comment; 22 of its 22 public methods are documented (100%, overrides and lifecycle hooks not counted)",
         "methods share little state: 35% of method pairs use a common field (TCC); 11 of 17 fields are used by at most 2 of 35 methods",
         "8 of its 13 injected dependencies serve at most 2 methods: courseConfigurationRepository only in copyRepository; gitService only in copyRepository; programmingExerciseBuildConfigRepository only in getOnlineIdeFiles",
         "usually changes together with ParticipationResource (75×), StudentParticipationRepository (43×), ResultResource (39×)"
@@ -7181,6 +7203,7 @@
         "29 authors over its lifetime, used by 2 classes",
         "hotspot #22 of 6,730 files (changes × size)",
         "most complex of its 40 functions: loadPage (complexity 11, lines 496–530)",
+        "has no class doc comment; 11 of its 29 public methods are documented (38%, overrides and lifecycle hooks not counted)",
         "methods share little state: 18% of method pairs use a common field (TCC); 32 of 77 fields are used by at most 2 of 39 methods",
         "9 of its 12 injected dependencies serve at most 2 methods: accountService only in ngOnInit; exerciseService only in loadExercise; gradingService only in loadGradingScale",
         "usually changes together with ParticipationResource (9×), ProgrammingExerciseDetailComponent (8×), ProgrammingSubmissionService (7×)"
@@ -7237,6 +7260,7 @@
         "hotspot #25 of 6,730 files (changes × size)",
         "most complex of its 49 functions: isValidConfiguration (complexity 14, lines 423–448); ngOnInit (complexity 12, lines 138–176); validateWorkingTime (complexity 11, lines 544–566)",
         "4 of its 18 changes in the last year were bug fixes (22%, by commit message)",
+        "has no class doc comment; 28 of its 43 public methods are documented (65%, overrides and lifecycle hooks not counted)",
         "methods share little state: 3% of method pairs use a common field (TCC); 17 of 32 fields are used by at most 2 of 46 methods",
         "6 of its 6 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; eventManager only in onSaveSuccess; route only in ngOnInit",
         "usually changes together with ExamResource (16×), Exam (7×), Exam (7×)"
@@ -7305,6 +7329,7 @@
         "hotspot #26 of 6,730 files (changes × size)",
         "most complex of its 38 functions: loadFeedbackSuggestions (complexity 14, lines 477–522)",
         "4 of its 19 changes in the last year were bug fixes (21%, by commit message)",
+        "has no class doc comment; 14 of its 16 public methods are documented (88%, overrides and lifecycle hooks not counted)",
         "methods share little state: 39% of method pairs use a common field (TCC); 36 of 79 fields are used by at most 2 of 36 methods",
         "10 of its 16 injected dependencies serve at most 2 methods: athenaService only in loadFeedbackSuggestions; programmingExerciseService only in initializeCodeEditorTutorAssessmentContainerComponent; repositoryFileService only in initializeCodeEditorTutorAssessmentContainerComponent",
         "usually changes together with ModelingAssessmentEditorComponent (25×), FileUploadAssessmentComponent (22×), TextSubmissionAssessmentComponent (21×)"
@@ -7361,6 +7386,7 @@
         "hotspot #30 of 6,730 files (changes × size)",
         "most complex of its 29 functions: getSidebarItems (complexity 24, lines 380–446)",
         "2 of its 21 changes in the last year were bug fixes (10%, by commit message)",
+        "has no class doc comment; 2 of its 8 public methods are documented (25%, overrides and lifecycle hooks not counted)",
         "methods share little state: 8% of method pairs use a common field (TCC); 17 of 45 fields are used by at most 2 of 29 methods",
         "4 of its 8 injected dependencies serve at most 2 methods: accountService only in recoverRunningDeletion; featureToggleService only in initializeCourseManagementContainerComponent; websocketService only in subscribeToOperationProgress",
         "methods fall into 2 groups that share no fields (LCOM4 4): 25 methods using accountService, announcedDeletionOfCourseId, autoOrchestrationActive; 2 methods using activatedComponentReference, courseBody",
@@ -7418,6 +7444,7 @@
         "changed in 7 commits in the last 12 months by 30 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "most complex of its 92 functions: checkHasAtLeastRoleInCourseElseThrow (complexity 11, lines 481–502); isUserAllowedToGetResult (complexity 10, lines 926–934)",
+        "has a class doc comment; 72 of its 79 public methods are documented (91%, overrides and lifecycle hooks not counted)",
         "methods share little state: 12% of method pairs use a common field (TCC); 3 of 4 fields are used by at most 2 of 61 methods",
         "2 of its 3 injected dependencies serve at most 2 methods: teamRepository only in isOwnerOfParticipation; userCourseRoleRepository only in hasCourseRole, hasCourseRoleAtLeast",
         "usually changes together with ResultResource (11×), CourseService (11×), ExerciseService (9×)"
@@ -7480,6 +7507,7 @@
         "hotspot #29 of 6,730 files (changes × size)",
         "most complex of its 39 functions: constructor (complexity 34, lines 234–434); handleKeyboardEvent (complexity 34, lines 750–853); onSearchInput (complexity 10, lines 523–554)",
         "2 of its 20 changes in the last year were bug fixes (10%, by commit message)",
+        "has no class doc comment; 1 of its 2 public methods are documented (50%, overrides and lifecycle hooks not counted)",
         "methods share little state: 25% of method pairs use a common field (TCC); 24 of 67 fields are used by at most 2 of 38 methods",
         "8 of its 13 injected dependencies serve at most 2 methods: accountService only in isToggleShortcut; courseOverviewGuard only in coursePageResults; courseStorageService only in coursePageResults",
         "usually changes together with GlobalSearchNavigationViewComponent (13×), SearchInputComponent (7×), IrisGlobalSearchResource (5×)"
@@ -7549,6 +7577,7 @@
         "hotspot #27 of 6,730 files (changes × size)",
         "most complex of its 50 functions: selectFileInEditor (complexity 16, lines 342–392); handleInputChangeCascade (complexity 14, lines 281–329); loadImagePreview (complexity 11, lines 394–424)",
         "4 of its 18 changes in the last year were bug fixes (22%, by commit message)",
+        "has no class doc comment; 10 of its 23 public methods are documented (43%, overrides and lifecycle hooks not counted)",
         "methods share little state: 22% of method pairs use a common field (TCC); 36 of 64 fields are used by at most 2 of 48 methods",
         "6 of its 7 injected dependencies serve at most 2 methods: fileService only in onFileChange; injector only in renderFeedbackWidgets; viewContainerRef only in getReviewCommentManager",
         "usually changes together with CodeEditorContainerComponent (14×), MonacoEditorComponent (12×), CodeEditorInstructorAndEditorContainerComponent (8×)"
@@ -7616,6 +7645,7 @@
         "28 authors over its lifetime, used by 2 classes",
         "hotspot #28 of 6,730 files (changes × size)",
         "1 of its 11 changes in the last year were bug fixes (9%, by commit message)",
+        "has no class doc comment; 29 of its 33 public methods are documented (88%, overrides and lifecycle hooks not counted)",
         "methods share little state: 40% of method pairs use a common field (TCC); 11 of 37 fields are used by at most 2 of 40 methods",
         "1 of its 3 injected dependencies serve at most 2 methods: injector only in refillTextParts",
         "usually changes together with DragAndDropQuestionEditComponent (12×), MultipleChoiceQuestionEditComponent (11×), ShortAnswerQuestionUtil (7×)"
@@ -7666,6 +7696,7 @@
         "hotspot #32 of 6,730 files (changes × size)",
         "most complex of its 55 functions: constructor (complexity 18, lines 183–250); groupPosts (complexity 14, lines 494–560); scrollToStoredId (complexity 12, lines 380–408)",
         "6 of its 15 changes in the last year were bug fixes (40%, by commit message)",
+        "has no class doc comment; 5 of its 13 public methods are documented (38%, overrides and lifecycle hooks not counted)",
         "methods share little state: 18% of method pairs use a common field (TCC); 27 of 68 fields are used by at most 2 of 53 methods",
         "2 of its 5 injected dependencies serve at most 2 methods: accountService only in ngOnInit; courseConversationsService only in displayedLastReadDate, subscribeToActiveConversation",
         "usually changes together with CourseConversationsComponent (15×), PostComponent (9×), CommunicationService (9×)"
@@ -7735,6 +7766,7 @@
         "hotspot #33 of 6,730 files (changes × size)",
         "most complex of its 54 functions: applyShortAnswerSolutionsFromDTOs (complexity 19, lines 364–436); addNewShortAnswerMappingFromDTO (complexity 12, lines 462–503); deriveCalendarEventDTOsForIndividualAndBatchedQuizExercises (complexity 10, lines 1386–1408)",
         "2 of its 15 changes in the last year were bug fixes (13%, by commit message)",
+        "has no class doc comment; 23 of its 23 public methods are documented (100%, overrides and lifecycle hooks not counted)",
         "methods share little state: 5% of method pairs use a common field (TCC); 17 of 19 fields are used by at most 2 of 36 methods",
         "12 of its 14 injected dependencies serve at most 2 methods: exerciseConfigurationService only in createQuizExercise; exerciseService only in performUpdate; exerciseSpecificationService only in getAllOnPageWithSize",
         "usually changes together with QuizExerciseResource (33×), QuizScheduleService (16×), QuizExercise (15×)"
@@ -8148,6 +8180,7 @@
         "hotspot #34 of 6,730 files (changes × size)",
         "most complex of its 38 functions: setExercisePreparationStatus (complexity 19, lines 861–900)",
         "3 of its 13 changes in the last year were bug fixes (23%, by commit message)",
+        "has no class doc comment; 11 of its 24 public methods are documented (46%, overrides and lifecycle hooks not counted)",
         "methods share little state: 19% of method pairs use a common field (TCC); 31 of 86 fields are used by at most 2 of 36 methods",
         "3 of its 11 injected dependencies serve at most 2 methods: router only in openVerifyAttendance; confirmationService only in confirmRegistration, handleGenerateStudentExams; serverDateService only in confirmRegistration, scheduleRegistrationDeadline",
         "usually changes together with ExamManagementService (11×), ExamResource (10×), ExamService (6×)"
@@ -8253,6 +8286,7 @@
         "hotspot #36 of 6,730 files (changes × size)",
         "most complex of its 36 functions: openForwardMessageView (complexity 17, lines 605–688); addOrRemoveReaction (complexity 12, lines 389–446); setMayDelete (complexity 12, lines 705–718)",
         "7 of its 16 changes in the last year were bug fixes (44%, by commit message)",
+        "has no class doc comment; 22 of its 28 public methods are documented (79%, overrides and lifecycle hooks not counted)",
         "methods share little state: 26% of method pairs use a common field (TCC); 38 of 67 fields are used by at most 2 of 35 methods",
         "6 of its 7 injected dependencies serve at most 2 methods: accountService only in setCanPin; conversationService only in openForwardMessageView; courseSidebarService only in forwardPost",
         "usually changes together with PostComponent (9×), ConversationMessagesComponent (6×), CourseConversationsComponent (5×)"
@@ -8322,6 +8356,7 @@
         "hotspot #35 of 6,730 files (changes × size)",
         "most complex of its 53 functions: validPresentationsConfig (complexity 24, lines 633–675); gradeStepStructureErrors (complexity 22, lines 536–592); presentationsConfigErrorMessage (complexity 18, lines 599–628)",
         "2 of its 10 changes in the last year were bug fixes (20%, by commit message)",
+        "has no class doc comment; 14 of its 38 public methods are documented (37%, overrides and lifecycle hooks not counted)",
         "methods share little state: 9% of method pairs use a common field (TCC); 6 of 44 fields are used by at most 2 of 52 methods",
         "4 of its 6 injected dependencies serve at most 2 methods: courseService only in handleFindObservable; examService only in handleFindObservable; gradingScaleApi only in delete"
       ],
@@ -8389,6 +8424,7 @@
         "part of the 7-class dependency cycle through CodeEditorRepositoryService",
         "hotspot #37 of 6,730 files (changes × size)",
         "4 of its 17 changes in the last year were bug fixes (24%, by commit message)",
+        "has no class doc comment; 18 of its 52 public methods are documented (35%, overrides and lifecycle hooks not counted)",
         "methods share little state: 8% of method pairs use a common field (TCC); 22 of 43 fields are used by at most 2 of 77 methods",
         "3 of its 4 injected dependencies serve at most 2 methods: elementRef only in initializeDiffEditorContainer, initializeMonacoEditor; monacoEditorService only in enterDiffMode, initializeMonacoEditor; translateService only in reRegisterActions, registerAction",
         "usually changes together with MarkdownEditorMonacoComponent (15×), CodeEditorMonacoComponent (12×), PostingMarkdownEditorComponent (8×)"
@@ -8439,6 +8475,7 @@
         "hotspot #38 of 6,730 files (changes × size)",
         "most complex of its 36 functions: persistRevalidatedProblemStatement (complexity 10, lines 320–350); initializeProblemStatementSync (complexity 10, lines 670–719)",
         "6 of its 17 changes in the last year were bug fixes (35%, by commit message)",
+        "has no class doc comment; 13 of its 19 public methods are documented (68%, overrides and lifecycle hooks not counted)",
         "methods share little state: 18% of method pairs use a common field (TCC); 33 of 66 fields are used by at most 2 of 35 methods",
         "6 of its 9 injected dependencies serve at most 2 methods: destroyRef only in persistProblemStatement; exerciseReviewCommentService only in onApplyInlineFix; programmingExerciseParticipationService only in loadTestCasesFromTemplateParticipationResult",
         "usually changes together with ProgrammingExerciseInstructionComponent (15×), CodeEditorInstructorAndEditorContainerComponent (12×), MarkdownEditorMonacoComponent (10×)"
@@ -8501,6 +8538,7 @@
         "hotspot #40 of 6,730 files (changes × size)",
         "most complex of its 34 functions: handleReceivedSubmission (complexity 17, lines 282–348); fetchAndApplyFeedbackSuggestions (complexity 10, lines 350–385)",
         "2 of its 16 changes in the last year were bug fixes (12%, by commit message)",
+        "has no class doc comment; 0 of its 16 public methods are documented (0%, overrides and lifecycle hooks not counted)",
         "methods share little state: 45% of method pairs use a common field (TCC); 20 of 52 fields are used by at most 2 of 33 methods",
         "9 of its 14 injected dependencies serve at most 2 methods: accountService only in ngOnInit; athenaService only in loadFeedbackSuggestions; exampleSubmissionApi only in useStudentSubmissionAsExampleSubmission",
         "usually changes together with FileUploadAssessmentComponent (27×), TextSubmissionAssessmentComponent (26×), CodeEditorTutorAssessmentContainerComponent (25×)"
@@ -8563,6 +8601,7 @@
         "hotspot #39 of 6,730 files (changes × size)",
         "most complex of its 29 functions: mountEditorRegions (complexity 24, lines 381–425); constructor (complexity 22, lines 139–232); initializeApollonEditor (complexity 13, lines 252–308)",
         "2 of its 15 changes in the last year were bug fixes (13%, by commit message)",
+        "has no class doc comment; 0 of its 6 public methods are documented (0%, overrides and lifecycle hooks not counted)",
         "methods share little state: 21% of method pairs use a common field (TCC); 29 of 56 fields are used by at most 2 of 27 methods",
         "4 of its 5 injected dependencies serve at most 2 methods: contentObserver only in observeChromeMount; sanitizer only in renderReadOnlyDiagram; translateService only in initializeApollonEditor",
         "usually changes together with ModelingAssessmentComponent (11×), ModelingSubmissionComponent (11×), ModelingAssessmentService (8×)"
@@ -8631,6 +8670,7 @@
         "hotspot #41 of 6,730 files (changes × size)",
         "most complex of its 43 functions: renderPage (complexity 11, lines 342–373)",
         "1 of its 10 changes in the last year were bug fixes (10%, by commit message)",
+        "has a class doc comment; 3 of its 7 public methods are documented (43%, overrides and lifecycle hooks not counted)",
         "methods share little state: 16% of method pairs use a common field (TCC); 22 of 66 fields are used by at most 2 of 42 methods",
         "2 of its 7 injected dependencies serve at most 2 methods: hostElementRef only in applyFullscreenLayering; http only in loadPdf",
         "usually changes together with AttachmentVideoUnitComponent (5×)"
@@ -8687,6 +8727,7 @@
         "part of the 1,052-class dependency cycle through User",
         "hotspot #42 of 6,730 files (changes × size)",
         "5 of its 20 changes in the last year were bug fixes (25%, by commit message)",
+        "has a class doc comment; 29 of its 61 public methods are documented (48%, overrides and lifecycle hooks not counted)",
         "usually changes together with StudentExamService (23×), ExamService (22×), StudentExamResource (21×)"
       ],
       "metrics": {
@@ -8734,6 +8775,7 @@
         "22 authors over its lifetime, used by 1 class",
         "hotspot #43 of 6,730 files (changes × size)",
         "most complex of its 61 functions: calculateFilterDependentStatistics (complexity 22, lines 329–414); convertToExportRow (complexity 17, lines 838–886); ngOnInit (complexity 16, lines 183–268)",
+        "has no class doc comment; 7 of its 12 public methods are documented (58%, overrides and lifecycle hooks not counted)",
         "methods share little state: 30% of method pairs use a common field (TCC); 21 of 51 fields are used by at most 2 of 61 methods",
         "7 of its 9 injected dependencies serve at most 2 methods: alertService only in ngOnInit; courseManagementService only in ngOnInit; examService only in ngOnInit",
         "usually changes together with CourseScoresComponent (15×), AggregatedExamResult (9×), ExamService (8×)"
@@ -8803,6 +8845,7 @@
         "part of the 1,052-class dependency cycle through User",
         "most complex of its 49 functions: checkoutRepositoryLocked (complexity 11, lines 270–337); listFilesAndFolders (complexity 10, lines 839–890)",
         "8 of its 19 changes in the last year were bug fixes (42%, by commit message)",
+        "has no class doc comment; 33 of its 35 public methods are documented (94%, overrides and lifecycle hooks not counted)",
         "methods share little state: 2% of method pairs use a common field (TCC); 1 of 2 fields are used by at most 2 of 41 methods",
         "usually changes together with ProgrammingExerciseExportService (35×), ProgrammingExerciseService (28×), RepositoryResource (28×)"
       ],
@@ -8863,6 +8906,7 @@
         "depends on 24 classes itself (instability 0.158)",
         "changed in 18 commits in the last 12 months by 45 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "has a class doc comment; 35 of its 60 public methods are documented (58%, overrides and lifecycle hooks not counted)",
         "usually changes together with CourseService (38×), Course (20×), CourseManagementService (20×)"
       ],
       "metrics": {
@@ -8911,6 +8955,7 @@
         "changed in 16 commits in the last 12 months by 38 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "2 of its 16 changes in the last year were bug fixes (12%, by commit message)",
+        "has a class doc comment; 40 of its 65 public methods are documented (62%, overrides and lifecycle hooks not counted)",
         "usually changes together with SubmissionRepository (24×), AssessmentService (19×), ResultService (18×)"
       ],
       "metrics": {
@@ -9011,6 +9056,7 @@
         "changed in 19 commits in the last 12 months by 36 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "2 of its 19 changes in the last year were bug fixes (11%, by commit message)",
+        "has a class doc comment; 10 of its 54 public methods are documented (19%, overrides and lifecycle hooks not counted)",
         "methods share little state: 5% of method pairs use a common field (TCC); 14 of 24 fields are used by at most 2 of 54 methods",
         "methods fall into 8 groups that share no fields (LCOM4 16): 23 methods using activated, email, firstName; 4 methods using courseRoles, courseRolesByCourseIdTransient; 3 methods using authorities",
         "usually changes together with UserRepository (22×), UserService (18×), UserDTO (15×)"
@@ -9187,6 +9233,7 @@
         "crosses the layering (1 dependency): depends on services, repositories or the web layer",
         "most complex of its 77 functions: calculateTotalPointsForProgrammingExercises (complexity 13, lines 865–921)",
         "4 of its 12 changes in the last year were bug fixes (33%, by commit message)",
+        "has a class doc comment; 31 of its 69 public methods are documented (45%, overrides and lifecycle hooks not counted)",
         "methods share little state: 8% of method pairs use a common field (TCC); 4 of 19 fields are used by at most 2 of 72 methods",
         "methods fall into 5 groups that share no fields (LCOM4 6): 59 methods using assessmentType, codeIssueCount, completionDate; 5 methods using assessmentNote, assessor; 3 methods using exerciseId",
         "usually changes together with AssessmentService (19×), Exercise (19×), ProgrammingExerciseGradingService (18×)"
@@ -9245,6 +9292,7 @@
         "crosses the layering (3 dependencies): depends on services, repositories or the web layer",
         "most complex of its 80 functions: validateStaticCodeAnalysisSettings (complexity 20, lines 786–833)",
         "4 of its 12 changes in the last year were bug fixes (33%, by commit message)",
+        "has a class doc comment; 19 of its 68 public methods are documented (28%, overrides and lifecycle hooks not counted)",
         "methods share little state: 2% of method pairs use a common field (TCC); 12 of 21 fields are used by at most 2 of 79 methods",
         "methods fall into 7 groups that share no fields (LCOM4 13): 47 methods using allowOfflineIde, allowOnlineEditor, allowOnlineIde; 7 methods using buildAndTestStudentSubmissionsAfterDueDate; 6 methods using staticCodeAnalysisCategories, testCases",
         "usually changes together with ProgrammingExerciseService (28×), Exercise (26×), ProgrammingExercise (25×)"
@@ -9351,6 +9399,7 @@
         "part of the 1,052-class dependency cycle through User",
         "most complex of its 26 functions: determineSynchronizationForActiveEditors (complexity 12, lines 463–504); sessionOwningCommit (complexity 11, lines 719–734); fetchExerciseEagerly (complexity 10, lines 417–442)",
         "1 of its 11 changes in the last year were bug fixes (9%, by commit message)",
+        "has no class doc comment; 9 of its 9 public methods are documented (100%, overrides and lifecycle hooks not counted)",
         "methods share little state: 2% of method pairs use a common field (TCC); 18 of 18 fields are used by at most 2 of 16 methods",
         "11 of its 11 injected dependencies serve at most 2 methods: channelRepository only in fetchExerciseEagerly; exerciseReviewVersionChangeService only in captureExerciseVersion; exerciseVersionRepository only in captureExerciseVersion"
       ],
@@ -9417,6 +9466,7 @@
         "depends on 7 classes itself (instability 0.159)",
         "changed in 8 commits in the last 12 months by 3 authors overall",
         "2 of its 8 changes in the last year were bug fixes (25%, by commit message)",
+        "has a class doc comment; 1 of its 2 public methods are documented (50%, overrides and lifecycle hooks not counted)",
         "methods share little state: 16% of method pairs use a common field (TCC); 17 of 61 fields are used by at most 2 of 22 methods",
         "3 of its 4 injected dependencies serve at most 2 methods: document only in open; overlayService only in open; viewContainerRef only in open"
       ],
@@ -9606,7 +9656,8 @@
         "depends on 9 classes itself (instability 0.196)",
         "changed in 8 commits in the last 12 months by 5 authors overall",
         "most complex of its 44 functions: replacePlaceholderSections (complexity 14, lines 646–707); generateTargetFilenameBase (complexity 11, lines 469–483)",
-        "3 of its 8 changes in the last year were bug fixes (38%, by commit message)"
+        "3 of its 8 changes in the last year were bug fixes (38%, by commit message)",
+        "has no class doc comment; 34 of its 35 public methods are documented (97%, overrides and lifecycle hooks not counted)"
       ],
       "metrics": {
         "authors": 5,
@@ -9719,6 +9770,7 @@
         "part of the 1,052-class dependency cycle through User",
         "most complex of its 50 functions: updateExercisesAsync (complexity 10, lines 360–387)",
         "1 of its 6 changes in the last year were bug fixes (17%, by commit message)",
+        "has a class doc comment; 21 of its 22 public methods are documented (95%, overrides and lifecycle hooks not counted)",
         "methods share little state: 1% of method pairs use a common field (TCC); 8 of 10 fields are used by at most 2 of 47 methods",
         "2 of its 3 injected dependencies serve at most 2 methods: embeddingClient only in embedQuery; outboxRepository only in save"
       ],
@@ -9835,6 +9887,7 @@
         "changed in 7 commits in the last 12 months by 11 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "1 of its 7 changes in the last year were bug fixes (14%, by commit message)",
+        "has no class doc comment; 25 of its 25 public methods are documented (100%, overrides and lifecycle hooks not counted)",
         "methods share little state: 42% of method pairs use a common field (TCC); 1 of 6 fields are used by at most 2 of 27 methods",
         "1 of its 5 injected dependencies serve at most 2 methods: studentParticipationRepository only in createFeedbackChannel",
         "usually changes together with ChannelResource (9×), ConversationService (7×)"
@@ -9985,6 +10038,7 @@
         "changed in 7 commits in the last 12 months by 23 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "1 of its 7 changes in the last year were bug fixes (14%, by commit message)",
+        "has a class doc comment; 14 of its 46 public methods are documented (30%, overrides and lifecycle hooks not counted)",
         "methods share little state: 9% of method pairs use a common field (TCC); 2 of 12 fields are used by at most 2 of 52 methods",
         "methods fall into 3 groups that share no fields (LCOM4 6): 43 methods using credits, detailText, gradingInstruction; 3 methods using result; 3 methods using testCaseTransient",
         "usually changes together with Feedback (9×), ProgrammingExerciseGradingService (8×), Result (7×)"
@@ -10084,6 +10138,7 @@
         "depends on 10 classes itself (instability 0.088)",
         "changed in 5 commits in the last 12 months by 25 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "has no class doc comment; 10 of its 85 public methods are documented (12%, overrides and lifecycle hooks not counted)",
         "methods share little state: 2% of method pairs use a common field (TCC); 23 of 34 fields are used by at most 2 of 83 methods",
         "methods fall into 8 groups that share no fields (LCOM4 27): 23 methods using endDate, examMode, examSummaryPublicationDate; 5 methods using examUsers; 4 methods using exerciseGroups",
         "usually changes together with ExamService (19×), ExamResource (19×), Exam (16×)"
@@ -10133,6 +10188,7 @@
         "depends on 21 classes itself (instability 0.292)",
         "changed in 5 commits in the last 12 months by 28 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "has a class doc comment; 31 of its 37 public methods are documented (84%, overrides and lifecycle hooks not counted)",
         "usually changes together with ResultRepository (24×), ExerciseResource (13×), StudentParticipationRepository (12×)"
       ],
       "metrics": {

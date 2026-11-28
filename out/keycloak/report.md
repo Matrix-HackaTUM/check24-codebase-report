@@ -1,6 +1,6 @@
 # Code quality report: keycloak/keycloak
 
-Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59aa79f5a2dbd5d55621c9436717) from 2026-11-27 · 6,516 files · 530,207 lines of code · 120 modules · 37,909 dependencies · 7.4% duplicated code (1108 clones)
+Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59aa79f5a2dbd5d55621c9436717) from 2026-11-27 · 6,516 files · 530,207 lines of code · 120 modules · 37,909 dependencies · 7.4% duplicated code (1108 clones) · 26% of public methods documented in the 491 most-used classes (23% overall)
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -142,15 +142,16 @@ Code: [`UserCoreModelSchema.java:23`](https://github.com/keycloak/keycloak/blob/
 - hotspot #1 of 6,303 files (changes × size)
 - most complex of its 53 functions: requestCredential (complexity 45, lines 781–1112); createCredentialOffer (complexity 23, lines 463–626); validateRequestEncryption (complexity 20, lines 1120–1207)
 - 13 of its 72 changes in the last year were bug fixes (18%, by commit message)
+- has a class doc comment; 9 of its 9 public methods are documented (100%, overrides and lifecycle hooks not counted)
 - methods share little state: 26% of method pairs use a common field (TCC); 4 of 6 fields are used by at most 2 of 47 methods
 - 1 of its 1 injected dependencies serve at most 2 methods: timeProvider only in createCredentialOffer, getVCToSign
 - usually changes together with PreAuthorizedCodeGrantType (24×), OID4VCAuthorizationDetailsProcessor (18×), OID4VCIssuerWellKnownProvider (12×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion endpoint combining credential-offer creation with credential-request validation, proof handling, and encryption; the separate high-complexity paths support that diagnosis (createCredentialOffer at 466–628; requestCredential and validateRequestEncryption at 785–1207). With 72 changes and 334 cyclomatic complexity, changes to one flow can be difficult to isolate and validate, increasing regression risk. First, extract request validation and encryption into a focused collaborator, keeping the endpoint responsible for routing and orchestration.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion hotspot: a frequently changed, highly complex endpoint contains distinct offer-creation and credential-request/encryption responsibilities, with requestCredential and validateRequestEncryption forming visible method boundaries [`OID4VCIssuerEndpoint.java:785`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L785); [`OID4VCIssuerEndpoint.java:1120`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L1120). Changes are risky because the endpoint combines high complexity with frequent churn and participates in a large dependency cycle; the first step is to extract the credential-request validation/encryption flow behind a focused collaborator, starting at those method boundaries.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 6 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `OID4VCIssuerEndpoint.java:466-628`, `OID4VCIssuerEndpoint.java:785-1207`
+> Cited: `OID4VCIssuerEndpoint.java:785`, `OID4VCIssuerEndpoint.java:1120`
 
 Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L161-L2048), [`OID4VCIssuerEndpoint.java:781-1112`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L781-L1112), [`OID4VCIssuerEndpoint.java:463-626`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L463-L626) and 1 more
 
@@ -167,13 +168,14 @@ Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloa
 - crosses the layering (1 dependency): depends on the web layer
 - most complex of its 74 functions: createOrJoinLogoutSession (complexity 21, lines 414–482); verifyIdentityToken (complexity 16, lines 1639–1737); executeAction (complexity 11, lines 1428–1495)
 - 6 of its 28 changes in the last year were bug fixes (21%, by commit message)
+- has a class doc comment; 14 of its 52 public methods are documented (27%, overrides and lifecycle hooks not counted)
 - usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a god class combining logout workflows, session and cookie handling, required actions, and token verification, with high complexity and broad cross-module coupling [`AuthenticationManager.java:143`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143); [`AuthenticationManager.java:306-898`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L898); [`AuthenticationManager.java:1233-1639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1639). Because many dependents and frequently co-changing authentication components rely on it, changes can affect multiple responsibilities and be harder to isolate and validate. The first concrete step is to extract the logout workflow into a dedicated collaborator, starting with the backchannel and browser logout paths.
+> **Assessment (gpt-6-luna):** The evidence points to a god class combining logout/session handling, cookie and identity-token operations, and required-action processing within one class [`AuthenticationManager.java:306-516`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L516); [`AuthenticationManager.java:1007-1125`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1007-L1125); [`AuthenticationManager.java:1413-1497`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1413-L1497). With 79 dependents and frequent changes, edits to these mixed responsibilities can create broad regression risk and make changes harder to isolate. First, extract logout orchestration into a focused collaborator, beginning with the logout-session and backchannel logout flow.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 3 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
 >
-> Cited: `AuthenticationManager.java:143`, `AuthenticationManager.java:306-898`, `AuthenticationManager.java:1233-1639`
+> Cited: `AuthenticationManager.java:306-516`, `AuthenticationManager.java:1007-1125`, `AuthenticationManager.java:1413-1497`
 
 Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L1924), [`AuthenticationManager.java:414-482`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L414-L482), [`AuthenticationManager.java:1639-1737`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1737) and 1 more
 
@@ -199,25 +201,25 @@ Code: [`KeycloakProcessor.java:200-1315`](https://github.com/keycloak/keycloak/b
 
 ## Main modules
 
-The 15 largest of 120 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf.
+The 15 largest of 120 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).
 
-| Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `java/models` | Defines core Keycloak models, sessions, factories, and model utilities. | 757 | 66,036 | 42 | 67 | 0.39 | 974 |
-| `java/services` | Provides service, web, and component classes for authentication, administration, client policies, and related Keycloak services. | 486 | 49,712 | 60 | 37 | 0.62 | 828 |
-| `java/protocol` | Implements login protocols, token management, and protocol mappers for OIDC and SAML. | 532 | 46,150 | 42 | 18 | 0.70 | 1,186 |
-| `java/authentication` | This module provides authentication flows, authenticators, and required-action components. | 221 | 21,318 | 39 | 16 | 0.71 | 280 |
-| `java/storage` | Provides user-storage and LDAP providers, models, queries, and related classes. | 195 | 20,304 | 32 | 21 | 0.60 | 167 |
-| `ts/apps/admin-ui/clients` | Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys. | 128 | 19,036 | 10 | 11 | 0.48 | 147 |
-| `java/authorization` | This module provides authorization components for resources, scopes, policies, and permissions. | 180 | 16,414 | 21 | 12 | 0.64 | 172 |
-| `java/saml` | Provides SAML parsing, processing utilities, constants, and supporting components. | 180 | 15,602 | 3 | 10 | 0.23 | 41 |
-| `java/quarkus` | Provides configuration mapping, environment and command support, persisted configuration, and a Quarkus session factory. | 159 | 14,800 | 32 | 0 | 1.00 | 316 |
-| `java/representations` | Provides representations for tokens and client, realm, policy, resource, protocol-mapper, and role data. | 224 | 14,550 | 11 | 39 | 0.22 | 156 |
-| `ts/apps/admin-ui/realm-settings` | Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles. | 94 | 14,037 | 10 | 4 | 0.71 | 120 |
-| `java/broker` | This module provides identity-provider components and configuration for brokered identities, including OAuth2 and social providers. | 118 | 12,322 | 28 | 11 | 0.72 | 225 |
-| `java/ssf` | Provides SSF stream configuration, event, security-token, and transmitter classes and components. | 154 | 12,264 | 25 | 0 | 1.00 | 148 |
-| `java/client` | This module provides command-line client utilities, configuration, and client-type handling. | 109 | 9,769 | 7 | 2 | 0.78 | 74 |
-| `java/admin` | This module provides administrative APIs and web resources for realms, clients, and role mappings. | 145 | 8,931 | 13 | 3 | 0.81 | 156 |
+| Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) | Documented |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `java/models` |  | 757 | 66,036 | 42 | 67 | 0.39 | 974 | 18% |
+| `java/services` |  | 486 | 49,712 | 60 | 37 | 0.62 | 828 | 31% |
+| `java/protocol` |  | 532 | 46,150 | 42 | 18 | 0.70 | 1,186 | 13% |
+| `java/authentication` |  | 221 | 21,318 | 39 | 16 | 0.71 | 280 | 26% |
+| `java/storage` |  | 195 | 20,304 | 32 | 21 | 0.60 | 167 | 21% |
+| `ts/apps/admin-ui/clients` |  | 128 | 19,036 | 10 | 11 | 0.48 | 147 |  |
+| `java/authorization` |  | 180 | 16,414 | 21 | 12 | 0.64 | 172 | 35% |
+| `java/saml` |  | 180 | 15,602 | 3 | 10 | 0.23 | 41 | 54% |
+| `java/quarkus` |  | 159 | 14,800 | 32 | 0 | 1.00 | 316 | 12% |
+| `java/representations` |  | 224 | 14,550 | 11 | 39 | 0.22 | 156 | 2% |
+| `ts/apps/admin-ui/realm-settings` |  | 94 | 14,037 | 10 | 4 | 0.71 | 120 |  |
+| `java/broker` |  | 118 | 12,322 | 28 | 11 | 0.72 | 225 | 13% |
+| `java/ssf` |  | 154 | 12,264 | 25 | 0 | 1.00 | 148 | 29% |
+| `java/client` |  | 109 | 9,769 | 7 | 2 | 0.78 | 74 | 2% |
+| `java/admin` |  | 145 | 8,931 | 13 | 3 | 0.81 | 156 | 21% |
 
 Module descriptions are written by an LLM from class names, roles and dependencies only.
 
@@ -277,6 +279,7 @@ Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 406,308 → 
 | Commits that fix bugs (by message): 12.6% → 17.3% | Degradation |  |
 | 44 of the 318 largest files (≥ 282 LOC) were created after 2025-03-01 | Neutral |  |
 | Duplicated code: 8.6% → 7.4% | Improvement |  |
+| Documented public methods in the most-used classes: 25.0% → 25.5% | Neutral |  |
 
 ## More findings
 
@@ -313,10 +316,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,642 | 6,078 (4,052) | $0.0054 |
+| Headline assessments | 10 | 14,696 | 6,358 (4,300) | $0.0056 |
 | Module descriptions | 12 | 15,735 | 7,050 (3,918) | $0.0066 |
 | Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
-| Total | 31 | 34,654 | 15,627 (9,694) | $0.0140 |
+| Total | 31 | 34,708 | 15,907 (9,942) | $0.0142 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

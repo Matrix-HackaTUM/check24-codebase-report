@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ModuleNode, RepoData } from "./data";
 import { heat } from "./heat";
 
-type Key = "id" | "files" | "loc" | "fan_out" | "fan_in" | "instability" | "churn" | "hotspot" | "findings";
+type Key = "id" | "files" | "loc" | "fan_out" | "fan_in" | "instability" | "churn" | "hotspot" | "doc_coverage" | "findings";
 type Row = ModuleNode & { findings: number };
 
 const COLUMNS: { key: Key; label: string; numeric: boolean; title?: string }[] = [
@@ -14,6 +14,7 @@ const COLUMNS: { key: Key; label: string; numeric: boolean; title?: string }[] =
   { key: "instability", label: "Instability", numeric: true, title: "Depends on / (depends on + used by): 0 stable core, 1 leaf" },
   { key: "churn", label: "Changes", numeric: true, title: "File changes in the last year, bulk commits excluded" },
   { key: "hotspot", label: "Heat", numeric: true, title: "Changes in the last year × size, as a percentile" },
+  { key: "doc_coverage", label: "Documented", numeric: true, title: "Public methods with a doc comment (overrides and lifecycle hooks not counted)" },
   { key: "findings", label: "Findings", numeric: true, title: "Findings that involve this module" },
 ];
 
@@ -46,7 +47,7 @@ export function ModulesTable({ data, onOpen }: { data: RepoData; onOpen: (id: st
     const dir = sort.desc ? -1 : 1;
     return filtered.sort((a, b) => {
       const x = a[sort.key], y = b[sort.key];
-      const cmp = typeof x === "string" ? x.localeCompare(y as string) : (x as number) - (y as number);
+      const cmp = typeof x === "string" ? x.localeCompare(y as string) : ((x as number) ?? -1) - ((y as number) ?? -1);
       return cmp * dir || a.id.localeCompare(b.id);
     });
   }, [rows, lang, query, sort]);
@@ -111,6 +112,7 @@ export function ModulesTable({ data, onOpen }: { data: RepoData; onOpen: (id: st
                 <td className="num">
                   <span className="heat-dot" style={{ background: heat(r.hotspot) }} title={r.hotspot.toFixed(2)} />
                 </td>
+                <td className="num">{r.doc_coverage == null ? "" : `${Math.round(r.doc_coverage * 100)}%`}</td>
                 <td className="num">{r.findings || ""}</td>
               </tr>
             ))}

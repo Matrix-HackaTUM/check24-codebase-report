@@ -889,6 +889,22 @@
       "nodes": [],
       "title": "Duplicated code: 5.7% → 5.2%",
       "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "before: 51 of 2,453 methods in 369 classes",
+        "now: 174 of 4,549 methods in 619 classes",
+        "most-used = fan-in at or above the 90% percentile of its language"
+      ],
+      "id": "signal:core-doc-coverage",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.0383,
+        "before": 0.0208
+      },
+      "nodes": [],
+      "title": "Documented public methods in the most-used classes: 2.1% → 3.8%",
+      "verdict": "neutral"
     }
   ]
 }

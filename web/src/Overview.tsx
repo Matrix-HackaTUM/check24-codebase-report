@@ -85,6 +85,13 @@ function Compare({ repos }: { repos: IndexEntry[] }) {
           ? "not measured"
           : `${(r.signals.duplication_share * 100).toFixed(1)}% (${fmt.format(r.signals.duplicated_lines ?? 0)} lines)`,
     ],
+    [
+      "Documented public methods",
+      (r) =>
+        r.signals.core_doc_coverage == null
+          ? "not measured"
+          : `${Math.round(r.signals.core_doc_coverage * 100)}% in the ${fmt.format(r.signals.core_classes ?? 0)} most-used classes`,
+    ],
     ["Most changed large file", (r) => r.signals.hottest ?? "none"],
     [
       "Commits naming an AI tool",

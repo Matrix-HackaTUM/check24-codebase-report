@@ -1,6 +1,6 @@
 # Code quality report: thingsboard/thingsboard
 
-Commit [`43adee4989`](https://github.com/thingsboard/thingsboard/commit/43adee4989940b39fe78d45081d0e75c5be79371) from 2026-11-27 · 9,883 files · 882,860 lines of code · 177 modules · 53,843 dependencies · 5.2% duplicated code (1026 clones)
+Commit [`43adee4989`](https://github.com/thingsboard/thingsboard/commit/43adee4989940b39fe78d45081d0e75c5be79371) from 2026-11-27 · 9,883 files · 882,860 lines of code · 177 modules · 53,843 dependencies · 5.2% duplicated code (1026 clones) · 4% of public methods documented in the 619 most-used classes (3% overall)
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -142,15 +142,16 @@ Code: [`BaseEdgeProcessor.java:71`](https://github.com/thingsboard/thingsboard/b
 - hotspot #1 of 7,768 files (changes × size)
 - most complex of its 129 functions: initFormStep (complexity 21, lines 1312–1366); planEntityStep (complexity 21, lines 2407–2446); resolveVariable (complexity 20, lines 952–990)
 - 44 of its 101 changes in the last year were bug fixes (44%, by commit message)
+- has no class doc comment; 15 of its 38 public methods are documented (39%, overrides and lifecycle hooks not counted)
 - methods share little state: 13% of method pairs use a common field (TCC); 18 of 48 fields are used by at most 2 of 120 methods
 - 6 of its 17 injected dependencies serve at most 2 methods: destroyRef only in generateDashboardWithAi; dialogService only in checkConnection; resourcesService only in addDefaultConverters
 - usually changes together with DefaultIotHubService (21×), iot-hub/iot-hub-installed-item.models.ts (18×), IotHubApiService (17×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, overloaded dialog component: it combines wizard form initialization with package/entity planning, while the measured low field-sharing suggests these responsibilities may be separable (lines 1312 and 2358). With high churn and complexity, unrelated changes in the component are harder to reason about and more likely to introduce regressions; start by extracting entity-step planning into a focused service, leaving the dialog to coordinate the wizard.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, oversized component combining wizard UI/state with template resolution and entity planning; the excerpt shows these concerns in distinct method groups [`device-install-dialog.component.ts:368-384`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L368-L384); [`device-install-dialog.component.ts:941-1016`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L941-L1016); [`device-install-dialog.component.ts:1921-2079`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L1921-L2079). With 101 changes and 44 bug-fix commits in the past year, this concentration makes changes harder to isolate and raises the risk that edits for one workflow affect another. First, extract entity-step planning and package-building into a focused service, leaving the component to coordinate the wizard.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
+> Checked: 3 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
 >
-> Cited: `device-install-dialog.component.ts:1312`, `device-install-dialog.component.ts:2358`
+> Cited: `device-install-dialog.component.ts:368-384`, `device-install-dialog.component.ts:941-1016`, `device-install-dialog.component.ts:1921-2079`
 
 Code: [`device-install-dialog.component.ts:368-2616`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L368-L2616), [`device-install-dialog.component.ts:1312-1366`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L1312-L1366), [`device-install-dialog.component.ts:2407-2446`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L2407-L2446) and 1 more
 
@@ -165,15 +166,16 @@ Code: [`device-install-dialog.component.ts:368-2616`](https://github.com/thingsb
 - hotspot #2 of 7,768 files (changes × size)
 - most complex of its 69 functions: loadItems (complexity 12, lines 684–723)
 - 12 of its 62 changes in the last year were bug fixes (19%, by commit message)
+- has no class doc comment; 1 of its 56 public methods are documented (2%, overrides and lifecycle hooks not counted)
 - methods share little state: 14% of method pairs use a common field (TCC); 24 of 54 fields are used by at most 2 of 66 methods
 - 4 of its 6 injected dependencies serve at most 2 methods: route only in ngOnInit; router only in navigateToCreator; translate only in getSubtypeLabel
 - usually changes together with TbIotHubHomeComponent (23×), TbIotHubItemDetailDialogComponent (18×), TbIotHubSearchComponent (16×)
 
-> **Assessment (gpt-6-luna):** This is a high-churn, oversized component with weak cohesion: its methods span browsing and filter operations as well as installed-item actions, while only 14% of method pairs share a field. That makes changes risky because a heavily modified component combines concerns that may need to evolve independently, and 12 recent changes were classified as bug fixes. First, extract the filter and search state and operations into a focused component or service, then migrate callers incrementally.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, oversized component that combines layout, filtering, and installed-item operations, consistent with its low shared-state measure and frequent changes; the distinct responsibilities are visible in the filter methods and installed-item methods [`iot-hub-browse.component.ts:255-479`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L255-L479); [`iot-hub-browse.component.ts:533-636`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L533-L636). Because this hotspot is changed often and has high complexity, unrelated edits can become harder to reason about and risk regressions; first extract filter state and operations into a focused unit, preserving behavior with tests before further changes.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `iot-hub-browse.component.ts:255-479`, `iot-hub-browse.component.ts:533-600`
+> Cited: `iot-hub-browse.component.ts:255-479`, `iot-hub-browse.component.ts:533-636`
 
 Code: [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724), [`iot-hub-browse.component.ts:684-723`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L684-L723)
 
@@ -201,25 +203,25 @@ Code: [`DefaultIotHubService.java:108-1353`](https://github.com/thingsboard/thin
 
 ## Main modules
 
-The 15 largest of 177 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf.
+The 15 largest of 177 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).
 
-| Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `ts/modules/home/components/widget/lib` | Provides shared widget-library components and models for settings, keys, charts, maps, and tables. | 440 | 125,506 | 17 | 17 | 0.50 | 361 |
-| `ts/shared/components` | Provides reusable UI components, dialogs, and related services for shared interfaces. | 182 | 41,881 | 14 | 59 | 0.19 | 186 |
-| `ts/shared/models` | Provides shared models for entities, security, pagination, telemetry, and widget settings. | 260 | 35,891 | 11 | 61 | 0.15 | 206 |
-| `java/controller` | Provides web controllers and WebSocket message handling for application entities and operations. | 107 | 29,867 | 67 | 3 | 0.96 | 336 |
-| `ts/core` | Provides shared core services, state, utilities, authentication selectors, notification actions, and widget and entity support. | 153 | 26,230 | 12 | 62 | 0.16 | 179 |
-| `java/dao.sql` | Provides SQL repositories, execution components, and entity mappings. | 282 | 25,837 | 38 | 17 | 0.69 | 121 |
-| `java/transport` | Provides transport components and services for LwM2M and MQTT device communication. | 265 | 23,118 | 14 | 2 | 0.88 | 114 |
-| `ts/modules/home/components/widget/config` | Provides components for configuring widget datasources, time windows, data keys, and actions. | 60 | 21,007 | 11 | 8 | 0.58 | 62 |
-| `java/org.thingsboard.rule` | Defines rule nodes, their contexts and configurations, message handling, save requests, and related services. | 332 | 19,694 | 36 | 18 | 0.67 | 90 |
-| `java/dao.(other)` | Smaller folders grouped together because their parent folder has too many to show. | 254 | 18,096 | 38 | 40 | 0.49 | 145 |
-| `java/service.(other)` | Smaller folders grouped together because their parent folder has too many to show. | 164 | 16,180 | 64 | 25 | 0.72 | 71 |
-| `ts/modules/home/pages/agent` | Provides agent pages, profile and application wizards, event-progress components, metrics components, and related utilities and services. | 77 | 16,047 | 18 | 4 | 0.82 | 28 |
-| `ts/modules/home/components/rule-node` | Provides rule-node configuration components and models for mappings, relations, credentials, alarms, and timeseries. | 117 | 15,706 | 10 | 3 | 0.77 | 108 |
-| `java/org.thingsboard.integration` | Defines integration messages, metadata, callbacks, and context, with web and service components. | 222 | 14,259 | 19 | 7 | 0.73 | 48 |
-| `java/report` | Provides report data services, report components, chart utilities, and rendering support. | 112 | 14,180 | 13 | 3 | 0.81 | 6 |
+| Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) | Documented |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `ts/modules/home/components/widget/lib` | Provides shared widget-library components and models for settings, keys, charts, maps, and tables. | 440 | 125,506 | 17 | 17 | 0.50 | 361 | 0% |
+| `ts/shared/components` | Provides reusable UI components, dialogs, and related services for shared interfaces. | 182 | 41,881 | 14 | 59 | 0.19 | 186 | 0% |
+| `ts/shared/models` | Provides shared models for entities, security, pagination, telemetry, and widget settings. | 260 | 35,891 | 11 | 61 | 0.15 | 206 | 0% |
+| `java/controller` | Provides web controllers and WebSocket message handling for application entities and operations. | 107 | 29,867 | 67 | 3 | 0.96 | 336 | 0% |
+| `ts/core` | Provides shared core services, state, utilities, authentication selectors, notification actions, and widget and entity support. | 153 | 26,230 | 12 | 62 | 0.16 | 179 | 3% |
+| `java/dao.sql` | Provides SQL repositories, execution components, and entity mappings. | 282 | 25,837 | 38 | 17 | 0.69 | 121 | 5% |
+| `java/transport` | Provides transport components and services for LwM2M and MQTT device communication. | 265 | 23,118 | 14 | 2 | 0.88 | 114 | 7% |
+| `ts/modules/home/components/widget/config` | Provides components for configuring widget datasources, time windows, data keys, and actions. | 60 | 21,007 | 11 | 8 | 0.58 | 62 | 0% |
+| `java/org.thingsboard.rule` | Defines rule nodes, their contexts and configurations, message handling, save requests, and related services. | 332 | 19,694 | 36 | 18 | 0.67 | 90 | 5% |
+| `java/dao.(other)` | Smaller folders grouped together because their parent folder has too many to show. | 254 | 18,096 | 38 | 40 | 0.49 | 145 | 5% |
+| `java/service.(other)` | Smaller folders grouped together because their parent folder has too many to show. | 164 | 16,180 | 64 | 25 | 0.72 | 71 | 8% |
+| `ts/modules/home/pages/agent` | Provides agent pages, profile and application wizards, event-progress components, metrics components, and related utilities and services. | 77 | 16,047 | 18 | 4 | 0.82 | 28 | 1% |
+| `ts/modules/home/components/rule-node` | Provides rule-node configuration components and models for mappings, relations, credentials, alarms, and timeseries. | 117 | 15,706 | 10 | 3 | 0.77 | 108 | 0% |
+| `java/org.thingsboard.integration` | Defines integration messages, metadata, callbacks, and context, with web and service components. | 222 | 14,259 | 19 | 7 | 0.73 | 48 | 5% |
+| `java/report` | Provides report data services, report components, chart utilities, and rendering support. | 112 | 14,180 | 13 | 3 | 0.81 | 6 | 1% |
 
 Module descriptions are written by an LLM from class names, roles and dependencies only.
 
@@ -278,6 +280,7 @@ Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 502,879 → 
 | Commits that fix bugs (by message): 25.0% → 31.9% | Degradation |  |
 | 103 of the 390 largest files (≥ 434 LOC) were created after 2025-03-01 | Neutral |  |
 | Duplicated code: 5.7% → 5.2% | Neutral |  |
+| Documented public methods in the most-used classes: 2.1% → 3.8% | Neutral |  |
 
 ## More findings
 
@@ -314,10 +317,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,435 | 5,610 (3,459) | $0.0054 |
+| Headline assessments | 10 | 14,489 | 5,504 (3,193) | $0.0054 |
 | Module descriptions | 18 | 24,281 | 8,957 (4,312) | $0.0090 |
 | Before/after verdicts | 8 | 3,630 | 2,140 (1,537) | $0.0017 |
-| Total | 36 | 42,346 | 16,707 (9,308) | $0.0162 |
+| Total | 36 | 42,400 | 16,601 (9,042) | $0.0161 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 
