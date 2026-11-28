@@ -2,7 +2,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from analyzer import snippets
+from analyzer import orientation, snippets
 from analyzer.common import load_meta, read_json, write_json
 
 TOP_MODULES = 15
@@ -29,12 +29,15 @@ def run(out: Path) -> dict:
 
     treemap = _treemap(graph)
     write_json(out / "treemap.json", treemap)
+    endpoints = read_json(out / "endpoints.json") if (out / "endpoints.json").exists() else []
+    orient = orientation.build(graph, endpoints)
+    write_json(out / "orientation.json", orient)
     code = snippets.build(Path(meta["checkout"]), meta["sha"], findings)
     write_json(out / "snippets.json", code, compact=True)
     usage = read_json(out / "usage.json") if (out / "usage.json").exists() else None
     drift = read_json(out / "drift.json") if (out / "drift.json").exists() else None
     dup = read_json(out / "duplication.json") if (out / "duplication.json").exists() else None
-    report = _report(meta, graph, findings, history, usage, drift, dup)
+    report = _report(meta, graph, findings, history, usage, drift, dup, orient)
     (out / "report.md").write_text(report)
     index = _write_index(out.parent)
     return {
@@ -87,7 +90,7 @@ def _doc_line(graph: dict) -> str:
 
 
 def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage: dict | None,
-            drift: dict | None = None, dup: dict | None = None) -> str:
+            drift: dict | None = None, dup: dict | None = None, orient: list[dict] | None = None) -> str:
     repo, sha, url = meta["repo"], meta["sha"], meta.get("url")
     stats = meta["stats"]
     commit = f"[`{sha[:10]}`]({url}/commit/{sha})" if url else f"`{sha[:10]}`"
@@ -112,6 +115,7 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
     for f in headline:
         lines += _finding_section(f, meta.get("permalink_base"))
 
+    lines += _orientation_section(orient or [])
     lines += _modules_section(graph)
     lines += _history_section(history)
     lines += _drift_section(drift)
@@ -255,6 +259,44 @@ def _link_code_refs(text: str, base: str | None) -> str:
         anchor = f"#L{start}" if start == end else f"#L{start}-L{end}"
         return f"[{label}]({base}{path}{anchor})"
     return CODE_REF.sub(repl, text)
+
+
+def _orientation_section(orient: list[dict]) -> list[str]:
+    if not orient:
+        return []
+    lines = [
+        "## Start here",
+        "",
+        "Where a newcomer should look first, per language. Core modules are used by the most other modules "
+        "and depend on few themselves (instability ≤ 0.5).",
+        "",
+    ]
+    for o in orient:
+        lines += [f"**{LANG_TEXT.get(o['lang'], o['lang'])}**: {o['modules']} modules, {o['files']:,} files, "
+                  f"{o['loc']:,} lines of code", ""]
+        if o["core"]:
+            lines.append("- Core, used by the most other modules:")
+            lines += [f"  - `{m['id']}`, used by {m['fan_in']} modules{_what(m)}" for m in o["core"]]
+        if o["largest"]:
+            lines.append("- Largest feature modules:")
+            lines += [f"  - `{m['id']}`, {m['loc']:,} LOC{_what(m)}" for m in o["largest"]]
+        if o["endpoints"]:
+            lines.append("- Web API: " + ", ".join(f"`{m['id']}` ({m['endpoints']} endpoints)" for m in o["endpoints"]))
+        if o["busiest"]:
+            lines.append("- Most changed in the last year: "
+                         + ", ".join(f"`{m['id']}` ({m['churn']:,} file changes)" for m in o["busiest"]))
+        if o["links"]:
+            lines.append("- Strongest connections: " + ", ".join(
+                f"`{e['source']}` → `{e['target']}` ({e['imports']:,} imports)" for e in o["links"]))
+        lines.append("")
+    return lines
+
+
+def _what(m: dict) -> str:
+    return f": {_escape(m['description'])}" if m.get("description") else ""
+
+
+LANG_TEXT = {"java": "Java", "ts": "TypeScript"}
 
 
 def _code_modules(text: str) -> str:

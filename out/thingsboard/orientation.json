@@ -1,0 +1,207 @@
+[
+  {
+    "busiest": [
+      {
+        "churn": 541,
+        "description": "Provides components and services for browsing, searching, viewing, and installing IoT Hub items.",
+        "id": "ts/modules/home/components/iot-hub"
+      },
+      {
+        "churn": 361,
+        "description": "Provides shared widget-library components and models for settings, keys, charts, maps, and tables.",
+        "id": "ts/modules/home/components/widget/lib"
+      },
+      {
+        "churn": 206,
+        "description": "Provides shared models for entities, security, pagination, telemetry, and widget settings.",
+        "id": "ts/shared/models"
+      }
+    ],
+    "core": [
+      {
+        "description": "Provides shared core services, state, utilities, authentication selectors, notification actions, and widget and entity support.",
+        "fan_in": 62,
+        "id": "ts/core",
+        "instability": 0.162
+      },
+      {
+        "description": "Provides shared models for entities, security, pagination, telemetry, and widget settings.",
+        "fan_in": 61,
+        "id": "ts/shared/models",
+        "instability": 0.153
+      },
+      {
+        "description": "Provides reusable UI components, dialogs, and related services for shared interfaces.",
+        "fan_in": 59,
+        "id": "ts/shared/components",
+        "instability": 0.192
+      },
+      {
+        "description": "Provides pipes for displaying, formatting, translating, and checking values.",
+        "fan_in": 49,
+        "id": "ts/shared/pipe",
+        "instability": 0.058
+      }
+    ],
+    "endpoints": [],
+    "files": 2244,
+    "lang": "ts",
+    "largest": [
+      {
+        "description": "Provides shared widget-library components and models for settings, keys, charts, maps, and tables.",
+        "files": 440,
+        "id": "ts/modules/home/components/widget/lib",
+        "loc": 125506
+      },
+      {
+        "description": "Provides components for configuring widget datasources, time windows, data keys, and actions.",
+        "files": 60,
+        "id": "ts/modules/home/components/widget/config",
+        "loc": 21007
+      },
+      {
+        "description": "Provides agent pages, profile and application wizards, event-progress components, metrics components, and related utilities and services.",
+        "files": 77,
+        "id": "ts/modules/home/pages/agent",
+        "loc": 16047
+      },
+      {
+        "description": "Provides rule-node configuration components and models for mappings, relations, credentials, alarms, and timeseries.",
+        "files": 117,
+        "id": "ts/modules/home/components/rule-node",
+        "loc": 15706
+      }
+    ],
+    "links": [
+      {
+        "files": 798,
+        "imports": 799,
+        "source": "ts/modules/home/components/widget/lib",
+        "target": "ts/shared/models"
+      },
+      {
+        "files": 610,
+        "imports": 611,
+        "source": "ts/modules/home/components/widget/lib",
+        "target": "ts/core"
+      },
+      {
+        "files": 563,
+        "imports": 571,
+        "source": "ts/modules/home/components/widget/lib",
+        "target": "ts/shared/components"
+      }
+    ],
+    "loc": 488363,
+    "modules": 75
+  },
+  {
+    "busiest": [
+      {
+        "churn": 336,
+        "description": "Provides web controllers and WebSocket message handling for application entities and operations.",
+        "id": "java/controller"
+      },
+      {
+        "churn": 262,
+        "description": "Provides edge processing, event fetching, session management, and RPC services.",
+        "id": "java/service.edge"
+      },
+      {
+        "churn": 203,
+        "description": "Processes calculated fields using argument, state, context, and result services.",
+        "id": "java/service.cf"
+      }
+    ],
+    "core": [
+      {
+        "description": "Provides shared data models, entity types, constants, and utilities.",
+        "fan_in": 84,
+        "id": "java/common.data",
+        "instability": 0.056
+      },
+      {
+        "description": "Defines entity identifiers, ID-related abstractions, and an entity ID factory.",
+        "fan_in": 82,
+        "id": "java/common.data.id",
+        "instability": 0.024
+      },
+      {
+        "description": "Smaller folders grouped together because their parent folder has too many to show.",
+        "fan_in": 79,
+        "id": "java/common.data.(other)",
+        "instability": 0.092
+      },
+      {
+        "description": "Provides shared utilities, components, and data-related helpers used across ThingsBoard modules.",
+        "fan_in": 51,
+        "id": "java/org.thingsboard.common",
+        "instability": 0.073
+      }
+    ],
+    "endpoints": [
+      {
+        "endpoints": 898,
+        "id": "java/controller"
+      },
+      {
+        "endpoints": 16,
+        "id": "java/org.thingsboard.integration"
+      },
+      {
+        "endpoints": 11,
+        "id": "java/transport"
+      }
+    ],
+    "files": 5524,
+    "lang": "java",
+    "largest": [
+      {
+        "description": "Provides web controllers and WebSocket message handling for application entities and operations.",
+        "files": 107,
+        "id": "java/controller",
+        "loc": 29867
+      },
+      {
+        "description": "Provides SQL repositories, execution components, and entity mappings.",
+        "files": 282,
+        "id": "java/dao.sql",
+        "loc": 25837
+      },
+      {
+        "description": "Provides transport components and services for LwM2M and MQTT device communication.",
+        "files": 265,
+        "id": "java/transport",
+        "loc": 23118
+      },
+      {
+        "description": "Defines rule nodes, their contexts and configurations, message handling, save requests, and related services.",
+        "files": 332,
+        "id": "java/org.thingsboard.rule",
+        "loc": 19694
+      }
+    ],
+    "links": [
+      {
+        "files": 630,
+        "imports": 640,
+        "source": "java/controller",
+        "target": "java/common.data.(other)"
+      },
+      {
+        "files": 600,
+        "imports": 601,
+        "source": "java/service.edge",
+        "target": "java/common.data.(other)"
+      },
+      {
+        "files": 561,
+        "imports": 565,
+        "source": "java/dao.(other)",
+        "target": "java/common.data.(other)"
+      }
+    ],
+    "loc": 383456,
+    "modules": 102
+  }
+]

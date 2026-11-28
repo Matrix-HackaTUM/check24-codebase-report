@@ -202,6 +202,41 @@ Code: [`hyperion-activity.model.ts:1`](https://github.com/ls1intum/Artemis/blob/
 
 Code: [`course-update.component.ts:148-1129`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L148-L1129), [`course-update.component.ts:306-490`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L306-L490), [`course-update.component.ts:648-702`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L648-L702)
 
+## Start here
+
+Where a newcomer should look first, per language. Core modules are used by the most other modules and depend on few themselves (instability ≤ 0.5).
+
+**TypeScript**: 38 modules, 2,422 files, 346,419 lines of code
+
+- Core, used by the most other modules:
+  - `ts/foundation`, used by 33 modules: Provides shared utilities, UI elements, services, and models.
+  - `ts/packages/tum-aet-ui`, used by 33 modules: Provides reusable buttons, tooltips, inputs, messages, tables, dialogs, and related UI components.
+  - `ts/core`, used by 31 modules: Provides account and profile services, shared application services, models, components, and routes.
+  - `ts/exercise`, used by 26 modules: Provides exercise, submission, result, and participation models, services, and components.
+- Largest feature modules:
+  - `ts/course`, 31,209 LOC: Provides course models, management services, course navigation, and course components.
+  - `ts/programming`, 29,705 LOC: Supports programming exercises and submissions, including code editing, tests, build configuration, and participation services.
+  - `ts/exam`, 24,895 LOC: Provides exam and participation models, management services, and exam components.
+  - `ts/communication`, 23,092 LOC: Provides conversation and post models, communication services, and chat components.
+- Most changed in the last year: `ts/course` (500 file changes), `ts/exercise` (490 file changes), `ts/programming` (462 file changes)
+- Strongest connections: `ts/admin` → `ts/packages/tum-aet-ui` (510 imports), `ts/course` → `ts/foundation` (474 imports), `ts/exercise` → `ts/foundation` (471 imports)
+
+**Java**: 36 modules, 4,306 files, 305,934 lines of code
+
+- Core, used by the most other modules:
+  - `java/core`, used by 33 modules: Provides shared domain, repository, service, configuration, and DTO infrastructure, including authorization and feature-usage types.
+  - `java/course`, used by 28 modules: Manages course domain types, configuration, services, repositories, and course-related DTOs and web endpoints.
+  - `java/account`, used by 27 modules: Manages users, organizations, authorities, user preferences, account creation, login, and user activity.
+  - `java/exercise`, used by 27 modules: Provides exercise, participation, submission, and team types, with related repositories, services, DTOs, and web endpoints.
+- Largest feature modules:
+  - `java/hyperion`, 41,906 LOC: Provides Hyperion generation, prompt, chat, verification, and job services with related configuration, domain types, and DTOs.
+  - `java/programming`, 24,740 LOC: Provides programming exercises, submissions, repositories, and related services, web endpoints, and data transfer objects.
+  - `java/assessment`, 15,987 LOC: Models and manages assessment results, feedback, grading criteria, grading scales, and complaints.
+  - `java/atlas`, 15,010 LOC: Models and manages course competencies, prerequisites, learning-object links, and competency progress.
+- Web API: `java/programming` (153 endpoints), `java/admin` (100 endpoints), `java/exam` (93 endpoints)
+- Most changed in the last year: `java/core` (579 file changes), `java/programming` (549 file changes), `java/exercise` (447 file changes)
+- Strongest connections: `java/programming` → `java/core` (601 imports), `java/assessment` → `java/core` (396 imports), `java/exercise` → `java/core` (366 imports)
+
 ## Main modules
 
 The 15 largest of 74 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).

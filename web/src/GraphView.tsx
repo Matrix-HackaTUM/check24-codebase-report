@@ -14,6 +14,12 @@ const MAX_CLASSES = 140;
 const STRONG_EDGES = 3;
 const LANG_NAME: Record<string, string> = { java: "Java", ts: "TypeScript" };
 const MAX_MODULE_FILES = 220;
+const BANDS = 6;
+const PER_ROW = 10;
+const COLUMN = 120;
+const ROW = 95;
+const BAND_GAP = 70;
+const UP = "#B5361D";
 
 type Props = {
   repo: string;
@@ -31,6 +37,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
   const cyRef = useRef<Core | null>(null);
   const [inspected, setInspected] = useState<Inspected>(null);
   const [chosenLang, setChosenLang] = useState<string | null>(null);
+  const [layered, setLayered] = useState(false);
 
   const index = useMemo(() => {
     const classes = new Map(data.graph.nodes.map((n) => [n.id, n]));
@@ -49,8 +56,8 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
   const lang = chosenLang ?? findingLang(finding, index) ?? langs[0];
 
   const elements = useMemo(
-    () => buildElements(data, index, finding, mode, lang),
-    [data, index, finding, mode, lang],
+    () => buildElements(data, index, finding, mode, lang, layered),
+    [data, index, finding, mode, lang, layered],
   );
 
   useEffect(() => {
@@ -64,7 +71,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
       maxZoom: 3,
       wheelSensitivity: 0.25,
     });
-    cy.elements().not(".minor").layout({
+    if (!elements.preset) cy.elements().not(".minor").layout({
       name: "fcose",
       quality: "proof",
       randomize: false,
@@ -122,6 +129,16 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
                 {LANG_NAME[l] ?? l}
               </button>
             ))}
+          {mode.kind === "modules" && (
+            <span className="layout-toggle" role="group" aria-label="Layout">
+              <button aria-pressed={!layered} onClick={() => setLayered(false)}>
+                Network
+              </button>
+              <button aria-pressed={layered} onClick={() => setLayered(true)}>
+                Layers
+              </button>
+            </span>
+          )}
           {moduleName && <span aria-current="true">{moduleName}</span>}
           {finding?.level === "class" && (
             <button aria-current={mode.kind === "finding"} onClick={() => onMode({ kind: "finding" })}>
@@ -132,7 +149,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
         <p className="graph-hint muted">{elements.hint}</p>
       </div>
       <div ref={container} className="cy" role="img" aria-label={elements.hint} />
-      <Legend />
+      <Legend layered={layered && mode.kind === "modules"} />
       {inspected && (
         <Inspector
           repo={repo}
@@ -146,9 +163,15 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
   );
 }
 
-function Legend() {
+function Legend({ layered }: { layered: boolean }) {
   return (
     <div className="legend" aria-hidden="true">
+      {layered && (
+        <div>
+          <span className="swatch-line" style={{ background: UP }} />
+          <span className="legend-text">Points up: a stable module depends on a less stable one</span>
+        </div>
+      )}
       <div>
         <span className="ramp" style={{ background: `linear-gradient(90deg, ${HEAT_LEGEND.join(",")})` }} />
         <span className="legend-text">Changes in the last year × size, cool to hot</span>
@@ -309,10 +332,65 @@ function count(n: number, one: string, many: string) {
 
 type Index = { classes: Map<string, ClassNode>; modules: Map<string, ModuleNode> };
 
-function buildElements(data: RepoData, index: Index, finding: Finding | null, mode: GraphMode, lang: string) {
+type Elements = { items: ElementDefinition[]; dense: boolean; hint: string; preset?: boolean };
+
+function buildElements(
+  data: RepoData,
+  index: Index,
+  finding: Finding | null,
+  mode: GraphMode,
+  lang: string,
+  layered: boolean,
+): Elements {
   if (mode.kind === "finding" && finding?.level === "class") return findingClasses(data, index, finding);
   if (mode.kind === "module") return moduleClasses(data, index, mode.id, finding);
-  return moduleMap(data, index, finding, lang);
+  const map = moduleMap(data, index, finding, lang);
+  return layered ? layer(map, data, lang) : map;
+}
+
+function layer(map: Elements, data: RepoData, lang: string): Elements {
+  const modules = data.graph.modules.filter((m) => m.lang === lang);
+  const instability = new Map(modules.map((m) => [m.id, m.instability]));
+  const bands: (typeof modules)[] = Array.from({ length: BANDS }, () => []);
+  modules.forEach((m) => bands[Math.round(m.instability * (BANDS - 1))].push(m));
+  const position = new Map<string, { x: number; y: number }>();
+  let y = 0;
+  for (let b = BANDS - 1; b >= 0; b--) {
+    const band = bands[b].sort((p, q) => q.loc - p.loc || p.id.localeCompare(q.id));
+    if (!band.length) continue;
+    for (let start = 0; start < band.length; start += PER_ROW) {
+      const row = centerOut(band.slice(start, start + PER_ROW));
+      row.forEach((m, i) => position.set(m.id, { x: (i - (row.length - 1) / 2) * COLUMN, y }));
+      y += ROW;
+    }
+    y += BAND_GAP;
+  }
+  let up = 0;
+  const items = map.items.map((el) => {
+    if (el.data.source) {
+      const rises = instability.get(el.data.source)! + 0.05 < instability.get(el.data.target!)!;
+      if (!rises) return el;
+      up++;
+      return { ...el, classes: `${el.classes ?? ""} up`.trim() };
+    }
+    return { ...el, position: position.get(el.data.id!) ?? el.position };
+  });
+  const width = (PER_ROW / 2 + 1) * COLUMN;
+  items.push(
+    { data: { id: "axis-top", kind: "axis", label: "Depend on others (leaves)" }, position: { x: -width, y: 0 } },
+    { data: { id: "axis-bottom", kind: "axis", label: "Used by others (core)" }, position: { x: -width, y: y - ROW - BAND_GAP } },
+  );
+  const total = map.items.filter((el) => el.data.source).length;
+  const hint =
+    `${modules.length} ${LANG_NAME[lang] ?? lang} modules in layers by instability: leaves on top, the core they rely on at the bottom. ` +
+    `${up} of ${total} dependencies point up (red), from a more stable module to a less stable one; those are the ones that build cycles.`;
+  return { items, dense: false, hint, preset: true };
+}
+
+function centerOut<T>(items: T[]): T[] {
+  const out: T[] = [];
+  items.forEach((item, i) => (i % 2 ? out.unshift(item) : out.push(item)));
+  return out;
 }
 
 function findingLang(finding: Finding | null, index: Index): string | null {
@@ -556,6 +634,20 @@ const STYLE: cytoscape.StylesheetJson = [
       "border-color": "#8A9A93",
     },
   },
+  {
+    selector: "node[kind = 'axis']",
+    style: {
+      "background-opacity": 0,
+      "border-width": 0,
+      width: 1,
+      height: 1,
+      "font-size": 13,
+      color: "#5F6F77",
+      "text-halign": "right",
+      "text-valign": "center",
+      events: "no",
+    },
+  },
   { selector: "node.neighbor", style: { "background-opacity": 0.5, "border-style": "dashed", "font-size": 10 } },
   {
     selector: "edge",
@@ -574,6 +666,7 @@ const STYLE: cytoscape.StylesheetJson = [
   { selector: "edge.minor.show", style: { display: "element", opacity: 0.6 } },
   { selector: "node.hl", style: { "border-width": 3, "border-color": CYCLE, "font-weight": 700, "z-index": 10 } },
   { selector: "edge.hl-edge", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 0.35 } },
+  { selector: "edge.up", style: { "line-color": UP, "target-arrow-color": UP, opacity: 0.7 } },
   { selector: "edge.cycle, edge.cut", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 1, width: 4, "z-index": 20 } },
   { selector: ".dim", style: { opacity: 0.18 } },
   { selector: ".faded", style: { opacity: 0.08 } },

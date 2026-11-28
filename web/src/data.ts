@@ -142,11 +142,34 @@ export type IndexEntry = {
   llm_usage?: { requests: number; prompt_tokens: number; completion_tokens: number; cost_usd: number } | null;
 };
 
+export type OrientationModule = {
+  id: string;
+  description: string;
+  fan_in?: number;
+  instability?: number;
+  loc?: number;
+  files?: number;
+  churn?: number;
+};
+
+export type OrientationLang = {
+  lang: string;
+  modules: number;
+  files: number;
+  loc: number;
+  core: OrientationModule[];
+  largest: OrientationModule[];
+  busiest: OrientationModule[];
+  links: { source: string; target: string; imports: number; files: number }[];
+  endpoints: { id: string; endpoints: number }[];
+};
+
 export type RepoData = {
   meta: Meta;
   findings: Finding[];
   graph: Graph;
   treemap: TreemapModule[];
+  orientation: OrientationLang[];
 };
 
 async function load<T>(path: string): Promise<T> {
@@ -168,7 +191,8 @@ export function loadRepo(name: string): Promise<RepoData> {
         load<Finding[]>(`${name}/findings.json`),
         load<Graph>(`${name}/graph.json`),
         load<TreemapModule[]>(`${name}/treemap.json`),
-      ]).then(([meta, findings, graph, treemap]) => ({ meta, findings, graph, treemap })),
+        load<OrientationLang[]>(`${name}/orientation.json`).catch(() => []),
+      ]).then(([meta, findings, graph, treemap, orientation]) => ({ meta, findings, graph, treemap, orientation })),
     );
   }
   return cache.get(name)!;

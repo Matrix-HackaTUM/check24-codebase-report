@@ -379,6 +379,15 @@ make serve   # build, then serve web/dist on http://localhost:8093
 served over HTTP; opening `index.html` from disk blocks the JSON requests.
 
 - Overview: the three repositories with their top findings.
+- Start here: a panel beside the graph (and a section in `report.md`) that tells a newcomer where
+  to look first, per language: the core modules (used by the most other modules, instability
+  ≤ 0.5), the largest feature modules, where the web API lives, what changed most in the last
+  year and the strongest module-to-module connections, each with its one-line description.
+  Every module name opens its classes. Computed from the graph, no extra LLM calls.
+- Layers: a second layout for the module map. Modules are placed in six bands by instability,
+  leaves on top and the core they rely on at the bottom, so most arrows point down. Arrows that
+  point up (red) go from a more stable module to a less stable one, against the Stable
+  Dependencies Principle; those are the edges that close the module cycles.
 - Repository page: ranked findings on the left; selecting one opens its evidence (measured facts,
   LLM assessment, cited lines, GitHub permalinks) and shows it in the graph. Every cited and
   located line range is shown inline with two lines of context (up to 16 lines), read from the
@@ -428,6 +437,9 @@ treemap.json   [{module, children:[{file, loc, hotspot, label, churn}], lang, lo
 functions.json {file: [{name, type, start_line, end_line, complexity, public, static, fields[], calls[]}]}
 endpoints.json [{file, class, name, line, start_line, end_line, verb, path, status, auth[], check}]
 snippets.json  {finding_id: {"file:start-end": {from, lines[], more}}}
+orientation.json [{lang, modules, files, loc, core[{id, description, fan_in, instability}],
+                   largest[{id, description, loc, files}], busiest[{id, description, churn}],
+                   links[{source, target, imports, files}], endpoints[{id, endpoints}]}]
 index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}],
                  signals{largest_module_cycle, largest_class_cycle, class_cycles, god_classes,
                          hottest, commits, ai_commits, first_agent_file}}]

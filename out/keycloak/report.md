@@ -199,6 +199,41 @@ Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keyclo
 
 Code: [`KeycloakProcessor.java:200-1315`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L200-L1315), [`KeycloakProcessor.java:516-587`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L516-L587), [`KeycloakProcessor.java:589-639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L639) and 1 more
 
+## Start here
+
+Where a newcomer should look first, per language. Core modules are used by the most other modules and depend on few themselves (instability ≤ 0.5).
+
+**Java**: 96 modules, 5,457 files, 429,727 lines of code
+
+- Core, used by the most other modules:
+  - `java/models`, used by 67 modules: Defines core Keycloak models, sessions, factories, and model utilities.
+  - `java/keycloak`, used by 64 modules: Provides core token, OAuth, and authorization-context types, constants, and utilities.
+  - `java/common`, used by 62 modules: Provides shared utilities for time, collections, encoding, cryptography, URIs, and client connections.
+  - `java/provider`, used by 62 modules: Defines provider interfaces, factories, configuration properties, and provider event-related contracts.
+- Largest feature modules:
+  - `java/services`, 49,712 LOC: Provides service, web, and component classes for authentication, administration, client policies, and related Keycloak services.
+  - `java/protocol`, 46,150 LOC: Implements login protocols, token management, and protocol mappers for OIDC and SAML.
+  - `java/authentication`, 21,318 LOC: This module provides authentication flows, authenticators, and required-action components.
+  - `java/storage`, 20,304 LOC: Provides user-storage and LDAP providers, models, queries, and related classes.
+- Web API: `java/admin` (577 endpoints), `java/services` (378 endpoints), `java/authorization` (51 endpoints)
+- Most changed in the last year: `java/protocol` (1,186 file changes), `java/models` (974 file changes), `java/services` (828 file changes)
+- Strongest connections: `java/services` → `java/models` (1,350 imports), `java/protocol` → `java/models` (1,265 imports), `java/authentication` → `java/models` (708 imports)
+
+**TypeScript**: 24 modules, 846 files, 92,408 lines of code
+
+- Core, used by the most other modules:
+  - `ts/apps/admin-ui`, used by 20 modules: Provides the admin user-interface application shell, routes, navigation, page components, and shared utilities.
+  - `ts/apps/admin-ui/context`, used by 20 modules: Provides shared admin UI context components for realm, access, server, group-resource, identity-provider, and recent-realm state.
+  - `ts/apps/admin-ui/utils`, used by 20 modules: Provides shared admin UI utilities and hooks for paths, parameters, localization, sorting, formatting, feature checks, and authorization headers.
+  - `ts/apps/admin-ui/components`, used by 18 modules: Provides reusable admin UI components for forms, dialogs, navigation, role mapping, and input controls.
+- Largest feature modules:
+  - `ts/apps/admin-ui/clients`, 19,036 LOC: Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys.
+  - `ts/apps/admin-ui/realm-settings`, 14,037 LOC: Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles.
+  - `ts/apps/admin-ui/identity-providers`, 6,191 LOC: Provides admin UI for listing and configuring identity providers, their settings, and mappers.
+  - `ts/libs/keycloak-admin-client`, 5,980 LOC: Provides the Keycloak admin client and TypeScript representations for administrative resources, users, roles, policies, and identity providers.
+- Most changed in the last year: `ts/apps/admin-ui/clients` (147 file changes), `ts/apps/admin-ui/realm-settings` (120 file changes), `ts/apps/admin-ui/identity-providers` (101 file changes)
+- Strongest connections: `ts/apps/admin-ui/clients` → `ts/apps/admin-ui/components` (142 imports), `ts/apps/admin-ui/clients` → `ts/apps/admin-ui` (108 imports), `ts/apps/admin-ui/realm-settings` → `ts/apps/admin-ui/components` (86 imports)
+
 ## Main modules
 
 The 15 largest of 120 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).

@@ -8,6 +8,9 @@ import { ModulesTable } from "./ModulesTable";
 import { ReportView } from "./ReportView";
 import { BonusView } from "./BonusView";
 import { ChunkBoundary, loadChunk } from "./ChunkBoundary";
+import { Orientation } from "./Orientation";
+
+const GUIDE_KEY = "start-here-hidden";
 
 const Treemap = lazy(loadChunk(() => import("./Treemap"), (m) => m.Treemap));
 
@@ -25,6 +28,12 @@ export function RepoPage({ route }: { route: RepoRoute }) {
   const [data, setData] = useState<RepoData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<GraphMode>({ kind: "modules" });
+  const [guide, setGuide] = useState(() => localStorage.getItem(GUIDE_KEY) !== "1");
+  const showGuide = (on: boolean) => {
+    setGuide(on);
+    if (on) localStorage.removeItem(GUIDE_KEY);
+    else localStorage.setItem(GUIDE_KEY, "1");
+  };
 
   useEffect(() => {
     setData(null);
@@ -103,6 +112,11 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           <a aria-current={route.view === "bonus"} href={href({ ...route, view: "bonus", module: null })}>
             Before / after
           </a>
+          {!guide && (
+            <button type="button" className="start-here" onClick={() => showGuide(true)}>
+              Start here
+            </button>
+          )}
         </nav>
       </header>
 
@@ -110,7 +124,7 @@ export function RepoPage({ route }: { route: RepoRoute }) {
       {!data && !error && <p className="muted page-loading">Loading {route.repo}…</p>}
 
       {data && (
-        <div className={`workspace ${finding ? "with-evidence" : ""}`}>
+        <div className={`workspace ${finding || (guide && data.orientation.length) ? "with-evidence" : ""}`}>
           <FindingList findings={data.findings} selected={finding?.id ?? null} onSelect={select} />
           <section className="canvas" aria-label={VIEW_LABEL[route.view]}>
             {route.view === "graph" && (
@@ -145,6 +159,13 @@ export function RepoPage({ route }: { route: RepoRoute }) {
             )}
           </section>
           {finding && <Evidence repo={route.repo} finding={finding} data={data} onClose={() => select(null)} />}
+          {!finding && guide && data.orientation.length > 0 && (
+            <Orientation
+              orientation={data.orientation}
+              onOpen={(id) => navigate({ ...route, view: "graph", module: id, finding: null })}
+              onClose={() => showGuide(false)}
+            />
+          )}
         </div>
       )}
     </div>

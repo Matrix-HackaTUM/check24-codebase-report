@@ -201,6 +201,41 @@ Code: [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thin
 
 Code: [`DefaultIotHubService.java:108-1353`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L108-L1353), [`DefaultIotHubService.java:424-515`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L424-L515), [`DefaultIotHubService.java:862-916`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L862-L916) and 1 more
 
+## Start here
+
+Where a newcomer should look first, per language. Core modules are used by the most other modules and depend on few themselves (instability ≤ 0.5).
+
+**TypeScript**: 75 modules, 2,244 files, 488,363 lines of code
+
+- Core, used by the most other modules:
+  - `ts/core`, used by 62 modules: Provides shared core services, state, utilities, authentication selectors, notification actions, and widget and entity support.
+  - `ts/shared/models`, used by 61 modules: Provides shared models for entities, security, pagination, telemetry, and widget settings.
+  - `ts/shared/components`, used by 59 modules: Provides reusable UI components, dialogs, and related services for shared interfaces.
+  - `ts/shared/pipe`, used by 49 modules: Provides pipes for displaying, formatting, translating, and checking values.
+- Largest feature modules:
+  - `ts/modules/home/components/widget/lib`, 125,506 LOC: Provides shared widget-library components and models for settings, keys, charts, maps, and tables.
+  - `ts/modules/home/components/widget/config`, 21,007 LOC: Provides components for configuring widget datasources, time windows, data keys, and actions.
+  - `ts/modules/home/pages/agent`, 16,047 LOC: Provides agent pages, profile and application wizards, event-progress components, metrics components, and related utilities and services.
+  - `ts/modules/home/components/rule-node`, 15,706 LOC: Provides rule-node configuration components and models for mappings, relations, credentials, alarms, and timeseries.
+- Most changed in the last year: `ts/modules/home/components/iot-hub` (541 file changes), `ts/modules/home/components/widget/lib` (361 file changes), `ts/shared/models` (206 file changes)
+- Strongest connections: `ts/modules/home/components/widget/lib` → `ts/shared/models` (799 imports), `ts/modules/home/components/widget/lib` → `ts/core` (611 imports), `ts/modules/home/components/widget/lib` → `ts/shared/components` (571 imports)
+
+**Java**: 102 modules, 5,524 files, 383,456 lines of code
+
+- Core, used by the most other modules:
+  - `java/common.data`, used by 84 modules: Provides shared data models, entity types, constants, and utilities.
+  - `java/common.data.id`, used by 82 modules: Defines entity identifiers, ID-related abstractions, and an entity ID factory.
+  - `java/common.data.(other)`, used by 79 modules: Smaller folders grouped together because their parent folder has too many to show.
+  - `java/org.thingsboard.common`, used by 51 modules: Provides shared utilities, components, and data-related helpers used across ThingsBoard modules.
+- Largest feature modules:
+  - `java/controller`, 29,867 LOC: Provides web controllers and WebSocket message handling for application entities and operations.
+  - `java/dao.sql`, 25,837 LOC: Provides SQL repositories, execution components, and entity mappings.
+  - `java/transport`, 23,118 LOC: Provides transport components and services for LwM2M and MQTT device communication.
+  - `java/org.thingsboard.rule`, 19,694 LOC: Defines rule nodes, their contexts and configurations, message handling, save requests, and related services.
+- Web API: `java/controller` (898 endpoints), `java/org.thingsboard.integration` (16 endpoints), `java/transport` (11 endpoints)
+- Most changed in the last year: `java/controller` (336 file changes), `java/service.edge` (262 file changes), `java/service.cf` (203 file changes)
+- Strongest connections: `java/controller` → `java/common.data.(other)` (640 imports), `java/service.edge` → `java/common.data.(other)` (601 imports), `java/dao.(other)` → `java/common.data.(other)` (565 imports)
+
 ## Main modules
 
 The 15 largest of 177 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).

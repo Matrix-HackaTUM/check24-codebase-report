@@ -1,0 +1,207 @@
+[
+  {
+    "busiest": [
+      {
+        "churn": 500,
+        "description": "Provides course models, management services, course navigation, and course components.",
+        "id": "ts/course"
+      },
+      {
+        "churn": 490,
+        "description": "Provides exercise, submission, result, and participation models, services, and components.",
+        "id": "ts/exercise"
+      },
+      {
+        "churn": 462,
+        "description": "Supports programming exercises and submissions, including code editing, tests, build configuration, and participation services.",
+        "id": "ts/programming"
+      }
+    ],
+    "core": [
+      {
+        "description": "Provides shared utilities, UI elements, services, and models.",
+        "fan_in": 33,
+        "id": "ts/foundation",
+        "instability": 0.283
+      },
+      {
+        "description": "Provides reusable buttons, tooltips, inputs, messages, tables, dialogs, and related UI components.",
+        "fan_in": 33,
+        "id": "ts/packages/tum-aet-ui",
+        "instability": 0.0
+      },
+      {
+        "description": "Provides account and profile services, shared application services, models, components, and routes.",
+        "fan_in": 31,
+        "id": "ts/core",
+        "instability": 0.326
+      },
+      {
+        "description": "Provides exercise, submission, result, and participation models, services, and components.",
+        "fan_in": 26,
+        "id": "ts/exercise",
+        "instability": 0.458
+      }
+    ],
+    "endpoints": [],
+    "files": 2422,
+    "lang": "ts",
+    "largest": [
+      {
+        "description": "Provides course models, management services, course navigation, and course components.",
+        "files": 158,
+        "id": "ts/course",
+        "loc": 31209
+      },
+      {
+        "description": "Supports programming exercises and submissions, including code editing, tests, build configuration, and participation services.",
+        "files": 195,
+        "id": "ts/programming",
+        "loc": 29705
+      },
+      {
+        "description": "Provides exam and participation models, management services, and exam components.",
+        "files": 139,
+        "id": "ts/exam",
+        "loc": 24895
+      },
+      {
+        "description": "Provides conversation and post models, communication services, and chat components.",
+        "files": 119,
+        "id": "ts/communication",
+        "loc": 23092
+      }
+    ],
+    "links": [
+      {
+        "files": 510,
+        "imports": 510,
+        "source": "ts/admin",
+        "target": "ts/packages/tum-aet-ui"
+      },
+      {
+        "files": 333,
+        "imports": 474,
+        "source": "ts/course",
+        "target": "ts/foundation"
+      },
+      {
+        "files": 315,
+        "imports": 471,
+        "source": "ts/exercise",
+        "target": "ts/foundation"
+      }
+    ],
+    "loc": 346419,
+    "modules": 38
+  },
+  {
+    "busiest": [
+      {
+        "churn": 579,
+        "description": "Provides shared domain, repository, service, configuration, and DTO infrastructure, including authorization and feature-usage types.",
+        "id": "java/core"
+      },
+      {
+        "churn": 549,
+        "description": "Provides programming exercises, submissions, repositories, and related services, web endpoints, and data transfer objects.",
+        "id": "java/programming"
+      },
+      {
+        "churn": 447,
+        "description": "Provides exercise, participation, submission, and team types, with related repositories, services, DTOs, and web endpoints.",
+        "id": "java/exercise"
+      }
+    ],
+    "core": [
+      {
+        "description": "Provides shared domain, repository, service, configuration, and DTO infrastructure, including authorization and feature-usage types.",
+        "fan_in": 33,
+        "id": "java/core",
+        "instability": 0.431
+      },
+      {
+        "description": "Manages course domain types, configuration, services, repositories, and course-related DTOs and web endpoints.",
+        "fan_in": 28,
+        "id": "java/course",
+        "instability": 0.451
+      },
+      {
+        "description": "Manages users, organizations, authorities, user preferences, account creation, login, and user activity.",
+        "fan_in": 27,
+        "id": "java/account",
+        "instability": 0.372
+      },
+      {
+        "description": "Provides exercise, participation, submission, and team types, with related repositories, services, DTOs, and web endpoints.",
+        "fan_in": 27,
+        "id": "java/exercise",
+        "instability": 0.471
+      }
+    ],
+    "endpoints": [
+      {
+        "endpoints": 153,
+        "id": "java/programming"
+      },
+      {
+        "endpoints": 100,
+        "id": "java/admin"
+      },
+      {
+        "endpoints": 93,
+        "id": "java/exam"
+      }
+    ],
+    "files": 4306,
+    "lang": "java",
+    "largest": [
+      {
+        "description": "Provides Hyperion generation, prompt, chat, verification, and job services with related configuration, domain types, and DTOs.",
+        "files": 411,
+        "id": "java/hyperion",
+        "loc": 41906
+      },
+      {
+        "description": "Provides programming exercises, submissions, repositories, and related services, web endpoints, and data transfer objects.",
+        "files": 267,
+        "id": "java/programming",
+        "loc": 24740
+      },
+      {
+        "description": "Models and manages assessment results, feedback, grading criteria, grading scales, and complaints.",
+        "files": 216,
+        "id": "java/assessment",
+        "loc": 15987
+      },
+      {
+        "description": "Models and manages course competencies, prerequisites, learning-object links, and competency progress.",
+        "files": 216,
+        "id": "java/atlas",
+        "loc": 15010
+      }
+    ],
+    "links": [
+      {
+        "files": 579,
+        "imports": 601,
+        "source": "java/programming",
+        "target": "java/core"
+      },
+      {
+        "files": 388,
+        "imports": 396,
+        "source": "java/assessment",
+        "target": "java/core"
+      },
+      {
+        "files": 358,
+        "imports": 366,
+        "source": "java/exercise",
+        "target": "java/core"
+      }
+    ],
+    "loc": 305934,
+    "modules": 36
+  }
+]

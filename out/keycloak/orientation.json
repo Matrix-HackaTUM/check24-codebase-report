@@ -1,0 +1,207 @@
+[
+  {
+    "busiest": [
+      {
+        "churn": 1186,
+        "description": "Implements login protocols, token management, and protocol mappers for OIDC and SAML.",
+        "id": "java/protocol"
+      },
+      {
+        "churn": 974,
+        "description": "Defines core Keycloak models, sessions, factories, and model utilities.",
+        "id": "java/models"
+      },
+      {
+        "churn": 828,
+        "description": "Provides service, web, and component classes for authentication, administration, client policies, and related Keycloak services.",
+        "id": "java/services"
+      }
+    ],
+    "core": [
+      {
+        "description": "Defines core Keycloak models, sessions, factories, and model utilities.",
+        "fan_in": 67,
+        "id": "java/models",
+        "instability": 0.385
+      },
+      {
+        "description": "Provides core token, OAuth, and authorization-context types, constants, and utilities.",
+        "fan_in": 64,
+        "id": "java/keycloak",
+        "instability": 0.086
+      },
+      {
+        "description": "Provides shared utilities for time, collections, encoding, cryptography, URIs, and client connections.",
+        "fan_in": 62,
+        "id": "java/common",
+        "instability": 0.0
+      },
+      {
+        "description": "Defines provider interfaces, factories, configuration properties, and provider event-related contracts.",
+        "fan_in": 62,
+        "id": "java/provider",
+        "instability": 0.101
+      }
+    ],
+    "endpoints": [
+      {
+        "endpoints": 577,
+        "id": "java/admin"
+      },
+      {
+        "endpoints": 378,
+        "id": "java/services"
+      },
+      {
+        "endpoints": 51,
+        "id": "java/authorization"
+      }
+    ],
+    "files": 5457,
+    "lang": "java",
+    "largest": [
+      {
+        "description": "Provides service, web, and component classes for authentication, administration, client policies, and related Keycloak services.",
+        "files": 486,
+        "id": "java/services",
+        "loc": 49712
+      },
+      {
+        "description": "Implements login protocols, token management, and protocol mappers for OIDC and SAML.",
+        "files": 532,
+        "id": "java/protocol",
+        "loc": 46150
+      },
+      {
+        "description": "This module provides authentication flows, authenticators, and required-action components.",
+        "files": 221,
+        "id": "java/authentication",
+        "loc": 21318
+      },
+      {
+        "description": "Provides user-storage and LDAP providers, models, queries, and related classes.",
+        "files": 195,
+        "id": "java/storage",
+        "loc": 20304
+      }
+    ],
+    "links": [
+      {
+        "files": 1333,
+        "imports": 1350,
+        "source": "java/services",
+        "target": "java/models"
+      },
+      {
+        "files": 1193,
+        "imports": 1265,
+        "source": "java/protocol",
+        "target": "java/models"
+      },
+      {
+        "files": 698,
+        "imports": 708,
+        "source": "java/authentication",
+        "target": "java/models"
+      }
+    ],
+    "loc": 429727,
+    "modules": 96
+  },
+  {
+    "busiest": [
+      {
+        "churn": 147,
+        "description": "Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys.",
+        "id": "ts/apps/admin-ui/clients"
+      },
+      {
+        "churn": 120,
+        "description": "Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles.",
+        "id": "ts/apps/admin-ui/realm-settings"
+      },
+      {
+        "churn": 101,
+        "description": "Provides admin UI for listing and configuring identity providers, their settings, and mappers.",
+        "id": "ts/apps/admin-ui/identity-providers"
+      }
+    ],
+    "core": [
+      {
+        "description": "Provides the admin user-interface application shell, routes, navigation, page components, and shared utilities.",
+        "fan_in": 20,
+        "id": "ts/apps/admin-ui",
+        "instability": 0.5
+      },
+      {
+        "description": "Provides shared admin UI context components for realm, access, server, group-resource, identity-provider, and recent-realm state.",
+        "fan_in": 20,
+        "id": "ts/apps/admin-ui/context",
+        "instability": 0.13
+      },
+      {
+        "description": "Provides shared admin UI utilities and hooks for paths, parameters, localization, sorting, formatting, feature checks, and authorization headers.",
+        "fan_in": 20,
+        "id": "ts/apps/admin-ui/utils",
+        "instability": 0.13
+      },
+      {
+        "description": "Provides reusable admin UI components for forms, dialogs, navigation, role mapping, and input controls.",
+        "fan_in": 18,
+        "id": "ts/apps/admin-ui/components",
+        "instability": 0.333
+      }
+    ],
+    "endpoints": [],
+    "files": 846,
+    "lang": "ts",
+    "largest": [
+      {
+        "description": "Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys.",
+        "files": 128,
+        "id": "ts/apps/admin-ui/clients",
+        "loc": 19036
+      },
+      {
+        "description": "Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles.",
+        "files": 94,
+        "id": "ts/apps/admin-ui/realm-settings",
+        "loc": 14037
+      },
+      {
+        "description": "Provides admin UI for listing and configuring identity providers, their settings, and mappers.",
+        "files": 62,
+        "id": "ts/apps/admin-ui/identity-providers",
+        "loc": 6191
+      },
+      {
+        "description": "Provides the Keycloak admin client and TypeScript representations for administrative resources, users, roles, policies, and identity providers.",
+        "files": 113,
+        "id": "ts/libs/keycloak-admin-client",
+        "loc": 5980
+      }
+    ],
+    "links": [
+      {
+        "files": 142,
+        "imports": 142,
+        "source": "ts/apps/admin-ui/clients",
+        "target": "ts/apps/admin-ui/components"
+      },
+      {
+        "files": 108,
+        "imports": 108,
+        "source": "ts/apps/admin-ui/clients",
+        "target": "ts/apps/admin-ui"
+      },
+      {
+        "files": 85,
+        "imports": 86,
+        "source": "ts/apps/admin-ui/realm-settings",
+        "target": "ts/apps/admin-ui/components"
+      }
+    ],
+    "loc": 92408,
+    "modules": 24
+  }
+]
