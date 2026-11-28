@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { IndexEntry, loadIndex } from "./data";
+import { PRODUCT } from "./Brand";
 import { Triage } from "./home/Triage";
 
 export function Overview() {
@@ -7,7 +8,7 @@ export function Overview() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "Where to start fixing — codebase reports";
+    document.title = `Where to start fixing — ${PRODUCT}`;
     loadIndex().then(setRepos, (e: Error) => setError(e.message));
   }, []);
 

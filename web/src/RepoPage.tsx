@@ -7,6 +7,7 @@ import { RepoData, loadRepo } from "./data";
 import { ModulesTable } from "./ModulesTable";
 import { ReportView } from "./ReportView";
 import { BonusView } from "./BonusView";
+import { BrandMark, PRODUCT } from "./Brand";
 import { ChunkBoundary, loadChunk } from "./ChunkBoundary";
 import { Orientation } from "./Orientation";
 
@@ -59,7 +60,7 @@ export function RepoPage({ route }: { route: RepoRoute }) {
 
   useEffect(() => {
     const repo = data?.meta.repo ?? route.repo;
-    document.title = finding ? `${finding.rank}. ${finding.title} — ${repo}` : `${repo} — codebase report`;
+    document.title = finding ? `${finding.rank}. ${finding.title} — ${repo}` : `${repo} — ${PRODUCT}`;
   }, [data, finding, route.repo]);
 
   useEffect(() => {
@@ -80,7 +81,8 @@ export function RepoPage({ route }: { route: RepoRoute }) {
   return (
     <div className="repo-page">
       <header className="topbar">
-        <a className="back" href={href({ page: "overview" })}>
+        <a className="back" href={href({ page: "overview" })} title={`${PRODUCT}: all repositories`}>
+          <BrandMark size={20} />
           All repositories
         </a>
         <h1>{data?.meta.repo ?? route.repo}</h1>

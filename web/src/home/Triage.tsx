@@ -1,5 +1,6 @@
 import { Finding, FindingBrief, IndexEntry } from "../data";
 import { TypeIcon } from "../Icons";
+import { BrandBar } from "../Brand";
 import { LlmTag } from "../LlmChecks";
 import { Matrix } from "./Matrix";
 import { compact, findingHref, fmt, headline, repoHref, SEVERITY_WORD, TYPE_WORD } from "./shared";
@@ -7,6 +8,7 @@ import { compact, findingHref, fmt, headline, repoHref, SEVERITY_WORD, TYPE_WORD
 export function Triage({ repos }: { repos: IndexEntry[] }) {
   return (
     <main className="triage">
+      <BrandBar />
       <header className="triage-head">
         <h1>Where to start fixing</h1>
         <p>
