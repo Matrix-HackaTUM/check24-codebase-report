@@ -5,6 +5,64 @@ ranked architecture findings with GitHub permalinks, a module graph and a treema
 Facts come from static analysis and git history; the LLM only writes the assessment
 on top of the top findings.
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[Git repo + history] --> B[Inventory<br/>scc, filters]
+  B --> C[Parse<br/>tree-sitter]
+  C --> D[Resolve<br/>typed dependencies]
+  A --> E[History<br/>one git log pass]
+  D --> F[Graph<br/>classes + modules]
+  E --> F
+  F --> G[Findings<br/>cycles, god classes,<br/>hotspots, layers]
+  G --> H[Rank<br/>top 10]
+  H --> I[LLM judge<br/>1 finding per request]
+  F --> J[LLM describe<br/>module purpose]
+  I --> K[report.md + JSON<br/>+ web app]
+  J --> K
+```
+
+Everything up to "Rank" is plain code: no LLM, same output on every run. The LLM only adds what
+code cannot know, and every answer is checked against the input it was given.
+
+**1. What we do with the repository (deterministic, about 40 s per repo on a first run)**
+
+| Step | What happens | Result for Artemis |
+|---|---|---|
+| Clone | pin the commit SHA; every link points to that exact commit | `d8fc451` |
+| Inventory | `scc` per file; drop tests, generated code, vendored and build output, assets, docs, CI, exercise templates | 681k LOC in 8,399 files |
+| Parse | tree-sitter for Java and TypeScript in parallel, cached per git blob: types with line ranges, imports, annotations, injected types, fields, methods, Angular selectors and templates | 6,730 files |
+| Resolve | imports through Java packages, `tsconfig` paths and workspace packages; Angular templates through selectors; each dependency gets a kind: `extends`, `implements`, `injects`, `field`, `template`, `uses`, `type` | 41k typed dependencies, 1 unresolved TS import |
+| History | one streamed `git log --numstat`, split into parallel chunks, renames followed; bulk commits (more than 100 files) left out of churn | 12,703 commits |
+| Graph | class graph plus modules (split when a module holds more than 20% of a language); roles (web, service, repository, domain, …), cohesion (TCC, LCOM4), components sized with their template and styles | 76 modules |
+| Findings | module and class cycles (SCC) with cheapest cuts and shortest loops; god classes and hotspots with cohesion and co-change facts; layer violations judged against the repo's own convention | 107 findings |
+| Rank | severity × size × recent churn, ties by id; top 10 mixes kinds | 10 headline findings |
+
+**2. What we prepare before the LLM**
+
+- For each headline finding: its title, type, severity, the measured facts and metrics, and at
+  most 60 numbered code lines chosen by code (a class's header and sampled method signatures, or
+  the import line of each cycle edge and its first use).
+- For each module: its most used class names with their roles and the modules it depends on and
+  is used by. No code.
+- For the bonus: the measured before/after change and the titles and descriptions of the pull
+  requests that touched the files involved.
+
+**3. What we send, what comes back, and how it is checked**
+
+- One finding (or one batch of 10 modules, or one drift item) per request, about 1,100–1,500
+  input tokens each, temperature 0, `gpt-6-luna` through the CHECK24 gateway, in parallel.
+- Back comes JSON: a 2–3 sentence assessment with `path:start-end` citations, a one-sentence
+  module description, or an improvement / degradation / unclear verdict citing pull requests.
+- Checked before use: citations must point at lines the model was shown, numbers must appear in
+  its input, pull requests must come from the given list, truncated answers are rejected. Each
+  assessment shows its check result.
+- Cached per request, so a rerun makes no calls and returns the same text. Per repo: 26–36
+  requests, 42–59k tokens, 1–2 US cents (see [Results](#results)).
+
+Details of each step follow below.
+
 ## LLM judge
 
 Only the 10 headline findings go to the LLM, each as its facts plus at most 60 numbered code
@@ -43,8 +101,9 @@ that analysis), plus `out/index.json` across repos. Intermediate files (`parse.j
 | [keycloak/keycloak](out/keycloak/report.md) | `94ec569` | 530,207 | 130 (24 high) | 31 | 34,377 | 15,602 | $0.013 |
 | [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 882,860 | 165 (24 high) | 36 | 42,123 | 16,697 | $0.016 |
 
-Token usage counts every request behind the analysis (10 headline assessments and the module
-descriptions), whether it was answered fresh or from the cache, so it is the same on every rerun.
+Token usage counts every request behind the analysis (10 headline assessments, the module
+descriptions and the before/after verdicts), whether it was answered fresh or from the cache, so it
+is the same on every rerun.
 
 ## Bonus: before and after March 2025
 
@@ -221,6 +280,12 @@ commits that touched any of those files, so a change to `.ts` and `.html` in one
 once. Without this, template-heavy components looked small (Artemis' IrisBaseChatbotComponent is
 1,216 TS + 1,143 template/style lines).
 
+An Angular component is sized as one unit: its TypeScript class plus its `templateUrl` and
+`styleUrl(s)` files (node `loc`, with `own_loc` and `companions`), and its churn counts the unique
+commits that touched any of those files, so a change to `.ts` and `.html` in one commit counts
+once. Without this, template-heavy components looked small (Artemis' IrisBaseChatbotComponent is
+1,216 TS + 1,143 template/style lines).
+
 Angular templates (`templateUrl` files and inline `template`s) are scanned for the element tags,
 attribute directives and pipes of the repo's own components, directives and pipes (selectors and
 pipe names come from their decorators; compound selectors such as `input[ngModel][jhiX]` must
@@ -272,7 +337,7 @@ graph.json     {schema_version,
                 nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                         label, lang, complexity, commits, churn_lines, authors, first_commit,
                         instability, hotspot_raw, start_line, end_line,
-                        kind, role, methods, public_methods, fields, companions?, own_loc?, companions?, own_loc?,
+                        kind, role, methods, public_methods, fields, companions?, own_loc?, companions?, own_loc?, companions?, own_loc?,
                         cohesion{lcom4, stateful_groups, methods, fields, tcc, narrow_fields,
                                  dependencies, narrow_dependencies, narrow_examples[], groups[]}}],
                 edges:[{source, target, weight, line, file?, kinds[]}],
