@@ -8,7 +8,7 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 Artemis is a large software codebase with 678,868 lines of code across 8,376 files, 96 modules, and 41,143 dependencies. Its main structural risk is extensive circular dependency: 33 Java modules and 34 TypeScript modules each form a cycle, making changes harder to isolate and increasing the risk that changes ripple across modules. Start with finding #1: the Java module cycle, whose cheapest reported cut is one import from core to text. Since 2025-03-01, the signals lean worse rather than better—6 changes were judged improvements and 12 degradations, while the largest module cycle grew from 26 to 34 modules and the largest class cycle from 677 to 1,052 classes; these are signals, not proof.
 
-_Written by gpt-6-luna from the measured facts in this report; 15 numbers checked against the facts._
+Written by gpt-6-luna from the measured facts in this report; 15 numbers checked against the facts.
 
 ## Fix first
 
@@ -386,13 +386,14 @@ Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 348,061 → 
 
 ## LLM usage for this analysis
 
-Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is computed without an LLM.
+Model `gpt-6-luna` through the CHECK24 hackathon LLM gateway, which also prices the requests. Everything else above is computed without an LLM.
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 90 | 179,213 | 46,841 (27,940) | $0.0545 |
+| Finding assessments (medium and high) | 90 | 179,213 | 46,841 (27,940) | $0.0545 |
 | Module descriptions | 10 | 13,093 | 4,994 (2,549) | $0.0049 |
 | Before/after verdicts | 8 | 5,475 | 2,974 (2,259) | $0.0024 |
+| Executive summary | 1 | 1,115 | 428 (258) | $0.0004 |
 | Total | 109 | 198,896 | 55,237 (33,006) | $0.0622 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
@@ -401,7 +402,7 @@ Answers are cached per request, so rerunning the same commit makes no new calls.
 
 - Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.
 - Dependencies: TypeScript and Java imports parsed with tree-sitter and resolved to files; JavaScript, Python, Groovy matched by unique class and function names.
-- Module descriptions: one sentence per module by an LLM, from class names, roles and dependencies only.
+- LLM text: an assessment per medium or high finding (its facts and at most 60 code lines), the summary in In short (measured facts only) and one sentence per module (class names, roles and dependencies only).
 - History: one `git log --numstat` pass, renames followed.
 - Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of each other type.
 - Every number in an assessment is checked against the facts and code lines the model was given; any that are not found are listed under the assessment. Cited lines are checked the same way.

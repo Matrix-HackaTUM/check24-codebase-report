@@ -8,7 +8,7 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 Keycloak is a 529,764-line codebase across 6,506 files and 125 modules, primarily Java with a substantial TypeScript codebase. Its main structural risk is extensive dependency cycles: they make changes harder to isolate and can cause changes in one area to affect many others. Start with finding #1: a cycle involving 71 Java modules, where the cheapest identified cut is one import from representations to services. Since 2025-03-01, the measurements are a signal of deterioration rather than proof: the largest module cycle grew from 60 to 71 modules, with 12 changes judged degradations versus 8 improvements.
 
-_Written by gpt-6-luna from the measured facts in this report; 11 numbers checked against the facts._
+Written by gpt-6-luna from the measured facts in this report; 11 numbers checked against the facts.
 
 ## Fix first
 
@@ -364,13 +364,14 @@ Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 407,397 → 
 
 ## LLM usage for this analysis
 
-Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is computed without an LLM.
+Model `gpt-6-luna` through the CHECK24 hackathon LLM gateway, which also prices the requests. Everything else above is computed without an LLM.
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 111 | 178,683 | 54,706 (32,320) | $0.0583 |
+| Finding assessments (medium and high) | 111 | 178,683 | 54,706 (32,320) | $0.0583 |
 | Module descriptions | 13 | 16,144 | 6,918 (3,690) | $0.0065 |
 | Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
+| Executive summary | 1 | 1,140 | 329 (188) | $0.0004 |
 | Total | 134 | 200,244 | 64,452 (37,922) | $0.0673 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
@@ -379,7 +380,7 @@ Answers are cached per request, so rerunning the same commit makes no new calls.
 
 - Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.
 - Dependencies: Java and TypeScript imports parsed with tree-sitter and resolved to files; JavaScript matched by unique class and function names.
-- Module descriptions: one sentence per module by an LLM, from class names, roles and dependencies only.
+- LLM text: an assessment per medium or high finding (its facts and at most 60 code lines), the summary in In short (measured facts only) and one sentence per module (class names, roles and dependencies only).
 - History: one `git log --numstat` pass, renames followed.
 - Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of each other type.
 - Every number in an assessment is checked against the facts and code lines the model was given; any that are not found are listed under the assessment. Cited lines are checked the same way.

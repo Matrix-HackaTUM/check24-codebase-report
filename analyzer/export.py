@@ -145,7 +145,8 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         "",
         "- Inventory: `scc` per file; tests, generated code, vendored and build output, assets and docs excluded.",
         "- Dependencies: " + _dependency_method(graph),
-        "- Module descriptions: one sentence per module by an LLM, from class names, roles and dependencies only.",
+        "- LLM text: an assessment per medium or high finding (its facts and at most 60 code lines), the summary "
+        "in In short (measured facts only) and one sentence per module (class names, roles and dependencies only).",
         "- History: one `git log --numstat` pass, renames followed.",
         "- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); "
         "the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of "
@@ -172,7 +173,7 @@ def _summary_section(brief: dict | None) -> list[str]:
         "",
         _code_modules(_escape(brief["text"])),
         "",
-        f"_Written by {brief['model']} from the measured facts in this report; {note}._",
+        f"Written by {brief['model']} from the measured facts in this report; {note}.",
         "",
     ]
 
@@ -402,13 +403,15 @@ def _drift_section(drift: dict | None) -> list[str]:
 def _usage_section(usage: dict | None) -> list[str]:
     if not usage:
         return []
-    rows = [("Headline assessments", usage.get("judge")), ("Module descriptions", usage.get("describe")),
-            ("Before/after verdicts", usage.get("drift")), ("Total", usage.get("total"))]
+    rows = [("Finding assessments (medium and high)", usage.get("judge")), ("Module descriptions", usage.get("describe")),
+            ("Before/after verdicts", usage.get("drift")), ("Executive summary", usage.get("summary")),
+            ("Total", usage.get("total"))]
     lines = [
         "",
         "## LLM usage for this analysis",
         "",
-        f"Model `{usage.get('model')}` through the CHECK24 gateway. Everything else above is computed without an LLM.",
+        f"Model `{usage.get('model')}` through the CHECK24 hackathon LLM gateway, which also prices the requests. "
+        "Everything else above is computed without an LLM.",
         "",
         "| Step | Requests | Input tokens | Output tokens (reasoning) | Cost |",
         "|---|---:|---:|---:|---:|",
