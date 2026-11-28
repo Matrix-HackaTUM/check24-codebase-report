@@ -21,6 +21,7 @@ const ROW = 95;
 const BAND_GAP = 70;
 const UP = "#B5361D";
 const MIN_LABEL_PX = 11;
+const MIN_CLASS_LABEL_PX = 8;
 
 type Props = {
   repo: string;
@@ -88,8 +89,9 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
     const readable = () => {
       const zoom = cy.zoom();
       cy.batch(() =>
-        cy.nodes("[kind = 'module'], [kind = 'axis']").forEach((n) => {
-          n.style("font-size", Math.max(n.data("font") as number, MIN_LABEL_PX / zoom));
+        cy.nodes("[kind = 'module'], [kind = 'axis'], [kind = 'neighbor'], .layered").forEach((n) => {
+          const min = n.data("kind") === "class" ? MIN_CLASS_LABEL_PX : MIN_LABEL_PX;
+          n.style("font-size", Math.max(n.data("font") as number, min / zoom));
           n.style("text-outline-width", Math.max(2, 2 / zoom));
         }),
       );
@@ -141,27 +143,25 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
                 {LANG_NAME[l] ?? l}
               </button>
             ))}
-          {mode.kind === "modules" && (
-            <span className="layout-toggle" role="group" aria-label="Layout">
-              <button aria-pressed={!layered} onClick={() => setLayered(false)}>
-                Network
-              </button>
-              <button aria-pressed={layered} onClick={() => setLayered(true)}>
-                Layers
-              </button>
-            </span>
-          )}
           {moduleName && <span aria-current="true">{moduleName}</span>}
           {finding?.level === "class" && (
             <button aria-current={mode.kind === "finding"} onClick={() => onMode({ kind: "finding" })}>
               Classes in finding {finding.rank}
             </button>
           )}
+          <span className="layout-toggle" role="group" aria-label="Layout">
+            <button aria-pressed={!layered} onClick={() => setLayered(false)}>
+              Network
+            </button>
+            <button aria-pressed={layered} onClick={() => setLayered(true)}>
+              Layers
+            </button>
+          </span>
         </nav>
         <p className="graph-hint muted">{elements.hint}</p>
       </div>
       <div ref={container} className="cy" role="img" aria-label={elements.hint} />
-      <Legend layered={layered && mode.kind === "modules"} />
+      <Legend layered={layered} />
       {inspected && (
         <Inspector
           repo={repo}
@@ -181,7 +181,7 @@ function Legend({ layered }: { layered: boolean }) {
       {layered && (
         <div>
           <span className="swatch-line" style={{ background: UP }} />
-          <span className="legend-text">Points up: a stable module depends on a less stable one</span>
+          <span className="legend-text">Points up: something stable depends on something less stable</span>
         </div>
       )}
       <div>
@@ -354,38 +354,78 @@ function buildElements(
   lang: string,
   layered: boolean,
 ): Elements {
-  if (mode.kind === "finding" && finding?.level === "class") return findingClasses(data, index, finding);
-  if (mode.kind === "module") return moduleClasses(data, index, mode.id, finding);
+  if (mode.kind === "finding" && finding?.level === "class") {
+    const classes = findingClasses(data, index, finding);
+    return layered ? layer(classes, classInstability(index), "classes") : classes;
+  }
+  if (mode.kind === "module") {
+    const classes = moduleClasses(data, index, mode.id, finding);
+    return layered ? layer(classes, classInstability(index), "classes") : classes;
+  }
   const map = moduleMap(data, index, finding, lang);
-  return layered ? layer(map, data, lang) : map;
+  if (!layered) return map;
+  const layers = layer(map, (id) => index.modules.get(id)?.instability, "modules");
+  const modules = map.items.filter((el) => el.data.kind === "module").length;
+  return {
+    ...layers,
+    hint:
+      `${modules} ${LANG_NAME[lang] ?? lang} modules in layers by instability: leaves on top, the core they rely on at the bottom. ` +
+      layers.hint,
+  };
 }
 
-function layer(map: Elements, data: RepoData, lang: string): Elements {
-  const modules = data.graph.modules.filter((m) => m.lang === lang);
-  const instability = new Map(modules.map((m) => [m.id, m.instability]));
-  const bands: (typeof modules)[] = Array.from({ length: BANDS }, () => []);
-  modules.forEach((m) => bands[Math.round(m.instability * (BANDS - 1))].push(m));
-  const position = new Map<string, { x: number; y: number }>();
+function classInstability(index: Index) {
+  return (id: string) => index.classes.get(id)?.instability;
+}
+
+type Point = { x: number; y: number };
+
+function layer(map: Elements, instabilityOf: (id: string) => number | undefined, what: string): Elements {
+  const nodes = map.items.filter((el) => !el.data.source);
+  const edges = map.items.filter((el) => el.data.source);
+  const dependents = new Set<string>();
+  edges.forEach((e) => {
+    if (String(e.data.source).startsWith("neighbor:") && !String(e.data.target).startsWith("neighbor:"))
+      dependents.add(String(e.data.source));
+  });
+  const bandOf = (el: ElementDefinition) => {
+    const id = el.data.id!;
+    if (el.data.kind === "neighbor") return dependents.has(id) && !edges.some((e) => e.data.target === id) ? BANDS : -1;
+    return Math.round((instabilityOf(id) ?? 0.5) * (BANDS - 1));
+  };
+  const bands = new Map<number, ElementDefinition[]>();
+  nodes.forEach((el) => bands.set(bandOf(el), [...(bands.get(bandOf(el)) ?? []), el]));
+  const position = new Map<string, Point>();
   const above = new Set<string>();
   let y = 0;
-  for (let b = BANDS - 1; b >= 0; b--) {
-    const band = bands[b].sort((p, q) => q.loc - p.loc || p.id.localeCompare(q.id));
+  let firstRow: number | null = null;
+  let lastRow = 0;
+  for (let b = BANDS; b >= -1; b--) {
+    const band = (bands.get(b) ?? []).sort(
+      (p, q) => (q.data.size as number) - (p.data.size as number) || p.data.id!.localeCompare(q.data.id!),
+    );
     if (!band.length) continue;
     for (let start = 0; start < band.length; start += PER_ROW) {
       const row = centerOut(band.slice(start, start + PER_ROW));
-      row.forEach((m, i) => {
-        position.set(m.id, { x: (i - (row.length - 1) / 2) * COLUMN, y });
-        if (i % 2) above.add(m.id);
+      row.forEach((el, i) => {
+        position.set(el.data.id!, { x: (i - (row.length - 1) / 2) * COLUMN, y });
+        if (i % 2) above.add(el.data.id!);
       });
+      firstRow ??= y;
+      lastRow = y;
       y += ROW;
     }
     y += BAND_GAP;
   }
   let up = 0;
+  let compared = 0;
   const items = map.items.map((el) => {
     if (el.data.source) {
-      const rises = instability.get(el.data.source)! + 0.05 < instability.get(el.data.target!)!;
-      if (!rises) return el;
+      const a = instabilityOf(String(el.data.source));
+      const b = instabilityOf(String(el.data.target));
+      if (a === undefined || b === undefined) return el;
+      compared++;
+      if (a + 0.05 >= b) return el;
       up++;
       return { ...el, classes: `${el.classes ?? ""} up`.trim() };
     }
@@ -397,24 +437,25 @@ function layer(map: Elements, data: RepoData, lang: string): Elements {
       classes: `${el.classes ?? ""} ${label}`.trim(),
     };
   });
-  const width = (PER_ROW / 2 + 1) * COLUMN;
+  const x = -(PER_ROW / 2 + 1) * COLUMN;
   items.push(
-    { data: { id: "axis-top", kind: "axis", font: 13, label: "Depend on others (leaves)" }, position: { x: -width, y: 0 } },
-    {
-      data: { id: "axis-bottom", kind: "axis", font: 13, label: "Used by others (core)" },
-      position: { x: -width, y: y - ROW - BAND_GAP },
-    },
+    { data: { id: "axis-top", kind: "axis", font: 13, label: "Depend on others" }, position: { x, y: firstRow ?? 0 } },
+    { data: { id: "axis-bottom", kind: "axis", font: 13, label: "Used by others" }, position: { x, y: lastRow } },
   );
-  const total = map.items.filter((el) => el.data.source).length;
   const hint =
-    `${modules.length} ${LANG_NAME[lang] ?? lang} modules in layers by instability: leaves on top, the core they rely on at the bottom. ` +
-    `${up} of ${total} dependencies point up (red), from a more stable module to a less stable one; those are the ones that build cycles.`;
-  return { items, dense: false, hint, preset: true };
+    what === "modules"
+      ? `${up} of ${compared} dependencies point up (red), from a more stable module to a less stable one; those are the ones that build cycles.`
+      : `${map.hint} Layered by instability: classes that depend on others on top, the ones they rely on below` +
+        (nodes.some((el) => el.data.kind === "neighbor")
+          ? "; tags of modules that use these classes sit above, modules they use below. "
+          : ". ") +
+        `${up} of ${compared} class dependencies point up (red).`;
+  return { items, dense: map.dense, hint, preset: true };
 }
 
 function tail(label: string): string {
   const parts = label.split("/");
-  if (parts.length < 3 && label.length <= 20) return label;
+  if (parts.length < 3 || label.length <= 20) return label;
   const two = parts.slice(-2).join("/");
   return `…/${two.length <= 20 ? two : parts[parts.length - 1]}`;
 }
@@ -675,7 +716,7 @@ const STYLE: cytoscape.StylesheetJson = [
       height: 1,
       "font-size": 13,
       color: "#5F6F77",
-      "text-halign": "right",
+      "text-halign": "left",
       "text-valign": "center",
       events: "no",
     },
