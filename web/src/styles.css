@@ -1338,3 +1338,485 @@ button {
 .fn-meta {
   font-size: 0.78rem;
 }
+
+.variant-switch {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.variant-switch a {
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.variant-switch a[aria-current="true"] {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.triage,
+.portraits,
+.matrix {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 72px 48px 48px;
+}
+
+.triage-head h1,
+.portraits-head h1,
+.matrix-head h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.triage-head p,
+.portraits-head p,
+.matrix-head p {
+  max-width: 64ch;
+  font-size: 1.08rem;
+  margin: 12px 0 36px;
+}
+
+.triage-band {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.9fr) minmax(0, 2.6fr) minmax(220px, 0.9fr);
+  gap: 40px;
+  padding: 34px 0;
+  border-top: 2px solid var(--ink);
+}
+
+.triage-repo h2 {
+  font-size: 1.3rem;
+}
+
+.triage-repo h2 a,
+.portrait h2 a,
+.matrix-table thead a {
+  text-decoration: none;
+}
+
+.triage-repo h2 a:hover,
+.portrait h2 a:hover,
+.matrix-table thead a:hover {
+  color: var(--cycle);
+}
+
+.triage-repo p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.triage-kicker {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--high);
+}
+
+.triage-title {
+  display: block;
+  font-size: 1.85rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  max-width: 30ch;
+}
+
+.triage-title:hover {
+  color: var(--cycle);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.triage-next {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.triage-next li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.triage-next a {
+  text-decoration: none;
+}
+
+.triage-next a:hover {
+  text-decoration: underline;
+}
+
+.tally-title {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tally {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 0.9rem;
+}
+
+.tally li {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.tally-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.tally-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.tally-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.tally-dot.sev-high {
+  background: var(--high);
+}
+
+.tally-dot.sev-medium {
+  background: #e2b13c;
+}
+
+.tally-dot.sev-low {
+  background: #b0cbc0;
+}
+
+.tally-dot:hover,
+.tally-dot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.tally-total {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+
+
+
+
+
+
+
+
+.triage-strip p {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.triage-strip strong {
+  font-size: 1.6rem;
+  color: var(--high);
+  margin-right: 4px;
+}
+
+.triage-open {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+
+.triage-foot,
+.matrix-foot {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  max-width: 72ch;
+  font-size: 0.88rem;
+}
+
+.portraits-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: -18px;
+  margin-bottom: 30px;
+}
+
+.portraits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.portrait h2 {
+  font-size: 1.25rem;
+}
+
+.portrait > p {
+  margin: 4px 0 14px;
+  font-size: 0.88rem;
+}
+
+.portrait-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+
+.portrait-map rect {
+  transition: opacity 0.15s;
+}
+
+.portrait-map a:hover rect,
+.portrait-map a:focus rect {
+  opacity: 0.75;
+}
+
+.portrait-map text {
+  font-size: 11px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.portrait-map text.on-hot {
+  fill: #fff;
+}
+
+.portrait-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+.portrait-facts dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.portrait-facts dd {
+  margin: 2px 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.portrait-facts dd a {
+  color: var(--high);
+  text-decoration: none;
+}
+
+.portrait-facts dd .muted {
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.portrait-drift {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  margin-top: 18px;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.drift-label {
+  color: var(--muted);
+}
+
+.drift-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.drift-bar .better {
+  background: var(--focus);
+}
+
+.drift-bar .same {
+  background: #c9d2ce;
+}
+
+.drift-bar .worse {
+  background: var(--high);
+}
+
+.drift-text {
+  grid-column: 2;
+}
+
+.portrait-drift:hover .drift-text {
+  text-decoration: underline;
+}
+
+.portrait-top {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 7px;
+  font-size: 0.9rem;
+}
+
+.portrait-top li {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+}
+
+.portrait-top a {
+  text-decoration: none;
+}
+
+.portrait-top a:hover {
+  text-decoration: underline;
+}
+
+.matrix-scroll {
+  overflow-x: auto;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.matrix-table thead th {
+  text-align: left;
+  vertical-align: bottom;
+  padding: 0 24px 14px 0;
+  border-bottom: 2px solid var(--ink);
+  font-size: 1.25rem;
+  width: 24%;
+}
+
+.matrix-table thead th span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.matrix-table thead strong {
+  color: var(--high);
+}
+
+.matrix-table tbody th {
+  text-align: left;
+  vertical-align: top;
+  font-weight: 600;
+  padding: 14px 24px 14px 0;
+  border-bottom: 1px solid var(--line);
+  width: 28%;
+}
+
+.matrix-table tbody th span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+.matrix-table td {
+  vertical-align: top;
+  padding: 12px 24px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.matrix-cell {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.matrix-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.02rem;
+}
+
+.matrix-cell:hover .matrix-value {
+  text-decoration: underline;
+}
+
+.matrix-mark {
+  display: block;
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.matrix-mark span {
+  display: block;
+  height: 100%;
+  background: #8a9a93;
+  border-radius: 3px;
+}
+
+.matrix-cell.worst .matrix-mark span {
+  background: var(--high);
+}
+
+.matrix-cell.worst .matrix-value {
+  color: var(--high);
+  font-weight: 700;
+}
+
+.matrix-empty {
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .triage-band {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .triage,
+  .portraits,
+  .matrix {
+    padding: 64px 20px 32px;
+  }
+
+  .variant-switch {
+    top: auto;
+    bottom: 12px;
+  }
+}

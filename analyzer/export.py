@@ -441,6 +441,22 @@ def _signals(findings: list[dict], history: dict) -> dict:
     }
 
 
+INDEX_MODULES = 40
+
+
+def _brief(f: dict) -> dict:
+    return {"id": f["id"], "rank": f["rank"], "severity": f["severity"], "type": f["type"], "title": f["title"]}
+
+
+def _drift_tally(folder: Path) -> dict | None:
+    if not (folder / "drift.json").exists():
+        return None
+    drift = read_json(folder / "drift.json")
+    items = drift["architecture"] + drift["hotspots"] + drift["signals"]
+    counts = Counter(i["verdict"] for i in items)
+    return {"cutoff": drift["cutoff"], **{v: counts.get(v, 0) for v in ("improvement", "degradation", "neutral", "unclear")}}
+
+
 def _write_index(out_root: Path) -> int:
     repos = []
     for meta_path in sorted(out_root.glob("*/meta.json")):
@@ -463,13 +479,20 @@ def _write_index(out_root: Path) -> int:
             "stats": meta["stats"],
             "findings": len(findings),
             "high": sum(f["severity"] == "high" for f in findings),
-            "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in _top_per_kind(findings)],
+            "top": [_brief(f) for f in _top_per_kind(findings)],
+            "headline": [_brief(f) for f in findings if f["headline"]],
+            "modules": [
+                {"id": m["id"], "lang": m["lang"], "loc": m["loc"], "hotspot": m["hotspot"]}
+                for m in sorted(graph_json["modules"], key=lambda m: (-m["loc"], m["id"]))[:INDEX_MODULES]
+            ],
+            "drift": _drift_tally(folder),
             "signals": {**_signals(findings, history),
                         "duplication_share": dup["share"] if dup else None,
                         "duplicated_lines": dup["duplicated_lines"] if dup else None,
                         "core_doc_coverage": doc["core"]["method_share"] if doc else None,
                         "core_classes": doc["core"]["classes"] if doc else None,
-                        "endpoint_security": graph_security},
+                        "endpoint_security": graph_security,
+                        "layer_violations": sum(f["type"] == "layer-violation" for f in findings)},
             "llm_usage": usage.get("total"),
         })
     write_json(out_root / "index.json", repos)

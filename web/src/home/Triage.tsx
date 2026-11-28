@@ -1,0 +1,103 @@
+import { Finding, FindingBrief, IndexEntry } from "../data";
+import { TypeIcon } from "../Icons";
+import { compact, findingHref, fmt, headline, repoHref, SEVERITY_WORD, TYPE_WORD } from "./shared";
+
+export function Triage({ repos }: { repos: IndexEntry[] }) {
+  return (
+    <main className="triage">
+      <header className="triage-head">
+        <h1>Where to start fixing</h1>
+        <p>
+          The one change that would help each codebase most, then the next nine. Every finding opens on the graph and
+          the lines of code behind it.
+        </p>
+      </header>
+
+      {repos.map((r) => {
+        const list = headline(r);
+        const [first, ...rest] = list;
+        return (
+          <section key={r.name} className="triage-band" aria-labelledby={`triage-${r.name}`}>
+            <div className="triage-repo">
+              <h2 id={`triage-${r.name}`}>
+                <a href={repoHref(r)}>{r.repo}</a>
+              </h2>
+              <p className="muted">
+                {compact(r.stats.loc)} lines in {fmt.format(r.stats.files)} files, {r.stats.modules} modules
+              </p>
+              <p className="muted">
+                Commit {r.sha.slice(0, 7)} from {r.commit_date.slice(0, 10)}
+              </p>
+            </div>
+
+            <div className="triage-first">
+              {first && (
+                <>
+                  <p className="triage-kicker">
+                    Fix first: {TYPE_WORD[first.type ?? ""] ?? "Finding"}, {SEVERITY_WORD[first.severity].toLowerCase()} severity
+                  </p>
+                  <a className="triage-title" href={findingHref(r, first)}>
+                    {first.title}
+                  </a>
+                </>
+              )}
+              <ol className="triage-next" start={2}>
+                {rest.slice(0, 3).map((f) => (
+                  <li key={f.rank}>
+                    <span className={`sev sev-${f.severity}`} aria-hidden="true" />
+                    <a href={findingHref(r, f)}>{f.title}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="triage-strip">
+              <p className="tally-title">The ten to fix first</p>
+              <ul className="tally">
+                {byType(list).map(([type, items]) => (
+                  <li key={type}>
+                    <TypeIcon type={type as Finding["type"]} className="tally-icon" />
+                    <span className="tally-name">{plural(TYPE_WORD[type] ?? type, items.length)}</span>
+                    <span className="tally-dots">
+                      {items.map((f) => (
+                        <a
+                          key={f.rank}
+                          href={findingHref(r, f)}
+                          className={`tally-dot sev-${f.severity}`}
+                          title={`${f.rank}. ${f.title}`}
+                          aria-label={`${f.rank}. ${SEVERITY_WORD[f.severity]}: ${f.title}`}
+                        />
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="tally-total">
+                <strong>{r.high}</strong> high-severity of {r.findings} findings
+              </p>
+              <a className="triage-open" href={repoHref(r)}>
+                Open the full report
+              </a>
+            </div>
+          </section>
+        );
+      })}
+
+      <p className="triage-foot muted">
+        Facts come from tree-sitter parsing, scc and one git log pass per repository. An LLM writes only the short
+        assessments on the top ten, from those facts and at most 60 lines of code. Rerunning gives the same report.
+      </p>
+    </main>
+  );
+}
+
+function byType(list: FindingBrief[]): [string, FindingBrief[]][] {
+  const groups = new Map<string, FindingBrief[]>();
+  list.forEach((f) => f.type && groups.set(f.type, [...(groups.get(f.type) ?? []), f]));
+  return [...groups.entries()];
+}
+
+function plural(word: string, n: number): string {
+  if (n === 1) return word;
+  return word.endsWith("ss") ? `${word}es` : `${word}s`;
+}

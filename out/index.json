@@ -1,7 +1,86 @@
 [
   {
     "commit_date": "2026-11-27T14:07:06+01:00",
+    "drift": {
+      "cutoff": "2025-03-01",
+      "degradation": 12,
+      "improvement": 6,
+      "neutral": 18,
+      "unclear": 0
+    },
     "findings": 116,
+    "headline": [
+      {
+        "id": "module-cycle:java/account",
+        "rank": 1,
+        "severity": "high",
+        "title": "33 Java modules in one dependency cycle; cheapest cut: core → text (1 import)",
+        "type": "module-cycle"
+      },
+      {
+        "id": "module-cycle:ts/account",
+        "rank": 2,
+        "severity": "high",
+        "title": "34 TypeScript modules in one dependency cycle; cheapest cut: foundation → exam (1 import)",
+        "type": "module-cycle"
+      },
+      {
+        "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "rank": 3,
+        "severity": "high",
+        "title": "1,052 classes in one dependency cycle; shortest loop User → CompetencyProgress → User",
+        "type": "class-cycle"
+      },
+      {
+        "id": "class-cycle:src/main/webapp/app/exercise/shared/entities/exercise/exercise.model.ts",
+        "rank": 4,
+        "severity": "high",
+        "title": "51 classes in one dependency cycle; shortest loop Exercise → ExampleSubmission → Exercise",
+        "type": "class-cycle"
+      },
+      {
+        "id": "class-cycle:src/main/webapp/app/programming/shared/code-editor/services/code-editor-repository.service.ts",
+        "rank": 5,
+        "severity": "high",
+        "title": "7 classes in one dependency cycle through CodeEditorRepositoryService",
+        "type": "class-cycle"
+      },
+      {
+        "id": "layer-violation:java:domain-upward",
+        "rank": 6,
+        "severity": "high",
+        "title": "19 domain classes depend on services, repositories or the web layer",
+        "type": "layer-violation"
+      },
+      {
+        "id": "hotspot:src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
+        "rank": 7,
+        "severity": "high",
+        "title": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year",
+        "type": "hotspot"
+      },
+      {
+        "id": "hotspot:src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
+        "rank": 8,
+        "severity": "high",
+        "title": "ProgrammingExerciseUpdateComponent: 1,566 LOC changed 33× in the last year",
+        "type": "hotspot"
+      },
+      {
+        "id": "layer-violation:ts:model-to-ui",
+        "rank": 9,
+        "severity": "high",
+        "title": "12 model classes depend on components or services",
+        "type": "layer-violation"
+      },
+      {
+        "id": "hotspot:src/main/webapp/app/course/manage/update/course-update.component.ts",
+        "rank": 10,
+        "severity": "high",
+        "title": "CourseUpdateComponent: 1,822 LOC changed 25× in the last year",
+        "type": "hotspot"
+      }
+    ],
     "high": 30,
     "llm_usage": {
       "completion_tokens": 13042,
@@ -10,6 +89,248 @@
       "reasoning_tokens": 7925,
       "requests": 28
     },
+    "modules": [
+      {
+        "hotspot": 0.7778,
+        "id": "java/hyperion",
+        "lang": "java",
+        "loc": 41906
+      },
+      {
+        "hotspot": 0.9889,
+        "id": "ts/course",
+        "lang": "ts",
+        "loc": 31209
+      },
+      {
+        "hotspot": 0.9556,
+        "id": "ts/exercise",
+        "lang": "ts",
+        "loc": 29808
+      },
+      {
+        "hotspot": 1.0,
+        "id": "ts/programming",
+        "lang": "ts",
+        "loc": 29705
+      },
+      {
+        "hotspot": 0.8667,
+        "id": "java/core",
+        "lang": "java",
+        "loc": 28613
+      },
+      {
+        "hotspot": 0.9667,
+        "id": "ts/exam",
+        "lang": "ts",
+        "loc": 24895
+      },
+      {
+        "hotspot": 0.9222,
+        "id": "java/programming",
+        "lang": "java",
+        "loc": 24740
+      },
+      {
+        "hotspot": 0.9111,
+        "id": "ts/communication",
+        "lang": "ts",
+        "loc": 23092
+      },
+      {
+        "hotspot": 0.9778,
+        "id": "ts/quiz",
+        "lang": "ts",
+        "loc": 21057
+      },
+      {
+        "hotspot": 0.9444,
+        "id": "java/exercise",
+        "lang": "java",
+        "loc": 19985
+      },
+      {
+        "hotspot": 0.8333,
+        "id": "ts/admin",
+        "lang": "ts",
+        "loc": 18327
+      },
+      {
+        "hotspot": 0.9,
+        "id": "ts/lecture",
+        "lang": "ts",
+        "loc": 17590
+      },
+      {
+        "hotspot": 0.7889,
+        "id": "java/assessment",
+        "lang": "java",
+        "loc": 15987
+      },
+      {
+        "hotspot": 0.7667,
+        "id": "java/atlas",
+        "lang": "java",
+        "loc": 15010
+      },
+      {
+        "hotspot": 0.6889,
+        "id": "ts/hyperion",
+        "lang": "ts",
+        "loc": 14844
+      },
+      {
+        "hotspot": 0.8889,
+        "id": "ts/core",
+        "lang": "ts",
+        "loc": 14667
+      },
+      {
+        "hotspot": 0.8778,
+        "id": "java/exam",
+        "lang": "java",
+        "loc": 14024
+      },
+      {
+        "hotspot": 0.6111,
+        "id": "ts/packages/tum-aet-ui",
+        "lang": "ts",
+        "loc": 13613
+      },
+      {
+        "hotspot": 0.8,
+        "id": "java/iris",
+        "lang": "java",
+        "loc": 12300
+      },
+      {
+        "hotspot": 0.8111,
+        "id": "java/lecture",
+        "lang": "java",
+        "loc": 12234
+      },
+      {
+        "hotspot": 0.8222,
+        "id": "ts/assessment",
+        "lang": "ts",
+        "loc": 11919
+      },
+      {
+        "hotspot": 0.7222,
+        "id": "ts/shared-ui",
+        "lang": "ts",
+        "loc": 11811
+      },
+      {
+        "hotspot": 0.7556,
+        "id": "java/quiz",
+        "lang": "java",
+        "loc": 11565
+      },
+      {
+        "hotspot": 0.8556,
+        "id": "java/account",
+        "lang": "java",
+        "loc": 11455
+      },
+      {
+        "hotspot": 0.6444,
+        "id": "java/communication",
+        "lang": "java",
+        "loc": 10897
+      },
+      {
+        "hotspot": 0.6333,
+        "id": "ts/atlas",
+        "lang": "ts",
+        "loc": 10778
+      },
+      {
+        "hotspot": 0.6778,
+        "id": "java/admin",
+        "lang": "java",
+        "loc": 10618
+      },
+      {
+        "hotspot": 0.7444,
+        "id": "java/course",
+        "lang": "java",
+        "loc": 9534
+      },
+      {
+        "hotspot": 0.9333,
+        "id": "ts/iris",
+        "lang": "ts",
+        "loc": 9448
+      },
+      {
+        "hotspot": 0.6667,
+        "id": "ts/tutorialgroup",
+        "lang": "ts",
+        "loc": 9046
+      },
+      {
+        "hotspot": 0.7333,
+        "id": "java/localvc",
+        "lang": "java",
+        "loc": 7639
+      },
+      {
+        "hotspot": 0.5667,
+        "id": "java/localci",
+        "lang": "java",
+        "loc": 7588
+      },
+      {
+        "hotspot": 0.6222,
+        "id": "ts/account",
+        "lang": "ts",
+        "loc": 7551
+      },
+      {
+        "hotspot": 0.6,
+        "id": "java/globalsearch",
+        "lang": "java",
+        "loc": 7547
+      },
+      {
+        "hotspot": 0.8444,
+        "id": "ts/modeling",
+        "lang": "ts",
+        "loc": 7453
+      },
+      {
+        "hotspot": 0.5222,
+        "id": "java/notification",
+        "lang": "java",
+        "loc": 6580
+      },
+      {
+        "hotspot": 0.7111,
+        "id": "java/buildagent",
+        "lang": "java",
+        "loc": 6312
+      },
+      {
+        "hotspot": 0.5,
+        "id": "ts/foundation",
+        "lang": "ts",
+        "loc": 5421
+      },
+      {
+        "hotspot": 0.6556,
+        "id": "ts/text",
+        "lang": "ts",
+        "loc": 5026
+      },
+      {
+        "hotspot": 0.4222,
+        "id": "python/supporting_scripts",
+        "lang": "python",
+        "loc": 4623
+      }
+    ],
     "name": "artemis",
     "repo": "ls1intum/Artemis",
     "sha": "d8fc4519563de28366e80edd77d2020a2c7a5157",
@@ -61,7 +382,8 @@
       "god_classes": 21,
       "hottest": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year",
       "largest_class_cycle": 1052,
-      "largest_module_cycle": "34 TypeScript modules in one dependency cycle; cheapest cut: foundation → exam (1 import)"
+      "largest_module_cycle": "34 TypeScript modules in one dependency cycle; cheapest cut: foundation → exam (1 import)",
+      "layer_violations": 6
     },
     "stats": {
       "core_doc_coverage": 0.49,
@@ -75,25 +397,110 @@
     },
     "top": [
       {
+        "id": "module-cycle:java/account",
         "rank": 1,
         "severity": "high",
-        "title": "33 Java modules in one dependency cycle; cheapest cut: core → text (1 import)"
+        "title": "33 Java modules in one dependency cycle; cheapest cut: core → text (1 import)",
+        "type": "module-cycle"
       },
       {
+        "id": "layer-violation:java:domain-upward",
         "rank": 6,
         "severity": "high",
-        "title": "19 domain classes depend on services, repositories or the web layer"
+        "title": "19 domain classes depend on services, repositories or the web layer",
+        "type": "layer-violation"
       },
       {
+        "id": "hotspot:src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
         "rank": 7,
         "severity": "high",
-        "title": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year"
+        "title": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year",
+        "type": "hotspot"
       }
     ]
   },
   {
     "commit_date": "2026-11-27T15:23:47-03:00",
+    "drift": {
+      "cutoff": "2025-03-01",
+      "degradation": 12,
+      "improvement": 8,
+      "neutral": 17,
+      "unclear": 0
+    },
     "findings": 145,
+    "headline": [
+      {
+        "id": "module-cycle:java/admin",
+        "rank": 1,
+        "severity": "high",
+        "title": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)",
+        "type": "module-cycle"
+      },
+      {
+        "id": "class-cycle:services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
+        "rank": 2,
+        "severity": "high",
+        "title": "352 classes in one dependency cycle; shortest loop OIDCLoginProtocol → FrontChannelLogoutHandler → OIDCLoginProtocol",
+        "type": "class-cycle"
+      },
+      {
+        "id": "module-cycle:ts/apps/admin-ui",
+        "rank": 3,
+        "severity": "high",
+        "title": "21 TypeScript modules in one dependency cycle; cheapest cut: apps/admin-ui/components → apps/admin-ui/clients (1 import)",
+        "type": "module-cycle"
+      },
+      {
+        "id": "class-cycle:js/apps/admin-ui/src/routes.tsx",
+        "rank": 4,
+        "severity": "high",
+        "title": "347 classes in one dependency cycle; shortest loop src/routes.tsx → authentication/routes.ts → src/routes.tsx",
+        "type": "class-cycle"
+      },
+      {
+        "id": "layer-violation:java:service-to-web",
+        "rank": 5,
+        "severity": "high",
+        "title": "57 service classes depend on the web layer",
+        "type": "layer-violation"
+      },
+      {
+        "id": "class-cycle:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/Configuration.java",
+        "rank": 6,
+        "severity": "high",
+        "title": "85 classes in one dependency cycle; shortest loop Configuration → Picocli → Configuration",
+        "type": "class-cycle"
+      },
+      {
+        "id": "layer-violation:java:domain-upward",
+        "rank": 7,
+        "severity": "high",
+        "title": "26 domain classes depend on services, repositories or the web layer",
+        "type": "layer-violation"
+      },
+      {
+        "id": "hotspot:services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
+        "rank": 8,
+        "severity": "high",
+        "title": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year",
+        "type": "hotspot"
+      },
+      {
+        "id": "god-class:services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+        "rank": 9,
+        "severity": "high",
+        "title": "AuthenticationManager: 79 dependents, 1,396 LOC, changed 28× in the last year",
+        "type": "god-class"
+      },
+      {
+        "id": "hotspot:quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
+        "rank": 10,
+        "severity": "high",
+        "title": "KeycloakProcessor: 1,046 LOC changed 31× in the last year",
+        "type": "hotspot"
+      }
+    ],
     "high": 25,
     "llm_usage": {
       "completion_tokens": 15170,
@@ -102,6 +509,248 @@
       "reasoning_tokens": 9222,
       "requests": 32
     },
+    "modules": [
+      {
+        "hotspot": 0.9907,
+        "id": "java/models",
+        "lang": "java",
+        "loc": 66036
+      },
+      {
+        "hotspot": 0.9813,
+        "id": "java/services",
+        "lang": "java",
+        "loc": 49712
+      },
+      {
+        "hotspot": 1.0,
+        "id": "java/protocol",
+        "lang": "java",
+        "loc": 46150
+      },
+      {
+        "hotspot": 0.9346,
+        "id": "java/authentication",
+        "lang": "java",
+        "loc": 21318
+      },
+      {
+        "hotspot": 0.9626,
+        "id": "java/storage",
+        "lang": "java",
+        "loc": 20304
+      },
+      {
+        "hotspot": 0.8972,
+        "id": "ts/apps/admin-ui/clients",
+        "lang": "ts",
+        "loc": 19036
+      },
+      {
+        "hotspot": 0.9065,
+        "id": "java/authorization",
+        "lang": "java",
+        "loc": 16414
+      },
+      {
+        "hotspot": 0.7383,
+        "id": "java/saml",
+        "lang": "java",
+        "loc": 15602
+      },
+      {
+        "hotspot": 0.972,
+        "id": "java/quarkus",
+        "lang": "java",
+        "loc": 14800
+      },
+      {
+        "hotspot": 0.8411,
+        "id": "java/representations",
+        "lang": "java",
+        "loc": 14550
+      },
+      {
+        "hotspot": 0.8879,
+        "id": "ts/apps/admin-ui/realm-settings",
+        "lang": "ts",
+        "loc": 14037
+      },
+      {
+        "hotspot": 0.9533,
+        "id": "java/broker",
+        "lang": "java",
+        "loc": 12322
+      },
+      {
+        "hotspot": 0.9159,
+        "id": "java/ssf",
+        "lang": "java",
+        "loc": 12264
+      },
+      {
+        "hotspot": 0.8037,
+        "id": "java/client",
+        "lang": "java",
+        "loc": 9769
+      },
+      {
+        "hotspot": 0.8505,
+        "id": "java/admin",
+        "lang": "java",
+        "loc": 8931
+      },
+      {
+        "hotspot": 0.7944,
+        "id": "ts/apps/admin-ui/components",
+        "lang": "ts",
+        "loc": 7703
+      },
+      {
+        "hotspot": 0.8785,
+        "id": "java/common",
+        "lang": "java",
+        "loc": 7305
+      },
+      {
+        "hotspot": 0.8131,
+        "id": "java/connections",
+        "lang": "java",
+        "loc": 7302
+      },
+      {
+        "hotspot": 0.1402,
+        "id": "java/dom",
+        "lang": "java",
+        "loc": 6854
+      },
+      {
+        "hotspot": 0.6822,
+        "id": "java/crypto",
+        "lang": "java",
+        "loc": 6735
+      },
+      {
+        "hotspot": 0.9252,
+        "id": "java/scim",
+        "lang": "java",
+        "loc": 6498
+      },
+      {
+        "hotspot": 0.8598,
+        "id": "ts/apps/admin-ui/identity-providers",
+        "lang": "ts",
+        "loc": 6191
+      },
+      {
+        "hotspot": 0.8224,
+        "id": "ts/libs/keycloak-admin-client",
+        "lang": "ts",
+        "loc": 5980
+      },
+      {
+        "hotspot": 0.6636,
+        "id": "java/adapters",
+        "lang": "java",
+        "loc": 5941
+      },
+      {
+        "hotspot": 0.9439,
+        "id": "java/organization",
+        "lang": "java",
+        "loc": 5758
+      },
+      {
+        "hotspot": 0.8318,
+        "id": "java/operator",
+        "lang": "java",
+        "loc": 5639
+      },
+      {
+        "hotspot": 0.6729,
+        "id": "ts/apps/admin-ui/authentication",
+        "lang": "ts",
+        "loc": 4887
+      },
+      {
+        "hotspot": 0.7103,
+        "id": "ts/libs/ui-shared",
+        "lang": "ts",
+        "loc": 4693
+      },
+      {
+        "hotspot": 0.785,
+        "id": "ts/apps/admin-ui/user",
+        "lang": "ts",
+        "loc": 4677
+      },
+      {
+        "hotspot": 0.7477,
+        "id": "ts/apps/account-ui",
+        "lang": "ts",
+        "loc": 4573
+      },
+      {
+        "hotspot": 0.5794,
+        "id": "ts/apps/admin-ui/user-federation",
+        "lang": "ts",
+        "loc": 3776
+      },
+      {
+        "hotspot": 0.7664,
+        "id": "java/userprofile",
+        "lang": "java",
+        "loc": 3574
+      },
+      {
+        "hotspot": 0.6262,
+        "id": "java/utils",
+        "lang": "java",
+        "loc": 3305
+      },
+      {
+        "hotspot": 0.5514,
+        "id": "java/sdjwt",
+        "lang": "java",
+        "loc": 3264
+      },
+      {
+        "hotspot": 0.4673,
+        "id": "java/keys",
+        "lang": "java",
+        "loc": 3247
+      },
+      {
+        "hotspot": 0.6542,
+        "id": "java/events",
+        "lang": "java",
+        "loc": 3196
+      },
+      {
+        "hotspot": 0.5234,
+        "id": "ts/apps/admin-ui/permissions-configuration",
+        "lang": "ts",
+        "loc": 2883
+      },
+      {
+        "hotspot": 0.4206,
+        "id": "java/jose",
+        "lang": "java",
+        "loc": 2718
+      },
+      {
+        "hotspot": 0.5327,
+        "id": "java/migration",
+        "lang": "java",
+        "loc": 2701
+      },
+      {
+        "hotspot": 0.7196,
+        "id": "java/forms",
+        "lang": "java",
+        "loc": 2695
+      }
+    ],
     "name": "keycloak",
     "repo": "keycloak/keycloak",
     "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
@@ -128,7 +777,8 @@
       "god_classes": 25,
       "hottest": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year",
       "largest_class_cycle": 352,
-      "largest_module_cycle": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)"
+      "largest_module_cycle": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)",
+      "layer_violations": 3
     },
     "stats": {
       "core_doc_coverage": 0.255,
@@ -142,25 +792,110 @@
     },
     "top": [
       {
+        "id": "module-cycle:java/admin",
         "rank": 1,
         "severity": "high",
-        "title": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)"
+        "title": "71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)",
+        "type": "module-cycle"
       },
       {
+        "id": "layer-violation:java:service-to-web",
         "rank": 5,
         "severity": "high",
-        "title": "57 service classes depend on the web layer"
+        "title": "57 service classes depend on the web layer",
+        "type": "layer-violation"
       },
       {
+        "id": "hotspot:services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
         "rank": 8,
         "severity": "high",
-        "title": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year"
+        "title": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year",
+        "type": "hotspot"
       }
     ]
   },
   {
     "commit_date": "2026-11-27T12:23:46+02:00",
+    "drift": {
+      "cutoff": "2025-03-01",
+      "degradation": 11,
+      "improvement": 6,
+      "neutral": 19,
+      "unclear": 0
+    },
     "findings": 189,
+    "headline": [
+      {
+        "id": "module-cycle:ts/app",
+        "rank": 1,
+        "severity": "high",
+        "title": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)",
+        "type": "module-cycle"
+      },
+      {
+        "id": "module-cycle:java/actors",
+        "rank": 2,
+        "severity": "high",
+        "title": "56 Java modules in one dependency cycle; cheapest cut: dao.model → dao.sql (1 import)",
+        "type": "module-cycle"
+      },
+      {
+        "id": "class-cycle:ui-ngx/src/app/core/core.state.ts",
+        "rank": 3,
+        "severity": "high",
+        "title": "1,041 classes in one dependency cycle; shortest loop core/core.state.ts → AuthEffects → core/core.state.ts",
+        "type": "class-cycle"
+      },
+      {
+        "id": "layer-violation:ts:model-to-ui",
+        "rank": 4,
+        "severity": "high",
+        "title": "68 model classes depend on components or services",
+        "type": "layer-violation"
+      },
+      {
+        "id": "class-cycle:application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java",
+        "rank": 5,
+        "severity": "high",
+        "title": "28 classes in one dependency cycle; shortest loop ActorSystemContext → CalculatedFieldException → CalculatedFieldCtx → ActorSystemContext",
+        "type": "class-cycle"
+      },
+      {
+        "id": "layer-violation:java:service-to-web",
+        "rank": 6,
+        "severity": "high",
+        "title": "45 service classes depend on the web layer",
+        "type": "layer-violation"
+      },
+      {
+        "id": "class-cycle:application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
+        "rank": 7,
+        "severity": "high",
+        "title": "39 classes in one dependency cycle; shortest loop BaseEdgeProcessor → EdgeContextComponent → ConverterEdgeProcessor → BaseEdgeProcessor",
+        "type": "class-cycle"
+      },
+      {
+        "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
+        "rank": 8,
+        "severity": "high",
+        "title": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",
+        "type": "hotspot"
+      },
+      {
+        "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+        "rank": 9,
+        "severity": "high",
+        "title": "TbIotHubBrowseComponent: 1,606 LOC changed 62× in the last year",
+        "type": "hotspot"
+      },
+      {
+        "id": "hotspot:application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+        "rank": 10,
+        "severity": "high",
+        "title": "DefaultIotHubService: 1,163 LOC changed 76× in the last year",
+        "type": "hotspot"
+      }
+    ],
     "high": 26,
     "llm_usage": {
       "completion_tokens": 17158,
@@ -169,6 +904,248 @@
       "reasoning_tokens": 9498,
       "requests": 37
     },
+    "modules": [
+      {
+        "hotspot": 0.9934,
+        "id": "ts/modules/home/components/widget/lib",
+        "lang": "ts",
+        "loc": 125506
+      },
+      {
+        "hotspot": 0.9073,
+        "id": "ts/shared/components",
+        "lang": "ts",
+        "loc": 41881
+      },
+      {
+        "hotspot": 0.9536,
+        "id": "ts/shared/models",
+        "lang": "ts",
+        "loc": 35891
+      },
+      {
+        "hotspot": 0.9868,
+        "id": "java/controller",
+        "lang": "java",
+        "loc": 29867
+      },
+      {
+        "hotspot": 0.9669,
+        "id": "ts/core",
+        "lang": "ts",
+        "loc": 26230
+      },
+      {
+        "hotspot": 0.8609,
+        "id": "java/dao.sql",
+        "lang": "java",
+        "loc": 25837
+      },
+      {
+        "hotspot": 0.8742,
+        "id": "java/transport",
+        "lang": "java",
+        "loc": 23118
+      },
+      {
+        "hotspot": 0.8411,
+        "id": "ts/modules/home/components/widget/config",
+        "lang": "ts",
+        "loc": 21007
+      },
+      {
+        "hotspot": 0.8079,
+        "id": "java/org.thingsboard.rule",
+        "lang": "java",
+        "loc": 19694
+      },
+      {
+        "hotspot": 0.8543,
+        "id": "java/dao.(other)",
+        "lang": "java",
+        "loc": 18096
+      },
+      {
+        "hotspot": 0.8146,
+        "id": "java/service.(other)",
+        "lang": "java",
+        "loc": 16180
+      },
+      {
+        "hotspot": 0.7285,
+        "id": "ts/modules/home/pages/agent",
+        "lang": "ts",
+        "loc": 16047
+      },
+      {
+        "hotspot": 0.8212,
+        "id": "ts/modules/home/components/rule-node",
+        "lang": "ts",
+        "loc": 15706
+      },
+      {
+        "hotspot": 0.6755,
+        "id": "java/org.thingsboard.integration",
+        "lang": "java",
+        "loc": 14259
+      },
+      {
+        "hotspot": 0.2781,
+        "id": "java/report",
+        "lang": "java",
+        "loc": 14180
+      },
+      {
+        "hotspot": 0.9338,
+        "id": "java/service.edge",
+        "lang": "java",
+        "loc": 14087
+      },
+      {
+        "hotspot": 0.8344,
+        "id": "ts/modules/home/components/profile",
+        "lang": "ts",
+        "loc": 13426
+      },
+      {
+        "hotspot": 0.8675,
+        "id": "ts/modules/home/components/(other)",
+        "lang": "ts",
+        "loc": 13368
+      },
+      {
+        "hotspot": 1.0,
+        "id": "ts/modules/home/components/iot-hub",
+        "lang": "ts",
+        "loc": 11743
+      },
+      {
+        "hotspot": 0.7815,
+        "id": "java/dao.model",
+        "lang": "java",
+        "loc": 11383
+      },
+      {
+        "hotspot": 0.7483,
+        "id": "java/queue",
+        "lang": "java",
+        "loc": 10896
+      },
+      {
+        "hotspot": 0.8278,
+        "id": "ts/modules/home/pages/admin",
+        "lang": "ts",
+        "loc": 9800
+      },
+      {
+        "hotspot": 0.7086,
+        "id": "ts/modules/home/pages/(other)",
+        "lang": "ts",
+        "loc": 9710
+      },
+      {
+        "hotspot": 0.9801,
+        "id": "ts/modules/home/components/dashboard-page",
+        "lang": "ts",
+        "loc": 9650
+      },
+      {
+        "hotspot": 0.6556,
+        "id": "java/common.data.(other)",
+        "lang": "java",
+        "loc": 8973
+      },
+      {
+        "hotspot": 0.5364,
+        "id": "java/service.sync",
+        "lang": "java",
+        "loc": 8603
+      },
+      {
+        "hotspot": 0.8808,
+        "id": "java/actors",
+        "lang": "java",
+        "loc": 8536
+      },
+      {
+        "hotspot": 0.9272,
+        "id": "ts/modules/home/components/calculated-fields",
+        "lang": "ts",
+        "loc": 8271
+      },
+      {
+        "hotspot": 0.6159,
+        "id": "ts/modules/home/components/integration",
+        "lang": "ts",
+        "loc": 8176
+      },
+      {
+        "hotspot": 0.7748,
+        "id": "java/service.security",
+        "lang": "java",
+        "loc": 6724
+      },
+      {
+        "hotspot": 0.9007,
+        "id": "java/service.cf",
+        "lang": "java",
+        "loc": 6591
+      },
+      {
+        "hotspot": 0.947,
+        "id": "java/org.thingsboard.rest",
+        "lang": "java",
+        "loc": 5901
+      },
+      {
+        "hotspot": 0.4503,
+        "id": "ts/modules/home/components/scheduler",
+        "lang": "ts",
+        "loc": 5663
+      },
+      {
+        "hotspot": 0.9139,
+        "id": "ts/modules/home/pages/rulechain",
+        "lang": "ts",
+        "loc": 5574
+      },
+      {
+        "hotspot": 0.8874,
+        "id": "ts/modules/home/components/alarm-rules",
+        "lang": "ts",
+        "loc": 5498
+      },
+      {
+        "hotspot": 0.4106,
+        "id": "java/service.agent",
+        "lang": "java",
+        "loc": 5332
+      },
+      {
+        "hotspot": 0.1921,
+        "id": "ts/modules/home/pages/scada-symbol",
+        "lang": "ts",
+        "loc": 5114
+      },
+      {
+        "hotspot": 0.8477,
+        "id": "ts/modules/home/components/widget",
+        "lang": "ts",
+        "loc": 5104
+      },
+      {
+        "hotspot": 0.7219,
+        "id": "java/service.install",
+        "lang": "java",
+        "loc": 4983
+      },
+      {
+        "hotspot": 0.6358,
+        "id": "java/common.data",
+        "lang": "java",
+        "loc": 4925
+      }
+    ],
     "name": "thingsboard",
     "repo": "thingsboard/thingsboard",
     "sha": "43adee4989940b39fe78d45081d0e75c5be79371",
@@ -200,7 +1177,8 @@
       "god_classes": 34,
       "hottest": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",
       "largest_class_cycle": 1041,
-      "largest_module_cycle": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)"
+      "largest_module_cycle": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)",
+      "layer_violations": 4
     },
     "stats": {
       "core_doc_coverage": 0.0383,
@@ -214,19 +1192,25 @@
     },
     "top": [
       {
+        "id": "module-cycle:ts/app",
         "rank": 1,
         "severity": "high",
-        "title": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)"
+        "title": "65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)",
+        "type": "module-cycle"
       },
       {
+        "id": "layer-violation:ts:model-to-ui",
         "rank": 4,
         "severity": "high",
-        "title": "68 model classes depend on components or services"
+        "title": "68 model classes depend on components or services",
+        "type": "layer-violation"
       },
       {
+        "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
         "rank": 8,
         "severity": "high",
-        "title": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year"
+        "title": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",
+        "type": "hotspot"
       }
     ]
   }

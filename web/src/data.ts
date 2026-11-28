@@ -130,6 +130,8 @@ export type TreemapModule = {
   children: { file: string; label: string; loc: number; hotspot: number; churn: number }[];
 };
 
+export type FindingBrief = { id?: string; rank: number; severity: string; type?: string; title: string };
+
 export type IndexEntry = {
   name: string;
   repo: string;
@@ -138,7 +140,10 @@ export type IndexEntry = {
   stats: Meta["stats"];
   findings: number;
   high: number;
-  top: { rank: number; severity: string; title: string }[];
+  top: FindingBrief[];
+  headline?: FindingBrief[];
+  modules?: { id: string; lang: string; loc: number; hotspot: number }[];
+  drift?: { cutoff: string; improvement: number; degradation: number; neutral: number; unclear: number } | null;
   signals: {
     largest_module_cycle: string | null;
     largest_class_cycle: number;
@@ -148,6 +153,7 @@ export type IndexEntry = {
     commits: number;
     ai_commits: number;
     first_agent_file: string | null;
+    layer_violations?: number;
     duplication_share?: number | null;
     duplicated_lines?: number | null;
     core_doc_coverage?: number | null;

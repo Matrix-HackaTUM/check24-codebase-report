@@ -1,19 +1,57 @@
 import { useEffect, useState } from "react";
 import { href } from "./App";
 import { IndexEntry, loadIndex } from "./data";
+import { Matrix } from "./home/Matrix";
+import { Portraits } from "./home/Portraits";
+import { Triage } from "./home/Triage";
 
 const fmt = new Intl.NumberFormat("en");
+
+const VARIANTS = [
+  { key: "current", label: "Current" },
+  { key: "triage", label: "Triage" },
+  { key: "portraits", label: "Portraits" },
+  { key: "matrix", label: "Matrix" },
+] as const;
+type Variant = (typeof VARIANTS)[number]["key"];
+
+function variantFromHash(): Variant {
+  const value = new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("v");
+  return VARIANTS.some((v) => v.key === value) ? (value as Variant) : "current";
+}
 
 export function Overview() {
   const [repos, setRepos] = useState<IndexEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [variant, setVariant] = useState<Variant>(variantFromHash);
 
   useEffect(() => {
     document.title = "Where to start fixing — codebase reports";
     loadIndex().then(setRepos, (e: Error) => setError(e.message));
+    const onHash = () => setVariant(variantFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
+  const switcher = (
+    <nav className="variant-switch" aria-label="Home page design">
+      {VARIANTS.map((v) => (
+        <a key={v.key} href={v.key === "current" ? "#/" : `#/?v=${v.key}`} aria-current={v.key === variant}>
+          {v.label}
+        </a>
+      ))}
+    </nav>
+  );
+
+  if (error) return <main className="overview"><p className="error">{error}</p></main>;
+  if (!repos) return <main className="overview"><p className="muted">Loading repositories…</p></main>;
+  if (variant === "triage") return <>{switcher}<Triage repos={repos} /></>;
+  if (variant === "portraits") return <>{switcher}<Portraits repos={repos} /></>;
+  if (variant === "matrix") return <>{switcher}<Matrix repos={repos} /></>;
+
   return (
+    <>
+    {switcher}
     <main className="overview">
       <header className="overview-head">
         <h1>Where to start fixing</h1>
@@ -63,6 +101,7 @@ export function Overview() {
         assessments on the top ten, from those facts and at most 60 lines of code. Rerunning gives the same report.
       </footer>
     </main>
+    </>
   );
 }
 
@@ -73,7 +112,7 @@ function usageText(r: IndexEntry): string {
   return tokens + " in " + u.requests + " requests (US$" + u.cost_usd.toFixed(3) + ")";
 }
 
-function Compare({ repos }: { repos: IndexEntry[] }) {
+export function Compare({ repos }: { repos: IndexEntry[] }) {
   const rows: [string, (r: IndexEntry) => string][] = [
     ["Largest class cycle", (r) => `${fmt.format(r.signals.largest_class_cycle)} classes`],
     ["Class cycles", (r) => fmt.format(r.signals.class_cycles)],
