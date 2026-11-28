@@ -431,15 +431,11 @@ button {
 }
 
 .legend {
-  position: absolute;
-  left: 18px;
-  bottom: 14px;
-  display: grid;
-  gap: 6px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 8px 18px 12px;
+  border-top: 1px solid var(--line);
   font-size: 0.8rem;
 }
 

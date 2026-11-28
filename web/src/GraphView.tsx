@@ -20,6 +20,7 @@ const COLUMN = 120;
 const ROW = 95;
 const BAND_GAP = 70;
 const UP = "#B5361D";
+const MIN_LABEL_PX = 11;
 
 type Props = {
   repo: string;
@@ -84,6 +85,17 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
     } as cytoscape.LayoutOptions).run();
     const focus = cy.nodes(".hl");
     cy.fit(focus.length && mode.kind === "modules" ? focus.closedNeighborhood() : undefined, 30);
+    const readable = () => {
+      const zoom = cy.zoom();
+      cy.batch(() =>
+        cy.nodes("[kind = 'module'], [kind = 'axis']").forEach((n) => {
+          n.style("font-size", Math.max(n.data("font") as number, MIN_LABEL_PX / zoom));
+          n.style("text-outline-width", Math.max(2, 2 / zoom));
+        }),
+      );
+    };
+    readable();
+    cy.on("zoom", readable);
 
     cy.on("tap", "node", (e) => {
       const id = e.target.id() as string;
@@ -354,13 +366,17 @@ function layer(map: Elements, data: RepoData, lang: string): Elements {
   const bands: (typeof modules)[] = Array.from({ length: BANDS }, () => []);
   modules.forEach((m) => bands[Math.round(m.instability * (BANDS - 1))].push(m));
   const position = new Map<string, { x: number; y: number }>();
+  const above = new Set<string>();
   let y = 0;
   for (let b = BANDS - 1; b >= 0; b--) {
     const band = bands[b].sort((p, q) => q.loc - p.loc || p.id.localeCompare(q.id));
     if (!band.length) continue;
     for (let start = 0; start < band.length; start += PER_ROW) {
       const row = centerOut(band.slice(start, start + PER_ROW));
-      row.forEach((m, i) => position.set(m.id, { x: (i - (row.length - 1) / 2) * COLUMN, y }));
+      row.forEach((m, i) => {
+        position.set(m.id, { x: (i - (row.length - 1) / 2) * COLUMN, y });
+        if (i % 2) above.add(m.id);
+      });
       y += ROW;
     }
     y += BAND_GAP;
@@ -373,18 +389,34 @@ function layer(map: Elements, data: RepoData, lang: string): Elements {
       up++;
       return { ...el, classes: `${el.classes ?? ""} up`.trim() };
     }
-    return { ...el, position: position.get(el.data.id!) ?? el.position };
+    const label = above.has(el.data.id!) ? "layered label-top" : "layered";
+    return {
+      ...el,
+      data: { ...el.data, label: tail(el.data.label as string) },
+      position: position.get(el.data.id!) ?? el.position,
+      classes: `${el.classes ?? ""} ${label}`.trim(),
+    };
   });
   const width = (PER_ROW / 2 + 1) * COLUMN;
   items.push(
-    { data: { id: "axis-top", kind: "axis", label: "Depend on others (leaves)" }, position: { x: -width, y: 0 } },
-    { data: { id: "axis-bottom", kind: "axis", label: "Used by others (core)" }, position: { x: -width, y: y - ROW - BAND_GAP } },
+    { data: { id: "axis-top", kind: "axis", font: 13, label: "Depend on others (leaves)" }, position: { x: -width, y: 0 } },
+    {
+      data: { id: "axis-bottom", kind: "axis", font: 13, label: "Used by others (core)" },
+      position: { x: -width, y: y - ROW - BAND_GAP },
+    },
   );
   const total = map.items.filter((el) => el.data.source).length;
   const hint =
     `${modules.length} ${LANG_NAME[lang] ?? lang} modules in layers by instability: leaves on top, the core they rely on at the bottom. ` +
     `${up} of ${total} dependencies point up (red), from a more stable module to a less stable one; those are the ones that build cycles.`;
   return { items, dense: false, hint, preset: true };
+}
+
+function tail(label: string): string {
+  const parts = label.split("/");
+  if (parts.length < 3 && label.length <= 20) return label;
+  const two = parts.slice(-2).join("/");
+  return `…/${two.length <= 20 ? two : parts[parts.length - 1]}`;
 }
 
 function centerOut<T>(items: T[]): T[] {
@@ -666,6 +698,11 @@ const STYLE: cytoscape.StylesheetJson = [
   { selector: "edge.minor.show", style: { display: "element", opacity: 0.6 } },
   { selector: "node.hl", style: { "border-width": 3, "border-color": CYCLE, "font-weight": 700, "z-index": 10 } },
   { selector: "edge.hl-edge", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 0.35 } },
+  {
+    selector: "node.layered",
+    style: { "text-wrap": "ellipsis", "text-max-width": `${2 * COLUMN - 16}px` },
+  },
+  { selector: "node.label-top", style: { "text-valign": "top", "text-margin-y": -4 } },
   { selector: "edge.up", style: { "line-color": UP, "target-arrow-color": UP, opacity: 0.7 } },
   { selector: "edge.cycle, edge.cut", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 1, width: 4, "z-index": 20 } },
   { selector: ".dim", style: { opacity: 0.18 } },
