@@ -592,9 +592,8 @@ button {
   overflow: hidden;
 }
 
-.triage-summary .link-button {
-  margin-top: 4px;
-  font-size: 0.85rem;
+.triage-summary .triage-open {
+  margin-top: 6px;
 }
 
 .orientation .intro {
