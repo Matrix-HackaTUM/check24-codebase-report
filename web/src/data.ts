@@ -39,6 +39,7 @@ export type ClassNode = {
   methods?: number;
   public_methods?: number;
   fields?: number;
+  cohesion?: { tcc: number; dependencies?: number; narrow_dependencies?: number; lcom4: number; methods: number };
   fan_in: number;
   fan_out: number;
   instability: number;

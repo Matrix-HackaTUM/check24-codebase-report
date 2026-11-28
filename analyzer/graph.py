@@ -51,6 +51,9 @@ def run(out: Path) -> dict:
             "public_methods": sum(t.get("public_methods", 0) for t in f["types"]),
             "fields": sum(t.get("field_count", 0) for t in f["types"]),
         }
+        cohesion = (primary or {}).get("cohesion")
+        if cohesion:
+            nodes[path]["cohesion"] = cohesion
 
     weights: Counter = Counter()
     first_line: dict[tuple[str, str], int] = {}

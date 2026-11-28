@@ -122,7 +122,16 @@ Every class also gets a `role` from annotations/decorators first, then name suff
 package names: `web` (`@RestController`, JAX-RS `@Path`, `*Resource`), `service`, `repository`
 (`@Repository`, interfaces extending `*Repository`), `domain` (`@Entity`), `dto`, `config`,
 `component` (`@Component`, `*Provider`), and for TypeScript `component`, `service`, `ui`, `model`,
-`routes`, `module`; otherwise `other`. Class cycles report how many of their internal edges are
+`routes`, `module`; otherwise `other`. Classes also get cohesion measures from which methods read which fields (static members and
+constructors excluded, methods linked by shared fields and by calls to each other):
+`lcom4` (number of method groups that share nothing), `tcc` (share of method pairs that use a
+common field), and how many injected dependencies (`*Service`/`*Repository`/`*Api`/... fields,
+`@Autowired`, TS constructor parameter properties and `inject()`) serve at most 2 methods, with
+examples. On large services LCOM4 is usually 1 because cross-cutting fields and helper calls
+link everything, so god-class and hotspot findings report TCC and the narrowly used
+dependencies instead, which name concrete extraction candidates (e.g. "18 of its 25 injected
+dependencies serve at most 2 methods: bonusService only in calculateStudentBonus; ...").
+Class cycles report how many of their internal edges are
 inheritance, injection, field or other use, and module-cycle cuts say what kind of dependency
 the cut is.
 
@@ -162,7 +171,9 @@ graph.json     {schema_version,
                 nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                         label, lang, complexity, commits, churn_lines, authors, first_commit,
                         instability, hotspot_raw, start_line, end_line,
-                        kind, role, methods, public_methods, fields}],
+                        kind, role, methods, public_methods, fields,
+                        cohesion{lcom4, stateful_groups, methods, fields, tcc, narrow_fields,
+                                 dependencies, narrow_dependencies, narrow_examples[], groups[]}}],
                 edges:[{source, target, weight, line, kinds[]}],
                 modules:[{id, lang, files, loc, churn, hotspot, hotspot_raw,
                           fan_in, fan_out, instability}],

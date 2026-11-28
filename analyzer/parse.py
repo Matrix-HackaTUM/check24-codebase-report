@@ -8,7 +8,7 @@ from analyzer.common import git, load_meta, read_json, write_json
 from analyzer.parsers import parse_file
 from analyzer.resolve import JavaResolver, TsResolver
 
-PARSER_VERSION = 2
+PARSER_VERSION = 5
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 

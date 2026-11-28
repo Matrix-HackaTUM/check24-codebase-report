@@ -259,6 +259,7 @@ def _god_classes(ctx: Context, member_of: dict[str, str]) -> list[dict]:
             facts.append(f"part of {member_of[node['id']]}")
         if node["hotspot"] >= t["hotspot"]:
             facts.append(f"also hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
+        _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         high = node["loc"] >= t["loc_high"] and node["fan_in"] >= t["fan_in_high"]
         findings.append(_finding(
@@ -347,6 +348,7 @@ def _hotspots(ctx: Context, member_of: dict[str, str], skip: set[str]) -> list[d
         if node["id"] in member_of:
             facts.append(f"part of {member_of[node['id']]}")
         facts.append(f"hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
+        _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         dependent_modules = {ctx.nodes[p]["module"] for p in ctx.g.predecessors(node["id"])}
         findings.append(_finding(
@@ -356,6 +358,26 @@ def _hotspots(ctx: Context, member_of: dict[str, str], skip: set[str]) -> list[d
             [ctx.class_location(node["id"])], "class",
         ))
     return findings
+
+
+def _add_cohesion(node: dict, facts: list[str]) -> None:
+    c = node.get("cohesion")
+    if not c or c["methods"] < 5:
+        return
+    facts.append(
+        f"methods share little state: {c['tcc']:.0%} of method pairs use a common field (TCC); "
+        f"{c['narrow_fields']} of {c['fields']} fields are used by at most 2 of {c['methods']} methods"
+    )
+    if c.get("dependencies"):
+        facts.append(
+            f"{c['narrow_dependencies']} of its {c['dependencies']} injected dependencies serve at most 2 methods"
+            + (": " + "; ".join(f"{e['field']} only in {', '.join(e['methods'])}" for e in c["narrow_examples"][:3])
+               if c["narrow_examples"] else "")
+        )
+    real_groups = [g for g in c["groups"] if g["size"] >= 2]
+    if len(real_groups) >= 2:
+        facts.append(f"methods fall into {len(real_groups)} groups that share no fields (LCOM4 {c['lcom4']}): " + "; ".join(
+            f"{g['size']} methods using {', '.join(g['fields'][:3])}" for g in real_groups[:3]))
 
 
 def _add_cochange(ctx: Context, file: str, facts: list[str]) -> None:

@@ -18,6 +18,8 @@ TS_TYPES = {
 }
 
 INJECT_ANNOTATIONS = {"Autowired", "Inject", "Resource"}
+NARROW_FIELD_METHODS = 2
+DEPENDENCY_SUFFIXES = ("Service", "Repository", "Api", "Client", "Manager", "Provider", "Gateway", "Template")
 TYPE_NODES = {"type_identifier", "generic_type", "scoped_type_identifier"}
 
 _parsers: dict[str, Parser] = {}
@@ -149,6 +151,122 @@ def _java_type_detail(src: bytes, node) -> dict:
         "methods": methods,
         "public_methods": public_methods,
         "field_count": field_count,
+        "cohesion": _java_cohesion(src, node, members),
+    }
+
+
+def _is_static(src: bytes, member) -> bool:
+    mods = _first_child(member, "modifiers")
+    return mods is not None and "static" in _text(src, mods).split()
+
+
+def _java_cohesion(src: bytes, node, members: list) -> dict | None:
+    fields, deps = set(), set()
+    for member in members:
+        if member.type == "field_declaration" and not _is_static(src, member):
+            heads = _head_types(src, member.child_by_field_name("type"))
+            injected = bool(INJECT_ANNOTATIONS & set(_annotations(src, _first_child(member, "modifiers"))))
+            is_dep = injected or any(h.endswith(DEPENDENCY_SUFFIXES) for h in heads)
+            for decl in member.children_by_field_name("declarator"):
+                name = decl.child_by_field_name("name")
+                if name is not None:
+                    fields.add(_text(src, name))
+                    if is_dep:
+                        deps.add(_text(src, name))
+    if node.type == "record_declaration" and node.child_by_field_name("parameters") is not None:
+        for param in node.child_by_field_name("parameters").named_children:
+            name = param.child_by_field_name("name")
+            if name is not None:
+                fields.add(_text(src, name))
+    methods = [m for m in members if m.type == "method_declaration" and not _is_static(src, m)]
+    names = {_text(src, m.child_by_field_name("name")) for m in methods}
+    uses: dict[str, set] = {}
+    calls: dict[str, set] = {}
+    for method in methods:
+        name = _text(src, method.child_by_field_name("name"))
+        used, called = uses.setdefault(name, set()), calls.setdefault(name, set())
+        body = method.child_by_field_name("body")
+        for ident in _descendants(body, ("identifier",)):
+            parent = ident.parent
+            text = _text(src, ident)
+            if parent.type == "method_invocation" and parent.child_by_field_name("name") == ident:
+                target = parent.child_by_field_name("object")
+                if (target is None or target.type == "this") and text in names:
+                    called.add(text)
+            elif text in fields:
+                used.add(text)
+    return _lcom4(uses, calls, fields, deps)
+
+
+def _descendants(node, types: tuple):
+    if node is None:
+        return
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        if current.type in types:
+            yield current
+        stack.extend(current.children)
+
+
+def _lcom4(uses: dict[str, set], calls: dict[str, set], fields: set, deps: set) -> dict | None:
+    methods = sorted(uses)
+    if len(methods) < 2 or not fields:
+        return None
+    parent = {m: m for m in methods}
+
+    def find(m: str) -> str:
+        while parent[m] != m:
+            parent[m] = parent[parent[m]]
+            m = parent[m]
+        return m
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[max(ra, rb)] = min(ra, rb)
+
+    owner: dict[str, str] = {}
+    for m in methods:
+        for f in sorted(uses[m]):
+            if f in owner:
+                union(m, owner[f])
+            else:
+                owner[f] = m
+        for c in sorted(calls[m]):
+            if c in parent:
+                union(m, c)
+    groups: dict[str, list] = {}
+    for m in methods:
+        groups.setdefault(find(m), []).append(m)
+    described = []
+    for members in groups.values():
+        used = sorted(set().union(*(uses[m] for m in members)))
+        described.append({"methods": sorted(members), "fields": used})
+    described.sort(key=lambda g: (-len(g["methods"]), g["methods"][0]))
+    stateful = [g for g in described if g["fields"]]
+    pairs = len(methods) * (len(methods) - 1) // 2
+    sharing = sum(1 for i, a in enumerate(methods) for b in methods[i + 1:] if uses[a] & uses[b])
+    users = {f: sorted(m for m in methods if f in uses[m]) for f in sorted(fields)}
+    narrow = {f: ms for f, ms in users.items() if 0 < len(ms) <= NARROW_FIELD_METHODS}
+    narrow_deps = {f: ms for f, ms in narrow.items() if f in deps}
+    return {
+        "lcom4": len(described),
+        "stateful_groups": len(stateful),
+        "methods": len(methods),
+        "fields": len(fields),
+        "tcc": round(sharing / pairs, 3) if pairs else 1.0,
+        "narrow_fields": len(narrow),
+        "dependencies": len(deps & fields),
+        "narrow_dependencies": len(narrow_deps),
+        "narrow_examples": [
+            {"field": f, "methods": ms}
+            for f, ms in sorted(narrow_deps.items(), key=lambda kv: (len(kv[1]), kv[0]))[:6]
+        ],
+        "groups": [
+            {"size": len(g["methods"]), "methods": g["methods"][:8], "fields": g["fields"][:6]}
+            for g in stateful[:8]
+        ],
     }
 
 
@@ -334,7 +452,59 @@ def _ts_type_detail(src: bytes, node) -> dict:
         "methods": methods,
         "public_methods": public_methods,
         "field_count": field_count,
+        "cohesion": _ts_cohesion(src, body) if node.type in ("class_declaration", "abstract_class_declaration") else None,
     }
+
+
+def _ts_static(member) -> bool:
+    return any(child.type == "static" for child in member.children)
+
+
+def _ts_cohesion(src: bytes, body) -> dict | None:
+    if body is None:
+        return None
+    fields, deps, bodies = set(), set(), {}
+    for member in body.named_children:
+        name_node = member.child_by_field_name("name")
+        if name_node is None or _ts_static(member):
+            continue
+        name = _text(src, name_node)
+        if member.type == "public_field_definition":
+            value = member.child_by_field_name("value")
+            if value is not None and value.type == "arrow_function":
+                bodies[name] = value
+            else:
+                fields.add(name)
+                if value is not None and value.type == "call_expression" and _inject_call(src, value):
+                    deps.add(name)
+        elif member.type == "method_definition":
+            if name == "constructor":
+                params = member.child_by_field_name("parameters")
+                for param in params.named_children if params is not None else []:
+                    if _first_child(param, "accessibility_modifier") is not None or any(
+                        c.type == "readonly" for c in param.children
+                    ):
+                        pattern = param.child_by_field_name("pattern")
+                        if pattern is not None:
+                            fields.add(_text(src, pattern))
+                            deps.add(_text(src, pattern))
+            else:
+                bodies[name] = member.child_by_field_name("body")
+    uses: dict[str, set] = {}
+    calls: dict[str, set] = {}
+    for name, node in bodies.items():
+        used, called = uses.setdefault(name, set()), calls.setdefault(name, set())
+        for expr in _descendants(node, ("member_expression",)):
+            obj = expr.child_by_field_name("object")
+            prop = expr.child_by_field_name("property")
+            if obj is None or prop is None or obj.type != "this":
+                continue
+            text = _text(src, prop)
+            if text in fields:
+                used.add(text)
+            elif text in bodies:
+                called.add(text)
+    return _lcom4(uses, calls, fields, deps)
 
 
 def _walk_types(node, types: tuple, stop: str):

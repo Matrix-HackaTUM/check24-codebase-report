@@ -229,6 +229,17 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
             </dd>
           </>
         )}
+        {n.cohesion && n.cohesion.methods >= 5 && (
+          <>
+            <dt>Cohesion</dt>
+            <dd>
+              {Math.round(n.cohesion.tcc * 100)}% of method pairs share a field
+              {n.cohesion.dependencies
+                ? `; ${n.cohesion.narrow_dependencies} of ${n.cohesion.dependencies} dependencies serve at most 2 methods`
+                : ""}
+            </dd>
+          </>
+        )}
         <dt>Used by</dt>
         <dd>{count(n.fan_in, "class", "classes")}</dd>
         <dt>Depends on</dt>
