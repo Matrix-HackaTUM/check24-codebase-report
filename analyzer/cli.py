@@ -2,9 +2,9 @@ import argparse
 import time
 from pathlib import Path
 
-from analyzer import clone, inventory, parse
+from analyzer import clone, history, inventory, parse
 
-STAGES = ("clone", "inventory", "parse")
+STAGES = ("clone", "inventory", "parse", "history")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> None:
         "clone": lambda: clone.run(args.repo, out, args.rev),
         "inventory": lambda: inventory.run(out),
         "parse": lambda: parse.run(out, args.jobs),
+        "history": lambda: history.run(out),
     }
 
     timings = {}
@@ -40,7 +41,12 @@ def _print_stage(name: str, result: dict, seconds: float) -> None:
     print(f"\n== {name} ({seconds:.1f}s)")
     sample = result.pop("unresolved_ts_sample", None)
     for key, value in result.items():
-        print(f"  {key}: {value}")
+        if isinstance(value, list):
+            print(f"  {key}:")
+            for item in value:
+                print(f"    {item}")
+        else:
+            print(f"  {key}: {value}")
     if sample:
         print("  unresolved TS sample:")
         for item in sample:

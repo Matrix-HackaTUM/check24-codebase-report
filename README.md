@@ -19,7 +19,7 @@ make setup
 python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
 ```
 
-- `--stage` runs one stage only (`clone`, `inventory`, `parse`); default is all.
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`); default is all.
   Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
 - `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
 
@@ -35,12 +35,21 @@ make rerun-check   # cold run vs warm run, outputs must be identical
 | `clone`     | `meta.json`      | clones into `repos/<name>`, pins the commit SHA, builds the permalink base |
 | `inventory` | `inventory.json` | `scc --by-file` LOC/complexity; drops tests, generated, vendor, build output, assets, docs, CI, exercise templates |
 | `parse`     | `parse.json`     | tree-sitter (Java + TypeScript) in parallel, cached per git blob SHA in `cache/parse/` |
+| `history`   | `history.json`   | one streamed `git log --numstat` pass up to the analyzed SHA, renames followed |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports
 with their resolved target. Import `kind` is `import`, `static`, `same_package` (Java types
 used without import), `dynamic` (`import('...')`, e.g. Angular lazy routes) or `reexport`.
 Import `status` is `internal`, `excluded` (target exists but was filtered out),
 `generated`, `external` or `unresolved`.
+
+`history.json` holds per file: commits, changed lines (all time, last 365 days before the
+analyzed commit, and since 2025-03-01), author count and top-author share, AI-attributed
+commits. Plus co-change pairs (≥ 5 shared commits, commits touching > 30 files skipped),
+monthly aggregates (code vs test lines, commit size p50/p90, large commits) and AI evidence:
+commits attributed to an AI tool in their metadata (`Co-Authored-By`, "Generated with",
+agent bot authors) and agent instruction files (`CLAUDE.md`, `AGENTS.md`, `SKILL.md`, …) with
+their first commit. Attribution is a lower bound: most AI-assisted commits carry no marker.
 
 TypeScript resolution order: relative path → `tsconfig.json` `paths` (nearest tsconfig,
 `extends` followed) → workspace package `exports` (e.g. `@tumaet/ui-angular`) → npm dependency.
