@@ -189,11 +189,11 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
           <dt>Size</dt>
           <dd>{m.loc.toLocaleString("en")} lines in {m.files} files</dd>
           <dt>Depends on</dt>
-          <dd>{m.fan_out} modules</dd>
+          <dd>{count(m.fan_out, "module", "modules")}</dd>
           <dt>Used by</dt>
-          <dd>{m.fan_in} modules</dd>
-          <dt>Commits last year</dt>
-          <dd>{m.churn.toLocaleString("en")}</dd>
+          <dd>{count(m.fan_in, "module", "modules")}</dd>
+          <dt>Commits</dt>
+          <dd>{m.churn.toLocaleString("en")} file changes in the last year</dd>
         </dl>
         <button className="link-button" onClick={() => onOpen(m.id)}>
           Open its classes
@@ -214,13 +214,16 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
           {n.loc.toLocaleString("en")} lines, complexity {n.complexity}
         </dd>
         <dt>Used by</dt>
-        <dd>{n.fan_in} classes</dd>
+        <dd>{count(n.fan_in, "class", "classes")}</dd>
         <dt>Depends on</dt>
-        <dd>{n.fan_out} classes</dd>
-        <dt>Commits last year</dt>
+        <dd>{count(n.fan_out, "class", "classes")}</dd>
+        <dt>Commits</dt>
         <dd>
-          {n.churn}, by {n.authors} authors overall
+          {n.churn} in the last year
+          {n.first_commit ? `, ${n.commits} since ${n.first_commit.slice(0, 4)}` : `, ${n.commits} in total`}
         </dd>
+        <dt>Authors</dt>
+        <dd>{count(n.authors, "person", "people")} over its lifetime</dd>
       </dl>
       {link && (
         <a href={link} target="_blank" rel="noreferrer">
@@ -230,6 +233,10 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
       {findingLinks}
     </div>
   );
+}
+
+function count(n: number, one: string, many: string) {
+  return `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
 }
 
 type Index = { classes: Map<string, ClassNode>; modules: Map<string, ModuleNode> };

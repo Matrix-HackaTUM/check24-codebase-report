@@ -40,6 +40,7 @@ def run(out: Path) -> dict:
             "churn": hist.get("recent_commits", 0),
             "churn_lines": hist.get("recent_lines", 0),
             "authors": hist.get("authors", 0),
+            "first_commit": hist.get("first", ""),
             "start_line": primary["start_line"] if primary else 1,
             "end_line": primary["end_line"] if primary else inv.get("lines", 1),
         }

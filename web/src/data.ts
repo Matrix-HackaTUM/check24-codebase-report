@@ -33,6 +33,7 @@ export type ClassNode = {
   churn: number;
   commits: number;
   authors: number;
+  first_commit?: string;
   fan_in: number;
   fan_out: number;
   instability: number;

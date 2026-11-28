@@ -260,7 +260,7 @@ def _hotspots(ctx: Context, member_of: dict[str, str], skip: set[str]) -> list[d
         facts = [
             f"changed in {node['churn']} commits in the last 12 months ({node['churn_lines']:,} lines touched)",
             f"{node['loc']:,} lines of code, cyclomatic complexity {node['complexity']}",
-            f"{node['authors']} authors over its lifetime, {_count(node['fan_in'], 'class', 'classes')} depend on it",
+            f"{node['authors']} authors over its lifetime, used by {_count(node['fan_in'], 'class', 'classes')}",
         ]
         if node["id"] in member_of:
             facts.append(f"part of {member_of[node['id']]}")
