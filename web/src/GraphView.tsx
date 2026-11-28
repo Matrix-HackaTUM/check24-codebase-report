@@ -5,6 +5,7 @@ import { ClassNode, Finding, ModuleNode, RepoData, codeLink } from "./data";
 import { CYCLE, HEAT_LEGEND, INK, heat } from "./heat";
 import { ExternalIcon } from "./Icons";
 import { FunctionList } from "./FunctionList";
+import { FullscreenButton, useFullscreen } from "./Fullscreen";
 
 cytoscape.use(fcose);
 
@@ -50,6 +51,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
   const [chosenLang, setChosenLang] = useState<string | null>(null);
   const [layered, setLayered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const screen = useFullscreen<HTMLDivElement>();
 
   const index = useMemo(() => {
     const classes = new Map(data.graph.nodes.map((n) => [n.id, n]));
@@ -112,6 +114,8 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
     fit();
     readable();
     cy.on("zoom", readable);
+    const sized = new ResizeObserver(() => cy.resize());
+    sized.observe(container.current);
 
     let current: cytoscape.NodeSingular | null = null;
     const unfocus = () => cy.elements().removeClass("dimmed near uses used-by focused");
@@ -188,14 +192,25 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
     setFocused(false);
     return () => {
       window.removeEventListener("keydown", onKey);
+      sized.disconnect();
       cy.destroy();
     };
   }, [elements, index, mode.kind, onMode, data.meta.permalink_base]);
 
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy) return;
+    const refit = window.setTimeout(() => {
+      cy.resize();
+      cy.fit(undefined, 30);
+    }, 120);
+    return () => window.clearTimeout(refit);
+  }, [screen.on]);
+
   const moduleName = mode.kind === "module" ? mode.id : null;
 
   return (
-    <div className="graph">
+    <div className="graph" ref={screen.ref}>
       <div className="graph-bar">
         <nav aria-label="Graph level" className="crumbs">
           <button aria-current={mode.kind === "modules"} onClick={() => onMode({ kind: "modules" })}>
@@ -223,6 +238,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
             </button>
           </span>
         </nav>
+        <FullscreenButton on={screen.on} toggle={screen.toggle} />
         <p className="graph-hint muted">{elements.hint}</p>
       </div>
       <div ref={container} className="cy" role="img" aria-label={elements.hint} />

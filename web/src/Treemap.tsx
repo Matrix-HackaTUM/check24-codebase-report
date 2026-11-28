@@ -3,6 +3,7 @@ import { TreemapChart } from "echarts/charts";
 import { TooltipComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { useEffect, useMemo, useRef } from "react";
+import { FullscreenButton, useFullscreen } from "./Fullscreen";
 import { Finding, RepoData } from "./data";
 import { CYCLE, INK, heat } from "./heat";
 
@@ -12,6 +13,7 @@ type Props = { data: RepoData; finding: Finding | null };
 
 export function Treemap({ data, finding }: Props) {
   const el = useRef<HTMLDivElement>(null);
+  const screen = useFullscreen<HTMLDivElement>();
 
   const option = useMemo(() => {
     const marked = new Set(finding?.level === "class" ? finding.nodes : []);
@@ -73,20 +75,23 @@ export function Treemap({ data, finding }: Props) {
         window.open(`${data.meta.permalink_base}${node.id}#L${node.start_line}-L${node.end_line}`, "_blank", "noreferrer");
       }
     });
-    const resize = () => chart.resize();
-    window.addEventListener("resize", resize);
+    const sized = new ResizeObserver(() => chart.resize());
+    sized.observe(el.current);
     return () => {
-      window.removeEventListener("resize", resize);
+      sized.disconnect();
       chart.dispose();
     };
   }, [option, data]);
 
   return (
-    <div className="treemap">
-      <p className="graph-hint muted">
-        Area is lines of code, color is changes in the last year × size. Click a module to zoom in, double-click a file
-        to open it on GitHub.
-      </p>
+    <div className="treemap" ref={screen.ref}>
+      <div className="treemap-bar">
+        <p className="graph-hint muted">
+          Area is lines of code, color is changes in the last year × size. Click a module to zoom in, double-click a
+          file to open it on GitHub.
+        </p>
+        <FullscreenButton on={screen.on} toggle={screen.toggle} />
+      </div>
       <div ref={el} className="treemap-chart" />
     </div>
   );
