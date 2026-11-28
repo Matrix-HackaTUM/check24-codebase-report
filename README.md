@@ -70,7 +70,10 @@ Import `status` is `internal`, `excluded` (target exists but was filtered out),
 
 `history.json` holds per file: commits, changed lines (all time, last 365 days before the
 analyzed commit, and since 2025-03-01), author count and top-author share, AI-attributed
-commits. Plus co-change pairs (≥ 5 shared commits, commits touching > 30 files skipped),
+commits. Bulk commits (more than 100 files: migrations, license headers, upstream imports,
+large moves) are left out of a file's churn, because a hotspot should mean repeated, focused
+change; they still follow renames, count in the monthly statistics and are listed in
+`bulk_commits` (sha, date, files, subject), and each file keeps its `bulk_commits` count. Plus co-change pairs (≥ 5 shared commits, commits touching > 30 files skipped),
 monthly aggregates (code vs test lines, commit size p50/p90, large commits) and AI evidence:
 commits attributed to an AI tool in their metadata (`Co-Authored-By`, "Generated with",
 agent bot authors) and agent instruction files (`CLAUDE.md`, `AGENTS.md`, `SKILL.md`, …) with
@@ -81,7 +84,7 @@ its direct children are the modules, e.g. `java/exercise` for `de.tum.cit.aet.ar
 and `ts/exercise` for `src/main/webapp/app/exercise`. A module holding more than 20% of its
 language's files is split into its subfolders (stepping through single-folder levels like
 `src/`); the 19 largest become modules and the rest are grouped as `(other)`. Files outside
-the root group by their first path segments. Hotspot = commits in the last 365 days × LOC,
+the root group by their first path segments. Hotspot = commits in the last 365 days (bulk commits excluded) × LOC,
 reported as a percentile (0–1) for coloring; `hotspot_raw` keeps the product.
 
 Findings (all thresholds are per-language percentiles, so they adapt to each repo):

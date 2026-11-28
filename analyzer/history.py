@@ -12,6 +12,7 @@ from analyzer.filters import exclusion_reason
 AI_ERA_CUTOFF = "2025-03-01"
 RECENT_DAYS = 365
 MAX_COCHANGE_FILES = 30
+BULK_COMMIT_FILES = 100
 MIN_COCHANGE = 5
 LARGE_COMMIT_LINES = 1000
 
@@ -44,6 +45,7 @@ class FileStats:
     ai_lines: int = 0
     first: str = ""
     last: str = ""
+    bulk_commits: int = 0
     authors: Counter = field(default_factory=Counter)
 
 
@@ -57,6 +59,7 @@ class MonthStats:
     ai_commits: int = 0
     ai_code_lines: int = 0
     large_commits: int = 0
+    bulk_commits: int = 0
     authors: set = field(default_factory=set)
     sizes: list = field(default_factory=list)
 
@@ -76,6 +79,7 @@ def run(out: Path) -> dict:
     seen: set[str] = set()
     instruction_files: dict[str, dict] = {}
     ai_commits = []
+    bulk_commits = []
     tools = Counter()
     total = 0
 
@@ -90,6 +94,13 @@ def run(out: Path) -> dict:
             month.ai_commits += 1
             tools.update(commit_tools)
 
+        bulk = len(commit.changes) > BULK_COMMIT_FILES
+        if bulk:
+            month.bulk_commits += 1
+            bulk_commits.append({
+                "sha": commit.sha, "date": date, "files": len(commit.changes),
+                "subject": commit.body.strip().split("\n", 1)[0][:120],
+            })
         touched = []
         code_lines = 0
         _implicit_moves(commit.changes, tracked, seen, alias)
@@ -110,7 +121,7 @@ def run(out: Path) -> dict:
                 month.test_deleted += deleted
             if current in tracked:
                 touched.append(current)
-                _record(files[current], commit, date, lines, commit_tools, recent_since, cutoff_ts)
+                _record(files[current], commit, date, lines, commit_tools, recent_since, cutoff_ts, bulk)
 
         if code_lines:
             month.sizes.append(code_lines)
@@ -132,12 +143,14 @@ def run(out: Path) -> dict:
     cochange.sort(key=lambda p: (-p["count"], p["a"], p["b"]))
     monthly = [_month_json(m, s) for m, s in sorted(months.items())]
     ai_commits.sort(key=lambda c: (c["date"], c["sha"]))
+    bulk_commits.sort(key=lambda c: (c["date"], c["sha"]))
 
     write_json(out / "history.json", {
         "window": {"until": _date(head_ts), "recent_since": _date(recent_since), "ai_era_cutoff": AI_ERA_CUTOFF},
         "commits": total,
         "files": file_out,
         "cochange": cochange,
+        "bulk_commits": bulk_commits,
         "monthly": monthly,
         "ai": {
             "attributed_commits": ai_commits,
@@ -145,7 +158,9 @@ def run(out: Path) -> dict:
             "instruction_files": sorted(instruction_files.values(), key=lambda f: (f["first_date"], f["path"])),
         },
     }, compact=True)
-    return _summary(total, file_out, cochange, monthly, ai_commits, tools, instruction_files)
+    summary = _summary(total, file_out, cochange, monthly, ai_commits, tools, instruction_files)
+    summary["bulk_commits"] = f"{len(bulk_commits)} commits touching > {BULK_COMMIT_FILES} files left out of file churn"
+    return summary
 
 
 @dataclass
@@ -233,13 +248,17 @@ def _kind(path: str) -> str | None:
     return "test" if reason == "test" else None
 
 
-def _record(s: FileStats, commit: Commit, date: str, lines: int, tools: set, recent_since: int, cutoff_ts: int) -> None:
-    s.commits += 1
-    s.lines += lines
-    s.authors[commit.author] += 1
+def _record(s: FileStats, commit: Commit, date: str, lines: int, tools: set, recent_since: int, cutoff_ts: int,
+            bulk: bool) -> None:
     s.first = date
     if not s.last:
         s.last = date
+    if bulk:
+        s.bulk_commits += 1
+        return
+    s.commits += 1
+    s.lines += lines
+    s.authors[commit.author] += 1
     if commit.ts >= recent_since:
         s.recent_commits += 1
         s.recent_lines += lines
@@ -262,7 +281,8 @@ def _file_json(s: FileStats) -> dict:
         "ai_commits": s.ai_commits,
         "ai_lines": s.ai_lines,
         "authors": len(s.authors),
-        "top_author_share": round(max(s.authors.values()) / s.commits, 3),
+        "top_author_share": round(max(s.authors.values()) / s.commits, 3) if s.commits else 0.0,
+        "bulk_commits": s.bulk_commits,
         "first": s.first,
         "last": s.last,
     }
@@ -281,6 +301,7 @@ def _month_json(month: str, s: MonthStats) -> dict:
         "ai_commits": s.ai_commits,
         "ai_code_lines": s.ai_code_lines,
         "large_commits": s.large_commits,
+        "bulk_commits": s.bulk_commits,
         "p50_commit_lines": _percentile(sizes, 0.5),
         "p90_commit_lines": _percentile(sizes, 0.9),
     }
