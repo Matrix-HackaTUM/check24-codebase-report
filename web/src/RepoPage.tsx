@@ -4,10 +4,13 @@ import { Evidence } from "./Evidence";
 import { FindingList } from "./FindingList";
 import { GraphMode, GraphView } from "./GraphView";
 import { RepoData, loadRepo } from "./data";
+import { ModulesTable } from "./ModulesTable";
 
 const Treemap = lazy(() => import("./Treemap").then((m) => ({ default: m.Treemap })));
 
 type RepoRoute = Extract<Route, { page: "repo" }>;
+
+const VIEW_LABEL = { graph: "Dependency graph", treemap: "Treemap", modules: "Modules" };
 
 export function RepoPage({ route }: { route: RepoRoute }) {
   const [data, setData] = useState<RepoData | null>(null);
@@ -30,7 +33,11 @@ export function RepoPage({ route }: { route: RepoRoute }) {
     else setMode(finding.level === "class" ? { kind: "finding" } : { kind: "modules" });
   }, [finding]);
 
-  const select = (id: string | null) => navigate({ ...route, finding: id });
+  useEffect(() => {
+    if (route.module) setMode({ kind: "module", id: route.module });
+  }, [route.module]);
+
+  const select = (id: string | null) => navigate({ ...route, finding: id, module: null });
 
   useEffect(() => {
     const repo = data?.meta.repo ?? route.repo;
@@ -72,11 +79,14 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           </span>
         )}
         <nav className="views" aria-label="View">
-          <a aria-current={route.view === "graph"} href={href({ ...route, view: "graph" })}>
+          <a aria-current={route.view === "graph"} href={href({ ...route, view: "graph", module: null })}>
             Dependency graph
           </a>
-          <a aria-current={route.view === "treemap"} href={href({ ...route, view: "treemap" })}>
+          <a aria-current={route.view === "treemap"} href={href({ ...route, view: "treemap", module: null })}>
             Size and change map
+          </a>
+          <a aria-current={route.view === "modules"} href={href({ ...route, view: "modules", module: null })}>
+            Modules
           </a>
           <a href={`data/${route.repo}/report.md`} download={`${route.repo}-report.md`}>
             Download report
@@ -90,13 +100,20 @@ export function RepoPage({ route }: { route: RepoRoute }) {
       {data && (
         <div className={`workspace ${finding ? "with-evidence" : ""}`}>
           <FindingList findings={data.findings} selected={finding?.id ?? null} onSelect={select} />
-          <section className="canvas" aria-label={route.view === "graph" ? "Dependency graph" : "Treemap"}>
-            {route.view === "graph" ? (
+          <section className="canvas" aria-label={VIEW_LABEL[route.view]}>
+            {route.view === "graph" && (
               <GraphView data={data} finding={finding} mode={mode} onMode={setMode} onSelectFinding={select} />
-            ) : (
+            )}
+            {route.view === "treemap" && (
               <Suspense fallback={<p className="muted page-loading">Loading the map…</p>}>
                 <Treemap data={data} finding={finding} />
               </Suspense>
+            )}
+            {route.view === "modules" && (
+              <ModulesTable
+                data={data}
+                onOpen={(id) => navigate({ ...route, view: "graph", module: id, finding: null })}
+              />
             )}
           </section>
           {finding && <Evidence finding={finding} data={data} onClose={() => select(null)} />}

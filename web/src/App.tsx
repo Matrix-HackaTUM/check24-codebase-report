@@ -4,7 +4,10 @@ import { RepoPage } from "./RepoPage";
 
 export type Route =
   | { page: "overview" }
-  | { page: "repo"; repo: string; view: "graph" | "treemap"; finding: string | null };
+  | { page: "repo"; repo: string; view: View; finding: string | null; module?: string | null };
+
+export type View = "graph" | "treemap" | "modules";
+const VIEWS: View[] = ["graph", "treemap", "modules"];
 
 export function parseRoute(hash: string): Route {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -14,8 +17,9 @@ export function parseRoute(hash: string): Route {
     return {
       page: "repo",
       repo: parts[1],
-      view: parts[2] === "treemap" ? "treemap" : "graph",
+      view: VIEWS.includes(parts[2] as View) ? (parts[2] as View) : "graph",
       finding: params.get("f"),
+      module: params.get("m"),
     };
   }
   return { page: "overview" };
@@ -23,8 +27,11 @@ export function parseRoute(hash: string): Route {
 
 export function href(route: Route): string {
   if (route.page === "overview") return "#/";
-  const query = route.finding ? `?f=${encodeURIComponent(route.finding)}` : "";
-  return `#/r/${route.repo}/${route.view}${query}`;
+  const params = new URLSearchParams();
+  if (route.finding) params.set("f", route.finding);
+  if (route.module) params.set("m", route.module);
+  const query = params.toString();
+  return `#/r/${route.repo}/${route.view}${query ? `?${query}` : ""}`;
 }
 
 export function navigate(route: Route) {

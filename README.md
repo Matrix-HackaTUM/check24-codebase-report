@@ -192,6 +192,10 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
   highlight their modules and the cheapest cuts; class findings open their classes with the
   shortest cycle drawn in violet. Double-click a module to open its classes.
 - Size and change map: treemap with area = LOC and color = changes in the last year × size.
+- Modules: sortable table of all modules with their one-line description, size, dependencies in
+  and out, instability, changes, heat and number of findings; filter by name, purpose or
+  language; click a row to open the module's classes in the graph (`?m=<module>`).
+- Findings can be filtered by kind and severity (chips above the list).
 - Click any arrow in a class view to open the import line behind it; click a class or module to
   see the findings it appears in.
 - Overview compares the three repositories side by side.
