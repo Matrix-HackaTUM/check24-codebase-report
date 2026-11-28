@@ -141,15 +141,16 @@ Code: [`BaseEdgeProcessor.java:71`](https://github.com/thingsboard/thingsboard/b
 - part of the 1,041-class dependency cycle through core/core.state.ts
 - hotspot #1 of 7,768 files (changes × size)
 - most complex of its 129 functions: initFormStep (complexity 21, lines 1312–1366); planEntityStep (complexity 21, lines 2407–2446); resolveVariable (complexity 20, lines 952–990)
+- 44 of its 101 changes in the last year were bug fixes (44%, by commit message)
 - methods share little state: 13% of method pairs use a common field (TCC); 18 of 48 fields are used by at most 2 of 120 methods
 - 6 of its 17 injected dependencies serve at most 2 methods: destroyRef only in generateDashboardWithAi; dialogService only in checkConnection; resourcesService only in addDefaultConverters
 - usually changes together with DefaultIotHubService (21×), iot-hub/iot-hub-installed-item.models.ts (18×), IotHubApiService (17×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion component combining wizard form setup with entity construction and package planning, alongside high complexity and frequent change. That makes changes harder to isolate and verify, since a modification to one workflow risks affecting others in a heavily changed component. First, extract the entity-planning and construction responsibilities into a focused service, starting with the package-planning and entity-building methods [`device-install-dialog.component.ts:1996-2079`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L1996-L2079), [`device-install-dialog.component.ts:2358-2588`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L2358-L2588).
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, overloaded dialog component: it combines wizard form initialization with package/entity planning, while the measured low field-sharing suggests these responsibilities may be separable (lines 1312 and 2358). With high churn and complexity, unrelated changes in the component are harder to reason about and more likely to introduce regressions; start by extracting entity-step planning into a focused service, leaving the dialog to coordinate the wizard.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
 >
-> Cited: `device-install-dialog.component.ts:1996-2079`, `device-install-dialog.component.ts:2358-2588`
+> Cited: `device-install-dialog.component.ts:1312`, `device-install-dialog.component.ts:2358`
 
 Code: [`device-install-dialog.component.ts:368-2616`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L368-L2616), [`device-install-dialog.component.ts:1312-1366`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L1312-L1366), [`device-install-dialog.component.ts:2407-2446`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L2407-L2446) and 1 more
 
@@ -163,15 +164,16 @@ Code: [`device-install-dialog.component.ts:368-2616`](https://github.com/thingsb
 - part of the 1,041-class dependency cycle through core/core.state.ts
 - hotspot #2 of 7,768 files (changes × size)
 - most complex of its 69 functions: loadItems (complexity 12, lines 684–723)
+- 12 of its 62 changes in the last year were bug fixes (19%, by commit message)
 - methods share little state: 14% of method pairs use a common field (TCC); 24 of 54 fields are used by at most 2 of 66 methods
 - 4 of its 6 injected dependencies serve at most 2 methods: route only in ngOnInit; router only in navigateToCreator; translate only in getSubtypeLabel
 - usually changes together with TbIotHubHomeComponent (23×), TbIotHubItemDetailDialogComponent (18×), TbIotHubSearchComponent (16×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, high-churn component that combines browsing and filter state with item-management actions and navigation [`iot-hub-browse.component.ts:255-452`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L255-L452); [`iot-hub-browse.component.ts:547-596`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L547-L596). This makes changes risky because a change to one concern can interact with others in a complex, frequently modified class; first extract the filter state and operations into a focused unit, with tests for its behavior.
+> **Assessment (gpt-6-luna):** This is a high-churn, oversized component with weak cohesion: its methods span browsing and filter operations as well as installed-item actions, while only 14% of method pairs share a field. That makes changes risky because a heavily modified component combines concerns that may need to evolve independently, and 12 recent changes were classified as bug fixes. First, extract the filter and search state and operations into a focused component or service, then migrate callers incrementally.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
 >
-> Cited: `iot-hub-browse.component.ts:255-452`, `iot-hub-browse.component.ts:547-596`
+> Cited: `iot-hub-browse.component.ts:255-479`, `iot-hub-browse.component.ts:533-600`
 
 Code: [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724), [`iot-hub-browse.component.ts:684-723`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L684-L723)
 
@@ -184,15 +186,16 @@ Code: [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thin
 - 6 authors over its lifetime, used by 1 class
 - hotspot #3 of 7,768 files (changes × size)
 - most complex of its 47 functions: updateItemVersion (complexity 20, lines 424–515); findKeptEntities (complexity 19, lines 862–916); installPlan (complexity 17, lines 1206–1294)
+- 23 of its 76 changes in the last year were bug fixes (30%, by commit message)
 - methods share little state: 11% of method pairs use a common field (TCC); 13 of 26 fields are used by at most 2 of 37 methods
 - 11 of its 24 injected dependencies serve at most 2 methods: accessControlService only in checkEntityGroup; assetProfileService only in setAsDefaultRuleChain; converterService only in findDevicePackageEntity
 - usually changes together with TbDeviceInstallDialogComponent (21×), IotHubService (20×), IotHubApiService (17×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion service combining distinct installation, update, kept-entity, deletion, and install-plan workflows, with little shared state across methods; the excerpt shows these responsibilities collected in one class [`DefaultIotHubService.java:112`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L112), [`DefaultIotHubService.java:425`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L425), [`DefaultIotHubService.java:863`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L863), [`DefaultIotHubService.java:1207`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L1207). With frequent changes and high complexity, changing one workflow risks unintended effects on other responsibilities; a concrete first step is to extract the kept-entity and device-package validation/deletion cluster into a focused service [`DefaultIotHubService.java:863`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L863), [`DefaultIotHubService.java:980`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L980), [`DefaultIotHubService.java:1014`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L1014).
+> **Assessment (gpt-6-luna):** This points to a high-churn, high-complexity service spanning distinct responsibilities, including item installation and updating, kept-entity handling, deletion, and install-plan orchestration; the low shared-field usage further suggests these concerns may be separable [`DefaultIotHubService.java:162`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L162); [`DefaultIotHubService.java:863`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L863); [`DefaultIotHubService.java:1089`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L1089). Because changes in this frequently modified service must be made amid substantial branching complexity, they are harder to isolate and validate; first extract install-plan resolution, execution, and rollback into a focused collaborator, preserving the service interface and adding focused tests [`DefaultIotHubService.java:1089`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L1089); [`DefaultIotHubService.java:1207`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L1207); [`DefaultIotHubService.java:1301`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L1301).
 >
 > Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `DefaultIotHubService.java:112`, `DefaultIotHubService.java:425`, `DefaultIotHubService.java:863`
+> Cited: `DefaultIotHubService.java:162`, `DefaultIotHubService.java:863`, `DefaultIotHubService.java:1089`
 
 Code: [`DefaultIotHubService.java:108-1353`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L108-L1353), [`DefaultIotHubService.java:424-515`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L424-L515), [`DefaultIotHubService.java:862-916`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L862-L916) and 1 more
 
@@ -272,6 +275,7 @@ Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 502,879 → 
 | Commits over 1,000 lines per month: 5.8 → 3.1 | Improvement |  |
 | Test lines added per code line: 0.24 → 0.37 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 1.7% | Neutral |  |
+| Commits that fix bugs (by message): 25.0% → 31.9% | Degradation |  |
 | 103 of the 390 largest files (≥ 434 LOC) were created after 2025-03-01 | Neutral |  |
 | Duplicated code: 5.7% → 5.2% | Neutral |  |
 
@@ -310,10 +314,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,348 | 5,553 (3,326) | $0.0054 |
+| Headline assessments | 10 | 14,435 | 5,610 (3,459) | $0.0054 |
 | Module descriptions | 18 | 24,281 | 8,957 (4,312) | $0.0090 |
 | Before/after verdicts | 8 | 3,630 | 2,140 (1,537) | $0.0017 |
-| Total | 36 | 42,259 | 16,650 (9,175) | $0.0161 |
+| Total | 36 | 42,346 | 16,707 (9,308) | $0.0162 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

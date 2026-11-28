@@ -141,15 +141,16 @@ Code: [`UserCoreModelSchema.java:23`](https://github.com/keycloak/keycloak/blob/
 - part of the 352-class dependency cycle through OIDCLoginProtocol
 - hotspot #1 of 6,303 files (changes × size)
 - most complex of its 53 functions: requestCredential (complexity 45, lines 781–1112); createCredentialOffer (complexity 23, lines 463–626); validateRequestEncryption (complexity 20, lines 1120–1207)
+- 13 of its 72 changes in the last year were bug fixes (18%, by commit message)
 - methods share little state: 26% of method pairs use a common field (TCC); 4 of 6 fields are used by at most 2 of 47 methods
 - 1 of its 1 injected dependencies serve at most 2 methods: timeProvider only in createCredentialOffer, getVCToSign
 - usually changes together with PreAuthorizedCodeGrantType (24×), OID4VCAuthorizationDetailsProcessor (18×), OID4VCIssuerWellKnownProvider (12×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion endpoint combining credential-offer creation with credential-request validation, encryption, and issuance; the large, complex request flow and low shared-field use suggest these responsibilities can be separated [`OID4VCIssuerEndpoint.java:466-628`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L466-L628); [`OID4VCIssuerEndpoint.java:785-1217`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L785-L1217). With frequent changes and tightly coupled neighboring classes, modifying this endpoint risks making unrelated issuance paths harder to reason about and increasing regression risk. First, extract request parsing, encryption, and validation from `requestCredential` into a dedicated collaborator, keeping the endpoint as the orchestration boundary.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion endpoint combining credential-offer creation with credential-request validation, proof handling, and encryption; the separate high-complexity paths support that diagnosis (createCredentialOffer at 466–628; requestCredential and validateRequestEncryption at 785–1207). With 72 changes and 334 cyclomatic complexity, changes to one flow can be difficult to isolate and validate, increasing regression risk. First, extract request validation and encryption into a focused collaborator, keeping the endpoint responsible for routing and orchestration.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; all 6 numbers found in the facts or code.
 >
-> Cited: `OID4VCIssuerEndpoint.java:466-628`, `OID4VCIssuerEndpoint.java:785-1217`
+> Cited: `OID4VCIssuerEndpoint.java:466-628`, `OID4VCIssuerEndpoint.java:785-1207`
 
 Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L161-L2048), [`OID4VCIssuerEndpoint.java:781-1112`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L781-L1112), [`OID4VCIssuerEndpoint.java:463-626`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L463-L626) and 1 more
 
@@ -165,13 +166,14 @@ Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloa
 - also hotspot #4 of 6,303 files (changes × size)
 - crosses the layering (1 dependency): depends on the web layer
 - most complex of its 74 functions: createOrJoinLogoutSession (complexity 21, lines 414–482); verifyIdentityToken (complexity 16, lines 1639–1737); executeAction (complexity 11, lines 1428–1495)
+- 6 of its 28 changes in the last year were bug fixes (21%, by commit message)
 - usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a god class combining distinct authentication, logout, required-action, and token-verification responsibilities, as shown by the separate method groups in `AuthenticationManager` [`AuthenticationManager.java:306-414`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L414); [`AuthenticationManager.java:1233-1408`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1408); [`AuthenticationManager.java:1639-1737`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1737). With 79 dependents across 10 modules and frequent changes, modifying one flow risks unintended effects across other flows and callers. First, extract the logout lifecycle into a focused component, initially keeping the existing methods as delegating entry points to limit disruption.
+> **Assessment (gpt-6-luna):** The evidence points to a god class combining logout workflows, session and cookie handling, required actions, and token verification, with high complexity and broad cross-module coupling [`AuthenticationManager.java:143`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143); [`AuthenticationManager.java:306-898`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L898); [`AuthenticationManager.java:1233-1639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1639). Because many dependents and frequently co-changing authentication components rely on it, changes can affect multiple responsibilities and be harder to isolate and validate. The first concrete step is to extract the logout workflow into a dedicated collaborator, starting with the backchannel and browser logout paths.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; the named class exists; all 2 numbers found in the facts or code.
+> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `AuthenticationManager.java:306-414`, `AuthenticationManager.java:1233-1408`, `AuthenticationManager.java:1639-1737`
+> Cited: `AuthenticationManager.java:143`, `AuthenticationManager.java:306-898`, `AuthenticationManager.java:1233-1639`
 
 Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L1924), [`AuthenticationManager.java:414-482`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L414-L482), [`AuthenticationManager.java:1639-1737`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1737) and 1 more
 
@@ -184,13 +186,14 @@ Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keyclo
 - 30 authors over its lifetime, used by 1 class
 - hotspot #7 of 6,303 files (changes × size)
 - most complex of its 64 functions: produceUserDefinedPersistenceUnits (complexity 24, lines 516–587); enlistMappingFileEntities (complexity 17, lines 589–639); loadDeployedScriptProviders (complexity 10, lines 1126–1160)
+- 9 of its 31 changes in the last year were bug fixes (29%, by commit message)
 - usually changes together with KeycloakRecorder (54×), PropertyMappers (35×), Picocli (22×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a high-churn, high-complexity processor combining distinct build-time responsibilities, including persistence-unit handling, routing/configuration, health checks, and script-provider loading [`KeycloakProcessor.java:296-362`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L296-L362); [`KeycloakProcessor.java:477-589`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L477-L589); [`KeycloakProcessor.java:1126-1162`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L1126-L1162). With 31 changes and complexity 198, modifying one concern risks regressions in others and makes behavior harder to understand and verify. Start by extracting persistence-unit handling into a focused component, beginning with the most complex persistence-unit method identified in the findings.
+> **Assessment (gpt-6-luna):** The evidence points to a high-churn, complex processor combining persistence-unit handling, health-check configuration, and script-provider loading [`KeycloakProcessor.java:589-641`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L641); [`KeycloakProcessor.java:948-981`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L948-L981); [`KeycloakProcessor.java:1126-1162`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L1126-L1162). Because unrelated concerns change in this large, complex class, modifications are harder to review and carry greater regression risk. Start by extracting persistence-unit processing into a focused component, beginning with the mapping-file entity handling.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `KeycloakProcessor.java:296-362`, `KeycloakProcessor.java:477-589`, `KeycloakProcessor.java:1126-1162`
+> Cited: `KeycloakProcessor.java:589-641`, `KeycloakProcessor.java:948-981`, `KeycloakProcessor.java:1126-1162`
 
 Code: [`KeycloakProcessor.java:200-1315`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L200-L1315), [`KeycloakProcessor.java:516-587`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L516-L587), [`KeycloakProcessor.java:589-639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L639) and 1 more
 
@@ -271,6 +274,7 @@ Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 406,308 → 
 | Commits over 1,000 lines per month: 3.3 → 2.3 | Improvement |  |
 | Test lines added per code line: 0.63 → 1.56 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 3.5% | Neutral |  |
+| Commits that fix bugs (by message): 12.6% → 17.3% | Degradation |  |
 | 44 of the 318 largest files (≥ 282 LOC) were created after 2025-03-01 | Neutral |  |
 | Duplicated code: 8.6% → 7.4% | Improvement |  |
 
@@ -309,10 +313,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,555 | 6,019 (3,920) | $0.0054 |
+| Headline assessments | 10 | 14,642 | 6,078 (4,052) | $0.0054 |
 | Module descriptions | 12 | 15,735 | 7,050 (3,918) | $0.0066 |
 | Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
-| Total | 31 | 34,567 | 15,568 (9,562) | $0.0140 |
+| Total | 31 | 34,654 | 15,627 (9,694) | $0.0140 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

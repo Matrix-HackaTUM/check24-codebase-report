@@ -35,6 +35,7 @@ export type ClassNode = {
   loc: number;
   complexity: number;
   churn: number;
+  fixes?: number;
   commits: number;
   authors: number;
   first_commit?: string;

@@ -847,6 +847,21 @@
     },
     {
       "facts": [
+        "24 months before 2025-03-01: 26.0%; 21 months since: 23.7%"
+      ],
+      "id": "signal:fix-share",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.2367,
+        "before": 0.2601,
+        "change": -0.0899
+      },
+      "nodes": [],
+      "title": "Commits that fix bugs (by message): 26.0% → 23.7%",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
         "largest new ones: ExerciseVariantAiModalWizardComponent (1,897), QuizQuestionPoolComponent (1,546), ChecklistPanelComponent (1,421), PdfViewerComponent (1,253), MessageEditorComponent (1,187)"
       ],
       "id": "signal:large-new-files",

@@ -279,6 +279,7 @@ def _god_classes(ctx: Context, member_of: dict[str, str], crossing: dict[str, li
         facts += crossing.get(node["id"], [])
         locations = [ctx.class_location(node["id"])]
         _add_functions(ctx, node, facts, locations)
+        _add_fixes(node, facts)
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         high = node["loc"] >= t["loc_high"] and node["fan_in"] >= t["fan_in_high"]
@@ -426,6 +427,7 @@ def _hotspots(ctx: Context, member_of: dict[str, str], crossing: dict[str, list[
         facts += crossing.get(node["id"], [])
         locations = [ctx.class_location(node["id"])]
         _add_functions(ctx, node, facts, locations)
+        _add_fixes(node, facts)
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         dependent_modules = {ctx.nodes[p]["module"] for p in ctx.g.predecessors(node["id"])}
@@ -455,6 +457,12 @@ def _add_functions(ctx: "Context", node: dict, facts: list[str], locations: list
     facts.append(f"most complex of its {total} functions: " + "; ".join(
         f"{fn['name']} (complexity {fn['complexity']}, lines {fn['start_line']}–{fn['end_line']})" for fn in complex_ones))
     locations += [ctx.link(node["id"], fn["start_line"], fn["end_line"]) for fn in complex_ones]
+
+
+def _add_fixes(node: dict, facts: list[str]) -> None:
+    if node.get("fixes") and node["churn"]:
+        facts.append(f"{node['fixes']} of its {node['churn']} changes in the last year were bug fixes "
+                     f"({node['fixes'] / node['churn']:.0%}, by commit message)")
 
 
 def _add_cohesion(node: dict, facts: list[str]) -> None:
@@ -526,7 +534,7 @@ def _count(n: int, one: str, many: str) -> str:
 
 def _node_metrics(node: dict, dependent_modules: int) -> dict:
     keys = ("loc", "complexity", "fan_in", "fan_out", "instability", "churn", "churn_lines", "commits",
-            "authors", "hotspot")
+            "authors", "hotspot", "fixes")
     return {**{k: node[k] for k in keys}, "dependent_modules": dependent_modules, "module": node["module"]}
 
 

@@ -825,6 +825,21 @@
     },
     {
       "facts": [
+        "24 months before 2025-03-01: 25.0%; 21 months since: 31.9%"
+      ],
+      "id": "signal:fix-share",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.3187,
+        "before": 0.2499,
+        "change": 0.2752
+      },
+      "nodes": [],
+      "title": "Commits that fix bugs (by message): 25.0% → 31.9%",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
         "largest new ones: TbDeviceInstallDialogComponent (3,127), DefaultSolutionService (1,935), SchedulerEventsComponent (1,635), TbIotHubBrowseComponent (1,606), ActivatePlatformComponent (1,595)"
       ],
       "id": "signal:large-new-files",

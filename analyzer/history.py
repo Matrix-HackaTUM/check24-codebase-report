@@ -13,11 +13,15 @@ from analyzer.common import git, load_meta, read_json, write_json
 from analyzer.filters import exclusion_reason
 
 AI_ERA_CUTOFF = "2025-03-01"
+BUG_FIX = re.compile(
+    r"\b(?:fix|fixes|fixed|fixing|bug|bugs|bugfix|hotfix|regression)\b|\b(?:fixes|closes|resolves)\s+#\d+",
+    re.IGNORECASE,
+)
 RECENT_DAYS = 365
 MAX_COCHANGE_FILES = 30
 BULK_COMMIT_FILES = 100
 HISTORY_JOBS = 6
-HISTORY_VERSION = "3"
+HISTORY_VERSION = "4"
 HISTORY_CACHE = Path("cache/history")
 MIN_COCHANGE = 5
 LARGE_COMMIT_LINES = 1000
@@ -45,6 +49,7 @@ class FileStats:
     lines: int = 0
     recent_commits: int = 0
     recent_lines: int = 0
+    recent_fix_commits: int = 0
     after_cutoff_commits: int = 0
     after_cutoff_lines: int = 0
     ai_commits: int = 0
@@ -65,6 +70,7 @@ class MonthStats:
     ai_commits: int = 0
     ai_code_lines: int = 0
     large_commits: int = 0
+    fix_commits: int = 0
     bulk_commits: int = 0
     authors: set = field(default_factory=set)
     sizes: list = field(default_factory=list)
@@ -104,7 +110,9 @@ def _analyze(root: Path, sha: str, tracked: set[str], units: dict[str, list[str]
     for owner, parts in units.items():
         for part in parts:
             part_of.setdefault(part, owner)
-    unit_stats: dict[str, dict] = {owner: {"commits": 0, "recent_commits": 0, "recent_lines": 0} for owner in units}
+    unit_stats: dict[str, dict] = {
+        owner: {"commits": 0, "recent_commits": 0, "recent_lines": 0, "recent_fix_commits": 0} for owner in units
+    }
     head_ts = int(git(root, "show", "-s", "--format=%at", sha))
     recent_since = head_ts - RECENT_DAYS * 86400
     cutoff_ts = int(datetime.fromisoformat(AI_ERA_CUTOFF).replace(tzinfo=timezone.utc).timestamp())
@@ -124,8 +132,11 @@ def _analyze(root: Path, sha: str, tracked: set[str], units: dict[str, list[str]
         total += 1
         date = _date(commit.ts)
         commit_tools = _ai_tools(commit)
+        is_fix = bool(BUG_FIX.search(commit.body.strip().split("\n", 1)[0]))
         month = months[date[:7]]
         month.commits += 1
+        if is_fix:
+            month.fix_commits += 1
         month.authors.add(commit.author)
         if commit_tools:
             month.ai_commits += 1
@@ -161,7 +172,7 @@ def _analyze(root: Path, sha: str, tracked: set[str], units: dict[str, list[str]
                 touched.append(current)
                 if not bulk and current in part_of:
                     unit_lines[part_of[current]] = unit_lines.get(part_of[current], 0) + lines
-                _record(files[current], commit, date, lines, commit_tools, recent_since, cutoff_ts, bulk)
+                _record(files[current], commit, date, lines, commit_tools, recent_since, cutoff_ts, bulk, is_fix)
 
         if code_lines:
             month.sizes.append(code_lines)
@@ -176,6 +187,8 @@ def _analyze(root: Path, sha: str, tracked: set[str], units: dict[str, list[str]
             if commit.ts >= recent_since:
                 stats["recent_commits"] += 1
                 stats["recent_lines"] += changed
+                if is_fix:
+                    stats["recent_fix_commits"] += 1
         unique = sorted(set(touched))
         if 2 <= len(unique) <= MAX_COCHANGE_FILES:
             pairs.update(combinations(unique, 2))
@@ -301,7 +314,7 @@ def _kind(path: str) -> str | None:
 
 
 def _record(s: FileStats, commit: Commit, date: str, lines: int, tools: set, recent_since: int, cutoff_ts: int,
-            bulk: bool) -> None:
+            bulk: bool, is_fix: bool) -> None:
     s.first = date
     if not s.last:
         s.last = date
@@ -314,6 +327,8 @@ def _record(s: FileStats, commit: Commit, date: str, lines: int, tools: set, rec
     if commit.ts >= recent_since:
         s.recent_commits += 1
         s.recent_lines += lines
+        if is_fix:
+            s.recent_fix_commits += 1
     if commit.ts >= cutoff_ts:
         s.after_cutoff_commits += 1
         s.after_cutoff_lines += lines
@@ -328,6 +343,7 @@ def _file_json(s: FileStats) -> dict:
         "lines": s.lines,
         "recent_commits": s.recent_commits,
         "recent_lines": s.recent_lines,
+        "recent_fix_commits": s.recent_fix_commits,
         "after_cutoff_commits": s.after_cutoff_commits,
         "after_cutoff_lines": s.after_cutoff_lines,
         "ai_commits": s.ai_commits,
@@ -353,6 +369,7 @@ def _month_json(month: str, s: MonthStats) -> dict:
         "ai_commits": s.ai_commits,
         "ai_code_lines": s.ai_code_lines,
         "large_commits": s.large_commits,
+        "fix_commits": s.fix_commits,
         "bulk_commits": s.bulk_commits,
         "p50_commit_lines": _percentile(sizes, 0.5),
         "p90_commit_lines": _percentile(sizes, 0.9),

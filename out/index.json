@@ -4,10 +4,10 @@
     "findings": 112,
     "high": 29,
     "llm_usage": {
-      "completion_tokens": 12691,
-      "cost_usd": 0.011763,
-      "prompt_tokens": 29628,
-      "reasoning_tokens": 8035,
+      "completion_tokens": 12311,
+      "cost_usd": 0.011548,
+      "prompt_tokens": 29715,
+      "reasoning_tokens": 7608,
       "requests": 26
     },
     "name": "artemis",
@@ -55,10 +55,10 @@
     "findings": 145,
     "high": 25,
     "llm_usage": {
-      "completion_tokens": 15568,
-      "cost_usd": 0.013957,
-      "prompt_tokens": 34567,
-      "reasoning_tokens": 9562,
+      "completion_tokens": 15627,
+      "cost_usd": 0.014005,
+      "prompt_tokens": 34654,
+      "reasoning_tokens": 9694,
       "requests": 31
     },
     "name": "keycloak",
@@ -106,10 +106,10 @@
     "findings": 180,
     "high": 26,
     "llm_usage": {
-      "completion_tokens": 16650,
-      "cost_usd": 0.016109,
-      "prompt_tokens": 42259,
-      "reasoning_tokens": 9175,
+      "completion_tokens": 16707,
+      "cost_usd": 0.016156,
+      "prompt_tokens": 42346,
+      "reasoning_tokens": 9308,
       "requests": 36
     },
     "name": "thingsboard",

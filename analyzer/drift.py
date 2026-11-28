@@ -323,6 +323,8 @@ def _signals(history: dict, after: dict, meta: dict) -> list[dict]:
          ratio(since, "test_added", "code_added"), "good-if-up", "{:.2f}"),
         ("ai-share", "Commits naming an AI tool", ratio(before, "ai_commits", "commits"), ratio(since, "ai_commits", "commits"),
          "neutral", "{:.1%}"),
+        ("fix-share", "Commits that fix bugs (by message)", ratio(before, "fix_commits", "commits"),
+         ratio(since, "fix_commits", "commits"), "risk-if-up", "{:.1%}"),
     ]
     items = []
     for key, label, b, a, rule, fmt in rows:

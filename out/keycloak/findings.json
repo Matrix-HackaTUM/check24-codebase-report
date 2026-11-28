@@ -3321,6 +3321,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #1 of 6,303 files (changes × size)",
         "most complex of its 53 functions: requestCredential (complexity 45, lines 781–1112); createCredentialOffer (complexity 23, lines 463–626); validateRequestEncryption (complexity 20, lines 1120–1207)",
+        "13 of its 72 changes in the last year were bug fixes (18%, by commit message)",
         "methods share little state: 26% of method pairs use a common field (TCC); 4 of 6 fields are used by at most 2 of 47 methods",
         "1 of its 1 injected dependencies serve at most 2 methods: timeProvider only in createCredentialOffer, getVCToSign",
         "usually changes together with PreAuthorizedCodeGrantType (24×), OID4VCAuthorizationDetailsProcessor (18×), OID4VCIssuerWellKnownProvider (12×)"
@@ -3334,6 +3335,7 @@
         "dependent_modules": 1,
         "fan_in": 6,
         "fan_out": 92,
+        "fixes": 13,
         "hotspot": 1.0,
         "instability": 0.939,
         "loc": 1451,
@@ -3343,7 +3345,7 @@
     "headline": true,
     "id": "hotspot:services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion endpoint combining credential-offer creation with credential-request validation, encryption, and issuance; the large, complex request flow and low shared-field use suggest these responsibilities can be separated (services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java:466-628; services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java:785-1217). With frequent changes and tightly coupled neighboring classes, modifying this endpoint risks making unrelated issuance paths harder to reason about and increasing regression risk. First, extract request parsing, encryption, and validation from `requestCredential` into a dedicated collaborator, keeping the endpoint as the orchestration boundary.",
+    "llm_assessment": "The evidence points to a low-cohesion endpoint combining credential-offer creation with credential-request validation, proof handling, and encryption; the separate high-complexity paths support that diagnosis (createCredentialOffer at 466–628; requestCredential and validateRequestEncryption at 785–1207). With 72 changes and 334 cyclomatic complexity, changes to one flow can be difficult to isolate and validate, increasing regression risk. First, extract request validation and encryption into a focused collaborator, keeping the endpoint responsible for routing and orchestration.",
     "llm_citations": [
       {
         "end_line": 628,
@@ -3351,7 +3353,7 @@
         "start_line": 466
       },
       {
-        "end_line": 1217,
+        "end_line": 1207,
         "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
         "start_line": 785
       }
@@ -3359,8 +3361,8 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
-    "llm_symbols_checked": 1,
+    "llm_numbers_checked": 6,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -3409,6 +3411,7 @@
         "also hotspot #4 of 6,303 files (changes × size)",
         "crosses the layering (1 dependency): depends on the web layer",
         "most complex of its 74 functions: createOrJoinLogoutSession (complexity 21, lines 414–482); verifyIdentityToken (complexity 16, lines 1639–1737); executeAction (complexity 11, lines 1428–1495)",
+        "6 of its 28 changes in the last year were bug fixes (21%, by commit message)",
         "usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)"
       ],
       "metrics": {
@@ -3420,6 +3423,7 @@
         "dependent_modules": 10,
         "fan_in": 79,
         "fan_out": 92,
+        "fixes": 6,
         "hotspot": 0.9989,
         "instability": 0.538,
         "loc": 1396,
@@ -3429,29 +3433,29 @@
     "headline": true,
     "id": "god-class:services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a god class combining distinct authentication, logout, required-action, and token-verification responsibilities, as shown by the separate method groups in `AuthenticationManager` (services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:306-414; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1233-1408; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1639-1737). With 79 dependents across 10 modules and frequent changes, modifying one flow risks unintended effects across other flows and callers. First, extract the logout lifecycle into a focused component, initially keeping the existing methods as delegating entry points to limit disruption.",
+    "llm_assessment": "The evidence points to a god class combining logout workflows, session and cookie handling, required actions, and token verification, with high complexity and broad cross-module coupling (services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:143-143; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:306-898; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1233-1639). Because many dependents and frequently co-changing authentication components rely on it, changes can affect multiple responsibilities and be harder to isolate and validate. The first concrete step is to extract the logout workflow into a dedicated collaborator, starting with the backchannel and browser logout paths.",
     "llm_citations": [
       {
-        "end_line": 414,
+        "end_line": 143,
+        "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+        "start_line": 143
+      },
+      {
+        "end_line": 898,
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "start_line": 306
       },
       {
-        "end_line": 1408,
+        "end_line": 1639,
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "start_line": 1233
-      },
-      {
-        "end_line": 1737,
-        "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
-        "start_line": 1639
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 2,
-    "llm_symbols_checked": 1,
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -3497,6 +3501,7 @@
         "30 authors over its lifetime, used by 1 class",
         "hotspot #7 of 6,303 files (changes × size)",
         "most complex of its 64 functions: produceUserDefinedPersistenceUnits (complexity 24, lines 516–587); enlistMappingFileEntities (complexity 17, lines 589–639); loadDeployedScriptProviders (complexity 10, lines 1126–1160)",
+        "9 of its 31 changes in the last year were bug fixes (29%, by commit message)",
         "usually changes together with KeycloakRecorder (54×), PropertyMappers (35×), Picocli (22×)"
       ],
       "metrics": {
@@ -3508,6 +3513,7 @@
         "dependent_modules": 1,
         "fan_in": 1,
         "fan_out": 86,
+        "fixes": 9,
         "hotspot": 0.9978,
         "instability": 0.989,
         "loc": 1046,
@@ -3517,17 +3523,17 @@
     "headline": true,
     "id": "hotspot:quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a high-churn, high-complexity processor combining distinct build-time responsibilities, including persistence-unit handling, routing/configuration, health checks, and script-provider loading (quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:296-362; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:477-589; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:1126-1162). With 31 changes and complexity 198, modifying one concern risks regressions in others and makes behavior harder to understand and verify. Start by extracting persistence-unit handling into a focused component, beginning with the most complex persistence-unit method identified in the findings.",
+    "llm_assessment": "The evidence points to a high-churn, complex processor combining persistence-unit handling, health-check configuration, and script-provider loading (quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:589-641; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:948-981; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:1126-1162). Because unrelated concerns change in this large, complex class, modifications are harder to review and carry greater regression risk. Start by extracting persistence-unit processing into a focused component, beginning with the mapping-file entity handling.",
     "llm_citations": [
       {
-        "end_line": 362,
+        "end_line": 641,
         "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
-        "start_line": 296
+        "start_line": 589
       },
       {
-        "end_line": 589,
+        "end_line": 981,
         "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
-        "start_line": 477
+        "start_line": 948
       },
       {
         "end_line": 1162,
@@ -3538,7 +3544,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 2,
+    "llm_numbers_checked": 0,
     "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
@@ -4386,6 +4392,7 @@
         "part of the 9-class dependency cycle through UserStoragePrivateUtil",
         "hotspot #6 of 6,303 files (changes × size)",
         "most complex of its 47 functions: importRealm (complexity 109, lines 215–558); updateRealm (complexity 102, lines 829–1043); convertDeprecatedApplications (complexity 32, lines 1127–1194)",
+        "2 of its 20 changes in the last year were bug fixes (10%, by commit message)",
         "methods share little state: 62% of method pairs use a common field (TCC); 0 of 1 fields are used by at most 2 of 10 methods",
         "usually changes together with ModelToRepresentation (27×), RepresentationToModel (19×), RealmAdapter (17×)"
       ],
@@ -4398,6 +4405,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 105,
+        "fixes": 2,
         "hotspot": 0.9982,
         "instability": 0.972,
         "loc": 1634,
@@ -4453,6 +4461,7 @@
         "hotspot #8 of 6,303 files (changes × size)",
         "crosses the layering (2 dependencies): depends on the web layer",
         "most complex of its 59 functions: authenticated (complexity 22, lines 722–865); getTokenV1 (complexity 17, lines 630–720); performAccountLinking (complexity 17, lines 1196–1287)",
+        "2 of its 22 changes in the last year were bug fixes (9%, by commit message)",
         "methods share little state: 51% of method pairs use a common field (TCC); 1 of 7 fields are used by at most 2 of 49 methods",
         "usually changes together with LoginActionsService (35×), AuthenticationManager (30×), AbstractOAuth2IdentityProvider (25×)"
       ],
@@ -4465,6 +4474,7 @@
         "dependent_modules": 5,
         "fan_in": 13,
         "fan_out": 96,
+        "fixes": 2,
         "hotspot": 0.9974,
         "instability": 0.881,
         "loc": 1298,
@@ -4531,6 +4541,7 @@
         "dependent_modules": 1,
         "fan_in": 1,
         "fan_out": 50,
+        "fixes": 0,
         "hotspot": 0.9971,
         "instability": 0.98,
         "loc": 1156,
@@ -4574,6 +4585,7 @@
         "part of the 31-class dependency cycle through KeycloakModelUtils",
         "also hotspot #16 of 6,303 files (changes × size)",
         "most complex of its 96 functions: cloneContextToSession (complexity 19, lines 451–502); isFlowUsed (complexity 16, lines 1258–1281)",
+        "3 of its 21 changes in the last year were bug fixes (14%, by commit message)",
         "usually changes together with RepresentationToModel (30×), ModelToRepresentation (29×), RealmAdapter (24×)"
       ],
       "metrics": {
@@ -4585,6 +4597,7 @@
         "dependent_modules": 26,
         "fan_in": 214,
         "fan_out": 51,
+        "fixes": 3,
         "hotspot": 0.9945,
         "instability": 0.192,
         "loc": 962,
@@ -4634,6 +4647,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "also hotspot #2 of 6,303 files (changes × size)",
         "most complex of its 90 functions: isValidScope (complexity 28, lines 730–851); generateUserInfoClaims (complexity 28, lines 996–1085); verifyConfirmationBinding (complexity 27, lines 421–492)",
+        "8 of its 51 changes in the last year were bug fixes (16%, by commit message)",
         "usually changes together with AuthenticationManager (87×), OIDCLoginProtocolService (55×), RealmManager (41×)"
       ],
       "metrics": {
@@ -4645,6 +4659,7 @@
         "dependent_modules": 6,
         "fan_in": 61,
         "fan_out": 103,
+        "fixes": 8,
         "hotspot": 0.9996,
         "instability": 0.628,
         "loc": 1428,
@@ -4895,6 +4910,7 @@
         "also hotspot #3 of 6,303 files (changes × size)",
         "crosses the layering (1 dependency): depends on services, repositories or the web layer",
         "most complex of its 70 functions: createClient (complexity 22, lines 367–444); updateComponent (complexity 20, lines 1213–1264); updateClient (complexity 19, lines 455–533)",
+        "3 of its 30 changes in the last year were bug fixes (10%, by commit message)",
         "usually changes together with ModelToRepresentation (136×), RealmAdapter (74×), RealmModel (55×)"
       ],
       "metrics": {
@@ -4906,6 +4922,7 @@
         "dependent_modules": 7,
         "fan_in": 45,
         "fan_out": 107,
+        "fixes": 3,
         "hotspot": 0.9993,
         "instability": 0.704,
         "loc": 1592,
@@ -5062,6 +5079,7 @@
         "also hotspot #5 of 6,303 files (changes × size)",
         "crosses the layering (1 dependency): depends on services, repositories or the web layer",
         "most complex of its 74 functions: toRepresentation (complexity 18, lines 494–698); toRepresentation (complexity 11, lines 314–358); toRepresentation (complexity 10, lines 1000–1053)",
+        "3 of its 27 changes in the last year were bug fixes (11%, by commit message)",
         "usually changes together with RepresentationToModel (136×), RealmAdapter (103×), RealmModel (80×)"
       ],
       "metrics": {
@@ -5073,6 +5091,7 @@
         "dependent_modules": 11,
         "fan_in": 76,
         "fan_out": 112,
+        "fixes": 3,
         "hotspot": 0.9985,
         "instability": 0.596,
         "loc": 1338,
@@ -5241,6 +5260,7 @@
         "changed in 54 commits in the last 12 months by 53 authors overall",
         "also hotspot #13 of 6,303 files (changes × size)",
         "most complex of its 47 functions: configure (complexity 22, lines 380–447)",
+        "1 of its 54 changes in the last year were bug fixes (2%, by commit message)",
         "methods share little state: 36% of method pairs use a common field (TCC); 2 of 3 fields are used by at most 2 of 10 methods",
         "usually changes together with KeycloakProcessor (16×), ServerInfoAdminResource (13×), utils/useIsFeatureEnabled.ts (10×)"
       ],
@@ -5253,6 +5273,7 @@
         "dependent_modules": 40,
         "fan_in": 271,
         "fan_out": 3,
+        "fixes": 1,
         "hotspot": 0.9956,
         "instability": 0.011,
         "loc": 417,
@@ -5347,6 +5368,7 @@
         "part of the 347-class dependency cycle through src/routes.tsx",
         "hotspot #10 of 6,303 files (changes × size)",
         "most complex of its 2 functions: ScopeForm (complexity 115, lines 97–1006)",
+        "3 of its 25 changes in the last year were bug fixes (12%, by commit message)",
         "usually changes together with client-scopes/ClientScopesSection.tsx (6×), details/oid4vciAttributes.ts (6×), ClientScopeModel (6×)"
       ],
       "metrics": {
@@ -5358,6 +5380,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 14,
+        "fixes": 3,
         "hotspot": 0.9967,
         "instability": 0.824,
         "loc": 936,
@@ -5400,6 +5423,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #12 of 6,303 files (changes × size)",
         "most complex of its 58 functions: extractIdentity (complexity 28, lines 451–568); validateToken (complexity 12, lines 792–825); validateJwt (complexity 12, lines 926–982)",
+        "4 of its 24 changes in the last year were bug fixes (17%, by commit message)",
         "usually changes together with AbstractOAuth2IdentityProvider (48×), TwitterIdentityProvider (22×), IdentityBrokerService (21×)"
       ],
       "metrics": {
@@ -5411,6 +5435,7 @@
         "dependent_modules": 3,
         "fan_in": 11,
         "fan_out": 65,
+        "fixes": 4,
         "hotspot": 0.9959,
         "instability": 0.855,
         "loc": 942,
@@ -5466,6 +5491,7 @@
         "hotspot #11 of 6,303 files (changes × size)",
         "crosses the layering (3 dependencies): depends on the web layer",
         "most complex of its 69 functions: loginRequest (complexity 34, lines 481–609); logoutRequest (complexity 25, lines 637–773); handleSamlRequest (complexity 16, lines 315–388)",
+        "4 of its 18 changes in the last year were bug fixes (22%, by commit message)",
         "methods share little state: 1% of method pairs use a common field (TCC); 4 of 4 fields are used by at most 2 of 19 methods",
         "usually changes together with SamlProtocol (48×), SAMLEndpoint (25×), AuthenticationManager (25×)"
       ],
@@ -5478,6 +5504,7 @@
         "dependent_modules": 2,
         "fan_in": 8,
         "fan_out": 100,
+        "fixes": 4,
         "hotspot": 0.9963,
         "instability": 0.926,
         "loc": 1275,
@@ -5532,6 +5559,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #14 of 6,303 files (changes × size)",
         "most complex of its 52 functions: updateUser (complexity 24, lines 195–296); updateUserFromRep (complexity 14, lines 319–354); matchesSearch (complexity 13, lines 629–647)",
+        "1 of its 19 changes in the last year were bug fixes (5%, by commit message)",
         "methods share little state: 70% of method pairs use a common field (TCC); 3 of 8 fields are used by at most 2 of 43 methods",
         "usually changes together with UsersResource (18×), AccountRestService (15×), AuthenticationManager (14×)"
       ],
@@ -5544,6 +5572,7 @@
         "dependent_modules": 2,
         "fan_in": 2,
         "fan_out": 83,
+        "fixes": 1,
         "hotspot": 0.9952,
         "instability": 0.976,
         "loc": 1178,
@@ -5611,6 +5640,7 @@
         "dependent_modules": 1,
         "fan_in": 4,
         "fan_out": 63,
+        "fixes": 0,
         "hotspot": 0.9948,
         "instability": 0.94,
         "loc": 1009,
@@ -5665,6 +5695,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #20 of 6,303 files (changes × size)",
         "most complex of its 46 functions: updateClientFromRep (complexity 13, lines 858–898)",
+        "8 of its 29 changes in the last year were bug fixes (28%, by commit message)",
         "methods share little state: 85% of method pairs use a common field (TCC); 2 of 7 fields are used by at most 2 of 38 methods",
         "usually changes together with RealmAdminResource (46×), ClientsResource (44×), UsersResource (33×)"
       ],
@@ -5677,6 +5708,7 @@
         "dependent_modules": 2,
         "fan_in": 4,
         "fan_out": 66,
+        "fixes": 8,
         "hotspot": 0.993,
         "instability": 0.943,
         "loc": 668,
@@ -5719,6 +5751,7 @@
         "part of the 9-class dependency cycle through UserStoragePrivateUtil",
         "hotspot #18 of 6,303 files (changes × size)",
         "most complex of its 90 functions: query (complexity 15, lines 318–393); getGroupMembersStream (complexity 11, lines 625–653); getUserByCredential (complexity 10, lines 225–265)",
+        "1 of its 19 changes in the last year were bug fixes (5%, by commit message)",
         "usually changes together with UserCacheSession (45×), JpaUserProvider (33×), UserProvider (27×)"
       ],
       "metrics": {
@@ -5730,6 +5763,7 @@
         "dependent_modules": 1,
         "fan_in": 1,
         "fan_out": 67,
+        "fixes": 1,
         "hotspot": 0.9937,
         "instability": 0.985,
         "loc": 1047,
@@ -5782,6 +5816,7 @@
         "1,248 lines of code, cyclomatic complexity 159",
         "49 authors over its lifetime, used by 6 classes",
         "hotspot #17 of 6,303 files (changes × size)",
+        "1 of its 16 changes in the last year were bug fixes (6%, by commit message)",
         "methods share little state: 76% of method pairs use a common field (TCC); 3 of 5 fields are used by at most 2 of 74 methods",
         "0 of its 1 injected dependencies serve at most 2 methods",
         "usually changes together with RealmAdapter (55×), RealmCacheSession (43×), RealmAdapter (30×)"
@@ -5795,6 +5830,7 @@
         "dependent_modules": 1,
         "fan_in": 6,
         "fan_out": 45,
+        "fixes": 1,
         "hotspot": 0.9941,
         "instability": 0.882,
         "loc": 1248,
@@ -5842,6 +5878,7 @@
         "dependent_modules": 1,
         "fan_in": 1,
         "fan_out": 39,
+        "fixes": 0,
         "hotspot": 0.9934,
         "instability": 0.975,
         "loc": 884,
@@ -5891,6 +5928,7 @@
         "dependent_modules": 2,
         "fan_in": 9,
         "fan_out": 79,
+        "fixes": 0,
         "hotspot": 0.9926,
         "instability": 0.898,
         "loc": 994,
@@ -5945,6 +5983,7 @@
         "part of the 85-class dependency cycle through Configuration",
         "hotspot #22 of 6,303 files (changes × size)",
         "most complex of its 38 functions: appendDatasourceMappers (complexity 10, lines 604–656)",
+        "12 of its 25 changes in the last year were bug fixes (48%, by commit message)",
         "usually changes together with DatabaseOptions (28×), PropertyMapper (21×), Database (19×)"
       ],
       "metrics": {
@@ -5956,6 +5995,7 @@
         "dependent_modules": 1,
         "fan_in": 3,
         "fan_out": 18,
+        "fixes": 12,
         "hotspot": 0.9923,
         "instability": 0.857,
         "loc": 651,
@@ -5997,6 +6037,7 @@
         "57 authors over its lifetime, used by 1 class",
         "hotspot #23 of 6,303 files (changes × size)",
         "most complex of its 299 functions: getWebAuthnPolicy (complexity 26, lines 1034–1123)",
+        "1 of its 8 changes in the last year were bug fixes (12%, by commit message)",
         "methods share little state: 26% of method pairs use a common field (TCC); 2 of 5 fields are used by at most 2 of 280 methods",
         "0 of its 1 injected dependencies serve at most 2 methods",
         "usually changes together with RealmModel (142×), RealmAdapter (118×), ModelToRepresentation (103×)"
@@ -6010,6 +6051,7 @@
         "dependent_modules": 1,
         "fan_in": 1,
         "fan_out": 56,
+        "fixes": 1,
         "hotspot": 0.9919,
         "instability": 0.982,
         "loc": 1975,
@@ -6052,6 +6094,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #24 of 6,303 files (changes × size)",
         "most complex of its 60 functions: updateRealm (complexity 23, lines 471–559); getEvents (complexity 21, lines 1013–1110); getEvents (complexity 16, lines 911–992)",
+        "3 of its 14 changes in the last year were bug fixes (21%, by commit message)",
         "methods share little state: 74% of method pairs use a common field (TCC); 2 of 6 fields are used by at most 2 of 54 methods",
         "usually changes together with ClientResource (46×), UsersResource (38×), ModelToRepresentation (34×)"
       ],
@@ -6064,6 +6107,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 89,
+        "fixes": 3,
         "hotspot": 0.9915,
         "instability": 0.967,
         "loc": 1106,
@@ -6175,6 +6219,7 @@
         "3 authors over its lifetime, used by 6 classes",
         "hotspot #26 of 6,303 files (changes × size)",
         "most complex of its 47 functions: toSecurityEventToken (complexity 15, lines 1043–1149); buildTenantSubject (complexity 11, lines 762–811); toSecurityEventToken (complexity 10, lines 1256–1304)",
+        "2 of its 18 changes in the last year were bug fixes (11%, by commit message)",
         "methods share little state: 4% of method pairs use a common field (TCC); 4 of 6 fields are used by at most 2 of 41 methods",
         "usually changes together with SsfTransmitterEventListener (6×), PurgedUserSnapshot (6×)"
       ],
@@ -6187,6 +6232,7 @@
         "dependent_modules": 1,
         "fan_in": 6,
         "fan_out": 43,
+        "fixes": 2,
         "hotspot": 0.9908,
         "instability": 0.878,
         "loc": 710,
@@ -6241,6 +6287,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #25 of 6,303 files (changes × size)",
         "most complex of its 76 functions: exchangeStoredToken (complexity 19, lines 567–642); exchangeSessionToken (complexity 17, lines 644–731); authResponse (complexity 17, lines 1009–1082)",
+        "1 of its 12 changes in the last year were bug fixes (8%, by commit message)",
         "usually changes together with OIDCIdentityProvider (48×), TwitterIdentityProvider (27×), IdentityBrokerService (25×)"
       ],
       "metrics": {
@@ -6252,6 +6299,7 @@
         "dependent_modules": 3,
         "fan_in": 11,
         "fan_out": 67,
+        "fixes": 1,
         "hotspot": 0.9912,
         "instability": 0.859,
         "loc": 1085,
@@ -6307,6 +6355,7 @@
         "hotspot #27 of 6,303 files (changes × size)",
         "crosses the layering (4 dependencies): depends on the web layer",
         "most complex of its 51 functions: handleActionToken (complexity 22, lines 571–730); brokerLoginFlow (complexity 12, lines 898–992); processRequireAction (complexity 12, lines 1198–1283)",
+        "1 of its 12 changes in the last year were bug fixes (8%, by commit message)",
         "methods share little state: 34% of method pairs use a common field (TCC); 1 of 6 fields are used by at most 2 of 41 methods",
         "usually changes together with AuthenticationManager (83×), AuthenticationProcessor (47×), OIDCLoginProtocolService (41×)"
       ],
@@ -6319,6 +6368,7 @@
         "dependent_modules": 6,
         "fan_in": 20,
         "fan_out": 84,
+        "fixes": 1,
         "hotspot": 0.9904,
         "instability": 0.808,
         "loc": 999,
@@ -6373,6 +6423,7 @@
         "changed in 23 commits in the last 12 months by 14 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "most complex of its 32 functions: resolveOrganization (complexity 15, lines 465–539); getDomainValidationError (complexity 10, lines 343–381)",
+        "2 of its 23 changes in the last year were bug fixes (9%, by commit message)",
         "usually changes together with JpaOrganizationProvider (21×), OrganizationAuthenticator (14×), OrganizationAdapter (12×)"
       ],
       "metrics": {
@@ -6384,6 +6435,7 @@
         "dependent_modules": 8,
         "fan_in": 42,
         "fan_out": 33,
+        "fixes": 2,
         "hotspot": 0.9882,
         "instability": 0.44,
         "loc": 423,
@@ -6432,6 +6484,7 @@
         "part of the 347-class dependency cycle through src/routes.tsx",
         "hotspot #28 of 6,303 files (changes × size)",
         "most complex of its 3 functions: DetailSettings (complexity 56, lines 284–971); Header (complexity 22, lines 109–260)",
+        "1 of its 12 changes in the last year were bug fixes (8%, by commit message)",
         "usually changes together with add/AddIdentityProvider.tsx (10×), identity-providers/routes.ts (9×), identity-providers/IdentityProvidersSection.tsx (8×)"
       ],
       "metrics": {
@@ -6443,6 +6496,7 @@
         "dependent_modules": 2,
         "fan_in": 2,
         "fan_out": 40,
+        "fixes": 1,
         "hotspot": 0.99,
         "instability": 0.952,
         "loc": 917,
@@ -6491,6 +6545,7 @@
         "changed in 10 commits in the last 12 months by 36 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "most complex of its 130 functions: handleBrowserException (complexity 23, lines 826–916); attachSession (complexity 20, lines 1159–1258)",
+        "1 of its 10 changes in the last year were bug fixes (10%, by commit message)",
         "methods share little state: 22% of method pairs use a common field (TCC); 7 of 18 fields are used by at most 2 of 56 methods",
         "methods fall into 2 groups that share no fields (LCOM4 7): 49 methods using afterResetListener, authenticationSession, browserFlow; 2 methods using client",
         "usually changes together with LoginActionsService (47×), AuthenticationManager (38×), DefaultAuthenticationFlow (23×)"
@@ -6504,6 +6559,7 @@
         "dependent_modules": 5,
         "fan_in": 39,
         "fan_out": 61,
+        "fixes": 1,
         "hotspot": 0.9893,
         "instability": 0.61,
         "loc": 1089,
@@ -6603,6 +6659,7 @@
         "changed in 17 commits in the last 12 months by 14 authors overall",
         "part of the 30-class dependency cycle through AuthorizationProvider",
         "most complex of its 37 functions: removeResourceObject (complexity 11, lines 500–535)",
+        "4 of its 17 changes in the last year were bug fixes (24%, by commit message)",
         "methods share little state: 0% of method pairs use a common field (TCC); 2 of 2 fields are used by at most 2 of 28 methods",
         "methods fall into 2 groups that share no fields (LCOM4 5): 22 methods using policyEvaluator; 2 methods using partialEvaluator",
         "usually changes together with PartialEvaluator (9×), UserPermissionsV2 (8×), AuthorizationProvider (6×)"
@@ -6616,6 +6673,7 @@
         "dependent_modules": 11,
         "fan_in": 80,
         "fan_out": 39,
+        "fixes": 4,
         "hotspot": 0.9867,
         "instability": 0.328,
         "loc": 524,
@@ -6772,6 +6830,7 @@
         "changed in 7 commits in the last 12 months by 25 authors overall",
         "part of the 36-class dependency cycle through LDAPStorageProvider",
         "most complex of its 60 functions: searchLDAPByAttributes (complexity 16, lines 543–601); paginatedSearchLDAP (complexity 15, lines 1151–1221); validPassword (complexity 13, lines 823–881)",
+        "2 of its 7 changes in the last year were bug fixes (29%, by commit message)",
         "methods share little state: 24% of method pairs use a common field (TCC); 3 of 11 fields are used by at most 2 of 56 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "methods fall into 2 groups that share no fields (LCOM4 6): 49 methods using editMode, factory, kerberosConfig; 3 methods using supportedCredentialTypes",
@@ -6786,6 +6845,7 @@
         "dependent_modules": 1,
         "fan_in": 40,
         "fan_out": 72,
+        "fixes": 2,
         "hotspot": 0.983,
         "instability": 0.643,
         "loc": 1030,
@@ -6901,6 +6961,7 @@
         "changed in 13 commits in the last 12 months by 43 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "most complex of its 28 functions: authenticated (complexity 22, lines 228–367); translateError (complexity 10, lines 484–505)",
+        "3 of its 13 changes in the last year were bug fixes (23%, by commit message)",
         "methods share little state: 19% of method pairs use a common field (TCC); 4 of 8 fields are used by at most 2 of 23 methods",
         "usually changes together with OIDCLoginProtocolService (47×), AuthenticationManager (46×), TokenManager (38×)"
       ],
@@ -6913,6 +6974,7 @@
         "dependent_modules": 11,
         "fan_in": 128,
         "fan_out": 53,
+        "fixes": 3,
         "hotspot": 0.9797,
         "instability": 0.293,
         "loc": 475,
@@ -6959,6 +7021,7 @@
         "398 lines of code, cyclomatic complexity 4",
         "depends on 9 classes itself (instability 0.205)",
         "changed in 14 commits in the last 12 months by 13 authors overall",
+        "1 of its 14 changes in the last year were bug fixes (7%, by commit message)",
         "methods share little state: 98% of method pairs use a common field (TCC); 0 of 1 fields are used by at most 2 of 82 methods",
         "usually changes together with OID4VCIssuerEndpoint (7×), OID4VCLoginProtocolFactory (6×), SupportedCredentialConfiguration (6×)"
       ],
@@ -6971,6 +7034,7 @@
         "dependent_modules": 2,
         "fan_in": 35,
         "fan_out": 9,
+        "fixes": 1,
         "hotspot": 0.976,
         "instability": 0.205,
         "loc": 398,
@@ -7059,6 +7123,7 @@
         "1,186 lines of code, cyclomatic complexity 33",
         "depends on 25 classes itself (instability 0.263)",
         "changed in 4 commits in the last 12 months by 33 authors overall",
+        "1 of its 4 changes in the last year were bug fixes (25%, by commit message)",
         "methods share little state: 0% of method pairs use a common field (TCC); 143 of 155 fields are used by at most 2 of 308 methods",
         "methods fall into 8 groups that share no fields (LCOM4 151): 6 methods using clientPolicies, clientProfiles, realm; 4 methods using identityProviders; 3 methods using identityProviderMappers",
         "usually changes together with RealmModel (78×), ModelToRepresentation (72×), RealmAdapter (71×)"
@@ -7072,6 +7137,7 @@
         "dependent_modules": 7,
         "fan_in": 70,
         "fan_out": 25,
+        "fixes": 1,
         "hotspot": 0.9712,
         "instability": 0.263,
         "loc": 1186,
@@ -7159,6 +7225,7 @@
         "changed in 9 commits in the last 12 months by 11 authors overall",
         "part of the 85-class dependency cycle through Configuration",
         "most complex of its 72 functions: getConfigValue (complexity 17, lines 145–193); transformValue (complexity 15, lines 315–345); validateValues (complexity 14, lines 643–693)",
+        "7 of its 9 changes in the last year were bug fixes (78%, by commit message)",
         "methods share little state: 12% of method pairs use a common field (TCC); 16 of 17 fields are used by at most 2 of 38 methods",
         "methods fall into 3 groups that share no fields (LCOM4 11): 26 methods using cliFormat, envVarFormat, from; 2 methods using enabledWhen; 2 methods using enabled",
         "usually changes together with PropertyMappers (38×), Picocli (37×), DatabasePropertyMappers (21×)"
@@ -7172,6 +7239,7 @@
         "dependent_modules": 1,
         "fan_in": 35,
         "fan_out": 19,
+        "fixes": 7,
         "hotspot": 0.9694,
         "instability": 0.352,
         "loc": 518,
@@ -7413,6 +7481,7 @@
         "depends on 8 classes itself (instability 0.16)",
         "changed in 8 commits in the last 12 months by 24 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
+        "1 of its 8 changes in the last year were bug fixes (12%, by commit message)",
         "usually changes together with OIDCConfigAttributes (29×), DescriptionConverter (29×), OIDCConfigurationRepresentation (11×)"
       ],
       "metrics": {
@@ -7424,6 +7493,7 @@
         "dependent_modules": 7,
         "fan_in": 42,
         "fan_out": 8,
+        "fixes": 1,
         "hotspot": 0.9569,
         "instability": 0.16,
         "loc": 426,
@@ -7460,6 +7530,7 @@
         "changed in 3 commits in the last 12 months by 32 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "most complex of its 46 functions: authenticated (complexity 24, lines 487–622); getLogoutBindingTypeForClientSession (complexity 15, lines 375–415); backchannelLogout (complexity 12, lines 827–911)",
+        "1 of its 3 changes in the last year were bug fixes (33%, by commit message)",
         "methods share little state: 21% of method pairs use a common field (TCC); 3 of 7 fields are used by at most 2 of 38 methods",
         "1 of its 1 injected dependencies serve at most 2 methods: singleUseStore only in getSingleUseStore",
         "usually changes together with SamlService (48×), AuthenticationManager (20×), SAML2LoginResponseBuilder (18×)"
@@ -7473,6 +7544,7 @@
         "dependent_modules": 6,
         "fan_in": 33,
         "fan_out": 73,
+        "fixes": 1,
         "hotspot": 0.9451,
         "instability": 0.689,
         "loc": 881,
@@ -7669,6 +7741,7 @@
         "depends on 4 classes itself (instability 0.034)",
         "changed in 6 commits in the last 12 months by 22 authors overall",
         "part of the 70-class dependency cycle through KeycloakSession",
+        "1 of its 6 changes in the last year were bug fixes (17%, by commit message)",
         "methods share little state: 2% of method pairs use a common field (TCC); 12 of 16 fields are used by at most 2 of 68 methods",
         "methods fall into 8 groups that share no fields (LCOM4 16): 33 methods using config, storeToken; 6 methods using alias, internalId; 6 methods using organizationIds",
         "usually changes together with ModelToRepresentation (17×), RepresentationToModel (17×), RealmAdapter (15×)"
@@ -7682,6 +7755,7 @@
         "dependent_modules": 14,
         "fan_in": 114,
         "fan_out": 4,
+        "fixes": 1,
         "hotspot": 0.9322,
         "instability": 0.034,
         "loc": 321,
@@ -7718,6 +7792,7 @@
         "changed in 2 commits in the last 12 months by 13 authors overall",
         "part of the 347-class dependency cycle through src/routes.tsx",
         "most complex of its 2 functions: ClientDetails (complexity 45, lines 194–840)",
+        "1 of its 2 changes in the last year were bug fixes (50%, by commit message)",
         "usually changes together with realm-roles/RealmRoleTabs.tsx (17×), credentials/Credentials.tsx (13×), table/KeycloakDataTable.tsx (11×)"
       ],
       "metrics": {
@@ -7729,6 +7804,7 @@
         "dependent_modules": 3,
         "fan_in": 31,
         "fan_out": 42,
+        "fixes": 1,
         "hotspot": 0.9185,
         "instability": 0.575,
         "loc": 790,
@@ -7879,6 +7955,7 @@
         "changed in 4 commits in the last 12 months by 24 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "most complex of its 28 functions: convertToType (complexity 19, lines 195–235)",
+        "1 of its 4 changes in the last year were bug fixes (25%, by commit message)",
         "usually changes together with UserAttributeMapper (13×), TokenManager (8×), UserPropertyMapper (8×)"
       ],
       "metrics": {
@@ -7890,6 +7967,7 @@
         "dependent_modules": 3,
         "fan_in": 32,
         "fan_out": 15,
+        "fixes": 1,
         "hotspot": 0.9237,
         "instability": 0.319,
         "loc": 426,
@@ -8191,6 +8269,7 @@
         "275 lines of code, cyclomatic complexity 2",
         "depends on 4 classes itself (instability 0.066)",
         "changed in 4 commits in the last 12 months by 11 authors overall",
+        "2 of its 4 changes in the last year were bug fixes (50%, by commit message)",
         "methods share little state: 2% of method pairs use a common field (TCC); 26 of 26 fields are used by at most 2 of 57 methods",
         "methods fall into 8 groups that share no fields (LCOM4 30): 3 methods using sessionId; 2 methods using accessTokenHash; 2 methods using acr",
         "usually changes together with TokenManager (9×), JsonWebToken (5×), AuthenticationManager (5×)"
@@ -8204,6 +8283,7 @@
         "dependent_modules": 10,
         "fan_in": 57,
         "fan_out": 4,
+        "fixes": 2,
         "hotspot": 0.8868,
         "instability": 0.066,
         "loc": 275,
@@ -8467,6 +8547,7 @@
         "dependent_modules": 5,
         "fan_in": 98,
         "fan_out": 22,
+        "fixes": 0,
         "hotspot": 0.8481,
         "instability": 0.183,
         "loc": 384,
@@ -8570,6 +8651,7 @@
         "dependent_modules": 41,
         "fan_in": 949,
         "fan_out": 26,
+        "fixes": 0,
         "hotspot": 0.8451,
         "instability": 0.027,
         "loc": 371,
@@ -8811,6 +8893,7 @@
         "dependent_modules": 9,
         "fan_in": 58,
         "fan_out": 3,
+        "fixes": 0,
         "hotspot": 0.733,
         "instability": 0.049,
         "loc": 345,
@@ -8901,6 +8984,7 @@
         "dependent_modules": 11,
         "fan_in": 86,
         "fan_out": 2,
+        "fixes": 0,
         "hotspot": 0.7194,
         "instability": 0.023,
         "loc": 325,
@@ -8946,6 +9030,7 @@
         "dependent_modules": 2,
         "fan_in": 78,
         "fan_out": 17,
+        "fixes": 0,
         "hotspot": 0.0,
         "instability": 0.179,
         "loc": 462,

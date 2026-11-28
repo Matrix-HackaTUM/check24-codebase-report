@@ -36,7 +36,7 @@ code cannot know, and every answer is checked against the input it was given.
 | Resolve | imports through Java packages, `tsconfig` paths and workspace packages; Angular templates through selectors; each dependency gets a kind: `extends`, `implements`, `injects`, `field`, `template`, `uses`, `type` | 41k typed dependencies, 1 unresolved TS import |
 | History | one streamed `git log --numstat`, split into parallel chunks, renames followed; bulk commits (more than 100 files) left out of churn | 12,703 commits |
 | Graph | class graph plus modules (split when a module holds more than 20% of a language); roles (web, service, repository, domain, …), cohesion (TCC, LCOM4), components sized with their template and styles | 76 modules |
-| Findings | module and class cycles (SCC) with cheapest cuts and shortest loops; god classes and hotspots with cohesion and co-change facts; layer violations judged against the repo's own convention | 107 findings |
+| Findings | module and class cycles (SCC) with cheapest cuts and shortest loops; god classes and hotspots with cohesion, co-change and bug-fix facts; layer violations judged against the repo's own convention | 107 findings |
 | Rank | severity × size × recent churn, ties by id; top 10 mixes kinds | 10 headline findings |
 
 **2. What we prepare before the LLM**
@@ -140,8 +140,8 @@ stage then compares it with the analyzed commit and writes `out/<repo>/drift.jso
 - **Emerging hotspots:** files whose rank by changes × size rose most (each snapshot counts the
   year before its own commit), including files that did not exist before.
 - **Change activity:** monthly averages for the 24 months before vs since the cutoff (commits,
-  code added, commit size p90, commits over 1,000 lines, test lines per code line, commits naming
-  an AI tool), how many of the largest files were created after the cutoff, and duplicated code
+  code added, commit size p90, commits over 1,000 lines, test lines per code line, share of
+  bug-fix commits, commits naming an AI tool), how many of the largest files were created after the cutoff, and duplicated code
   before vs now (it fell in all three repos, e.g. Artemis 2.6% → 0.7%).
 - **Measured verdicts** follow fixed rules (a cycle that grew is a degradation, more test lines per
   code line an improvement, growth alone is neutral).
@@ -239,10 +239,16 @@ commits. Bulk commits (more than 100 files: migrations, license headers, upstrea
 large moves) are left out of a file's churn, because a hotspot should mean repeated, focused
 change; they still follow renames, count in the monthly statistics and are listed in
 `bulk_commits` (sha, date, files, subject), and each file keeps its `bulk_commits` count. Plus co-change pairs (≥ 5 shared commits, commits touching > 30 files skipped),
-monthly aggregates (code vs test lines, commit size p50/p90, large commits) and AI evidence:
+monthly aggregates (code vs test lines, commit size p50/p90, large commits, bug-fix commits) and AI evidence:
 commits attributed to an AI tool in their metadata (`Co-Authored-By`, "Generated with",
 agent bot authors) and agent instruction files (`CLAUDE.md`, `AGENTS.md`, `SKILL.md`, …) with
 their first commit. Attribution is a lower bound: most AI-assisted commits carry no marker.
+
+Bug fixes stand in for the issue tracker: a commit counts as a fix when its subject says `fix`,
+`bug`, `hotfix`, `regression` or `fixes/closes/resolves #123`. Every file and Angular component
+keeps its bug-fix commits of the last year, so god-class and hotspot findings can say "12 of its
+40 changes in the last year were bug fixes". It reads the repo's own history, needs no tracker
+access and stays deterministic; it misses fixes whose message does not say so.
 
 Modules: the deepest Java package (and TS folder) holding ≥ 80% of the files is the root;
 its direct children are the modules, e.g. `java/exercise` for `de.tum.cit.aet.artemis.exercise`

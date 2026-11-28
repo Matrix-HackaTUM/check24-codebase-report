@@ -44,6 +44,7 @@ def run(out: Path) -> dict:
             "commits": unit["commits"] if unit else hist.get("commits", 0),
             "churn": unit["recent_commits"] if unit else hist.get("recent_commits", 0),
             "churn_lines": unit["recent_lines"] if unit else hist.get("recent_lines", 0),
+            "fixes": unit.get("recent_fix_commits", 0) if unit else hist.get("recent_fix_commits", 0),
             "authors": hist.get("authors", 0),
             "first_commit": hist.get("first", ""),
             "start_line": primary["start_line"] if primary else 1,

@@ -4464,6 +4464,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #1 of 7,768 files (changes × size)",
         "most complex of its 129 functions: initFormStep (complexity 21, lines 1312–1366); planEntityStep (complexity 21, lines 2407–2446); resolveVariable (complexity 20, lines 952–990)",
+        "44 of its 101 changes in the last year were bug fixes (44%, by commit message)",
         "methods share little state: 13% of method pairs use a common field (TCC); 18 of 48 fields are used by at most 2 of 120 methods",
         "6 of its 17 injected dependencies serve at most 2 methods: destroyRef only in generateDashboardWithAi; dialogService only in checkConnection; resourcesService only in addDefaultConverters",
         "usually changes together with DefaultIotHubService (21×), iot-hub/iot-hub-installed-item.models.ts (18×), IotHubApiService (17×)"
@@ -4477,6 +4478,7 @@
         "dependent_modules": 1,
         "fan_in": 2,
         "fan_out": 28,
+        "fixes": 44,
         "hotspot": 1.0,
         "instability": 0.933,
         "loc": 3127,
@@ -4486,15 +4488,15 @@
     "headline": true,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion component combining wizard form setup with entity construction and package planning, alongside high complexity and frequent change. That makes changes harder to isolate and verify, since a modification to one workflow risks affecting others in a heavily changed component. First, extract the entity-planning and construction responsibilities into a focused service, starting with the package-planning and entity-building methods (ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:1996-2079, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:2358-2588).",
+    "llm_assessment": "The evidence points to a low-cohesion, overloaded dialog component: it combines wizard form initialization with package/entity planning, while the measured low field-sharing suggests these responsibilities may be separable (lines 1312 and 2358). With high churn and complexity, unrelated changes in the component are harder to reason about and more likely to introduce regressions; start by extracting entity-step planning into a focused service, leaving the dialog to coordinate the wizard.",
     "llm_citations": [
       {
-        "end_line": 2079,
+        "end_line": 1312,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
-        "start_line": 1996
+        "start_line": 1312
       },
       {
-        "end_line": 2588,
+        "end_line": 2358,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
         "start_line": 2358
       }
@@ -4502,7 +4504,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
+    "llm_numbers_checked": 1,
     "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
@@ -4550,6 +4552,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #2 of 7,768 files (changes × size)",
         "most complex of its 69 functions: loadItems (complexity 12, lines 684–723)",
+        "12 of its 62 changes in the last year were bug fixes (19%, by commit message)",
         "methods share little state: 14% of method pairs use a common field (TCC); 24 of 54 fields are used by at most 2 of 66 methods",
         "4 of its 6 injected dependencies serve at most 2 methods: route only in ngOnInit; router only in navigateToCreator; translate only in getSubtypeLabel",
         "usually changes together with TbIotHubHomeComponent (23×), TbIotHubItemDetailDialogComponent (18×), TbIotHubSearchComponent (16×)"
@@ -4563,6 +4566,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 10,
+        "fixes": 12,
         "hotspot": 0.9996,
         "instability": 0.769,
         "loc": 1606,
@@ -4572,23 +4576,23 @@
     "headline": true,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion, high-churn component that combines browsing and filter state with item-management actions and navigation (ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:255-452; ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:547-596). This makes changes risky because a change to one concern can interact with others in a complex, frequently modified class; first extract the filter state and operations into a focused unit, with tests for its behavior.",
+    "llm_assessment": "This is a high-churn, oversized component with weak cohesion: its methods span browsing and filter operations as well as installed-item actions, while only 14% of method pairs share a field. That makes changes risky because a heavily modified component combines concerns that may need to evolve independently, and 12 recent changes were classified as bug fixes. First, extract the filter and search state and operations into a focused component or service, then migrate callers incrementally.",
     "llm_citations": [
       {
-        "end_line": 452,
+        "end_line": 479,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
         "start_line": 255
       },
       {
-        "end_line": 596,
+        "end_line": 600,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
-        "start_line": 547
+        "start_line": 533
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
+    "llm_numbers_checked": 2,
     "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
@@ -4623,6 +4627,7 @@
         "6 authors over its lifetime, used by 1 class",
         "hotspot #3 of 7,768 files (changes × size)",
         "most complex of its 47 functions: updateItemVersion (complexity 20, lines 424–515); findKeptEntities (complexity 19, lines 862–916); installPlan (complexity 17, lines 1206–1294)",
+        "23 of its 76 changes in the last year were bug fixes (30%, by commit message)",
         "methods share little state: 11% of method pairs use a common field (TCC); 13 of 26 fields are used by at most 2 of 37 methods",
         "11 of its 24 injected dependencies serve at most 2 methods: accessControlService only in checkEntityGroup; assetProfileService only in setAsDefaultRuleChain; converterService only in findDevicePackageEntity",
         "usually changes together with TbDeviceInstallDialogComponent (21×), IotHubService (20×), IotHubApiService (17×)"
@@ -4636,6 +4641,7 @@
         "dependent_modules": 1,
         "fan_in": 1,
         "fan_out": 87,
+        "fixes": 23,
         "hotspot": 0.9991,
         "instability": 0.989,
         "loc": 1163,
@@ -4645,22 +4651,22 @@
     "headline": true,
     "id": "hotspot:application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion service combining distinct installation, update, kept-entity, deletion, and install-plan workflows, with little shared state across methods; the excerpt shows these responsibilities collected in one class (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:112-112, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:425-425, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:863-863, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1207-1207). With frequent changes and high complexity, changing one workflow risks unintended effects on other responsibilities; a concrete first step is to extract the kept-entity and device-package validation/deletion cluster into a focused service (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:863-863, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:980-980, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1014-1014).",
+    "llm_assessment": "This points to a high-churn, high-complexity service spanning distinct responsibilities, including item installation and updating, kept-entity handling, deletion, and install-plan orchestration; the low shared-field usage further suggests these concerns may be separable (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:162-162; application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:863-863; application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1089-1089). Because changes in this frequently modified service must be made amid substantial branching complexity, they are harder to isolate and validate; first extract install-plan resolution, execution, and rollback into a focused collaborator, preserving the service interface and adding focused tests (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1089-1089; application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1207-1207; application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1301-1301).",
     "llm_citations": [
       {
-        "end_line": 112,
+        "end_line": 162,
         "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
-        "start_line": 112
-      },
-      {
-        "end_line": 425,
-        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
-        "start_line": 425
+        "start_line": 162
       },
       {
         "end_line": 863,
         "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
         "start_line": 863
+      },
+      {
+        "end_line": 1089,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+        "start_line": 1089
       }
     ],
     "llm_confidence": "high",
@@ -4841,6 +4847,7 @@
         "4 authors over its lifetime, used by 2 classes",
         "hotspot #4 of 7,768 files (changes × size)",
         "most complex of its 38 functions: deleteInstalledItem (complexity 13, lines 418–439)",
+        "11 of its 52 changes in the last year were bug fixes (21%, by commit message)",
         "methods share little state: 9% of method pairs use a common field (TCC); 23 of 41 fields are used by at most 2 of 37 methods",
         "2 of its 5 injected dependencies serve at most 2 methods: translate only in getItemTypeLabel; breakpointObserver only in ngOnInit, updateCardCounts",
         "usually changes together with TbIotHubBrowseComponent (23×), TbIotHubSearchComponent (16×), TbIotHubItemDetailDialogComponent (14×)"
@@ -4854,6 +4861,7 @@
         "dependent_modules": 1,
         "fan_in": 2,
         "fan_out": 13,
+        "fixes": 11,
         "hotspot": 0.9987,
         "instability": 0.867,
         "loc": 1412,
@@ -4895,6 +4903,7 @@
         "15 authors over its lifetime, used by 10 classes",
         "hotspot #6 of 7,768 files (changes × size)",
         "most complex of its 118 functions: init (complexity 21, lines 519–586); ngOnInit (complexity 17, lines 400–502); updateMainLayoutSize (complexity 17, lines 884–924)",
+        "7 of its 28 changes in the last year were bug fixes (25%, by commit message)",
         "methods share little state: 30% of method pairs use a common field (TCC); 32 of 98 fields are used by at most 2 of 112 methods",
         "10 of its 30 injected dependencies serve at most 2 methods: breakpointObserver only in ngOnInit; document only in cleanupDashboardCss; entityService only in init",
         "usually changes together with DashboardUtilsService (26×), LayoutWidgetsArray (23×), DashboardLayoutComponent (20×)"
@@ -4908,6 +4917,7 @@
         "dependent_modules": 8,
         "fan_in": 10,
         "fan_out": 80,
+        "fixes": 7,
         "hotspot": 0.9978,
         "instability": 0.889,
         "loc": 2474,
@@ -4961,6 +4971,7 @@
         "30 authors over its lifetime, used by 3 classes",
         "hotspot #5 of 7,768 files (changes × size)",
         "most complex of its 629 functions: getCalculatedFields (complexity 10, lines 4361–4399)",
+        "3 of its 12 changes in the last year were bug fixes (25%, by commit message)",
         "methods share little state: 92% of method pairs use a common field (TCC); 8 of 11 fields are used by at most 2 of 572 methods",
         "1 of its 2 injected dependencies serve at most 2 methods: loginRestTemplate only in doLogin, refreshToken",
         "usually changes together with EdgeController (12×), DeviceController (8×), BaseController (5×)"
@@ -4974,6 +4985,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 249,
+        "fixes": 3,
         "hotspot": 0.9982,
         "instability": 0.988,
         "loc": 5799,
@@ -5015,6 +5027,7 @@
         "6 authors over its lifetime, used by 2 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #7 of 7,768 files (changes × size)",
+        "7 of its 57 changes in the last year were bug fixes (12%, by commit message)",
         "methods share little state: 64% of method pairs use a common field (TCC); 6 of 21 fields are used by at most 2 of 32 methods",
         "2 of its 8 injected dependencies serve at most 2 methods: dialog only in openSolutionInstructions; router only in navigateToCreator, openEntityDetails",
         "usually changes together with TbIotHubBrowseComponent (18×), TbIotHubHomeComponent (14×), TbIotHubInstallDialogComponent (12×)"
@@ -5028,6 +5041,7 @@
         "dependent_modules": 1,
         "fan_in": 2,
         "fan_out": 16,
+        "fixes": 7,
         "hotspot": 0.9973,
         "instability": 0.889,
         "loc": 1170,
@@ -5168,6 +5182,7 @@
         "part of the 3-class dependency cycle through BaseController",
         "also hotspot #18 of 7,768 files (changes × size)",
         "most complex of its 140 functions: checkEntityId (complexity 46, lines 1056–1110); handleException (complexity 18, lines 616–655); saveGroupEntity (complexity 16, lines 971–1015)",
+        "3 of its 13 changes in the last year were bug fixes (23%, by commit message)",
         "methods share little state: 1% of method pairs use a common field (TCC); 53 of 88 fields are used by at most 2 of 120 methods",
         "52 of its 84 injected dependencies serve at most 2 methods: agentAppEventService only in checkAgentAppEventId; agentAppService only in checkAgentAppId; agentAppUnitService only in checkAgentAppUnitId",
         "usually changes together with DeviceController (45×), RuleChainController (25×), AlarmController (22×)"
@@ -5181,6 +5196,7 @@
         "dependent_modules": 2,
         "fan_in": 90,
         "fan_out": 251,
+        "fixes": 3,
         "hotspot": 0.9924,
         "instability": 0.736,
         "loc": 1496,
@@ -5234,6 +5250,7 @@
         "12 authors over its lifetime, used by 0 classes",
         "hotspot #8 of 7,768 files (changes × size)",
         "most complex of its 43 functions: customOpenApiCustomizer (complexity 32, lines 452–622); mapAwareConverter (complexity 20, lines 332–404); resolvePropertyOrder (complexity 20, lines 1254–1311)",
+        "25 of its 57 changes in the last year were bug fixes (44%, by commit message)",
         "methods share little state: 1% of method pairs use a common field (TCC); 19 of 19 fields are used by at most 2 of 27 methods",
         "methods fall into 2 groups that share no fields (LCOM4 6): 19 methods using apiPath, excludeApiPath, groupName; 4 methods using appVersion, contactEmail, contactName",
         "usually changes together with AdminController (6×), DashboardController (5×), EntityRelationController (5×)"
@@ -5247,6 +5264,7 @@
         "dependent_modules": 0,
         "fan_in": 0,
         "fan_out": 9,
+        "fixes": 25,
         "hotspot": 0.9969,
         "instability": 1.0,
         "loc": 1068,
@@ -5412,6 +5430,7 @@
         "3 authors over its lifetime, used by 0 classes",
         "hotspot #9 of 7,768 files (changes × size)",
         "most complex of its 87 functions: deleteEntity (complexity 20, lines 2140–2202); prepareInstructions (complexity 19, lines 650–762); parseTimeExpression (complexity 16, lines 1908–1933)",
+        "5 of its 29 changes in the last year were bug fixes (17%, by commit message)",
         "methods share little state: 4% of method pairs use a common field (TCC); 30 of 43 fields are used by at most 2 of 75 methods",
         "24 of its 37 injected dependencies serve at most 2 methods: calculatedFieldReprocessingService only in reprocessCf; deviceConnectivityService only in prepareDockerComposeFile; deviceCredentialsService only in provisionDevices",
         "usually changes together with DefaultIotHubService (10×), TbIotHubInstallDialogComponent (9×)"
@@ -5425,6 +5444,7 @@
         "dependent_modules": 0,
         "fan_in": 0,
         "fan_out": 136,
+        "fixes": 5,
         "hotspot": 0.9964,
         "instability": 1.0,
         "loc": 1935,
@@ -5641,6 +5661,7 @@
         "12 authors over its lifetime, used by 3 classes",
         "hotspot #10 of 7,768 files (changes × size)",
         "most complex of its 86 functions: createRuleChainModel (complexity 20, lines 574–703); pasteRuleChainObjects (complexity 18, lines 1241–1333); initHotKeys (complexity 13, lines 399–504)",
+        "6 of its 17 changes in the last year were bug fixes (35%, by commit message)",
         "methods share little state: 22% of method pairs use a common field (TCC); 26 of 69 fields are used by at most 2 of 67 methods",
         "7 of its 14 injected dependencies serve at most 2 methods: changeDetector only in ngAfterViewChecked; popoverService only in toggleVersionControl; renderer only in toggleVersionControl",
         "usually changes together with RuleNodeConfigurationComponent (24×), RuleNodeDetailsComponent (23×), RuleChainModule (9×)"
@@ -5654,6 +5675,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 36,
+        "fixes": 6,
         "hotspot": 0.996,
         "instability": 0.923,
         "loc": 2913,
@@ -5710,6 +5732,7 @@
         "also hotspot #11 of 7,768 files (changes × size)",
         "crosses the layering (1 dependency): depends on components or services",
         "most complex of its 11 functions: menuItemToMenuSection (complexity 16, lines 2386–2430); buildCustomMenuSection (complexity 10, lines 2474–2530)",
+        "1 of its 17 changes in the last year were bug fixes (6%, by commit message)",
         "usually changes together with MenuService (10×), HomePagesModule (7×), AdminRoutingModule (6×)"
       ],
       "metrics": {
@@ -5721,6 +5744,7 @@
         "dependent_modules": 23,
         "fan_in": 65,
         "fan_out": 9,
+        "fixes": 1,
         "hotspot": 0.9955,
         "instability": 0.122,
         "loc": 2562,
@@ -5768,6 +5792,7 @@
         "5 authors over its lifetime, used by 3 classes",
         "hotspot #12 of 7,768 files (changes × size)",
         "most complex of its 72 functions: constructor (complexity 17, lines 297–426); sortInstalledVersions (complexity 13, lines 911–934)",
+        "4 of its 22 changes in the last year were bug fixes (18%, by commit message)",
         "methods share little state: 5% of method pairs use a common field (TCC); 19 of 60 fields are used by at most 2 of 64 methods",
         "4 of its 8 injected dependencies serve at most 2 methods: cd only in reloadIotHubWidgets; iotHubBuiltInService only in selectBuiltInWidget; iotHubActions only in onIotHubWidgetClicked, selectBuiltInWidget",
         "usually changes together with WidgetService (10×), TbIotHubBrowseComponent (10×), DashboardPageComponent (9×)"
@@ -5781,6 +5806,7 @@
         "dependent_modules": 3,
         "fan_in": 3,
         "fan_out": 29,
+        "fixes": 4,
         "hotspot": 0.9951,
         "instability": 0.906,
         "loc": 1916,
@@ -5827,6 +5853,7 @@
         "817 lines of code, cyclomatic complexity 1",
         "depends on 4 classes itself (instability 0.019)",
         "changed in 11 commits in the last 12 months by 22 authors overall",
+        "4 of its 11 changes in the last year were bug fixes (36%, by commit message)",
         "usually changes together with SqlDatabaseUpgradeService (30×), BaseController (22×), ThingsboardInstallService (21×)"
       ],
       "metrics": {
@@ -5838,6 +5865,7 @@
         "dependent_modules": 13,
         "fan_in": 202,
         "fan_out": 4,
+        "fixes": 4,
         "hotspot": 0.983,
         "instability": 0.019,
         "loc": 817,
@@ -5939,6 +5967,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #13 of 7,768 files (changes × size)",
         "most complex of its 22 functions: handlePlanResult (complexity 16, lines 329–365)",
+        "7 of its 44 changes in the last year were bug fixes (16%, by commit message)",
         "methods share little state: 32% of method pairs use a common field (TCC); 16 of 28 fields are used by at most 2 of 21 methods",
         "8 of its 12 injected dependencies serve at most 2 methods: assetProfileService only in resolveOverwrite; destroyRef only in initRuleChainForm; deviceProfileService only in resolveOverwrite",
         "usually changes together with DefaultIotHubService (17×), TbIotHubItemDetailDialogComponent (12×), TbIotHubUpdateDialogComponent (12×)"
@@ -5952,6 +5981,7 @@
         "dependent_modules": 1,
         "fan_in": 2,
         "fan_out": 18,
+        "fixes": 7,
         "hotspot": 0.9946,
         "instability": 0.9,
         "loc": 681,
@@ -6390,6 +6420,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #14 of 7,768 files (changes × size)",
         "most complex of its 27 functions: loadData (complexity 12, lines 356–395)",
+        "8 of its 37 changes in the last year were bug fixes (22%, by commit message)",
         "methods share little state: 13% of method pairs use a common field (TCC); 19 of 31 fields are used by at most 2 of 26 methods",
         "3 of its 7 injected dependencies serve at most 2 methods: cd only in loadUpdatesCount; router only in openEntity; translate only in getItemTypeLabel, openLabel",
         "methods fall into 2 groups that share no fields (LCOM4 6): 19 methods using cd, countRun, dataSource; 3 methods using translate",
@@ -6404,6 +6435,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 9,
+        "fixes": 8,
         "hotspot": 0.9942,
         "instability": 0.75,
         "loc": 664,
@@ -6446,6 +6478,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #15 of 7,768 files (changes × size)",
         "most complex of its 17 functions: getSubtypeLabel (complexity 14, lines 91–112); getPlaceholderIcon (complexity 10, lines 71–89)",
+        "4 of its 40 changes in the last year were bug fixes (10%, by commit message)",
         "methods share little state: 78% of method pairs use a common field (TCC); 11 of 17 fields are used by at most 2 of 16 methods",
         "2 of its 2 injected dependencies serve at most 2 methods: iotHubApiService only in getPreviewUrl; translate only in getSubtypeLabel",
         "usually changes together with TbIotHubBrowseComponent (15×), TbIotHubItemDetailDialogComponent (12×), IotHubApiService (7×)"
@@ -6459,6 +6492,7 @@
         "dependent_modules": 2,
         "fan_in": 4,
         "fan_out": 7,
+        "fixes": 4,
         "hotspot": 0.9937,
         "instability": 0.636,
         "loc": 594,
@@ -6506,6 +6540,7 @@
         "2 authors over its lifetime, used by 3 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #17 of 7,768 files (changes × size)",
+        "5 of its 25 changes in the last year were bug fixes (20%, by commit message)",
         "methods share little state: 10% of method pairs use a common field (TCC); 30 of 41 fields are used by at most 2 of 37 methods",
         "3 of its 5 injected dependencies serve at most 2 methods: router only in navigateToCreator; translate only in getTypeLabel; zone only in observeGridWidth",
         "usually changes together with TbIotHubBrowseComponent (16×), TbIotHubHomeComponent (16×), TbIotHubItemDetailDialogComponent (9×)"
@@ -6519,6 +6554,7 @@
         "dependent_modules": 2,
         "fan_in": 3,
         "fan_out": 11,
+        "fixes": 5,
         "hotspot": 0.9928,
         "instability": 0.786,
         "loc": 812,
@@ -6554,6 +6590,7 @@
         "2 authors over its lifetime, used by 0 classes",
         "hotspot #16 of 7,768 files (changes × size)",
         "most complex of its 50 functions: applySteps (complexity 34, lines 422–536); validatePlan (complexity 25, lines 349–384); placement (complexity 15, lines 290–309)",
+        "10 of its 21 changes in the last year were bug fixes (48%, by commit message)",
         "methods share little state: 3% of method pairs use a common field (TCC); 16 of 18 fields are used by at most 2 of 32 methods",
         "14 of its 16 injected dependencies serve at most 2 methods: attributesService only in saveConnector; converterService only in saveConverter; deviceProfileService only in saveDeviceProfile",
         "usually changes together with TbDeviceInstallDialogComponent (15×), DevicePackageRequest (9×), iot-hub/iot-hub-installed-item.models.ts (9×)"
@@ -6567,6 +6604,7 @@
         "dependent_modules": 0,
         "fan_in": 0,
         "fan_out": 74,
+        "fixes": 10,
         "hotspot": 0.9933,
         "instability": 1.0,
         "loc": 978,
@@ -6684,6 +6722,7 @@
         "part of the 28-class dependency cycle through ActorSystemContext",
         "also hotspot #19 of 7,768 files (changes × size)",
         "most complex of its 53 functions: hasContextOnlyChanges (complexity 22, lines 655–701); CalculatedFieldCtx (complexity 17, lines 126–209); init (complexity 13, lines 248–290)",
+        "5 of its 24 changes in the last year were bug fixes (21%, by commit message)",
         "methods share little state: 15% of method pairs use a common field (TCC); 18 of 39 fields are used by at most 2 of 39 methods",
         "1 of its 4 injected dependencies serve at most 2 methods: tbelInvokeService only in initEngine, initTbelExpression",
         "usually changes together with CalculatedFieldEntityMessageProcessor (46×), CalculatedFieldManagerMessageProcessor (46×), DefaultCalculatedFieldProcessingService (31×)"
@@ -6697,6 +6736,7 @@
         "dependent_modules": 4,
         "fan_in": 37,
         "fan_out": 50,
+        "fixes": 5,
         "hotspot": 0.9919,
         "instability": 0.575,
         "loc": 719,
@@ -6750,6 +6790,7 @@
         "6 authors over its lifetime, used by 21 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #23 of 7,768 files (changes × size)",
+        "13 of its 47 changes in the last year were bug fixes (28%, by commit message)",
         "methods share little state: 60% of method pairs use a common field (TCC); 1 of 2 fields are used by at most 2 of 32 methods",
         "1 of its 2 injected dependencies serve at most 2 methods: store only in baseUrl",
         "usually changes together with IotHubController (21×), DefaultIotHubService (17×), TbDeviceInstallDialogComponent (17×)"
@@ -6763,6 +6804,7 @@
         "dependent_modules": 4,
         "fan_in": 21,
         "fan_out": 12,
+        "fixes": 13,
         "hotspot": 0.9901,
         "instability": 0.364,
         "loc": 271,
@@ -6868,6 +6910,7 @@
         "hotspot #20 of 7,768 files (changes × size)",
         "crosses the layering (1 dependency): depends on services or the web layer",
         "most complex of its 73 functions: getOwnerId (complexity 36, lines 1085–1183); countEntitiesByQuery (complexity 26, lines 638–763); buildEntityDataSql (complexity 26, lines 843–983)",
+        "3 of its 6 changes in the last year were bug fixes (50%, by commit message)",
         "methods share little state: 1% of method pairs use a common field (TCC); 25 of 28 fields are used by at most 2 of 60 methods",
         "14 of its 16 injected dependencies serve at most 2 methods: alarmRepository only in getOwnerId; assetRepository only in getOwnerId; blobEntityRepository only in getOwnerId",
         "usually changes together with EntityKeyMapping (29×), DefaultTbEntityDataSubscriptionService (6×), EntityFilterType (6×)"
@@ -6881,6 +6924,7 @@
         "dependent_modules": 1,
         "fan_in": 2,
         "fan_out": 89,
+        "fixes": 3,
         "hotspot": 0.9915,
         "instability": 0.978,
         "loc": 2305,
@@ -6935,6 +6979,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #21 of 7,768 files (changes × size)",
         "most complex of its 56 functions: validateAndUpdateDashboard (complexity 31, lines 88–227); updateLayoutSettings (complexity 23, lines 913–983); validateAndUpdateWidgetConfig (complexity 19, lines 309–370)",
+        "4 of its 11 changes in the last year were bug fixes (36%, by commit message)",
         "methods share little state: 2% of method pairs use a common field (TCC); 2 of 5 fields are used by at most 2 of 55 methods",
         "2 of its 4 injected dependencies serve at most 2 methods: entityGroupService only in createSingleEntityFilter; translate only in getBreakpointName",
         "methods fall into 2 groups that share no fields (LCOM4 16): 31 methods using timeService, utils; 6 methods using systemBreakpoints",
@@ -6949,6 +6994,7 @@
         "dependent_modules": 10,
         "fan_in": 26,
         "fan_out": 17,
+        "fixes": 4,
         "hotspot": 0.991,
         "instability": 0.395,
         "loc": 1254,
@@ -7003,6 +7049,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #22 of 7,768 files (changes × size)",
         "most complex of its 49 functions: handleMobileAction (complexity 60, lines 1228–1482); handleWidgetAction (complexity 24, lines 1132–1226); openDashboardStateInSeparateDialog (complexity 17, lines 1579–1629)",
+        "2 of its 7 changes in the last year were bug fixes (29%, by commit message)",
         "methods share little state: 46% of method pairs use a common field (TCC); 43 of 64 fields are used by at most 2 of 48 methods",
         "26 of its 31 injected dependencies serve at most 2 methods: alarmDataService only in ngOnInit; dashboardPageComponent only in openDashboardStateInPopover; dashboardService only in ngOnInit",
         "usually changes together with WidgetSettingsComponent (38×), WidgetSubscriptionContext (35×), WidgetContext (35×)"
@@ -7016,6 +7063,7 @@
         "dependent_modules": 4,
         "fan_in": 18,
         "fan_out": 40,
+        "fixes": 2,
         "hotspot": 0.9906,
         "instability": 0.69,
         "loc": 1835,
@@ -7202,6 +7250,7 @@
         "depends on 202 classes itself (instability 0.658)",
         "changed in 13 commits in the last 12 months by 19 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "3 of its 13 changes in the last year were bug fixes (23%, by commit message)",
         "usually changes together with ModulesMap (30×), HomeComponentsModule (23×), WidgetComponentsModule (13×)"
       ],
       "metrics": {
@@ -7213,6 +7262,7 @@
         "dependent_modules": 46,
         "fan_in": 105,
         "fan_out": 202,
+        "fixes": 3,
         "hotspot": 0.9883,
         "instability": 0.658,
         "loc": 867,
@@ -7248,6 +7298,7 @@
         "depends on 13 classes itself (instability 0.2)",
         "changed in 11 commits in the last 12 months by 7 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "4 of its 11 changes in the last year were bug fixes (36%, by commit message)",
         "usually changes together with CalculatedFieldsTableConfig (31×), CalculatedFieldDialogComponent (28×), CalculatedFieldArgumentPanelComponent (16×)"
       ],
       "metrics": {
@@ -7259,6 +7310,7 @@
         "dependent_modules": 8,
         "fan_in": 52,
         "fan_out": 13,
+        "fixes": 4,
         "hotspot": 0.9874,
         "instability": 0.2,
         "loc": 976,
@@ -7295,6 +7347,7 @@
         "changed in 7 commits in the last 12 months by 8 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "most complex of its 50 functions: setupDefaultConfig (complexity 32, lines 491–604); doValidate (complexity 14, lines 1010–1059); generateDataKey (complexity 13, lines 782–822)",
+        "4 of its 7 changes in the last year were bug fixes (57%, by commit message)",
         "methods share little state: 32% of method pairs use a common field (TCC); 26 of 55 fields are used by at most 2 of 49 methods",
         "7 of its 10 injected dependencies serve at most 2 methods: cd only in setupBasicModeConfig; destroyRef only in ngOnInit; timeService only in setupDefaultConfig",
         "methods fall into 2 groups that share no fields (LCOM4 4): 39 methods using actionsSettings, actionsSettingsSubscription, advancedSettings; 8 methods using aliasController, dashboard, dialog",
@@ -7309,6 +7362,7 @@
         "dependent_modules": 4,
         "fan_in": 59,
         "fan_out": 43,
+        "fixes": 4,
         "hotspot": 0.9847,
         "instability": 0.422,
         "loc": 1413,
@@ -7362,7 +7416,8 @@
         "depends on 96 classes itself (instability 0.676)",
         "changed in 10 commits in the last 12 months by 3 authors overall",
         "crosses the layering (2 dependencies): depends on the web layer",
-        "most complex of its 89 functions: getEntityAndFixLwm2mBootstrapShortServerId (complexity 13, lines 361–386); constructDeviceRpcMsg (complexity 11, lines 415–452); constructEntityDataMsg (complexity 11, lines 669–725)"
+        "most complex of its 89 functions: getEntityAndFixLwm2mBootstrapShortServerId (complexity 13, lines 361–386); constructDeviceRpcMsg (complexity 11, lines 415–452); constructEntityDataMsg (complexity 11, lines 669–725)",
+        "1 of its 10 changes in the last year were bug fixes (10%, by commit message)"
       ],
       "metrics": {
         "authors": 3,
@@ -7373,6 +7428,7 @@
         "dependent_modules": 1,
         "fan_in": 46,
         "fan_out": 96,
+        "fixes": 1,
         "hotspot": 0.9856,
         "instability": 0.676,
         "loc": 1005,
@@ -7476,6 +7532,7 @@
         "changed in 7 commits in the last 12 months by 16 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "most complex of its 115 functions: deepClean (complexity 18, lines 913–970); parseHttpErrorMessage (complexity 14, lines 1007–1042); trimDefaultValues (complexity 11, lines 1208–1231)",
+        "6 of its 7 changes in the last year were bug fixes (86%, by commit message)",
         "usually changes together with LeafletMap (27×), MapWidgetController (23×), maps-legacy/map-models.ts (20×)"
       ],
       "metrics": {
@@ -7487,6 +7544,7 @@
         "dependent_modules": 51,
         "fan_in": 687,
         "fan_out": 7,
+        "fixes": 6,
         "hotspot": 0.9807,
         "instability": 0.01,
         "loc": 1169,
@@ -7541,6 +7599,7 @@
         "changed in 6 commits in the last 12 months by 6 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "most complex of its 40 functions: init (complexity 39, lines 213–391); ngAfterViewInit (complexity 13, lines 393–441)",
+        "5 of its 6 changes in the last year were bug fixes (83%, by commit message)",
         "methods share little state: 44% of method pairs use a common field (TCC); 28 of 54 fields are used by at most 2 of 39 methods",
         "6 of its 14 injected dependencies serve at most 2 methods: dialog only in addEntity; domSanitizer only in cellContent; elementRef only in ngOnInit",
         "usually changes together with EntityTableConfig (16×), AlarmsTableWidgetComponent (10×), EntitiesTableWidgetComponent (10×)"
@@ -7554,6 +7613,7 @@
         "dependent_modules": 22,
         "fan_in": 48,
         "fan_out": 27,
+        "fixes": 5,
         "hotspot": 0.9785,
         "instability": 0.36,
         "loc": 1277,
@@ -7677,6 +7737,7 @@
         "dependent_modules": 1,
         "fan_in": 43,
         "fan_out": 64,
+        "fixes": 0,
         "hotspot": 0.9767,
         "instability": 0.598,
         "loc": 579,
@@ -7832,6 +7893,7 @@
         "depends on 151 classes itself (instability 0.774)",
         "changed in 6 commits in the last 12 months by 21 authors overall",
         "part of the 28-class dependency cycle through ActorSystemContext",
+        "2 of its 6 changes in the last year were bug fixes (33%, by commit message)",
         "methods share little state: 7% of method pairs use a common field (TCC); 13 of 150 fields are used by at most 2 of 19 methods",
         "5 of its 122 injected dependencies serve at most 2 methods: attributesService only in persistLifecycleEvent; debugModeRateLimitsConfig only in checkLimits; partitionService only in resolve",
         "methods fall into 3 groups that share no fields (LCOM4 5): 12 methods using attributesService, debugModeRateLimitsConfig, debugPerTenantLimits; 3 methods using actorSystem; 2 methods using appActor",
@@ -7846,6 +7908,7 @@
         "dependent_modules": 7,
         "fan_in": 44,
         "fan_out": 151,
+        "fixes": 2,
         "hotspot": 0.9677,
         "instability": 0.774,
         "loc": 895,
@@ -7947,6 +8010,7 @@
         "dependent_modules": 22,
         "fan_in": 95,
         "fan_out": 4,
+        "fixes": 0,
         "hotspot": 0.9565,
         "instability": 0.04,
         "loc": 1433,
@@ -8010,6 +8074,7 @@
         "dependent_modules": 1,
         "fan_in": 83,
         "fan_out": 0,
+        "fixes": 0,
         "hotspot": 0.9466,
         "instability": 0.0,
         "loc": 1750,
@@ -8045,6 +8110,7 @@
         "depends on 93 classes itself (instability 0.689)",
         "changed in 2 commits in the last 12 months by 11 authors overall",
         "most complex of its 96 functions: fromProto (complexity 19, lines 965–1011); fromProto (complexity 15, lines 484–501); toProto (complexity 14, lines 466–482)",
+        "2 of its 2 changes in the last year were bug fixes (100%, by commit message)",
         "usually changes together with DefaultTbClusterService (14×), DefaultCalculatedFieldProcessingService (11×), DefaultTbCoreConsumerService (11×)"
       ],
       "metrics": {
@@ -8056,6 +8122,7 @@
         "dependent_modules": 19,
         "fan_in": 42,
         "fan_out": 93,
+        "fixes": 2,
         "hotspot": 0.9453,
         "instability": 0.689,
         "loc": 1724,
@@ -8259,6 +8326,7 @@
         "dependent_modules": 19,
         "fan_in": 67,
         "fan_out": 74,
+        "fixes": 0,
         "hotspot": 0.9026,
         "instability": 0.525,
         "loc": 1988,
@@ -8417,6 +8485,7 @@
         "changed in 5 commits in the last 12 months by 16 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "crosses the layering (26 dependencies): depends on components or services",
+        "1 of its 5 changes in the last year were bug fixes (20%, by commit message)",
         "methods share little state: 7% of method pairs use a common field (TCC); 12 of 86 fields are used by at most 2 of 35 methods",
         "1 of its 5 injected dependencies serve at most 2 methods: parentDashboard only in stateController",
         "methods fall into 5 groups that share no fields (LCOM4 8): 11 methods using changeDetectorValue, containerChangeDetectorValue, dashboardWidget; 7 methods using $scope, dashboard, parentDashboard; 7 methods using store, widgetNamespace",
@@ -8431,6 +8500,7 @@
         "dependent_modules": 11,
         "fan_in": 160,
         "fan_out": 50,
+        "fixes": 1,
         "hotspot": 0.9484,
         "instability": 0.238,
         "loc": 737,
@@ -8517,6 +8587,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "crosses the layering (4 dependencies): depends on components or services",
         "most complex of its 96 functions: sortedColorRange (complexity 22, lines 280–306); computeFromRange (complexity 19, lines 586–607); compareDateFormats (complexity 18, lines 806–821)",
+        "1 of its 2 changes in the last year were bug fixes (50%, by commit message)",
         "methods share little state: 47% of method pairs use a common field (TCC); 2 of 4 fields are used by at most 2 of 6 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "usually changes together with BatteryLevelWidgetComponent (8×), TbCanvasDigitalGauge (7×), ColorSettingsPanelComponent (6×)"
@@ -8530,6 +8601,7 @@
         "dependent_modules": 7,
         "fan_in": 160,
         "fan_out": 12,
+        "fixes": 1,
         "hotspot": 0.9264,
         "instability": 0.07,
         "loc": 1312,
@@ -8594,6 +8666,7 @@
         "dependent_modules": 44,
         "fan_in": 373,
         "fan_out": 3,
+        "fixes": 0,
         "hotspot": 0.9385,
         "instability": 0.008,
         "loc": 1041,
@@ -8681,6 +8754,7 @@
         "depends on 7 classes itself (instability 0.074)",
         "changed in 4 commits in the last 12 months by 5 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "2 of its 4 changes in the last year were bug fixes (50%, by commit message)",
         "methods share little state: 12% of method pairs use a common field (TCC); 27 of 45 fields are used by at most 2 of 26 methods",
         "4 of its 5 injected dependencies serve at most 2 methods: animationBuilder only in resize; directionality only in ngOnInit; injector only in show",
         "usually changes together with TbPopoverService (8×), SharedModule (6×), ModulesMap (5×)"
@@ -8694,6 +8768,7 @@
         "dependent_modules": 22,
         "fan_in": 87,
         "fan_out": 7,
+        "fixes": 2,
         "hotspot": 0.9444,
         "instability": 0.074,
         "loc": 853,
@@ -8789,6 +8864,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "crosses the layering (1 dependency): depends on components or services",
         "most complex of its 36 functions: alarmFilterConfigEquals (complexity 14, lines 765–793); simpleKeyFilterPredicateToText (complexity 13, lines 484–531); entityDataToEntityInfo (complexity 13, lines 907–941)",
+        "1 of its 3 changes in the last year were bug fixes (33%, by commit message)",
         "usually changes together with EntityDataSubscription (14×), EntityService (11×), WidgetSubscriptionContext (9×)"
       ],
       "metrics": {
@@ -8800,6 +8876,7 @@
         "dependent_modules": 18,
         "fan_in": 91,
         "fan_out": 12,
+        "fixes": 1,
         "hotspot": 0.9309,
         "instability": 0.117,
         "loc": 920,
@@ -8854,6 +8931,7 @@
         "changed in 9 commits in the last 12 months by 5 authors overall",
         "part of the 8-class dependency cycle through EntityExportData",
         "most complex of its 26 functions: newInstance (complexity 25, lines 135–162)",
+        "2 of its 9 changes in the last year were bug fixes (22%, by commit message)",
         "methods share little state: 8% of method pairs use a common field (TCC); 4 of 4 fields are used by at most 2 of 9 methods",
         "usually changes together with BaseEntityImportService (14×), DeviceExportData (11×), DefaultEntitiesExportImportService (10×)"
       ],
@@ -8866,6 +8944,7 @@
         "dependent_modules": 2,
         "fan_in": 56,
         "fan_out": 30,
+        "fixes": 2,
         "hotspot": 0.9296,
         "instability": 0.349,
         "loc": 303,
@@ -8907,6 +8986,7 @@
         "depends on 4 classes itself (instability 0.01)",
         "changed in 4 commits in the last 12 months by 18 authors overall",
         "most complex of its 65 functions: replaceByMapping (complexity 20, lines 658–716); replaceUuidsRecursively (complexity 18, lines 394–434); replaceAll (complexity 13, lines 607–640)",
+        "1 of its 4 changes in the last year were bug fixes (25%, by commit message)",
         "usually changes together with TbAbstractGetAttributesNode (5×)"
       ],
       "metrics": {
@@ -8918,6 +8998,7 @@
         "dependent_modules": 45,
         "fan_in": 381,
         "fan_out": 4,
+        "fixes": 1,
         "hotspot": 0.9318,
         "instability": 0.01,
         "loc": 697,
@@ -9025,6 +9106,7 @@
         "depends on 25 classes itself (instability 0.064)",
         "changed in 2 commits in the last 12 months by 13 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "1 of its 2 changes in the last year were bug fixes (50%, by commit message)",
         "methods share little state: 1% of method pairs use a common field (TCC); 4 of 15 fields are used by at most 2 of 15 methods",
         "1 of its 2 injected dependencies serve at most 2 methods: destroyRef only in setupSettings",
         "usually changes together with WidgetComponent (38×), WidgetConfigComponent (25×), WidgetComponentService (23×)"
@@ -9038,6 +9120,7 @@
         "dependent_modules": 19,
         "fan_in": 365,
         "fan_out": 25,
+        "fixes": 1,
         "hotspot": 0.9071,
         "instability": 0.064,
         "loc": 1029,
@@ -9335,7 +9418,8 @@
         "875 lines of code, cyclomatic complexity 12",
         "depends on 6 classes itself (instability 0.091)",
         "changed in 2 commits in the last 12 months by 1 authors overall",
-        "part of the 1,041-class dependency cycle through core/core.state.ts"
+        "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "1 of its 2 changes in the last year were bug fixes (50%, by commit message)"
       ],
       "metrics": {
         "authors": 1,
@@ -9346,6 +9430,7 @@
         "dependent_modules": 11,
         "fan_in": 60,
         "fan_out": 6,
+        "fixes": 1,
         "hotspot": 0.8883,
         "instability": 0.091,
         "loc": 875,
@@ -9381,6 +9466,7 @@
         "depends on 4 classes itself (instability 0.035)",
         "changed in 3 commits in the last 12 months by 3 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "1 of its 3 changes in the last year were bug fixes (33%, by commit message)",
         "methods share little state: 17% of method pairs use a common field (TCC); 18 of 30 fields are used by at most 2 of 21 methods",
         "3 of its 5 injected dependencies serve at most 2 methods: breakpointObserver only in ngOnInit; platform only in updateToggleHeaderScrollPosition; zone only in startObservePagination"
       ],
@@ -9393,6 +9479,7 @@
         "dependent_modules": 28,
         "fan_in": 110,
         "fan_out": 4,
+        "fixes": 1,
         "hotspot": 0.908,
         "instability": 0.035,
         "loc": 689,
@@ -9711,6 +9798,7 @@
         "depends on 14 classes itself (instability 0.064)",
         "changed in 4 commits in the last 12 months by 15 authors overall",
         "most complex of its 47 functions: TbMsg (complexity 12, lines 109–142); fromProto (complexity 10, lines 197–231)",
+        "2 of its 4 changes in the last year were bug fixes (50%, by commit message)",
         "methods share little state: 13% of method pairs use a common field (TCC); 8 of 17 fields are used by at most 2 of 14 methods",
         "methods fall into 4 groups that share no fields (LCOM4 5): 6 methods using ctx, ruleChainId, ruleNodeId; 3 methods using internalType, type; 2 methods using callback",
         "usually changes together with DefaultTbContext (31×), RuleChainActorMessageProcessor (21×), TbContext (18×)"
@@ -9724,6 +9812,7 @@
         "dependent_modules": 18,
         "fan_in": 206,
         "fan_out": 14,
+        "fixes": 2,
         "hotspot": 0.8798,
         "instability": 0.064,
         "loc": 402,
@@ -9888,6 +9977,7 @@
         "dependent_modules": 17,
         "fan_in": 146,
         "fan_out": 12,
+        "fixes": 0,
         "hotspot": 0.0,
         "instability": 0.076,
         "loc": 1082,
@@ -9993,6 +10083,7 @@
         "changed in 1 commits in the last 12 months by 5 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "most complex of its 29 functions: validateJsFunc (complexity 20, lines 362–451); ngOnInit (complexity 10, lines 173–240); updateByChangesPropName (complexity 10, lines 544–573)",
+        "1 of its 1 changes in the last year were bug fixes (100%, by commit message)",
         "methods share little state: 36% of method pairs use a common field (TCC); 35 of 51 fields are used by at most 2 of 26 methods",
         "8 of its 10 injected dependencies serve at most 2 methods: popoverService only in editModules; raf only in onAceEditorResize; renderer only in editModules",
         "usually changes together with CustomActionPrettyResourcesTabsComponent (7×), JsonContentComponent (7×), Range (6×)"
@@ -10006,6 +10097,7 @@
         "dependent_modules": 12,
         "fan_in": 69,
         "fan_out": 18,
+        "fixes": 1,
         "hotspot": 0.7716,
         "instability": 0.207,
         "loc": 708,
@@ -10175,6 +10267,7 @@
         "dependent_modules": 15,
         "fan_in": 43,
         "fan_out": 11,
+        "fixes": 0,
         "hotspot": 0.8201,
         "instability": 0.204,
         "loc": 316,
@@ -10222,6 +10315,7 @@
         "dependent_modules": 15,
         "fan_in": 67,
         "fan_out": 23,
+        "fixes": 0,
         "hotspot": 0.0,
         "instability": 0.256,
         "loc": 824,
@@ -10571,6 +10665,7 @@
         "dependent_modules": 9,
         "fan_in": 147,
         "fan_out": 88,
+        "fixes": 0,
         "hotspot": 0.0,
         "instability": 0.374,
         "loc": 685,
@@ -11010,6 +11105,7 @@
         "dependent_modules": 13,
         "fan_in": 105,
         "fan_out": 3,
+        "fixes": 0,
         "hotspot": 0.6012,
         "instability": 0.028,
         "loc": 296,
@@ -11116,6 +11212,7 @@
         "dependent_modules": 1,
         "fan_in": 52,
         "fan_out": 12,
+        "fixes": 0,
         "hotspot": 0.0,
         "instability": 0.188,
         "loc": 402,

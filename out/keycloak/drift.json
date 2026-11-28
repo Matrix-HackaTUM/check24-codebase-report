@@ -921,6 +921,21 @@
     },
     {
       "facts": [
+        "24 months before 2025-03-01: 12.6%; 21 months since: 17.3%"
+      ],
+      "id": "signal:fix-share",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.1732,
+        "before": 0.1262,
+        "change": 0.3731
+      },
+      "nodes": [],
+      "title": "Commits that fix bugs (by message): 12.6% → 17.3%",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
         "largest new ones: SsfAdminResource (1,170), tabs/ReceiverTab.tsx (943), tabs/StreamTab.tsx (787), StreamService (783), SecurityEventTokenMapper (710)"
       ],
       "id": "signal:large-new-files",
