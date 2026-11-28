@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LlmChecks, LlmTag } from "./LlmChecks";
 import { ExternalIcon } from "./Icons";
 import { RichText } from "./RichText";
 
@@ -135,21 +136,15 @@ function Section({ title, items, onOpenModule }: { title: string; items: Item[];
             {item.assessment && (
               <blockquote className="assessment drift-assessment">
                 <p>
-                  <Badge verdict={item.assessment.verdict} prefix="Against the PR goals" /> {item.assessment.reason}
+                  <Badge verdict={item.assessment.verdict} prefix="Against the PR goals" /> <LlmTag />{" "}
+                  {item.assessment.reason}
                 </p>
-                <footer>
-                  Written by an LLM at temperature 0 from the facts above and the pull requests below.
-                  {item.assessment.unverified_numbers.length > 0 && (
-                    <span className="check warn">
-                      Numbers not found in that input: {item.assessment.unverified_numbers.join(", ")}
-                    </span>
-                  )}
-                  {(item.assessment.unverified_symbols ?? []).length > 0 && (
-                    <span className="check warn">
-                      Names not found in the repository: {item.assessment.unverified_symbols!.join(", ")}
-                    </span>
-                  )}
-                </footer>
+                <LlmChecks
+                  checks={{
+                    badNumbers: item.assessment.unverified_numbers,
+                    badNames: item.assessment.unverified_symbols,
+                  }}
+                />
               </blockquote>
             )}
             {item.prs && item.prs.length > 0 && (

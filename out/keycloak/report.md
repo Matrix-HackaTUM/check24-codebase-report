@@ -4,11 +4,11 @@ Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
-## In short
+## In short (LLM)
 
 Keycloak is a 529,764-line codebase across 6,506 files and 125 modules, primarily Java with a substantial TypeScript codebase. Its main structural risk is extensive dependency cycles: they make changes harder to isolate and can cause changes in one area to affect many others. Start with finding #1: a cycle involving 71 Java modules, where the cheapest identified cut is one import from representations to services. Since 2025-03-01, the measurements are a signal of deterioration rather than proof: the largest module cycle grew from 60 to 71 modules, with 12 changes judged degradations versus 8 improvements.
 
-Written by an LLM from the measured facts in this report; 11 numbers checked against the facts.
+Verified: 11 numbers.
 
 ## Fix first
 
@@ -24,7 +24,7 @@ Written by an LLM from the measured facts in this report; 11 numbers checked aga
 
 > **Assessment (LLM):** The evidence points to a large, tightly coupled module cycle: 71 Java modules participate, with 141 bidirectional module pairs. This makes changes harder to isolate and more likely to require coordinated edits; the first step is to trace and remove the measured single-import representations → services dependency, though the excerpt does not establish whether the shown `ClientResourceTypeProvider` import is that specific edge. [The excerpt shows a direct reference to a services type][`ClientPersistedFieldResolver.java:6`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/rest/admin-v2/services/src/main/java/org/keycloak/representations/admin/v2/validators/ClientPersistedFieldResolver.java#L6).
 >
-> Checked: 1 cited line range exists in the code it was shown; the named class exists; all 2 numbers found in the facts or code.
+> Verified: 1 citation, 2 numbers, 1 name.
 >
 > Cited: `ClientPersistedFieldResolver.java:6`
 
@@ -42,7 +42,7 @@ Code: [`ClientPersistedFieldResolver.java:6`](https://github.com/keycloak/keyclo
 
 > **Assessment (LLM):** The evidence points to a large, cross-module dependency cycle, with a direct two-class cycle between `OIDCLoginProtocol` and `FrontChannelLogoutHandler` [`OIDCLoginProtocol.java:522-540`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java#L522-L540); [`FrontChannelLogoutHandler.java:43`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/FrontChannelLogoutHandler.java#L43). This makes changes harder to isolate because dependencies can propagate across many classes and modules; a concrete first step is to move the shared `ISSUER` note key out of `OIDCLoginProtocol` so the handler no longer depends on that protocol class.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 3 named classes and members exist; no numbers to check.
+> Verified: 2 citations, 3 names.
 >
 > Cited: `OIDCLoginProtocol.java:522-540`, `FrontChannelLogoutHandler.java:43`
 
@@ -60,7 +60,7 @@ Code: [`OIDCLoginProtocol.java:522`](https://github.com/keycloak/keycloak/blob/9
 
 > **Assessment (LLM):** The evidence points to a tightly coupled module cycle across admin UI feature areas: 21 modules participate, and the excerpt shows components importing from both groups and clients. This makes changes harder to isolate and increases the risk of ripple effects; first, remove the narrow components-to-clients dependency by examining the `PermissionDetails` import and moving the shared responsibility to a neutral module if appropriate.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; 1 number, found in the facts or code.
+> Verified: 2 citations, 1 number, 1 name.
 >
 > Cited: `PermissionTab.tsx:29`, `GroupBreadCrumbs.tsx:7`
 
@@ -78,7 +78,7 @@ Code: [`PermissionTab.tsx:29`](https://github.com/keycloak/keycloak/blob/94ec569
 
 > **Assessment (LLM):** The evidence points to broad cyclic coupling: 347 classes across 19 modules participate in a dependency cycle, including a direct route cycle where the authentication routes import a type from the main routes and the main routes import the authentication routes. This makes changes to routing contracts more likely to ripple across modules; the first concrete step is to move the shared `AppRouteObject` contract to a dependency-neutral module so the authentication routes no longer depend on `src/routes.tsx`.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 4 named classes and members exist; all 2 numbers found in the facts or code.
+> Verified: 2 citations, 2 numbers, 4 names.
 >
 > Cited: `routes.ts:1`, `routes.tsx:6`
 
@@ -96,7 +96,7 @@ Code: [`routes.tsx:6`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59a
 
 > **Assessment (LLM):** The evidence points to a broad service-to-web layer violation: 57 service classes have 121 dependencies on web-layer types, including `DefaultPermissions` using `AdminAuth` and `RolesService` injecting `AdminEventBuilder` [`DefaultPermissions.java:14-152`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/DefaultPermissions.java#L14-L152); [`RolesService.java:6-14`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/rest/admin-v2/services/src/main/java/org/keycloak/services/RolesService.java#L6-L14). This coupling means changes to web APIs can ripple into service code and make the layer boundary harder to evolve; the exact change impact is uncertain without tracing how these types are used. Start by reviewing the most-used boundary types and define service-owned abstractions for those that services need, migrating callers incrementally.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 4 named classes and members exist; all 2 numbers found in the facts or code.
+> Verified: 2 citations, 2 numbers, 4 names.
 >
 > Cited: `DefaultPermissions.java:14-152`, `RolesService.java:6-14`
 
@@ -113,7 +113,7 @@ Code: [`OIDCLoginProtocolService.java:42`](https://github.com/keycloak/keycloak/
 
 > **Assessment (LLM):** The evidence points to a dependency-direction problem: Picocli calls Configuration, while Configuration imports Picocli’s ARG_PREFIX, creating the reported reciprocal dependency [`Picocli.java:52`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/Picocli.java#L52), [`Picocli.java:225`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/Picocli.java#L225), [`Configuration.java:34`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/Configuration.java#L34). This makes changes to configuration and CLI behavior more likely to require coordinated edits within a large cycle. First, move ARG_PREFIX into a dependency-neutral location and have both classes depend on it instead of each other.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Verified: 3 citations.
 >
 > Cited: `Picocli.java:52`, `Picocli.java:225`, `Configuration.java:34`
 
@@ -131,7 +131,7 @@ Code: [`Configuration.java:34`](https://github.com/keycloak/keycloak/blob/94ec56
 
 > **Assessment (LLM):** The evidence points to an upward-layer dependency: `UserCoreModelSchema` directly calls the SCIM resource API, so changes to that API can require coordinated changes in model/schema code [`UserCoreModelSchema.java:23-40`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/scim/model/src/main/java/org/keycloak/scim/model/user/UserCoreModelSchema.java#L23-L40). Start by isolating that schema lookup behind a domain-owned contract or moving schema assembly out of the domain; the excerpt does not show enough implementation detail to determine the best boundary.
 >
-> Checked: 1 cited line range exists in the code it was shown; the named class exists; no numbers to check.
+> Verified: 1 citation, 1 name.
 >
 > Cited: `UserCoreModelSchema.java:23-40`
 
@@ -155,7 +155,7 @@ Code: [`UserCoreModelSchema.java:23`](https://github.com/keycloak/keycloak/blob/
 
 > **Assessment (LLM):** The evidence points to a low-cohesion endpoint class combining offer creation, credential-request processing, encryption, proof validation, and signing; the large request flow and separate encryption helpers illustrate that breadth [`OID4VCIssuerEndpoint.java:466-626`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L466-L626); [`OID4VCIssuerEndpoint.java:785-1207`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L785-L1207). With high change frequency and complexity, modifying one flow risks unintended effects on others and makes behavior harder to isolate. First, extract request validation and encryption into a focused component, keeping the endpoint responsible for HTTP orchestration.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Verified: 2 citations.
 >
 > Cited: `OID4VCIssuerEndpoint.java:466-626`, `OID4VCIssuerEndpoint.java:785-1207`
 
@@ -179,7 +179,7 @@ Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloa
 
 > **Assessment (LLM):** The evidence points to a highly coupled god class combining logout orchestration, required-action processing, and identity-token verification rather than a narrowly focused authentication manager [`AuthenticationManager.java:306-612`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L612); [`AuthenticationManager.java:1233-1639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1639). With 79 dependents across 10 modules and participation in a large dependency cycle, changes here have a broad regression surface; the first concrete step is to extract the logout orchestration into a focused collaborator, starting with the backchannel logout flow.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Verified: 2 citations, 2 numbers.
 >
 > Cited: `AuthenticationManager.java:306-612`, `AuthenticationManager.java:1233-1639`
 
@@ -199,7 +199,7 @@ Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keyclo
 
 > **Assessment (LLM):** The evidence points to a high-churn, overburdened processor that combines distinct concerns, including datasource configuration and persistence-unit mapping [`KeycloakProcessor.java:378-477`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L378-L477); [`KeycloakProcessor.java:589-641`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L641). With high complexity and repeated changes, edits across these responsibilities are harder to reason about and may increase regression risk. First, extract persistence-unit handling into a focused component, starting with mapping-file entity enlistment.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Verified: 2 citations.
 >
 > Cited: `KeycloakProcessor.java:378-477`, `KeycloakProcessor.java:589-641`
 

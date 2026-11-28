@@ -1,4 +1,5 @@
 import { OrientationLang, OrientationModule, PRECISION_NOTE, Summary } from "./data";
+import { LlmChecks, LlmTag } from "./LlmChecks";
 import { RichText } from "./RichText";
 
 const KNOWN_NAMES: Record<string, string> = { java: "Java", ts: "TypeScript" };
@@ -22,17 +23,20 @@ export function Orientation({ orientation, summary, onOpen, onClose }: Props) {
       </div>
       {summary?.text && (
         <section className="orientation-summary">
-          <h3>In short</h3>
+          <h3>
+            In short <LlmTag />
+          </h3>
           <p>
             <RichText text={summary.text} options={{ permalinkBase: null, files: [], numbers: true }} />
           </p>
-          <p className="muted check-note">
-            Written by an LLM from the measured facts;{" "}
-            {summary.unverified_numbers.length + summary.unverified_symbols.length
-              ? `not found in the facts: ${[...summary.unverified_numbers, ...summary.unverified_symbols].join(", ")}`
-              : `${summary.numbers_checked} numbers and ${summary.symbols_checked} names checked`}
-            .
-          </p>
+          <LlmChecks
+            checks={{
+              numbersChecked: summary.numbers_checked,
+              badNumbers: summary.unverified_numbers,
+              namesChecked: summary.symbols_checked,
+              badNames: summary.unverified_symbols,
+            }}
+          />
         </section>
       )}
       <p className="muted intro">

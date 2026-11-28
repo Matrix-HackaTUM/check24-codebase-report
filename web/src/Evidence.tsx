@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Finding, Location, RepoData, Snippet, loadSnippets, locationKey, shortFile, span } from "./data";
 import { ExternalIcon, TypeIcon } from "./Icons";
+import { LlmChecks, LlmTag } from "./LlmChecks";
 import { RichText } from "./RichText";
 
 type Props = { repo: string; finding: Finding; data: RepoData; onClose: () => void };
@@ -44,23 +45,23 @@ export function Evidence({ repo, finding: f, data, onClose }: Props) {
 
       {f.llm_assessment && (
         <>
-          <h3>Assessment</h3>
+          <h3>
+            Assessment <LlmTag />
+          </h3>
           <blockquote className="assessment">
             <p>
               <RichText text={f.llm_assessment} options={{ permalinkBase: base, files }} />
             </p>
-            <footer>
-              Written by an LLM at temperature 0 from the facts above and the code it was shown.
-              <span
-                className={
-                  f.llm_unverified_numbers?.length || f.llm_unverified_symbols?.length || f.llm_dropped_citations
-                    ? "check warn"
-                    : "check"
-                }
-              >
-                {checkSummary(f)}
-              </span>
-            </footer>
+            <LlmChecks
+              checks={{
+                citations: f.llm_citations?.length,
+                dropped: f.llm_dropped_citations,
+                numbersChecked: f.llm_numbers_checked,
+                badNumbers: f.llm_unverified_numbers,
+                namesChecked: f.llm_symbols_checked,
+                badNames: f.llm_unverified_symbols,
+              }}
+            />
           </blockquote>
           {f.llm_citations && f.llm_citations.length > 0 && <Links title="Cited" items={f.llm_citations} code={code} />}
         </>
@@ -69,24 +70,6 @@ export function Evidence({ repo, finding: f, data, onClose }: Props) {
       {f.locations.length > 0 && <Links title="Code" items={f.locations} code={code} />}
     </aside>
   );
-}
-
-function checkSummary(f: Finding): string {
-  const cited = f.llm_citations?.length ?? 0;
-  const dropped = f.llm_dropped_citations ?? 0;
-  const checked = f.llm_numbers_checked ?? 0;
-  const unverified = f.llm_unverified_numbers ?? [];
-  const parts = [`${cited} cited ${cited === 1 ? "line range exists" : "line ranges exist"} in that code`];
-  if (dropped) parts.push(`${dropped} citation${dropped === 1 ? "" : "s"} outside it removed`);
-  const symbols = f.llm_symbols_checked ?? 0;
-  const badSymbols = f.llm_unverified_symbols ?? [];
-  if (badSymbols.length) parts.push(`${badSymbols.length} of ${symbols} names not found in the repository: ${badSymbols.join(", ")}`);
-  else if (symbols) parts.push(symbols === 1 ? "the named class exists" : `all ${symbols} named classes and members exist`);
-  if (!checked) parts.push("no numbers to check");
-  else if (unverified.length)
-    parts.push(`${unverified.length} of ${checked} numbers not found in the facts: ${unverified.join(", ")}`);
-  else parts.push(checked === 1 ? "1 number, found in the facts or code" : `all ${checked} numbers found in the facts or code`);
-  return `Checked: ${parts.join("; ")}.`;
 }
 
 function Links({ title, items, code }: { title: string; items: Location[]; code: Code }) {

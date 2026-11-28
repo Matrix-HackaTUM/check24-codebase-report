@@ -162,19 +162,14 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
 def _summary_section(brief: dict | None) -> list[str]:
     if not brief or not brief.get("text"):
         return []
-    checks = [f"{brief['numbers_checked']} numbers" if brief["numbers_checked"] else "",
-              f"{brief['symbols_checked']} names" if brief["symbols_checked"] else ""]
-    checked = " and ".join(c for c in checks if c)
-    problems = brief["unverified_numbers"] + brief["unverified_symbols"]
-    note = (f"not found in the facts: {', '.join(problems)}" if problems
-            else f"{checked} checked against the facts" if checked else "no numbers or names to check")
+    checks = _checks(0, 0, brief["numbers_checked"], brief["unverified_numbers"], brief["symbols_checked"],
+                     brief["unverified_symbols"])
     return [
-        "## In short",
+        "## In short (LLM)",
         "",
         _code_modules(_escape(brief["text"])),
         "",
-        f"Written by an LLM from the measured facts in this report; {note}.",
-        "",
+        *([checks, ""] if checks else []),
     ]
 
 
@@ -204,7 +199,9 @@ def _finding_section(f: dict, base: str | None) -> list[str]:
     if f.get("llm_assessment"):
         text = _link_code_refs(_escape(f["llm_assessment"]), base)
         lines.append(f"> **Assessment (LLM):** {text}")
-        lines += [">", f"> {check_summary(f)}"]
+        checks = check_summary(f)
+        if checks:
+            lines += [">", f"> {checks}"]
         if f.get("llm_citations"):
             lines += [">", "> Cited: " + ", ".join(_link(c) for c in f["llm_citations"])]
         lines.append("")
@@ -346,27 +343,27 @@ def _code_modules(text: str) -> str:
 
 
 def check_summary(f: dict) -> str:
-    cited = len(f.get("llm_citations") or [])
-    dropped = f.get("llm_dropped_citations") or 0
-    checked = f.get("llm_numbers_checked", 0)
-    unverified = f.get("llm_unverified_numbers") or []
-    parts = [f"{cited} cited {'line range exists' if cited == 1 else 'line ranges exist'} in the code it was shown"]
-    if dropped:
-        parts.append(f"{dropped} citation{'s' if dropped != 1 else ''} outside that code removed")
-    symbols = f.get("llm_symbols_checked", 0)
-    bad_symbols = f.get("llm_unverified_symbols") or []
-    if bad_symbols:
-        parts.append(f"{len(bad_symbols)} of {symbols} names not found in the repository: {', '.join(bad_symbols)}")
-    elif symbols:
-        parts.append(f"all {symbols} named classes and members exist" if symbols > 1 else "the named class exists")
-    if not checked:
-        parts.append("no numbers to check")
-    elif unverified:
-        parts.append(f"{len(unverified)} of {checked} numbers not found in the facts: {', '.join(unverified)}")
-    else:
-        parts.append(f"all {checked} numbers found in the facts or code" if checked > 1 else
-                     "1 number, found in the facts or code")
-    return "Checked: " + "; ".join(parts) + "."
+    return _checks(len(f.get("llm_citations") or []), f.get("llm_dropped_citations") or 0,
+                   f.get("llm_numbers_checked", 0), f.get("llm_unverified_numbers") or [],
+                   f.get("llm_symbols_checked", 0), f.get("llm_unverified_symbols") or [])
+
+
+def _checks(citations: int, dropped: int, numbers: int, bad_numbers: list[str], names: int,
+            bad_names: list[str]) -> str:
+    def count(n: int, one: str) -> str:
+        return f"{n} {one}{'' if n == 1 else 's'}"
+
+    verified = [count(citations, "citation") if citations else "",
+                count(numbers - len(bad_numbers), "number") if numbers - len(bad_numbers) > 0 else "",
+                count(names - len(bad_names), "name") if names - len(bad_names) > 0 else ""]
+    problems = [f"{count(len(bad_numbers), 'number')} not in the facts ({', '.join(bad_numbers)})" if bad_numbers else "",
+                f"{count(len(bad_names), 'name')} not in the repository ({', '.join(bad_names)})" if bad_names else "",
+                f"{count(dropped, 'citation')} outside the shown code removed" if dropped else ""]
+    parts = []
+    if any(verified):
+        parts.append("Verified: " + ", ".join(v for v in verified if v))
+    parts += [p for p in problems if p]
+    return "; ".join(parts) + "." if parts else ""
 
 
 VERDICT = {"improvement": "Improvement", "degradation": "Degradation", "neutral": "Neutral", "unclear": "Unclear"}

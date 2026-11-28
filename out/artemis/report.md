@@ -4,11 +4,11 @@ Commit [`d8fc451956`](https://github.com/ls1intum/Artemis/commit/d8fc4519563de28
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
-## In short
+## In short (LLM)
 
 Artemis is a large software codebase with 678,868 lines of code across 8,376 files, 96 modules, and 41,143 dependencies. Its main structural risk is extensive circular dependency: 33 Java modules and 34 TypeScript modules each form a cycle, making changes harder to isolate and increasing the risk that changes ripple across modules. Start with finding #1: the Java module cycle, whose cheapest reported cut is one import from core to text. Since 2025-03-01, the signals lean worse rather than better—6 changes were judged improvements and 12 degradations, while the largest module cycle grew from 26 to 34 modules and the largest class cycle from 677 to 1,052 classes; these are signals, not proof.
 
-Written by an LLM from the measured facts in this report; 15 numbers checked against the facts.
+Verified: 15 numbers.
 
 ## Fix first
 
@@ -24,7 +24,7 @@ Written by an LLM from the measured facts in this report; 15 numbers checked aga
 
 > **Assessment (LLM):** The evidence points to a highly coupled module architecture: 33 of 36 Java modules are in one dependency cycle, and `core` directly imports a text-module DTO【[`AgentToolArguments.java:18`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java#L18)】. Changes can therefore cross module boundaries and make affected modules harder to change independently; start by examining `AgentToolArguments.TextExerciseArguments` and removing its direct dependency on `UpdateTextExerciseDTO` through a boundary-neutral contract【[`AgentToolArguments.java:153`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java#L153)】.
 >
-> Checked: 1 cited line range exists in the code it was shown; 1 citation outside that code removed; all 4 named classes and members exist; all 2 numbers found in the facts or code.
+> Verified: 1 citation, 2 numbers, 4 names; 1 citation outside the shown code removed.
 >
 > Cited: `AgentToolArguments.java:18`
 
@@ -42,7 +42,7 @@ Code: [`AgentToolArguments.java:18`](https://github.com/ls1intum/Artemis/blob/d8
 
 > **Assessment (LLM):** The evidence points to a highly entangled module-level dependency cycle, with foundation depending on feature modules such as exam and communication (for example, `sidebar.ts` imports `StudentExam` and `ConversationDTO` at lines 6–7). This makes changes harder to isolate because dependencies cross module boundaries in both directions; the metrics show that 34 of 36 modules participate in the cycle. Start by inspecting and removing foundation’s single exam import—likely the `StudentExam` dependency in `sidebar.ts`—by replacing it with a contract in a dependency-neutral module; the excerpt does not confirm that this is the measured single import.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 3 named classes and members exist; all 2 numbers found in the facts or code.
+> Verified: 2 citations, 2 numbers, 3 names.
 >
 > Cited: `sidebar.ts:6-7`, `sidebar.ts:141`
 
@@ -60,7 +60,7 @@ Code: [`sidebar.ts:7`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de283
 
 > **Assessment (LLM):** The evidence points to broad cross-module cyclic coupling, visible in the direct entity relationship between `User` and `CompetencyProgress` [[`User.java:223`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/account/domain/User.java#L223); [`CompetencyProgress.java:49`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/atlas/domain/competency/CompetencyProgress.java#L49)]. With 1,052 classes in the cycle, changes can have a wide and difficult-to-predict impact; a concrete first step is to define ownership of this relationship and remove one side’s direct navigation, using a query or repository where needed.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 named classes and members exist; 1 number, found in the facts or code.
+> Verified: 2 citations, 1 number, 2 names.
 >
 > Cited: `User.java:223`, `CompetencyProgress.java:49`
 
@@ -78,7 +78,7 @@ Code: [`User.java:44`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de283
 
 > **Assessment (LLM):** The evidence points to a large, cross-module dependency cycle, with a direct bidirectional dependency between Exercise and ExampleSubmission shown by their imports and fields [`example-submission.model.ts:2-10`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/webapp/app/assessment/shared/entities/example-submission.model.ts#L2-L10); [`exercise.model.ts:7-116`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/webapp/app/exercise/shared/entities/exercise/exercise.model.ts#L7-L116). This makes changes to either model more likely to affect code across the cycle, increasing the risk and effort of maintenance. First, break this direct cycle by replacing one side’s object reference with an ID or a narrower shared contract, then verify the dependency graph is acyclic.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; no numbers to check.
+> Verified: 2 citations, 1 name.
 >
 > Cited: `example-submission.model.ts:2-10`, `exercise.model.ts:7-116`
 
@@ -96,7 +96,7 @@ Code: [`exercise.model.ts:7`](https://github.com/ls1intum/Artemis/blob/d8fc45195
 
 > **Assessment (LLM):** The evidence points to a cross-module dependency cycle: the build-log model imports `Annotation` from the Monaco component, which imports the repository service, which imports `BuildLogService` (and the reported cycle continues through the build-log model) [`build-log.model.ts:3`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/localci/shared/entities/build-log.model.ts#L3); [`code-editor-monaco.component.ts:35`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts#L35); [`code-editor-repository.service.ts:17`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/services/code-editor-repository.service.ts#L17). With seven classes coupled across four modules, changes to build logs or the editor can require coordinated changes across those boundaries and make regressions harder to isolate. First, move the `Annotation` contract into a neutral shared module and update the model and component imports to remove the model’s dependency on the UI component.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; all 2 named classes and members exist; no numbers to check.
+> Verified: 3 citations, 2 names.
 >
 > Cited: `build-log.model.ts:3`, `code-editor-monaco.component.ts:35`, `code-editor-repository.service.ts:17`
 
@@ -114,7 +114,7 @@ Code: [`code-editor-repository.service.ts:17`](https://github.com/ls1intum/Artem
 
 > **Assessment (LLM):** This points to upward coupling from domain classes into repositories, services, and web components, contrary to a clean layer boundary; for example, BonusStrategy exposes a repository in its domain method signature [`BonusStrategy.java:9-17`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/assessment/domain/BonusStrategy.java#L9-L17). Changes to those infrastructure APIs can therefore force changes in domain types and make them harder to evolve independently. Start by moving the grading-scale lookup out of BonusStrategy and have the strategy receive the data it needs instead.
 >
-> Checked: 1 cited line range exists in the code it was shown; the named class exists; no numbers to check.
+> Verified: 1 citation, 1 name.
 >
 > Cited: `BonusStrategy.java:9-17`
 
@@ -138,7 +138,7 @@ Code: [`ProgrammingExercise.java:53`](https://github.com/ls1intum/Artemis/blob/d
 
 > **Assessment (LLM):** The evidence points to a high-churn, oversized component with weak cohesion: unrelated behaviors such as live-draft animation and session-history handling sit alongside a highly complex constructor. This makes changes harder to isolate and increases the risk of regressions; first extract the live-draft behavior and its state into a focused collaborator, then test it independently.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Verified: 3 citations.
 >
 > Cited: `iris-base-chatbot.component.ts:523`, `iris-base-chatbot.component.ts:1063-1150`, `iris-base-chatbot.component.ts:1407-1477`
 
@@ -161,7 +161,7 @@ Code: [`iris-base-chatbot.component.ts:150-1557`](https://github.com/ls1intum/Ar
 
 > **Assessment (LLM):** The evidence points to a low-cohesion, oversized update component: it combines lifecycle setup, persistence, and many validation routines, while its methods share little state. Because this hotspot changes frequently and has high complexity, edits to one concern are harder to isolate and may make unrelated behavior riskier to change; first, extract the validation routines into a focused validator and test that boundary.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Verified: 2 citations.
 >
 > Cited: `programming-exercise-update.component.ts:603-946`, `programming-exercise-update.component.ts:1337-1691`
 
@@ -179,7 +179,7 @@ Code: [`programming-exercise-update.component.ts:125-1815`](https://github.com/l
 
 > **Assessment (LLM):** The model layer has a boundary violation: model/DTO code depends on services and UI components, including service calls embedded in model updates at course-content-response.dto.ts:500 and update-file-upload-exercise-dto.ts:55. This coupling makes model changes depend on UI/service implementations; first, extract the exercise parsing and constraint helpers used by these models into a layer-neutral utility and update the callers.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Verified: 2 citations.
 >
 > Cited: `course-content-response.dto.ts:500`, `update-file-upload-exercise-dto.ts:55`
 
@@ -202,7 +202,7 @@ Code: [`hyperion-activity.model.ts:1`](https://github.com/ls1intum/Artemis/blob/
 
 > **Assessment (LLM):** The evidence points to a large, low-cohesion component combining initialization, form handling, persistence, and other course-management behaviors; its many injected dependencies and complex save flow are consistent with that design problem [`course-update.component.ts:148-161`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L148-L161), [`course-update.component.ts:648`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L648). This matters because frequent changes to a complex component can make a focused change harder to isolate and increase the risk of regressions in unrelated behavior. Start by extracting the save orchestration, including completion and organization synchronization, behind a focused unit [`course-update.component.ts:719-737`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L719-L737).
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Verified: 3 citations.
 >
 > Cited: `course-update.component.ts:148-161`, `course-update.component.ts:648`, `course-update.component.ts:719-737`
 
