@@ -190,7 +190,7 @@ function withTag(text: string): ReactNode {
   return (
     <>
       {text.slice(0, at)} <LlmTag />
-      {text.slice(at + 6)}
+      {text.slice(at + 6).replace(/^:/, "")}
     </>
   );
 }
