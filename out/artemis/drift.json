@@ -72,9 +72,7 @@
         ],
         "reason": "Core now serves 8 more modules, and the cited work adds agent and VCS capabilities plus library-maintenance changes that could reasonably account for some growth (#14810, #14809, #14785). But 150% LOC growth alongside only modest increases in module use and dependencies does not reveal whether the expanded functionality is well-factored or whether core has accumulated excess responsibility.",
         "symbols_checked": 0,
-        "unverified_numbers": [
-          "8"
-        ],
+        "unverified_numbers": [],
         "unverified_symbols": [],
         "verdict": "unclear"
       },

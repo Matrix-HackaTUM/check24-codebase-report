@@ -86,8 +86,10 @@ lines: for a class, its declaration header and an evenly sampled outline of meth
 for a cycle, the import line of every edge and the first line that uses it. Never whole files.
 The model must cite `path:start-end` from those lines; citations outside them are dropped and
 counted in `llm_dropped_citations`. Every number in the assessment (outside code references) must
-also appear in the facts or code lines the model was given; any that do not, including rounded
-values, are listed in `llm_unverified_numbers` and shown under the assessment in the report and
+also appear in the facts or code lines the model was given, or follow from two numbers on the same
+line of that input (a difference, a ratio, a percent change or a share, rounded as written, so
+"8 more modules" passes for "used by 25 → 33 modules"); any that do not are listed in
+`llm_unverified_numbers` and shown under the assessment in the report and
 the UI rather than silently removed. Calls use temperature 0 and are cached on disk by a hash of
 the request (`cache/llm/`), so reruns cost nothing and return the same text. Token usage is
 printed per run and appended to `cache/llm/usage.jsonl`.

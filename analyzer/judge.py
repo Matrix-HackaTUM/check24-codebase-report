@@ -255,7 +255,25 @@ def checked_numbers(assessment: str) -> set[str]:
 
 
 def unverified_numbers(assessment: str, source: str) -> list[str]:
-    return sorted(checked_numbers(assessment) - _numbers(source), key=lambda x: (len(x), x))
+    known = _numbers(source)
+    missing = checked_numbers(assessment) - known
+    if not missing:
+        return []
+    lines = [sorted({float(n) for n in _numbers(line) if float(n) > 0}) for line in source.splitlines()]
+    lines = [values for values in lines if len(values) > 1]
+    return sorted((m for m in missing if not any(_derivable(m, values) for values in lines)),
+                  key=lambda x: (len(x), x))
+
+
+def _derivable(written: str, values: list[float]) -> bool:
+    target = float(written)
+    decimals = len(written.split(".", 1)[1]) if "." in written else 0
+    for i, a in enumerate(values):
+        for b in values[i + 1:]:
+            candidates = (b - a, b / a, (b - a) / a * 100, a / b * 100)
+            if any(round(c, decimals) == target for c in candidates):
+                return True
+    return False
 
 
 def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str, known: set[str]) -> dict:
