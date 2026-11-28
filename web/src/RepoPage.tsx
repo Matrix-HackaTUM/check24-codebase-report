@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { href, navigate, Route } from "./App";
 import { Evidence } from "./Evidence";
 import { FindingList } from "./FindingList";
 import { GraphMode, GraphView } from "./GraphView";
 import { RepoData, loadRepo } from "./data";
-import { Treemap } from "./Treemap";
+
+const Treemap = lazy(() => import("./Treemap").then((m) => ({ default: m.Treemap })));
 
 type RepoRoute = Extract<Route, { page: "repo" }>;
 
@@ -30,6 +31,26 @@ export function RepoPage({ route }: { route: RepoRoute }) {
   }, [finding]);
 
   const select = (id: string | null) => navigate({ ...route, finding: id });
+
+  useEffect(() => {
+    const repo = data?.meta.repo ?? route.repo;
+    document.title = finding ? `${finding.rank}. ${finding.title} — ${repo}` : `${repo} — codebase report`;
+  }, [data, finding, route.repo]);
+
+  useEffect(() => {
+    if (!data) return;
+    const order = data.findings.map((f) => f.id);
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || target.closest("input, textarea, select")) return;
+      const at = route.finding ? order.indexOf(route.finding) : -1;
+      if (e.key === "j") select(order[Math.min(order.length - 1, at + 1)]);
+      else if (e.key === "k" && at > 0) select(order[at - 1]);
+      else if (e.key === "Escape" && route.finding) select(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
     <div className="repo-page">
@@ -73,7 +94,9 @@ export function RepoPage({ route }: { route: RepoRoute }) {
             {route.view === "graph" ? (
               <GraphView data={data} finding={finding} mode={mode} onMode={setMode} />
             ) : (
-              <Treemap data={data} finding={finding} />
+              <Suspense fallback={<p className="muted page-loading">Loading the map…</p>}>
+                <Treemap data={data} finding={finding} />
+              </Suspense>
             )}
           </section>
           {finding && <Evidence finding={finding} data={data} onClose={() => select(null)} />}

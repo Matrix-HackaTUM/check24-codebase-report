@@ -9,6 +9,7 @@ export function Overview() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    document.title = "Where to start fixing — codebase reports";
     loadIndex().then(setRepos, (e: Error) => setError(e.message));
   }, []);
 

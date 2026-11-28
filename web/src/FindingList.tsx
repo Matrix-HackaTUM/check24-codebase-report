@@ -22,6 +22,7 @@ export function FindingList({ findings, selected, onSelect }: Props) {
   return (
     <aside className="findings" aria-label="Findings">
       <h2>Fix first</h2>
+      <p className="keys muted">Press j and k to step through findings, Esc to close one.</p>
       <ol className="finding-list">
         {headline.map((f) => (
           <Item key={f.id} f={f} selected={selected === f.id} onSelect={onSelect} />

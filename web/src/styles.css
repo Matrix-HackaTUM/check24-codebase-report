@@ -244,6 +244,17 @@ button {
   padding: 0 20px 10px;
 }
 
+.keys {
+  margin: -4px 20px 10px;
+  font-size: 0.8rem;
+}
+
+.crumbs .lang[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--panel);
+  border-color: var(--ink);
+}
+
 .findings .link-button {
   margin: 14px 20px 0;
   font-size: 0.9rem;

@@ -9,6 +9,8 @@ cytoscape.use(fcose);
 export type GraphMode = { kind: "modules" } | { kind: "module"; id: string } | { kind: "finding" };
 
 const MAX_CLASSES = 140;
+const STRONG_EDGES = 3;
+const LANG_NAME: Record<string, string> = { java: "Java", ts: "TypeScript" };
 const MAX_MODULE_FILES = 220;
 
 type Props = {
@@ -24,6 +26,7 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const [inspected, setInspected] = useState<Inspected>(null);
+  const [chosenLang, setChosenLang] = useState<string | null>(null);
 
   const index = useMemo(() => {
     const classes = new Map(data.graph.nodes.map((n) => [n.id, n]));
@@ -31,7 +34,20 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
     return { classes, modules };
   }, [data]);
 
-  const elements = useMemo(() => buildElements(data, index, finding, mode), [data, index, finding, mode]);
+  const langs = useMemo(() => {
+    const loc = new Map<string, number>();
+    data.graph.modules.forEach((m) => loc.set(m.lang, (loc.get(m.lang) ?? 0) + m.loc));
+    return [...loc.entries()].sort((a, b) => b[1] - a[1]).map(([l]) => l);
+  }, [data]);
+
+  useEffect(() => setChosenLang(null), [finding]);
+
+  const lang = chosenLang ?? findingLang(finding, index) ?? langs[0];
+
+  const elements = useMemo(
+    () => buildElements(data, index, finding, mode, lang),
+    [data, index, finding, mode, lang],
+  );
 
   useEffect(() => {
     if (!container.current) return;
@@ -44,16 +60,16 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
       maxZoom: 3,
       wheelSensitivity: 0.25,
     });
-    cy.layout({
+    cy.elements().not(".minor").layout({
       name: "fcose",
       quality: "proof",
       randomize: false,
       animate: false,
-      nodeRepulsion: () => (elements.dense ? 9000 : 6000),
-      idealEdgeLength: () => (elements.dense ? 90 : 70),
+      nodeRepulsion: () => (elements.dense ? 9000 : 30000),
+      idealEdgeLength: () => (elements.dense ? 90 : 150),
       edgeElasticity: () => 0.3,
       numIter: 2500,
-      nodeSeparation: 60,
+      nodeSeparation: elements.dense ? 60 : 90,
     } as cytoscape.LayoutOptions).run();
     const focus = cy.nodes(".hl");
     cy.fit(focus.length && mode.kind === "modules" ? focus.closedNeighborhood() : undefined, 30);
@@ -72,8 +88,9 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
     cy.on("mouseover", "node", (e) => {
       cy.elements().addClass("faded");
       e.target.closedNeighborhood().removeClass("faded");
+      e.target.connectedEdges().addClass("show");
     });
-    cy.on("mouseout", "node", () => cy.elements().removeClass("faded"));
+    cy.on("mouseout", "node", () => cy.elements().removeClass("faded show"));
 
     cyRef.current = cy;
     setInspected(null);
@@ -89,6 +106,13 @@ export function GraphView({ data, finding, mode, onMode }: Props) {
           <button aria-current={mode.kind === "modules"} onClick={() => onMode({ kind: "modules" })}>
             All modules
           </button>
+          {mode.kind === "modules" &&
+            langs.length > 1 &&
+            langs.map((l) => (
+              <button key={l} className="lang" aria-pressed={l === lang} onClick={() => setChosenLang(l)}>
+                {LANG_NAME[l] ?? l}
+              </button>
+            ))}
           {moduleName && <span aria-current="true">{moduleName}</span>}
           {finding?.level === "class" && (
             <button aria-current={mode.kind === "finding"} onClick={() => onMode({ kind: "finding" })}>
@@ -173,13 +197,19 @@ function Inspector({ inspected, data, onOpen }: { inspected: NonNullable<Inspect
 
 type Index = { classes: Map<string, ClassNode>; modules: Map<string, ModuleNode> };
 
-function buildElements(data: RepoData, index: Index, finding: Finding | null, mode: GraphMode) {
+function buildElements(data: RepoData, index: Index, finding: Finding | null, mode: GraphMode, lang: string) {
   if (mode.kind === "finding" && finding?.level === "class") return findingClasses(data, index, finding);
   if (mode.kind === "module") return moduleClasses(data, index, mode.id, finding);
-  return moduleMap(data, index, finding);
+  return moduleMap(data, index, finding, lang);
 }
 
-function moduleMap(data: RepoData, index: Index, finding: Finding | null) {
+function findingLang(finding: Finding | null, index: Index): string | null {
+  if (!finding) return null;
+  const first = finding.nodes[0];
+  return finding.level === "module" ? index.modules.get(first)?.lang ?? null : index.classes.get(first)?.lang ?? null;
+}
+
+function moduleMap(data: RepoData, index: Index, finding: Finding | null, lang: string) {
   const highlighted = new Set<string>();
   const cuts = new Set<string>();
   if (finding?.level === "module") {
@@ -192,31 +222,53 @@ function moduleMap(data: RepoData, index: Index, finding: Finding | null) {
       if (n) highlighted.add(n.module);
     });
   }
-  const maxLoc = Math.max(...data.graph.modules.map((m) => m.loc));
-  const items: ElementDefinition[] = data.graph.modules.map((m, i, all) => ({
-    data: {
-      id: m.id,
-      kind: "module",
-      label: m.id.replace(/^(java|ts)\//, ""),
-      size: 14 + 70 * Math.sqrt(m.loc / maxLoc),
-      color: heat(m.hotspot),
-      shape: m.lang === "java" ? "round-rectangle" : "ellipse",
-    },
-    position: circle(i, all.length, 600),
-    classes: highlighted.size ? (highlighted.has(m.id) ? "hl" : "dim") : "",
-  }));
-  const maxWeight = Math.max(1, ...data.graph.module_edges.map((e) => e.weight));
-  for (const e of data.graph.module_edges) {
+  const modules = data.graph.modules.filter((m) => m.lang === lang);
+  const shown = new Set(modules.map((m) => m.id));
+  const edges = data.graph.module_edges.filter((e) => shown.has(e.source) && shown.has(e.target));
+  const strong = new Set<string>();
+  const bySource = new Map<string, typeof edges>();
+  edges.forEach((e) => bySource.set(e.source, [...(bySource.get(e.source) ?? []), e]));
+  for (const list of bySource.values()) {
+    list
+      .sort((a, b) => b.weight - a.weight || a.target.localeCompare(b.target))
+      .slice(0, STRONG_EDGES)
+      .forEach((e) => strong.add(`${e.source}>${e.target}`));
+  }
+
+  const maxLoc = Math.max(...modules.map((m) => m.loc));
+  const items: ElementDefinition[] = modules.map((m, i, all) => {
+    const scale = Math.sqrt(m.loc / maxLoc);
+    return {
+      data: {
+        id: m.id,
+        kind: "module",
+        label: m.id.replace(/^(java|ts)\//, ""),
+        size: 16 + 64 * scale,
+        font: Math.round(12 + 6 * scale),
+        color: heat(m.hotspot),
+        shape: m.lang === "java" ? "round-rectangle" : "ellipse",
+      },
+      position: circle(i, all.length, 600),
+      classes: highlighted.size ? (highlighted.has(m.id) ? "hl" : "dim") : "",
+    };
+  });
+  const maxWeight = Math.max(1, ...edges.map((e) => e.weight));
+  for (const e of edges) {
     const key = `${e.source}>${e.target}`;
     const both = highlighted.has(e.source) && highlighted.has(e.target);
+    const classes = [
+      cuts.has(key) ? "cut" : highlighted.size ? (both ? "hl-edge" : "dim") : "",
+      cuts.has(key) || strong.has(key) ? "" : "minor",
+    ];
     items.push({
       data: { id: key, source: e.source, target: e.target, width: 0.5 + 4 * Math.sqrt(e.weight / maxWeight) },
-      classes: cuts.has(key) ? "cut" : highlighted.size ? (both ? "hl-edge" : "dim") : "",
+      classes: classes.join(" ").trim(),
     });
   }
+  const name = LANG_NAME[lang] ?? lang;
   const hint = finding?.level === "module"
     ? `Violet: the ${highlighted.size} modules in this cycle; thick violet arrows are the cheapest imports to remove.`
-    : "Each shape is a module (squares Java, circles TypeScript), sized by lines of code. Double-click to open its classes.";
+    : `${modules.length} ${name} modules, sized by lines of code, with each module's ${STRONG_EDGES} strongest dependencies. Hover for all of them, double-click to open a module.`;
   return { items, dense: false, hint };
 }
 
@@ -251,7 +303,7 @@ function moduleClasses(data: RepoData, index: Index, moduleId: string, finding: 
     const id = `neighbor:${mod}`;
     const m = index.modules.get(mod);
     items.push({
-      data: { id, kind: "neighbor", module: mod, label: mod.replace(/^(java|ts)\//, ""), size: 18, color: heat(m?.hotspot ?? 0), shape: "tag" },
+      data: { id, kind: "neighbor", module: mod, label: mod.replace(/^(java|ts)\//, ""), size: 18, font: 10, color: heat(m?.hotspot ?? 0), shape: "tag" },
       position: circle(i, sortedNeighbors.length, 900),
       classes: "neighbor",
     });
@@ -331,6 +383,7 @@ function classNode(n: ClassNode, i: number, total: number, highlighted: Set<stri
       id: n.id,
       kind: "class",
       label: n.label,
+      font: 11,
       size: 8 + 1.5 * Math.sqrt(n.loc),
       color: heat(n.hotspot),
       shape: n.lang === "java" ? "round-rectangle" : "ellipse",
@@ -359,7 +412,7 @@ const STYLE: cytoscape.StylesheetJson = [
       shape: "data(shape)" as never,
       label: "data(label)",
       "font-family": "Atkinson Hyperlegible Next, system-ui, sans-serif",
-      "font-size": 11,
+      "font-size": "data(font)" as never,
       color: INK,
       "text-valign": "bottom",
       "text-margin-y": 4,
@@ -383,6 +436,8 @@ const STYLE: cytoscape.StylesheetJson = [
     },
   },
   { selector: "edge.external", style: { "line-style": "dashed", opacity: 0.3 } },
+  { selector: "edge.minor", style: { display: "none" } },
+  { selector: "edge.minor.show", style: { display: "element", opacity: 0.6 } },
   { selector: "node.hl", style: { "border-width": 3, "border-color": CYCLE, "font-weight": 700, "z-index": 10 } },
   { selector: "edge.hl-edge", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 0.35 } },
   { selector: "edge.cycle, edge.cut", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 1, width: 4, "z-index": 20 } },
