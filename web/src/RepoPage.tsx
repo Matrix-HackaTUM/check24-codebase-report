@@ -7,8 +7,9 @@ import { RepoData, loadRepo } from "./data";
 import { ModulesTable } from "./ModulesTable";
 import { ReportView } from "./ReportView";
 import { BonusView } from "./BonusView";
+import { ChunkBoundary, loadChunk } from "./ChunkBoundary";
 
-const Treemap = lazy(() => import("./Treemap").then((m) => ({ default: m.Treemap })));
+const Treemap = lazy(loadChunk(() => import("./Treemap"), (m) => m.Treemap));
 
 type RepoRoute = Extract<Route, { page: "repo" }>;
 
@@ -123,9 +124,11 @@ export function RepoPage({ route }: { route: RepoRoute }) {
               />
             )}
             {route.view === "treemap" && (
-              <Suspense fallback={<p className="muted page-loading">Loading the map…</p>}>
-                <Treemap data={data} finding={finding} />
-              </Suspense>
+              <ChunkBoundary>
+                <Suspense fallback={<p className="muted page-loading">Loading the map…</p>}>
+                  <Treemap data={data} finding={finding} />
+                </Suspense>
+              </ChunkBoundary>
             )}
             {route.view === "report" && <ReportView repo={route.repo} />}
             {route.view === "bonus" && (
