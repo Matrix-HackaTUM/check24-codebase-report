@@ -5,6 +5,7 @@ BUILD_DIRS = {"build", "dist", "target", "out", "coverage", ".gradle", ".angular
 TEST_DIRS = {
     "test", "tests", "__tests__", "__mocks__", "e2e", "cypress", "playwright", "testfixtures", "jmh",
     "testsuite", "test-framework", "testframework", "integration-tests", "test-utils", "testutils",
+    "semgrep",
 }
 ASSET_DIRS = {"assets", "fonts", "images", "img"}
 DOC_DIRS = {"docs", "documentation"}

@@ -49,7 +49,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
         "architecture": _architecture(a_mod, b_mod, after, after_findings, before_findings),
         "hotspots": _emerging_hotspots(after, before),
         "signals": _signals(history, after, after_meta) + _duplication_signal(out, before_dir, history)
-        + _doc_signal(before, after),
+        + _doc_signal(before, after) + _auth_signal(before, after),
     }
     judged = _with_pr_context(drift, after, before, after_meta, history, out, dry_run)
     write_json(out / "drift.json", drift)
@@ -274,6 +274,33 @@ def _emerging_hotspots(after: dict, before: dict) -> list[dict]:
         items.append(_item("emerging-hotspot", f, title, "degradation", facts, [f],
                            {"rank_before": rb.get(f), "rank_after": ra[f], "churn": n["churn"], "loc": n["loc"]}))
     return items
+
+
+def _auth_signal(before: dict, after: dict) -> list[dict]:
+    if "security" not in before or "security" not in after or not after["security"]["endpoints"]:
+        return []
+    b, a = before["security"], after["security"]
+    if a["convention"] == "code":
+        verdict = "neutral"
+        title = f"Endpoints: {b['endpoints']:,} → {a['endpoints']:,}, authorization checked in code"
+    else:
+        before_open, after_open = b["undeclared"] / b["endpoints"], a["undeclared"] / a["endpoints"]
+        verdict = ("degradation" if after_open > before_open + 0.005 else
+                   "improvement" if after_open < before_open - 0.005 else "neutral")
+        title = f"Endpoints with no declared authorization: {before_open:.1%} → {after_open:.1%}"
+    return [{
+        "id": "signal:endpoint-auth", "kind": "signal", "title": title, "verdict": verdict,
+        "facts": [
+            f"before: {b['annotated']:,} of {b['endpoints']:,} endpoints annotated, {b['undeclared']:,} with "
+            f"no annotation and no recognised check",
+            f"now: {a['annotated']:,} of {a['endpoints']:,} endpoints annotated, {a['undeclared']:,} with "
+            f"no annotation and no recognised check",
+        ],
+        "nodes": [],
+        "metrics": {"before": round(b["undeclared"] / b["endpoints"], 4) if b["endpoints"] else 0.0,
+                    "after": round(a["undeclared"] / a["endpoints"], 4),
+                    "annotated_before": b["annotated_share"], "annotated_after": a["annotated_share"]},
+    }]
 
 
 def _doc_signal(before: dict, after: dict) -> list[dict]:

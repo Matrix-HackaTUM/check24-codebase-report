@@ -21,6 +21,19 @@ TS_TYPES = {
 
 INJECT_ANNOTATIONS = {"Autowired", "Inject", "Resource"}
 NARROW_FIELD_METHODS = 2
+ENDPOINT_VERBS = {
+    "GetMapping": "GET", "PostMapping": "POST", "PutMapping": "PUT", "DeleteMapping": "DELETE",
+    "PatchMapping": "PATCH", "RequestMapping": "ANY",
+    "GET": "GET", "POST": "POST", "PUT": "PUT", "DELETE": "DELETE", "PATCH": "PATCH", "HEAD": "HEAD",
+    "OPTIONS": "OPTIONS",
+}
+PATH_ANNOTATIONS = {"Path", "GetMapping", "PostMapping", "PutMapping", "DeleteMapping", "PatchMapping", "RequestMapping"}
+AUTH_ANNOTATION = re.compile(r"^(?:PreAuthorize|PostAuthorize|Secured|RolesAllowed|PermitAll|DenyAll|Enforce\w+|Internal)$")
+AUTH_CALL = re.compile(
+    r"^(?:check|verify|enforce|assert|require|ensure)\w*"
+    r"(?:Access|Permission|Auth|Role|Admin|Owner|Privilege|Allowed|Manage|View|Query|AtLeast)\w*$"
+    r"|^(?:is|has)\w*(?:AtLeast|Admin|Owner|Permission|Authority|Privilege|Role)\w*$"
+)
 INHERITS_DOC = re.compile(r"^ng[A-Z]\w*$|^(?:equals|hashCode|toString|compareTo|run|call|close)$")
 DEPENDENCY_SUFFIXES = ("Service", "Repository", "Api", "Client", "Manager", "Provider", "Gateway", "Template")
 TYPE_NODES = {"type_identifier", "generic_type", "scoped_type_identifier"}
@@ -113,10 +126,71 @@ def _has_doc(src: bytes, node) -> bool:
     return prev is not None and "comment" in prev.type and src[prev.start_byte:prev.start_byte + 3] == b"/**"
 
 
+def _annotation_nodes(src: bytes, modifiers) -> dict:
+    found = {}
+    for child in modifiers.named_children if modifiers is not None else []:
+        if child.type in ("marker_annotation", "annotation"):
+            name = child.child_by_field_name("name")
+            if name is not None:
+                found.setdefault(_text(src, name).rsplit(".", 1)[-1], child)
+    return found
+
+
+def _annotation_string(src: bytes, annotation) -> str | None:
+    args = annotation.child_by_field_name("arguments")
+    for arg in args.named_children if args is not None else []:
+        if arg.type == "element_value_pair":
+            key = arg.child_by_field_name("key")
+            if key is None or _text(src, key) not in ("value", "path"):
+                continue
+            arg = arg.child_by_field_name("value")
+        if arg is not None and arg.type == "element_value_array_initializer" and arg.named_child_count:
+            arg = arg.named_children[0]
+        if arg is not None and arg.type == "string_literal":
+            return _text(src, arg).strip('"')
+    return None
+
+
+def _web_path(src: bytes, annotations: dict) -> str | None:
+    for name in sorted(PATH_ANNOTATIONS & annotations.keys()):
+        path = _annotation_string(src, annotations[name])
+        if path is not None:
+            return path
+    return None
+
+
+def _endpoint(src: bytes, member, annotations: dict) -> dict | None:
+    verbs = [ENDPOINT_VERBS[n] for n in annotations if n in ENDPOINT_VERBS]
+    if not verbs:
+        return None
+    verb = verbs[0]
+    if verb == "ANY":
+        args = _text(src, annotations["RequestMapping"])
+        verb = next((v for v in ("GET", "POST", "PUT", "DELETE", "PATCH") if f"RequestMethod.{v}" in args), "ANY")
+    checks = [
+        {"call": _text(src, call.child_by_field_name("name")), "line": _line(call)}
+        for call in _descendants(member.child_by_field_name("body"), ("method_invocation",))
+        if AUTH_CALL.match(_text(src, call.child_by_field_name("name")))
+    ]
+    check = min(checks, key=lambda c: (c["line"], c["call"])) if checks else None
+    start, end = _span(member)
+    return {
+        "name": _text(src, member.child_by_field_name("name")),
+        "line": _line(member.child_by_field_name("name")),
+        "start_line": start,
+        "end_line": end,
+        "verb": verb,
+        "path": _web_path(src, annotations),
+        "auth": sorted(n for n in annotations if AUTH_ANNOTATION.match(n)),
+        "check": check,
+    }
+
+
 def _java_type_detail(src: bytes, node) -> dict:
     extends, implements, injects, fields = [], [], [], []
     modifiers = _first_child(node, "modifiers")
     annotations = _annotations(src, modifiers)
+    endpoints = []
     superclass = node.child_by_field_name("superclass")
     if superclass is not None:
         extends += _head_types(src, superclass)
@@ -146,6 +220,9 @@ def _java_type_detail(src: bytes, node) -> dict:
                 injects += _head_types(src, member.child_by_field_name("type"))
         elif member.type == "method_declaration":
             methods += 1
+            endpoint = _endpoint(src, member, _annotation_nodes(src, _first_child(member, "modifiers")))
+            if endpoint:
+                endpoints.append(endpoint)
             if "public" in mods.split() or (is_interface and "private" not in mods.split()):
                 public_methods += 1
                 name = _text(src, member.child_by_field_name("name"))
@@ -170,6 +247,7 @@ def _java_type_detail(src: bytes, node) -> dict:
         "doc": _has_doc(src, node),
         "documentable_methods": documentable,
         "documented_methods": documented,
+        **({"endpoints": endpoints, "web_path": _web_path(src, _annotation_nodes(src, modifiers))} if endpoints else {}),
         **_java_members(src, node, members, is_interface),
     }
 

@@ -263,6 +263,15 @@ function Inspector({ repo, inspected, data, onOpen, onSelectFinding }: Inspector
           {n.churn} in the last year
           {n.first_commit ? `, ${n.commits} since ${n.first_commit.slice(0, 4)}` : `, ${n.commits} in total`}
         </dd>
+        {n.endpoints ? (
+          <>
+            <dt>Endpoints</dt>
+            <dd>
+              {n.endpoints}
+              {n.undeclared_endpoints ? `, ${n.undeclared_endpoints} without declared authorization` : ""}
+            </dd>
+          </>
+        ) : null}
         {n.documentable_methods ? (
           <>
             <dt>Documented</dt>

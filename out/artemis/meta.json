@@ -8,10 +8,12 @@
   "stats": {
     "core_doc_coverage": 0.4906,
     "edges": 41050,
-    "files": 8399,
-    "functions": 38115,
-    "loc": 681086,
-    "modules": 76
+    "endpoint_auth_share": 0.9933,
+    "endpoints": 1202,
+    "files": 8397,
+    "functions": 38107,
+    "loc": 681049,
+    "modules": 74
   },
   "url": "https://github.com/ls1intum/Artemis"
 }

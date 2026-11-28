@@ -55,6 +55,13 @@ const PATHS: Record<Finding["type"], ReactNode> = {
   hotspot: (
     <path d="M8 14.5c-2.8 0-4.5-1.9-4.5-4.3 0-2.6 2.2-3.6 2.6-6.7 1.9 1.1 2.4 3 2.2 4.4 1-.4 1.5-1.3 1.6-2.4 1.6 1.4 2.6 3 2.6 4.7 0 2.4-1.7 4.3-4.5 4.3Z" />
   ),
+  "endpoint-auth": (
+    <>
+      <path d="M8 1.5 2.5 3.5v4c0 3.3 2.3 5.9 5.5 7 3.2-1.1 5.5-3.7 5.5-7v-4L8 1.5Z" />
+      <path d="M8 6v3" />
+      <circle cx="8" cy="11.2" r=".4" />
+    </>
+  ),
   duplication: (
     <>
       <rect x="1.5" y="1.5" width="8.5" height="10" rx="1" />
@@ -78,6 +85,7 @@ const TITLES: Record<Finding["type"], string> = {
   hotspot: "Hotspot",
   "layer-violation": "Layer violation",
   duplication: "Duplication",
+  "endpoint-auth": "Endpoint authorization",
 };
 
 export function TypeIcon({ type, className }: { type: Finding["type"]; className?: string }) {

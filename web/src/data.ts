@@ -8,7 +8,7 @@ export type Location = {
 export type Finding = {
   id: string;
   rank: number;
-  type: "module-cycle" | "class-cycle" | "god-class" | "hotspot" | "layer-violation" | "duplication";
+  type: "module-cycle" | "class-cycle" | "god-class" | "hotspot" | "layer-violation" | "duplication" | "endpoint-auth";
   level: "module" | "class";
   severity: "high" | "medium" | "low";
   title: string;
@@ -39,6 +39,8 @@ export type ClassNode = {
   doc?: boolean;
   documentable_methods?: number;
   documented_methods?: number;
+  endpoints?: number;
+  undeclared_endpoints?: number;
   commits: number;
   authors: number;
   first_commit?: string;
@@ -129,6 +131,13 @@ export type IndexEntry = {
     duplicated_lines?: number | null;
     core_doc_coverage?: number | null;
     core_classes?: number | null;
+    endpoint_security?: {
+      endpoints: number;
+      annotated: number;
+      undeclared: number;
+      annotated_share: number;
+      convention: "annotations" | "code";
+    } | null;
   };
   llm_usage?: { requests: number; prompt_tokens: number; completion_tokens: number; cost_usd: number } | null;
 };

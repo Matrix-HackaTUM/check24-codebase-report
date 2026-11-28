@@ -1,6 +1,6 @@
 # Code quality report: thingsboard/thingsboard
 
-Commit [`43adee4989`](https://github.com/thingsboard/thingsboard/commit/43adee4989940b39fe78d45081d0e75c5be79371) from 2026-11-27 · 9,883 files · 882,860 lines of code · 177 modules · 53,843 dependencies · 5.2% duplicated code (1026 clones) · 4% of public methods documented in the 619 most-used classes (3% overall)
+Commit [`43adee4989`](https://github.com/thingsboard/thingsboard/commit/43adee4989940b39fe78d45081d0e75c5be79371) from 2026-11-27 · 9,883 files · 882,860 lines of code · 177 modules · 53,843 dependencies · 5.2% duplicated code (1026 clones) · 4% of public methods documented in the 619 most-used classes (3% overall) · 853 of 927 endpoints declare authorization
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -281,10 +281,11 @@ Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 502,879 → 
 | 103 of the 390 largest files (≥ 434 LOC) were created after 2025-03-01 | Neutral |  |
 | Duplicated code: 5.7% → 5.2% | Neutral |  |
 | Documented public methods in the most-used classes: 2.1% → 3.8% | Neutral |  |
+| Endpoints with no declared authorization: 1.6% → 1.6% | Neutral |  |
 
 ## More findings
 
-101 × Class cycle, 15 × Duplication, 34 × God class, 17 × Hotspot, 2 × Layer violation, 1 × Module cycle.
+101 × Class cycle, 15 × Duplication, 9 × Endpoint authorization, 34 × God class, 17 × Hotspot, 2 × Layer violation, 1 × Module cycle.
 
 | # | Severity | Type | Finding | Where |
 |---|---|---|---|---|
@@ -309,7 +310,7 @@ Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 502,879 → 
 | 29 | MEDIUM | Hotspot | TbIotHubInstallDialogComponent: 681 LOC changed 44× in the last year | [`iot-hub-install-dialog.component.ts:74-415`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts#L74-L415) |
 | 30 | HIGH | Class cycle | 23 classes in one dependency cycle; shortest loop EntityFilter → ApiUsageStateFilter → EntityFilter | [`EntityFilter.java:36`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java#L36) |
 
-150 more in `findings.json`.
+159 more in `findings.json`.
 
 ## LLM usage for this analysis
 

@@ -1,13 +1,13 @@
 [
   {
     "commit_date": "2026-11-27T14:07:06+01:00",
-    "findings": 112,
+    "findings": 114,
     "high": 29,
     "llm_usage": {
-      "completion_tokens": 12238,
-      "cost_usd": 0.011517,
-      "prompt_tokens": 29796,
-      "reasoning_tokens": 7619,
+      "completion_tokens": 11760,
+      "cost_usd": 0.011227,
+      "prompt_tokens": 29740,
+      "reasoning_tokens": 7163,
       "requests": 26
     },
     "name": "artemis",
@@ -21,6 +21,42 @@
       "core_doc_coverage": 0.4906,
       "duplicated_lines": 2279,
       "duplication_share": 0.0068,
+      "endpoint_security": {
+        "annotated": 1194,
+        "annotated_share": 0.9933,
+        "annotations": [
+          {
+            "count": 460,
+            "name": "EnforceAtLeastStudent"
+          },
+          {
+            "count": 169,
+            "name": "EnforceAdmin"
+          },
+          {
+            "count": 108,
+            "name": "EnforceAtLeastInstructorInCourse"
+          },
+          {
+            "count": 81,
+            "name": "EnforceAtLeastEditorInCourse"
+          },
+          {
+            "count": 65,
+            "name": "EnforceAtLeastTutorInExercise"
+          },
+          {
+            "count": 64,
+            "name": "EnforceAtLeastEditorInExercise"
+          }
+        ],
+        "checked": 3,
+        "convention": "annotations",
+        "endpoints": 1202,
+        "public_path": 2,
+        "token_path": 0,
+        "undeclared": 3
+      },
       "first_agent_file": "2025-12-12",
       "god_classes": 21,
       "hottest": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year",
@@ -30,10 +66,12 @@
     "stats": {
       "core_doc_coverage": 0.4906,
       "edges": 41050,
-      "files": 8399,
-      "functions": 38115,
-      "loc": 681086,
-      "modules": 76
+      "endpoint_auth_share": 0.9933,
+      "endpoints": 1202,
+      "files": 8397,
+      "functions": 38107,
+      "loc": 681049,
+      "modules": 74
     },
     "top": [
       {
@@ -75,6 +113,17 @@
       "core_doc_coverage": 0.255,
       "duplicated_lines": 24402,
       "duplication_share": 0.0743,
+      "endpoint_security": {
+        "annotated": 0,
+        "annotated_share": 0.0,
+        "annotations": [],
+        "checked": 354,
+        "convention": "code",
+        "endpoints": 1162,
+        "public_path": 4,
+        "token_path": 6,
+        "undeclared": 798
+      },
       "first_agent_file": "2026-07-14",
       "god_classes": 25,
       "hottest": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year",
@@ -84,6 +133,8 @@
     "stats": {
       "core_doc_coverage": 0.255,
       "edges": 37909,
+      "endpoint_auth_share": 0.0,
+      "endpoints": 1162,
       "files": 6516,
       "functions": 49335,
       "loc": 530207,
@@ -109,7 +160,7 @@
   },
   {
     "commit_date": "2026-11-27T12:23:46+02:00",
-    "findings": 180,
+    "findings": 189,
     "high": 26,
     "llm_usage": {
       "completion_tokens": 16601,
@@ -129,6 +180,22 @@
       "core_doc_coverage": 0.0383,
       "duplicated_lines": 22625,
       "duplication_share": 0.0525,
+      "endpoint_security": {
+        "annotated": 853,
+        "annotated_share": 0.9202,
+        "annotations": [
+          {
+            "count": 853,
+            "name": "PreAuthorize"
+          }
+        ],
+        "checked": 0,
+        "convention": "annotations",
+        "endpoints": 927,
+        "public_path": 33,
+        "token_path": 26,
+        "undeclared": 15
+      },
       "first_agent_file": "2026-03-21",
       "god_classes": 34,
       "hottest": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",
@@ -138,6 +205,8 @@
     "stats": {
       "core_doc_coverage": 0.0383,
       "edges": 53843,
+      "endpoint_auth_share": 0.9202,
+      "endpoints": 927,
       "files": 9883,
       "functions": 49792,
       "loc": 882860,

@@ -92,6 +92,15 @@ function Compare({ repos }: { repos: IndexEntry[] }) {
           ? "not measured"
           : `${Math.round(r.signals.core_doc_coverage * 100)}% in the ${fmt.format(r.signals.core_classes ?? 0)} most-used classes`,
     ],
+    [
+      "Endpoint authorization",
+      (r) => {
+        const s = r.signals.endpoint_security;
+        if (!s || !s.endpoints) return "no endpoints found";
+        if (s.convention === "code") return `checked in code (${fmt.format(s.endpoints)} endpoints, no annotations)`;
+        return `${fmt.format(s.annotated)} of ${fmt.format(s.endpoints)} declared, ${fmt.format(s.undeclared)} without`;
+      },
+    ],
     ["Most changed large file", (r) => r.signals.hottest ?? "none"],
     [
       "Commits naming an AI tool",

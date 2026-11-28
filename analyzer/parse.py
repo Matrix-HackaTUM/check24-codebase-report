@@ -9,7 +9,7 @@ from analyzer.parsers import parse_file
 from analyzer.resolve import JavaResolver, TsResolver
 from analyzer.templates import TemplateIndex, companions, template_edges
 
-PARSER_VERSION = 9
+PARSER_VERSION = 11
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 

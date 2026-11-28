@@ -5,6 +5,7 @@ import networkx as nx
 
 from analyzer.common import common_root, read_json, update_stats, write_json
 from analyzer.roles import role_of
+from analyzer.security import endpoints
 
 SCHEMA_VERSION = 2
 SPLIT_SHARE = 0.2
@@ -95,6 +96,11 @@ def run(out: Path) -> dict:
     _percentile(nodes.values(), "hotspot_raw", "hotspot")
 
     documentation = _documentation(nodes)
+    web, security = endpoints(parsed)
+    for e in web:
+        node = nodes[e["file"]]
+        node["endpoints"] = node.get("endpoints", 0) + 1
+        node["undeclared_endpoints"] = node.get("undeclared_endpoints", 0) + (e["status"] == "undeclared")
     modules, module_edges = _module_graph(nodes, weights)
     node_list = sorted(nodes.values(), key=lambda n: n["id"])
     relations = {f["file"]: f.get("relations", {}) for f in parsed}
@@ -106,12 +112,15 @@ def run(out: Path) -> dict:
         "module_edges": module_edges,
         "roots": roots,
         "documentation": documentation,
+        "security": security,
         "schema_version": SCHEMA_VERSION,
     }, compact=True)
     write_json(out / "functions.json", {k: v for k, v in sorted(all_functions.items()) if v}, compact=True)
+    write_json(out / "endpoints.json", web, compact=True)
     update_stats(out, modules=len(modules), edges=len(edge_list),
                  functions=sum(len(v) for v in all_functions.values()),
-                 core_doc_coverage=documentation["core"]["method_share"])
+                 core_doc_coverage=documentation["core"]["method_share"],
+                 endpoints=security["endpoints"], endpoint_auth_share=security["annotated_share"])
     return _summary(node_list, edge_list, modules, module_edges)
 
 

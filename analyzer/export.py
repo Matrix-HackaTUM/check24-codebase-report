@@ -16,6 +16,7 @@ TYPE_LABEL = {
     "hotspot": "Hotspot",
     "layer-violation": "Layer violation",
     "duplication": "Duplication",
+    "endpoint-auth": "Endpoint authorization",
 }
 
 
@@ -63,6 +64,15 @@ def _treemap(graph: dict) -> list[dict]:
     ]
 
 
+def _auth_line(graph: dict) -> str:
+    sec = graph.get("security")
+    if not sec or not sec["endpoints"]:
+        return ""
+    if sec["convention"] == "code":
+        return f" · {sec['endpoints']:,} endpoints, authorization checked in code (no annotation convention)"
+    return f" · {sec['annotated']:,} of {sec['endpoints']:,} endpoints declare authorization"
+
+
 def _doc_line(graph: dict) -> str:
     doc = graph.get("documentation")
     if not doc:
@@ -86,7 +96,8 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         f"Commit {commit} from {meta['commit_date'][:10]} · {stats['files']:,} files · "
         f"{stats['loc']:,} lines of code · {stats['modules']} modules · {stats['edges']:,} dependencies"
         + (f" · {dup['share']:.1%} duplicated code ({len(dup['clones'])} clones)" if dup else "")
-        + _doc_line(graph),
+        + _doc_line(graph)
+        + _auth_line(graph),
         "",
         "Findings come from static analysis and git history and are ranked by severity, size and recent change "
         "activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.",
@@ -378,7 +389,9 @@ def _write_index(out_root: Path) -> int:
         history = read_json(folder / "history.json")
         usage = read_json(folder / "usage.json") if (folder / "usage.json").exists() else {}
         dup = read_json(folder / "duplication.json") if (folder / "duplication.json").exists() else None
-        doc = read_json(folder / "graph.json").get("documentation")
+        graph_json = read_json(folder / "graph.json")
+        doc = graph_json.get("documentation")
+        graph_security = graph_json.get("security")
         repos.append({
             "name": folder.name,
             "repo": meta["repo"],
@@ -392,7 +405,8 @@ def _write_index(out_root: Path) -> int:
                         "duplication_share": dup["share"] if dup else None,
                         "duplicated_lines": dup["duplicated_lines"] if dup else None,
                         "core_doc_coverage": doc["core"]["method_share"] if doc else None,
-                        "core_classes": doc["core"]["classes"] if doc else None},
+                        "core_classes": doc["core"]["classes"] if doc else None,
+                        "endpoint_security": graph_security},
             "llm_usage": usage.get("total"),
         })
     write_json(out_root / "index.json", repos)

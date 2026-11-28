@@ -27,6 +27,13 @@ SYSTEM = (
 )
 
 
+TYPE_HINTS = {
+    "endpoint-auth": "For this finding, judge from the code whether these endpoints rely on another mechanism "
+                     "(a token or secret in the request, a check inside a called method, a public-by-design purpose) "
+                     "or look unprotected, and say which; the first step is what a reviewer should verify or add.",
+}
+
+
 def run(out: Path, dry_run: bool = False) -> dict:
     meta = load_meta(out)
     root = Path(meta["checkout"])
@@ -90,6 +97,7 @@ def _user_prompt(f: dict, excerpt: str) -> str:
     return (
         f"Finding: {f['title']}\nType: {f['type']} ({f['level']} level), severity {f['severity']}\n\n"
         f"Facts:\n{facts}\n\nMetrics: {json.dumps(metrics, sort_keys=True)}\n\n"
+        + (TYPE_HINTS.get(f["type"], "") and f"{TYPE_HINTS[f['type']]}\n\n") +
         f"Code excerpt (path:line | code):\n{excerpt}"
     )
 
@@ -99,7 +107,7 @@ def _excerpt(root: Path, f: dict, graph: dict) -> tuple[str, set[tuple[str, int]
     if f["type"] in ("god-class", "hotspot"):
         node = graph[f["nodes"][0]]
         lines = _class_outline(root, node)
-    elif f["type"] == "duplication":
+    elif f["type"] in ("duplication", "endpoint-auth"):
         for loc in f["locations"][:2]:
             end = min(loc["end_line"], loc["start_line"] + MAX_EXCERPT_LINES // 2 - 1)
             lines += [(loc["file"], n) for n in range(loc["start_line"], end + 1)]

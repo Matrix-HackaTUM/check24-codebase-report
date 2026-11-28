@@ -2,7 +2,7 @@
   {
     "evidence": {
       "facts": [
-        "33 of 37 java modules form one dependency cycle (305,627 LOC, 99.9% of java code)",
+        "33 of 36 java modules form one dependency cycle (305,627 LOC, 99.9% of java code)",
         "152 module pairs import each other in both directions",
         "cheapest cut: java/core → java/text has only 1 import, while java/text → java/core has 122 (field dependency)",
         "cheapest cut: java/programming → java/jenkins has only 1 import, while java/jenkins → java/programming has 59 (other use dependency)",
@@ -66,7 +66,7 @@
     "headline": true,
     "id": "module-cycle:java/account",
     "level": "module",
-    "llm_assessment": "The evidence points to pervasive module-level cyclic coupling: 33 modules participate in one cycle, and the excerpt shows core importing a text DTO directly (src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java:18-18). This makes changes harder to isolate because changes across module boundaries can ripple through the cycle; start by removing the measured single core→text import, for example by moving the DTO to an appropriate shared boundary or inverting the dependency.",
+    "llm_assessment": "The evidence points to a highly coupled module architecture: 33 of 36 Java modules are in one dependency cycle, and `core` directly imports a text-module DTO【src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java:18】. Changes can therefore cross module boundaries and make affected modules harder to change independently; start by examining `AgentToolArguments.TextExerciseArguments` and removing its direct dependency on `UpdateTextExerciseDTO` through a boundary-neutral contract【src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java:153】.",
     "llm_citations": [
       {
         "end_line": 18,
@@ -75,10 +75,10 @@
       }
     ],
     "llm_confidence": "high",
-    "llm_dropped_citations": 0,
+    "llm_dropped_citations": 1,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 1,
-    "llm_symbols_checked": 0,
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 4,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -157,7 +157,7 @@
   {
     "evidence": {
       "facts": [
-        "34 of 39 ts modules form one dependency cycle (332,537 LOC, 96.0% of ts code)",
+        "34 of 38 ts modules form one dependency cycle (332,537 LOC, 96.0% of ts code)",
         "119 module pairs import each other in both directions",
         "cheapest cut: ts/foundation → ts/exam has only 1 import, while ts/exam → ts/foundation has 441 (field dependency)",
         "cheapest cut: ts/foundation → ts/admin has only 1 import, while ts/admin → ts/foundation has 345 (other use dependency)",
@@ -221,7 +221,7 @@
     "headline": true,
     "id": "module-cycle:ts/account",
     "level": "module",
-    "llm_assessment": "The evidence points to a highly interconnected module design: foundation directly depends on exam through `StudentExam` in its sidebar type, consistent with the reported cycle and cheapest cut. This makes changes harder to isolate because changes across these modules can affect one another through dependency paths. Start by extracting the sidebar’s required exam contract into a neutral boundary and removing the foundation-to-exam import.",
+    "llm_assessment": "The evidence points to a highly cyclic module structure in which the foundation layer depends on feature-level modules; for example, its sidebar types import and expose `StudentExam` from exam (src/main/webapp/app/foundation/types/sidebar.ts:6-7, src/main/webapp/app/foundation/types/sidebar.ts:141). This coupling makes changes harder to isolate because modifying a feature contract can affect foundation and participate in the wider dependency cycle. Start by tracing the single foundation → exam import and assess how to remove that boundary dependency, such as by relocating the shared contract to an appropriately neutral module.",
     "llm_citations": [
       {
         "end_line": 7,
@@ -2015,7 +2015,7 @@
         "changed in 35 commits in the last 12 months (4,608 lines touched)",
         "2,359 lines of code, cyclomatic complexity 376",
         "17 authors over its lifetime, used by 5 classes",
-        "hotspot #1 of 6,730 files (changes × size)",
+        "hotspot #1 of 6,728 files (changes × size)",
         "most complex of its 71 functions: constructor (complexity 60, lines 523–795); handleKey (complexity 13, lines 1275–1308); filterSessionsBetween (complexity 12, lines 1477–1503)",
         "3 of its 35 changes in the last year were bug fixes (9%, by commit message)",
         "has no class doc comment; 11 of its 32 public methods are documented (34%, overrides and lifecycle hooks not counted)",
@@ -2043,17 +2043,17 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion, oversized hotspot: unrelated behavior groups share little state, while the class is both frequently changed and highly complex. That makes changes harder to reason about and increases the risk of regressions across features; first, extract the message-copy behavior and its clipboard state into a focused unit, since it is concentrated in a small set of methods and uses a dedicated dependency (src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:160-160; src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1002-1025).",
+    "llm_assessment": "This is a high-churn, low-cohesion component combining distinct responsibilities, including live-draft animation and scrolling, alongside chat and session handling; its large constructor and high complexity add to the change risk. Because these concerns change independently, modifying one can require navigating unrelated logic and increase the chance of regressions; first extract the live-draft animation and anchoring behavior into a focused unit.",
     "llm_citations": [
       {
-        "end_line": 160,
+        "end_line": 800,
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
-        "start_line": 160
+        "start_line": 523
       },
       {
-        "end_line": 1025,
+        "end_line": 1190,
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
-        "start_line": 1002
+        "start_line": 1063
       }
     ],
     "llm_confidence": "high",
@@ -2104,7 +2104,7 @@
         "changed in 33 commits in the last 12 months (782 lines touched)",
         "1,566 lines of code, cyclomatic complexity 473",
         "67 authors over its lifetime, used by 1 class",
-        "hotspot #2 of 6,730 files (changes × size)",
+        "hotspot #2 of 6,728 files (changes × size)",
         "most complex of its 93 functions: ngOnInit (complexity 27, lines 603–699); validateExercisePackageName (complexity 17, lines 1541–1598); persistExercise (complexity 15, lines 946–1001)",
         "4 of its 33 changes in the last year were bug fixes (12%, by commit message)",
         "has no class doc comment; 15 of its 34 public methods are documented (44%, overrides and lifecycle hooks not counted)",
@@ -2131,20 +2131,20 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion update component combining lifecycle setup, persistence, and validation, with many injected dependencies and high complexity; these concerns appear together in the class declaration and method inventory (src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:125-139; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:899-946; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:1337-1376). Because this component changes frequently, edits across these responsibilities can make regressions harder to isolate; the first step is to extract the validation methods into a focused service and add tests around the extracted behavior.",
+    "llm_assessment": "The evidence points to a low-cohesion, high-complexity component combining initialization, persistence, and validation responsibilities, with the validation methods forming a clear extraction candidate (src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:603-603; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:946-946; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:1337-1691). Because this large, frequently changed component has complex behavior, changes risk interacting with unrelated responsibilities and introducing regressions; start by extracting the validation methods into a focused validator and test that boundary.",
     "llm_citations": [
       {
-        "end_line": 139,
+        "end_line": 603,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
-        "start_line": 125
+        "start_line": 603
       },
       {
         "end_line": 946,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
-        "start_line": 899
+        "start_line": 946
       },
       {
-        "end_line": 1376,
+        "end_line": 1691,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
         "start_line": 1337
       }
@@ -2475,7 +2475,7 @@
         "changed in 25 commits in the last 12 months (2,542 lines touched)",
         "1,822 lines of code, cyclomatic complexity 139",
         "55 authors over its lifetime, used by 1 class",
-        "hotspot #3 of 6,730 files (changes × size)",
+        "hotspot #3 of 6,728 files (changes × size)",
         "most complex of its 53 functions: ngOnInit (complexity 19, lines 306–490); save (complexity 17, lines 648–702)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
         "has no class doc comment; 26 of its 38 public methods are documented (68%, overrides and lifecycle hooks not counted)",
@@ -2502,23 +2502,23 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/course/manage/update/course-update.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a large, low-cohesion component: it is a high-churn hotspot, many fields are rarely shared between methods, and most injected dependencies serve very few methods. This makes changes risky because unrelated course-update responsibilities are concentrated in one frequently modified class; a concrete first step is to extract organization management into a focused component or service, starting with its selection and removal actions.",
+    "llm_assessment": "This points to a low-cohesion, oversized component: it combines form handling and validation with save orchestration and organization synchronization, while the measured method pairs share little state (lines 558–620 and 648–759). Because it is also large, complex, and frequently changed, edits are harder to isolate and more likely to interact; first extract the save and organization-synchronization flow into a dedicated service, leaving the component to coordinate the UI.",
     "llm_citations": [
       {
-        "end_line": 161,
+        "end_line": 620,
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
-        "start_line": 148
+        "start_line": 558
       },
       {
-        "end_line": 973,
+        "end_line": 759,
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
-        "start_line": 940
+        "start_line": 648
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
+    "llm_numbers_checked": 2,
     "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
@@ -4930,7 +4930,7 @@
         "changed in 25 commits in the last 12 months (2,169 lines touched)",
         "1,662 lines of code, cyclomatic complexity 215",
         "17 authors over its lifetime, used by 1 class",
-        "hotspot #4 of 6,730 files (changes × size)",
+        "hotspot #4 of 6,728 files (changes × size)",
         "most complex of its 45 functions: reconcileMappingReferences (complexity 21, lines 813–833); init (complexity 17, lines 383–434); ngOnInit (complexity 16, lines 283–361)",
         "5 of its 25 changes in the last year were bug fixes (20%, by commit message)",
         "has no class doc comment; 19 of its 35 public methods are documented (54%, overrides and lifecycle hooks not counted)",
@@ -4999,7 +4999,7 @@
         "changed in 28 commits in the last 12 months (1,151 lines touched)",
         "1,411 lines of code, cyclomatic complexity 172",
         "63 authors over its lifetime, used by 1 class",
-        "hotspot #5 of 6,730 files (changes × size)",
+        "hotspot #5 of 6,728 files (changes × size)",
         "most complex of its 34 functions: addBreadcrumbForUrlSegment (complexity 34, lines 565–642); addBreadcrumbForNumberSegment (complexity 32, lines 481–557); checkExamActive (complexity 14, lines 975–1008)",
         "3 of its 28 changes in the last year were bug fixes (11%, by commit message)",
         "has no class doc comment; 5 of its 13 public methods are documented (38%, overrides and lifecycle hooks not counted)",
@@ -5070,7 +5070,7 @@
         "depends on 24 classes itself (instability 0.282)",
         "changed in 23 commits in the last 12 months by 48 authors overall",
         "part of the 1,052-class dependency cycle through User",
-        "also hotspot #6 of 6,730 files (changes × size)",
+        "also hotspot #6 of 6,728 files (changes × size)",
         "3 of its 23 changes in the last year were bug fixes (13%, by commit message)",
         "has a class doc comment; 55 of its 117 public methods are documented (47%, overrides and lifecycle hooks not counted)",
         "usually changes together with ParticipationService (43×), ParticipationResource (30×), ExamService (22×)"
@@ -5120,7 +5120,7 @@
         "depends on 20 classes itself (instability 0.066)",
         "changed in 33 commits in the last 12 months by 46 authors overall",
         "part of the 1,052-class dependency cycle through User",
-        "also hotspot #7 of 6,730 files (changes × size)",
+        "also hotspot #7 of 6,728 files (changes × size)",
         "3 of its 33 changes in the last year were bug fixes (9%, by commit message)",
         "has a class doc comment; 68 of its 145 public methods are documented (47%, overrides and lifecycle hooks not counted)",
         "usually changes together with UserService (38×), User (22×), UserResource (22×)"
@@ -5256,7 +5256,7 @@
         "changed in 25 commits in the last 12 months (1,058 lines touched)",
         "1,367 lines of code, cyclomatic complexity 229",
         "40 authors over its lifetime, used by 4 classes",
-        "hotspot #8 of 6,730 files (changes × size)",
+        "hotspot #8 of 6,728 files (changes × size)",
         "most complex of its 58 functions: examStarted (complexity 20, lines 518–594); triggerSave (complexity 16, lines 1204–1278); studentFailedToSubmit (complexity 11, lines 794–811)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
         "has no class doc comment; 20 of its 29 public methods are documented (69%, overrides and lifecycle hooks not counted)",
@@ -5326,7 +5326,7 @@
         "changed in 24 commits in the last 12 months (1,326 lines touched)",
         "1,404 lines of code, cyclomatic complexity 253",
         "35 authors over its lifetime, used by 3 classes",
-        "hotspot #9 of 6,730 files (changes × size)",
+        "hotspot #9 of 6,728 files (changes × size)",
         "most complex of its 44 functions: updateLiveHeaderInfo (complexity 16, lines 1229–1253); ngOnInit (complexity 15, lines 250–289); subscribeToWebsocketChannels (complexity 12, lines 470–509)",
         "5 of its 24 changes in the last year were bug fixes (21%, by commit message)",
         "has no class doc comment; 26 of its 33 public methods are documented (79%, overrides and lifecycle hooks not counted)",
@@ -5447,7 +5447,7 @@
         "1,038 lines of code, cyclomatic complexity 318",
         "18 authors over its lifetime, used by 19 classes",
         "part of the 3-class dependency cycle through IrisChatService",
-        "hotspot #10 of 6,730 files (changes × size)",
+        "hotspot #10 of 6,728 files (changes × size)",
         "most complex of its 76 functions: navigateToVersionedPointOut (complexity 21, lines 1292–1344); handleMessageWebsocketPayload (complexity 13, lines 784–815); handleWebsocketMessage (complexity 12, lines 696–731)",
         "2 of its 28 changes in the last year were bug fixes (7%, by commit message)",
         "has a class doc comment; 12 of its 29 public methods are documented (41%, overrides and lifecycle hooks not counted)",
@@ -5516,7 +5516,7 @@
         "changed in 23 commits in the last 12 months (4,100 lines touched)",
         "1,260 lines of code, cyclomatic complexity 305",
         "19 authors over its lifetime, used by 1 class",
-        "hotspot #11 of 6,730 files (changes × size)",
+        "hotspot #11 of 6,728 files (changes × size)",
         "most complex of its 47 functions: navigateToLocation (complexity 21, lines 978–1053); startAdaptation (complexity 16, lines 659–714); canRefreshAfterHyperionRepositoryChange (complexity 11, lines 460–468)",
         "1 of its 23 changes in the last year were bug fixes (4%, by commit message)",
         "has no class doc comment; 13 of its 17 public methods are documented (76%, overrides and lifecycle hooks not counted)",
@@ -5638,7 +5638,7 @@
         "1,258 lines of code, cyclomatic complexity 303",
         "58 authors over its lifetime, used by 7 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #12 of 6,730 files (changes × size)",
+        "hotspot #12 of 6,728 files (changes × size)",
         "most complex of its 66 functions: getStatsForChecklist (complexity 25, lines 1405–1528); validateForStudentExamGeneration (complexity 19, lines 1306–1386); selectExamResultInputs (complexity 17, lines 605–639)",
         "6 of its 22 changes in the last year were bug fixes (27%, by commit message)",
         "has a class doc comment; 26 of its 27 public methods are documented (96%, overrides and lifecycle hooks not counted)",
@@ -5707,7 +5707,7 @@
         "changed in 14 commits in the last 12 months (589 lines touched)",
         "1,916 lines of code, cyclomatic complexity 118",
         "32 authors over its lifetime, used by 2 classes",
-        "hotspot #13 of 6,730 files (changes × size)",
+        "hotspot #13 of 6,728 files (changes × size)",
         "most complex of its 53 functions: ngAfterViewInit (complexity 12, lines 269–301)",
         "4 of its 14 changes in the last year were bug fixes (29%, by commit message)",
         "has no class doc comment; 41 of its 44 public methods are documented (93%, overrides and lifecycle hooks not counted)",
@@ -5819,7 +5819,7 @@
         "depends on 21 classes itself (instability 0.164)",
         "changed in 20 commits in the last 12 months by 48 authors overall",
         "part of the 1,052-class dependency cycle through User",
-        "also hotspot #31 of 6,730 files (changes × size)",
+        "also hotspot #31 of 6,728 files (changes × size)",
         "2 of its 20 changes in the last year were bug fixes (10%, by commit message)",
         "has a class doc comment; 58 of its 107 public methods are documented (54%, overrides and lifecycle hooks not counted)",
         "usually changes together with ProgrammingExerciseService (34×), ParticipationService (20×), ResultRepository (17×)"
@@ -6440,7 +6440,7 @@
         "999 lines of code, cyclomatic complexity 143",
         "56 authors over its lifetime, used by 1 class",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #15 of 6,730 files (changes × size)",
+        "hotspot #15 of 6,728 files (changes × size)",
         "crosses the layering (8 dependencies): uses repositories directly, bypassing services",
         "most complex of its 58 functions: updateExam (complexity 22, lines 302–406); updateExamWorkingTime (complexity 13, lines 416–491); checkExamForDatesConflictsElseThrow (complexity 12, lines 687–709)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
@@ -6510,7 +6510,7 @@
         "changed in 22 commits in the last 12 months (767 lines touched)",
         "1,139 lines of code, cyclomatic complexity 177",
         "47 authors over its lifetime, used by 2 classes",
-        "hotspot #14 of 6,730 files (changes × size)",
+        "hotspot #14 of 6,728 files (changes × size)",
         "most complex of its 55 functions: updateModelingSubmission (complexity 30, lines 398–479)",
         "3 of its 22 changes in the last year were bug fixes (14%, by commit message)",
         "has no class doc comment; 0 of its 19 public methods are documented (0%, overrides and lifecycle hooks not counted)",
@@ -6567,7 +6567,7 @@
         "changed in 24 commits in the last 12 months (2,547 lines touched)",
         "1,019 lines of code, cyclomatic complexity 129",
         "16 authors over its lifetime, used by 25 classes",
-        "hotspot #16 of 6,730 files (changes × size)",
+        "hotspot #16 of 6,728 files (changes × size)",
         "most complex of its 51 functions: ngAfterViewInit (complexity 15, lines 502–580); onTabChange (complexity 10, lines 776–812)",
         "6 of its 24 changes in the last year were bug fixes (25%, by commit message)",
         "has no class doc comment; 22 of its 30 public methods are documented (73%, overrides and lifecycle hooks not counted)",
@@ -6630,7 +6630,7 @@
         "changed in 22 commits in the last 12 months (710 lines touched)",
         "1,081 lines of code, cyclomatic complexity 128",
         "57 authors over its lifetime, used by 1 class",
-        "hotspot #18 of 6,730 files (changes × size)",
+        "hotspot #18 of 6,728 files (changes × size)",
         "most complex of its 29 functions: handleRouteData (complexity 15, lines 285–370); getExerciseDetailsLanguageSection (complexity 13, lines 543–622)",
         "3 of its 22 changes in the last year were bug fixes (14%, by commit message)",
         "has no class doc comment; 6 of its 19 public methods are documented (32%, overrides and lifecycle hooks not counted)",
@@ -6693,7 +6693,7 @@
         "changed in 14 commits in the last 12 months (501 lines touched)",
         "1,700 lines of code, cyclomatic complexity 142",
         "50 authors over its lifetime, used by 2 classes",
-        "hotspot #17 of 6,730 files (changes × size)",
+        "hotspot #17 of 6,728 files (changes × size)",
         "most complex of its 34 functions: loadAll (complexity 28, lines 438–611); getSubmissionWithoutAssessmentForCorrectionRound (complexity 10, lines 778–827)",
         "3 of its 14 changes in the last year were bug fixes (21%, by commit message)",
         "has no class doc comment; 13 of its 22 public methods are documented (59%, overrides and lifecycle hooks not counted)",
@@ -6813,7 +6813,7 @@
         "changed in 20 commits in the last 12 months (715 lines touched)",
         "1,127 lines of code, cyclomatic complexity 170",
         "25 authors over its lifetime, used by 2 classes",
-        "hotspot #19 of 6,730 files (changes × size)",
+        "hotspot #19 of 6,728 files (changes × size)",
         "most complex of its 50 functions: subscribeToQueryParameter (complexity 13, lines 411–469); subscribeToActiveConversation (complexity 11, lines 510–538)",
         "5 of its 20 changes in the last year were bug fixes (25%, by commit message)",
         "has no class doc comment; 3 of its 32 public methods are documented (9%, overrides and lifecycle hooks not counted)",
@@ -6878,7 +6878,7 @@
         "1,197 lines of code, cyclomatic complexity 314",
         "12 authors over its lifetime, used by 3 classes",
         "part of the 6-class dependency cycle through CourseLectureDetailsComponent",
-        "hotspot #20 of 6,730 files (changes × size)",
+        "hotspot #20 of 6,728 files (changes × size)",
         "most complex of its 47 functions: getAttachmentIcon (complexity 35, lines 1171–1226); constructor (complexity 23, lines 305–411); isPointOutUnreachable (complexity 14, lines 585–602)",
         "2 of its 17 changes in the last year were bug fixes (12%, by commit message)",
         "has no class doc comment; 5 of its 9 public methods are documented (56%, overrides and lifecycle hooks not counted)",
@@ -6947,7 +6947,7 @@
         "changed in 24 commits in the last 12 months (496 lines touched)",
         "819 lines of code, cyclomatic complexity 240",
         "56 authors over its lifetime, used by 2 classes",
-        "hotspot #21 of 6,730 files (changes × size)",
+        "hotspot #21 of 6,728 files (changes × size)",
         "most complex of its 50 functions: subscribeForNewResults (complexity 18, lines 512–577); handleNewExercise (complexity 14, lines 404–444)",
         "6 of its 24 changes in the last year were bug fixes (25%, by commit message)",
         "has no class doc comment; 5 of its 32 public methods are documented (16%, overrides and lifecycle hooks not counted)",
@@ -7012,7 +7012,7 @@
         "526 lines of code, cyclomatic complexity 104",
         "16 authors over its lifetime, used by 8 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #23 of 6,730 files (changes × size)",
+        "hotspot #23 of 6,728 files (changes × size)",
         "most complex of its 29 functions: authenticateAndAuthorizeGitRequest (complexity 14, lines 175–272); authenticateUser (complexity 12, lines 314–396); checkAccessToStaffRepository (complexity 11, lines 802–838)",
         "4 of its 33 changes in the last year were bug fixes (12%, by commit message)",
         "has a class doc comment; 12 of its 12 public methods are documented (100%, overrides and lifecycle hooks not counted)",
@@ -7132,7 +7132,7 @@
         "815 lines of code, cyclomatic complexity 207",
         "60 authors over its lifetime, used by 21 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #24 of 6,730 files (changes × size)",
+        "hotspot #24 of 6,728 files (changes × size)",
         "most complex of its 40 functions: mapToManagementDTO (complexity 28, lines 1282–1352); startExercise (complexity 21, lines 193–297); startPracticeMode (complexity 11, lines 543–600)",
         "4 of its 21 changes in the last year were bug fixes (19%, by commit message)",
         "has a class doc comment; 22 of its 22 public methods are documented (100%, overrides and lifecycle hooks not counted)",
@@ -7201,7 +7201,7 @@
         "changed in 15 commits in the last 12 months (2,228 lines touched)",
         "1,158 lines of code, cyclomatic complexity 133",
         "29 authors over its lifetime, used by 2 classes",
-        "hotspot #22 of 6,730 files (changes × size)",
+        "hotspot #22 of 6,728 files (changes × size)",
         "most complex of its 40 functions: loadPage (complexity 11, lines 496–530)",
         "has no class doc comment; 11 of its 29 public methods are documented (38%, overrides and lifecycle hooks not counted)",
         "methods share little state: 18% of method pairs use a common field (TCC); 32 of 77 fields are used by at most 2 of 39 methods",
@@ -7257,7 +7257,7 @@
         "changed in 18 commits in the last 12 months (947 lines touched)",
         "946 lines of code, cyclomatic complexity 138",
         "37 authors over its lifetime, used by 1 class",
-        "hotspot #25 of 6,730 files (changes × size)",
+        "hotspot #25 of 6,728 files (changes × size)",
         "most complex of its 49 functions: isValidConfiguration (complexity 14, lines 423–448); ngOnInit (complexity 12, lines 138–176); validateWorkingTime (complexity 11, lines 544–566)",
         "4 of its 18 changes in the last year were bug fixes (22%, by commit message)",
         "has no class doc comment; 28 of its 43 public methods are documented (65%, overrides and lifecycle hooks not counted)",
@@ -7326,7 +7326,7 @@
         "changed in 19 commits in the last 12 months (603 lines touched)",
         "857 lines of code, cyclomatic complexity 125",
         "37 authors over its lifetime, used by 2 classes",
-        "hotspot #26 of 6,730 files (changes × size)",
+        "hotspot #26 of 6,728 files (changes × size)",
         "most complex of its 38 functions: loadFeedbackSuggestions (complexity 14, lines 477–522)",
         "4 of its 19 changes in the last year were bug fixes (21%, by commit message)",
         "has no class doc comment; 14 of its 16 public methods are documented (88%, overrides and lifecycle hooks not counted)",
@@ -7383,7 +7383,7 @@
         "changed in 21 commits in the last 12 months (557 lines touched)",
         "761 lines of code, cyclomatic complexity 88",
         "14 authors over its lifetime, used by 1 class",
-        "hotspot #30 of 6,730 files (changes × size)",
+        "hotspot #30 of 6,728 files (changes × size)",
         "most complex of its 29 functions: getSidebarItems (complexity 24, lines 380–446)",
         "2 of its 21 changes in the last year were bug fixes (10%, by commit message)",
         "has no class doc comment; 2 of its 8 public methods are documented (25%, overrides and lifecycle hooks not counted)",
@@ -7459,7 +7459,7 @@
         "fan_in": 169,
         "fan_out": 20,
         "fixes": 0,
-        "hotspot": 0.9546,
+        "hotspot": 0.9545,
         "instability": 0.106,
         "loc": 574,
         "module": "java/core"
@@ -7504,7 +7504,7 @@
         "changed in 20 commits in the last 12 months (2,244 lines touched)",
         "803 lines of code, cyclomatic complexity 203",
         "4 authors over its lifetime, used by 1 class",
-        "hotspot #29 of 6,730 files (changes × size)",
+        "hotspot #29 of 6,728 files (changes × size)",
         "most complex of its 39 functions: constructor (complexity 34, lines 234–434); handleKeyboardEvent (complexity 34, lines 750–853); onSearchInput (complexity 10, lines 523–554)",
         "2 of its 20 changes in the last year were bug fixes (10%, by commit message)",
         "has no class doc comment; 1 of its 2 public methods are documented (50%, overrides and lifecycle hooks not counted)",
@@ -7574,7 +7574,7 @@
         "901 lines of code, cyclomatic complexity 250",
         "12 authors over its lifetime, used by 5 classes",
         "part of the 7-class dependency cycle through CodeEditorRepositoryService",
-        "hotspot #27 of 6,730 files (changes × size)",
+        "hotspot #27 of 6,728 files (changes × size)",
         "most complex of its 50 functions: selectFileInEditor (complexity 16, lines 342–392); handleInputChangeCascade (complexity 14, lines 281–329); loadImagePreview (complexity 11, lines 394–424)",
         "4 of its 18 changes in the last year were bug fixes (22%, by commit message)",
         "has no class doc comment; 10 of its 23 public methods are documented (43%, overrides and lifecycle hooks not counted)",
@@ -7643,7 +7643,7 @@
         "changed in 11 commits in the last 12 months (464 lines touched)",
         "1,462 lines of code, cyclomatic complexity 62",
         "28 authors over its lifetime, used by 2 classes",
-        "hotspot #28 of 6,730 files (changes × size)",
+        "hotspot #28 of 6,728 files (changes × size)",
         "1 of its 11 changes in the last year were bug fixes (9%, by commit message)",
         "has no class doc comment; 29 of its 33 public methods are documented (88%, overrides and lifecycle hooks not counted)",
         "methods share little state: 40% of method pairs use a common field (TCC); 11 of 37 fields are used by at most 2 of 40 methods",
@@ -7693,7 +7693,7 @@
         "changed in 15 commits in the last 12 months (705 lines touched)",
         "1,047 lines of code, cyclomatic complexity 257",
         "16 authors over its lifetime, used by 1 class",
-        "hotspot #32 of 6,730 files (changes × size)",
+        "hotspot #32 of 6,728 files (changes × size)",
         "most complex of its 55 functions: constructor (complexity 18, lines 183–250); groupPosts (complexity 14, lines 494–560); scrollToStoredId (complexity 12, lines 380–408)",
         "6 of its 15 changes in the last year were bug fixes (40%, by commit message)",
         "has no class doc comment; 5 of its 13 public methods are documented (38%, overrides and lifecycle hooks not counted)",
@@ -7763,7 +7763,7 @@
         "1,039 lines of code, cyclomatic complexity 259",
         "31 authors over its lifetime, used by 12 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #33 of 6,730 files (changes × size)",
+        "hotspot #33 of 6,728 files (changes × size)",
         "most complex of its 54 functions: applyShortAnswerSolutionsFromDTOs (complexity 19, lines 364–436); addNewShortAnswerMappingFromDTO (complexity 12, lines 462–503); deriveCalendarEventDTOsForIndividualAndBatchedQuizExercises (complexity 10, lines 1386–1408)",
         "2 of its 15 changes in the last year were bug fixes (13%, by commit message)",
         "has no class doc comment; 23 of its 23 public methods are documented (100%, overrides and lifecycle hooks not counted)",
@@ -8177,7 +8177,7 @@
         "changed in 13 commits in the last 12 months (3,173 lines touched)",
         "1,159 lines of code, cyclomatic complexity 135",
         "18 authors over its lifetime, used by 1 class",
-        "hotspot #34 of 6,730 files (changes × size)",
+        "hotspot #34 of 6,728 files (changes × size)",
         "most complex of its 38 functions: setExercisePreparationStatus (complexity 19, lines 861–900)",
         "3 of its 13 changes in the last year were bug fixes (23%, by commit message)",
         "has no class doc comment; 11 of its 24 public methods are documented (46%, overrides and lifecycle hooks not counted)",
@@ -8283,7 +8283,7 @@
         "changed in 16 commits in the last 12 months (215 lines touched)",
         "896 lines of code, cyclomatic complexity 148",
         "7 authors over its lifetime, used by 3 classes",
-        "hotspot #36 of 6,730 files (changes × size)",
+        "hotspot #36 of 6,728 files (changes × size)",
         "most complex of its 36 functions: openForwardMessageView (complexity 17, lines 605–688); addOrRemoveReaction (complexity 12, lines 389–446); setMayDelete (complexity 12, lines 705–718)",
         "7 of its 16 changes in the last year were bug fixes (44%, by commit message)",
         "has no class doc comment; 22 of its 28 public methods are documented (79%, overrides and lifecycle hooks not counted)",
@@ -8353,7 +8353,7 @@
         "1,439 lines of code, cyclomatic complexity 249",
         "15 authors over its lifetime, used by 6 classes",
         "part of the 2-class dependency cycle through GradingComponent",
-        "hotspot #35 of 6,730 files (changes × size)",
+        "hotspot #35 of 6,728 files (changes × size)",
         "most complex of its 53 functions: validPresentationsConfig (complexity 24, lines 633–675); gradeStepStructureErrors (complexity 22, lines 536–592); presentationsConfigErrorMessage (complexity 18, lines 599–628)",
         "2 of its 10 changes in the last year were bug fixes (20%, by commit message)",
         "has no class doc comment; 14 of its 38 public methods are documented (37%, overrides and lifecycle hooks not counted)",
@@ -8422,7 +8422,7 @@
         "800 lines of code, cyclomatic complexity 141",
         "11 authors over its lifetime, used by 7 classes",
         "part of the 7-class dependency cycle through CodeEditorRepositoryService",
-        "hotspot #37 of 6,730 files (changes × size)",
+        "hotspot #37 of 6,728 files (changes × size)",
         "4 of its 17 changes in the last year were bug fixes (24%, by commit message)",
         "has no class doc comment; 18 of its 52 public methods are documented (35%, overrides and lifecycle hooks not counted)",
         "methods share little state: 8% of method pairs use a common field (TCC); 22 of 43 fields are used by at most 2 of 77 methods",
@@ -8472,7 +8472,7 @@
         "changed in 17 commits in the last 12 months (724 lines touched)",
         "758 lines of code, cyclomatic complexity 130",
         "22 authors over its lifetime, used by 3 classes",
-        "hotspot #38 of 6,730 files (changes × size)",
+        "hotspot #38 of 6,728 files (changes × size)",
         "most complex of its 36 functions: persistRevalidatedProblemStatement (complexity 10, lines 320–350); initializeProblemStatementSync (complexity 10, lines 670–719)",
         "6 of its 17 changes in the last year were bug fixes (35%, by commit message)",
         "has no class doc comment; 13 of its 19 public methods are documented (68%, overrides and lifecycle hooks not counted)",
@@ -8490,7 +8490,7 @@
         "fan_in": 3,
         "fan_out": 40,
         "fixes": 6,
-        "hotspot": 0.9912,
+        "hotspot": 0.9911,
         "instability": 0.93,
         "loc": 758,
         "module": "ts/programming"
@@ -8535,7 +8535,7 @@
         "changed in 16 commits in the last 12 months (396 lines touched)",
         "794 lines of code, cyclomatic complexity 140",
         "40 authors over its lifetime, used by 2 classes",
-        "hotspot #40 of 6,730 files (changes × size)",
+        "hotspot #40 of 6,728 files (changes × size)",
         "most complex of its 34 functions: handleReceivedSubmission (complexity 17, lines 282–348); fetchAndApplyFeedbackSuggestions (complexity 10, lines 350–385)",
         "2 of its 16 changes in the last year were bug fixes (12%, by commit message)",
         "has no class doc comment; 0 of its 16 public methods are documented (0%, overrides and lifecycle hooks not counted)",
@@ -8598,7 +8598,7 @@
         "changed in 15 commits in the last 12 months (380 lines touched)",
         "853 lines of code, cyclomatic complexity 158",
         "29 authors over its lifetime, used by 9 classes",
-        "hotspot #39 of 6,730 files (changes × size)",
+        "hotspot #39 of 6,728 files (changes × size)",
         "most complex of its 29 functions: mountEditorRegions (complexity 24, lines 381–425); constructor (complexity 22, lines 139–232); initializeApollonEditor (complexity 13, lines 252–308)",
         "2 of its 15 changes in the last year were bug fixes (13%, by commit message)",
         "has no class doc comment; 0 of its 6 public methods are documented (0%, overrides and lifecycle hooks not counted)",
@@ -8667,7 +8667,7 @@
         "changed in 10 commits in the last 12 months (2,364 lines touched)",
         "1,253 lines of code, cyclomatic complexity 149",
         "2 authors over its lifetime, used by 1 class",
-        "hotspot #41 of 6,730 files (changes × size)",
+        "hotspot #41 of 6,728 files (changes × size)",
         "most complex of its 43 functions: renderPage (complexity 11, lines 342–373)",
         "1 of its 10 changes in the last year were bug fixes (10%, by commit message)",
         "has a class doc comment; 3 of its 7 public methods are documented (43%, overrides and lifecycle hooks not counted)",
@@ -8725,7 +8725,7 @@
         "586 lines of code, cyclomatic complexity 14",
         "35 authors over its lifetime, used by 20 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #42 of 6,730 files (changes × size)",
+        "hotspot #42 of 6,728 files (changes × size)",
         "5 of its 20 changes in the last year were bug fixes (25%, by commit message)",
         "has a class doc comment; 29 of its 61 public methods are documented (48%, overrides and lifecycle hooks not counted)",
         "usually changes together with StudentExamService (23×), ExamService (22×), StudentExamResource (21×)"
@@ -8773,7 +8773,7 @@
         "changed in 6 commits in the last 12 months (78 lines touched)",
         "1,940 lines of code, cyclomatic complexity 252",
         "22 authors over its lifetime, used by 1 class",
-        "hotspot #43 of 6,730 files (changes × size)",
+        "hotspot #43 of 6,728 files (changes × size)",
         "most complex of its 61 functions: calculateFilterDependentStatistics (complexity 22, lines 329–414); convertToExportRow (complexity 17, lines 838–886); ngOnInit (complexity 16, lines 183–268)",
         "has no class doc comment; 7 of its 12 public methods are documented (58%, overrides and lifecycle hooks not counted)",
         "methods share little state: 30% of method pairs use a common field (TCC); 21 of 51 fields are used by at most 2 of 61 methods",
@@ -9413,7 +9413,7 @@
         "fan_in": 28,
         "fan_out": 29,
         "fixes": 1,
-        "hotspot": 0.9625,
+        "hotspot": 0.9624,
         "instability": 0.509,
         "loc": 419,
         "module": "java/exercise"
@@ -9480,7 +9480,7 @@
         "fan_in": 37,
         "fan_out": 7,
         "fixes": 2,
-        "hotspot": 0.9637,
+        "hotspot": 0.9636,
         "instability": 0.159,
         "loc": 600,
         "module": "ts/packages/tum-aet-ui"
@@ -9902,7 +9902,7 @@
         "fan_in": 30,
         "fan_out": 21,
         "fixes": 1,
-        "hotspot": 0.935,
+        "hotspot": 0.9349,
         "instability": 0.412,
         "loc": 381,
         "module": "java/communication"
@@ -10153,7 +10153,7 @@
         "fan_in": 103,
         "fan_out": 10,
         "fixes": 0,
-        "hotspot": 0.9204,
+        "hotspot": 0.9203,
         "instability": 0.088,
         "loc": 405,
         "module": "java/exam"
@@ -10885,6 +10885,45 @@
   {
     "evidence": {
       "facts": [
+        "1 of its endpoints has no authorization annotation and calls no recognised permission check (5 endpoints in total)",
+        "the repo declares authorization with annotations on 1,194 of 1,202 endpoints, mostly @EnforceAtLeastStudent and @EnforceAdmin",
+        "GET /api/programming/sharing → exportExerciseToSharing() at line 293",
+        "other endpoints in this class use @EnforceAtLeastStudent",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 2,
+        "endpoints": 5,
+        "loc": 186,
+        "module": "java/programming",
+        "mutating": 0,
+        "undeclared": 1
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 313,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java#L290-L313",
+        "start_line": 290
+      }
+    ],
+    "nodes": [
+      "src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java"
+    ],
+    "rank": 106,
+    "score": 1.384,
+    "severity": "low",
+    "title": "ExerciseSharingResource: 1 endpoint declares no authorization",
+    "type": "endpoint-auth"
+  },
+  {
+    "evidence": {
+      "facts": [
         "21 normalized lines are identical in the same module ts/core (strings masked, blank lines, comments and imports ignored)",
         "LandingCommunityComponent lines 136–160 and LandingTrustComponent lines 154–178",
         "changes in the last year: LandingCommunityComponent 2, LandingTrustComponent 2",
@@ -10919,7 +10958,7 @@
       "src/main/webapp/app/core/landing/landing-community.component.ts",
       "src/main/webapp/app/core/landing/landing-trust.component.ts"
     ],
-    "rank": 106,
+    "rank": 107,
     "score": 1.3642,
     "severity": "low",
     "title": "21 duplicated lines in LandingCommunityComponent and LandingTrustComponent",
@@ -10968,7 +11007,7 @@
       "src/main/java/de/tum/cit/aet/artemis/exercise/dto/review/ConsistencyIssueCommentContentDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/exercise/dto/review/UserCommentContentDTO.java"
     ],
-    "rank": 107,
+    "rank": 108,
     "score": 1.3058,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CommentContentDTO → ConsistencyIssueCommentContentDTO → CommentContentDTO",
@@ -11018,7 +11057,7 @@
       "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadScheduleService.java",
       "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadService.java"
     ],
-    "rank": 108,
+    "rank": 109,
     "score": 1.3032,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop FileUpload → FileUploadScheduleService → FileUpload",
@@ -11060,7 +11099,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java"
     ],
-    "rank": 109,
+    "rank": 110,
     "score": 1.2948,
     "severity": "low",
     "title": "26 duplicated lines in PlagiarismCaseRepository",
@@ -11102,7 +11141,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java"
     ],
-    "rank": 110,
+    "rank": 111,
     "score": 1.2898,
     "severity": "low",
     "title": "22 duplicated lines in MaintenanceEmailRecipientRepository",
@@ -11152,7 +11191,7 @@
       "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisMessageContentBaseDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisTextMessageContentDTO.java"
     ],
-    "rank": 111,
+    "rank": 112,
     "score": 1.1256,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop PyrisMessageContentBaseDTO → PyrisImageMessageContentDTO → PyrisMessageContentBaseDTO",
@@ -11201,10 +11240,55 @@
       "src/main/java/de/tum/cit/aet/artemis/core/dto/pageablesearch/PageableSearchDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/core/dto/pageablesearch/SearchTermPageableSearchDTO.java"
     ],
-    "rank": 112,
+    "rank": 113,
     "score": 1.077,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop SearchResultPageDTO → SearchTermPageableSearchDTO → SearchResultPageDTO",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "2 of its endpoints have no authorization annotation and call no recognised permission check (2 endpoints in total)",
+        "the repo declares authorization with annotations on 1,194 of 1,202 endpoints, mostly @EnforceAtLeastStudent and @EnforceAdmin",
+        "GET /api/core/sharing → getConfig() at line 99",
+        "GET /api/core/sharing → isSharingEnabled() at line 152",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 0,
+        "endpoints": 2,
+        "loc": 78,
+        "module": "java/core",
+        "mutating": 0,
+        "undeclared": 2
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:src/main/java/de/tum/cit/aet/artemis/core/web/SharingSupportResource.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 128,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/web/SharingSupportResource.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/web/SharingSupportResource.java#L97-L128",
+        "start_line": 97
+      },
+      {
+        "end_line": 154,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/web/SharingSupportResource.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/web/SharingSupportResource.java#L150-L154",
+        "start_line": 150
+      }
+    ],
+    "nodes": [
+      "src/main/java/de/tum/cit/aet/artemis/core/web/SharingSupportResource.java"
+    ],
+    "rank": 114,
+    "score": 1.0751,
+    "severity": "low",
+    "title": "SharingSupportResource: 2 endpoints declare no authorization",
+    "type": "endpoint-auth"
   }
 ]

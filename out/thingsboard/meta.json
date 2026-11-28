@@ -8,6 +8,8 @@
   "stats": {
     "core_doc_coverage": 0.0383,
     "edges": 53843,
+    "endpoint_auth_share": 0.9202,
+    "endpoints": 927,
     "files": 9883,
     "functions": 49792,
     "loc": 882860,

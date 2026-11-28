@@ -905,6 +905,23 @@
       "nodes": [],
       "title": "Documented public methods in the most-used classes: 2.1% → 3.8%",
       "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "before: 458 of 489 endpoints annotated, 8 with no annotation and no recognised check",
+        "now: 853 of 927 endpoints annotated, 15 with no annotation and no recognised check"
+      ],
+      "id": "signal:endpoint-auth",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.0162,
+        "annotated_after": 0.9202,
+        "annotated_before": 0.9366,
+        "before": 0.0164
+      },
+      "nodes": [],
+      "title": "Endpoints with no declared authorization: 1.6% → 1.6%",
+      "verdict": "neutral"
     }
   ]
 }

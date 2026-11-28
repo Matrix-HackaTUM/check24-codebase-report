@@ -5,10 +5,12 @@ from pathlib import Path
 import networkx as nx
 
 from analyzer.common import load_meta, read_json, write_json
+from analyzer.security import MUTATING
 
 HEADLINE = 10
 HEADLINE_QUOTA = {"module-cycle": 2, "class-cycle": 3, "god-class": 3, "hotspot": 3, "layer-violation": 2,
-                  "duplication": 1}
+                  "duplication": 1, "endpoint-auth": 1}
+MAX_ENDPOINTS_LISTED = 6
 MIN_CLONE_LINES = 20
 MAX_CLONE_FINDINGS = 15
 CONVENTION_SHARE = 0.5
@@ -50,6 +52,8 @@ def run(out: Path) -> dict:
     findings += layers
     if (out / "duplication.json").exists():
         findings += _duplications(ctx, read_json(out / "duplication.json"))
+    if (out / "endpoints.json").exists() and "security" in graph:
+        findings += _endpoint_auth(ctx, read_json(out / "endpoints.json"), graph["security"])
     _rank(findings)
     write_json(out / "findings.json", findings)
     return _summary(findings)
@@ -401,6 +405,46 @@ def _duplications(ctx: Context, dup: dict) -> list[dict]:
             {"lines": clone["lines"], "loc": clone["lines"], "churn": na["churn"] + (0 if same_file else nb["churn"]),
              "same_file": same_file},
             [ctx.link(a["file"], a["start_line"], a["end_line"]), ctx.link(b["file"], b["start_line"], b["end_line"])],
+            "class",
+        ))
+    return findings
+
+
+def _endpoint_auth(ctx: Context, web: list[dict], security: dict) -> list[dict]:
+    if security["convention"] != "annotations":
+        return []
+    by_file: dict[str, list[dict]] = defaultdict(list)
+    for e in web:
+        by_file[e["file"]].append(e)
+    usual = " and ".join(f"@{a['name']}" for a in security["annotations"][:2])
+    findings = []
+    for file, eps in sorted(by_file.items()):
+        open_eps = [e for e in eps if e["status"] == "undeclared"]
+        if not open_eps or file not in ctx.nodes:
+            continue
+        node = ctx.nodes[file]
+        mutating = [e for e in open_eps if e["verb"] in MUTATING]
+        facts = [
+            f"{_count(len(open_eps), 'of its endpoints has', 'of its endpoints have')} no authorization annotation "
+            f"and call{'s' if len(open_eps) == 1 else ''} no recognised permission check ({len(eps)} endpoints in total)",
+            f"the repo declares authorization with annotations on {security['annotated']:,} of "
+            f"{security['endpoints']:,} endpoints, mostly {usual}",
+        ]
+        facts += [f"{e['verb']} {e['path']} → {e['name']}() at line {e['line']}" for e in open_eps[:MAX_ENDPOINTS_LISTED]]
+        if len(open_eps) > MAX_ENDPOINTS_LISTED:
+            facts.append(f"and {len(open_eps) - MAX_ENDPOINTS_LISTED} more")
+        declared = sorted({a for e in eps for a in e["auth"]})
+        if declared:
+            facts.append(f"other endpoints in this class use {', '.join('@' + a for a in declared)}")
+        facts.append("not proof of a hole: a token in the path, a filter or the security configuration may protect "
+                     "these endpoints, so each needs a reviewer's look")
+        title = (f"{node['label']}: {_count(len(open_eps), 'endpoint declares', 'endpoints declare')} no authorization"
+                 + (f" ({len(mutating)} change data)" if mutating else ""))
+        findings.append(_finding(
+            "endpoint-auth", file, "medium" if mutating else "low", title, [file], facts,
+            {"loc": node["loc"], "churn": node["churn"], "endpoints": len(eps), "undeclared": len(open_eps),
+             "mutating": len(mutating), "module": node["module"]},
+            [ctx.link(file, e["start_line"], e["end_line"]) for e in open_eps],
             "class",
         ))
     return findings

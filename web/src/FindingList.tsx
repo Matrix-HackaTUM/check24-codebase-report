@@ -9,6 +9,7 @@ const TYPE_NAME: Record<Finding["type"], string> = {
   hotspot: "Hotspot",
   "layer-violation": "Layer violation",
   duplication: "Duplication",
+  "endpoint-auth": "Endpoint authorization",
 };
 const SEVERITIES: Finding["severity"][] = ["high", "medium", "low"];
 

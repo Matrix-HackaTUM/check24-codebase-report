@@ -8408,6 +8408,66 @@
   {
     "evidence": {
       "facts": [
+        "4 of its endpoints have no authorization annotation and call no recognised permission check (29 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "POST /api/license/checkInstance → checkInstance() at line 654",
+        "POST /api/license/activateInstance → activateInstance() at line 667",
+        "POST /api/v2/license/checkInstance → checkInstanceV2() at line 681",
+        "POST /api/v2/license/activateInstance → activateInstanceV2() at line 694",
+        "other endpoints in this class use @PreAuthorize",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 6,
+        "endpoints": 29,
+        "loc": 720,
+        "module": "java/controller",
+        "mutating": 4,
+        "undeclared": 4
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 662,
+        "file": "application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/EdgeController.java#L651-L662",
+        "start_line": 651
+      },
+      {
+        "end_line": 676,
+        "file": "application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/EdgeController.java#L664-L676",
+        "start_line": 664
+      },
+      {
+        "end_line": 689,
+        "file": "application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/EdgeController.java#L678-L689",
+        "start_line": 678
+      },
+      {
+        "end_line": 705,
+        "file": "application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/EdgeController.java#L691-L705",
+        "start_line": 691
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/controller/EdgeController.java"
+    ],
+    "rank": 67,
+    "score": 4.5344,
+    "severity": "medium",
+    "title": "EdgeController: 4 endpoints declare no authorization (4 change data)",
+    "type": "endpoint-auth"
+  },
+  {
+    "evidence": {
+      "facts": [
         "6 classes depend on each other in a cycle across 1 module (1,192 LOC)",
         "shortest cycle through the most used class: DeviceSessionContext → SnmpTransportContext → DeviceSessionContext",
         "most used classes in the cycle: DeviceSessionContext (4 dependents), SnmpTransportContext (3 dependents), SnmpTransportService (3 dependents), SnmpTransportBalancingService (2 dependents), PduService (1 dependents)",
@@ -8451,7 +8511,7 @@
       "common/transport/snmp/src/main/java/org/thingsboard/server/transport/snmp/service/SnmpTransportService.java",
       "common/transport/snmp/src/main/java/org/thingsboard/server/transport/snmp/session/DeviceSessionContext.java"
     ],
-    "rank": 67,
+    "rank": 68,
     "score": 4.5062,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop DeviceSessionContext → SnmpTransportContext → DeviceSessionContext",
@@ -8503,7 +8563,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/MqttDeviceProfileTransportConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SnmpDeviceProfileTransportConfiguration.java"
     ],
-    "rank": 68,
+    "rank": 69,
     "score": 4.4993,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop DeviceProfileTransportConfiguration → CoapDeviceProfileTransportConfiguration → DeviceProfileTransportConfiguration",
@@ -8556,7 +8616,7 @@
     "nodes": [
       "ui-ngx/src/app/modules/home/models/widget-component.models.ts"
     ],
-    "rank": 69,
+    "rank": 70,
     "score": 4.363,
     "severity": "medium",
     "title": "WidgetContext: 160 dependents, 737 LOC, changed 5× in the last year",
@@ -8605,7 +8665,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/sql/query/EntityDataAdapter.java",
       "dao/src/main/java/org/thingsboard/server/dao/sql/query/EntityKeyMapping.java"
     ],
-    "rank": 70,
+    "rank": 71,
     "score": 4.3478,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop EntityKeyMapping → DefaultEntityQueryRepository → EntityKeyMapping",
@@ -8676,7 +8736,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/widget-settings.models.ts"
     ],
-    "rank": 71,
+    "rank": 72,
     "score": 4.3465,
     "severity": "medium",
     "title": "GradientColorProcessor: 160 dependents, 1,312 LOC, changed 2× in the last year",
@@ -8724,7 +8784,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/entity-type.models.ts"
     ],
-    "rank": 72,
+    "rank": 73,
     "score": 4.326,
     "severity": "medium",
     "title": "models/entity-type.models.ts: 373 dependents, 1,041 LOC, changed 3× in the last year",
@@ -8776,7 +8836,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/data/MqttDeviceTransportConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/data/SnmpDeviceTransportConfiguration.java"
     ],
-    "rank": 73,
+    "rank": 74,
     "score": 4.325,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop DeviceTransportConfiguration → CoapDeviceTransportConfiguration → DeviceTransportConfiguration",
@@ -8827,11 +8887,49 @@
     "nodes": [
       "ui-ngx/src/app/shared/components/popover.component.ts"
     ],
-    "rank": 74,
+    "rank": 75,
     "score": 4.3216,
     "severity": "medium",
     "title": "TbPopoverComponent: 87 dependents, 853 LOC, changed 4× in the last year",
     "type": "god-class"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "1 of its endpoints has no authorization annotation and calls no recognised permission check (11 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "POST /api/v1/provision → provisionDevice() at line 413",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 6,
+        "endpoints": 11,
+        "loc": 571,
+        "module": "java/transport",
+        "mutating": 1,
+        "undeclared": 1
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 420,
+        "file": "common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java#L393-L420",
+        "start_line": 393
+      }
+    ],
+    "nodes": [
+      "common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java"
+    ],
+    "rank": 76,
+    "score": 4.268,
+    "severity": "medium",
+    "title": "DeviceApiController: 1 endpoint declares no authorization (1 change data)",
+    "type": "endpoint-auth"
   },
   {
     "evidence": {
@@ -8885,7 +8983,7 @@
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategyDefinition.java",
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategySchedule.java"
     ],
-    "rank": 75,
+    "rank": 77,
     "score": 4.1871,
     "severity": "medium",
     "title": "12 classes in one dependency cycle; shortest loop ValueStrategyDefinition → CompositeValueStrategyDefinition → ValueStrategyDefinition",
@@ -8953,7 +9051,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/query/query.models.ts"
     ],
-    "rank": 76,
+    "rank": 78,
     "score": 4.1717,
     "severity": "medium",
     "title": "query/query.models.ts: 91 dependents, 920 LOC, changed 3× in the last year",
@@ -9010,7 +9108,7 @@
     "nodes": [
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java"
     ],
-    "rank": 77,
+    "rank": 79,
     "score": 4.1528,
     "severity": "medium",
     "title": "EntityExportData: 56 dependents, 303 LOC, changed 9× in the last year",
@@ -9077,7 +9175,7 @@
     "nodes": [
       "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java"
     ],
-    "rank": 78,
+    "rank": 80,
     "score": 4.0866,
     "severity": "medium",
     "title": "JacksonUtil: 381 dependents, 697 LOC, changed 4× in the last year",
@@ -9131,7 +9229,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/task/Task.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/task/TaskResult.java"
     ],
-    "rank": 79,
+    "rank": 81,
     "score": 4.045,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop TaskResult → CfReprocessingTaskResult → TaskResult",
@@ -9182,7 +9280,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/widget.models.ts"
     ],
-    "rank": 80,
+    "rank": 82,
     "score": 4.0377,
     "severity": "medium",
     "title": "WidgetSettingsComponent: 365 dependents, 1,029 LOC, changed 2× in the last year",
@@ -9233,7 +9331,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/credentials/ClientCredentials.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/mqtt/azure/AzureIotHubSasCredentials.java"
     ],
-    "rank": 81,
+    "rank": 83,
     "score": 4.0338,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop ClientCredentials → AnonymousCredentials → ClientCredentials",
@@ -9291,7 +9389,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/UserRoleFilter.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/UsersFilter.java"
     ],
-    "rank": 82,
+    "rank": 84,
     "score": 3.941,
     "severity": "medium",
     "title": "12 classes in one dependency cycle; shortest loop UsersFilter → AffectedTenantAdministratorsFilter → UsersFilter",
@@ -9346,7 +9444,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/TenantEntitiesDeletionHousekeeperTask.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/TsHistoryDeletionHousekeeperTask.java"
     ],
-    "rank": 83,
+    "rank": 85,
     "score": 3.9204,
     "severity": "medium",
     "title": "9 classes in one dependency cycle; shortest loop HousekeeperTask → AlarmCommentsDeletionHousekeeperTask → HousekeeperTask",
@@ -9402,7 +9500,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/OllamaProviderConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/OpenAiProviderConfig.java"
     ],
-    "rank": 84,
+    "rank": 86,
     "score": 3.9035,
     "severity": "medium",
     "title": "10 classes in one dependency cycle; shortest loop AiProviderConfig → AmazonBedrockProviderConfig → AiProviderConfig",
@@ -9445,7 +9543,7 @@
       "ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts",
       "ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts"
     ],
-    "rank": 85,
+    "rank": 87,
     "score": 3.8786,
     "severity": "high",
     "title": "98 duplicated lines in JsLibraryTableConfigResolver and ResourcesLibraryTableConfigResolver",
@@ -9492,7 +9590,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/integration.models.ts"
     ],
-    "rank": 86,
+    "rank": 88,
     "score": 3.8511,
     "severity": "medium",
     "title": "models/integration.models.ts: 60 dependents, 875 LOC, changed 2× in the last year",
@@ -9542,7 +9640,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/components/toggle-header.component.ts"
     ],
-    "rank": 87,
+    "rank": 89,
     "score": 3.848,
     "severity": "medium",
     "title": "ToggleHeaderComponent: 110 dependents, 689 LOC, changed 3× in the last year",
@@ -9594,7 +9692,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TotpTwoFaAccountConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TwoFaAccountConfig.java"
     ],
-    "rank": 88,
+    "rank": 90,
     "score": 3.8359,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TwoFaAccountConfig → BackupCodeTwoFaAccountConfig → TwoFaAccountConfig",
@@ -9648,7 +9746,7 @@
       "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/MinAggEntry.java",
       "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/SumAggEntry.java"
     ],
-    "rank": 89,
+    "rank": 91,
     "score": 3.7333,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop AggEntry → CountAggEntry → AggEntry",
@@ -9774,7 +9872,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/timescale/AggregationRepository.java"
     ],
-    "rank": 90,
+    "rank": 92,
     "score": 3.6439,
     "severity": "medium",
     "title": "5 domain classes depend on services, repositories or the web layer",
@@ -9825,7 +9923,7 @@
       "application/src/main/java/org/thingsboard/server/service/security/auth/jwt/JwtTokenAuthenticationProcessingFilter.java",
       "application/src/main/java/org/thingsboard/server/service/security/auth/pat/ApiKeyTokenAuthenticationProcessingFilter.java"
     ],
-    "rank": 91,
+    "rank": 93,
     "score": 3.6099,
     "severity": "medium",
     "title": "4 classes in one dependency cycle; shortest loop ThingsboardSecurityConfiguration → SystemSetupFilter → ThingsboardSecurityConfiguration",
@@ -9888,7 +9986,7 @@
     "nodes": [
       "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java"
     ],
-    "rank": 92,
+    "rank": 94,
     "score": 3.5761,
     "severity": "medium",
     "title": "TbMsg: 206 dependents, 402 LOC, changed 4× in the last year",
@@ -9931,7 +10029,7 @@
       "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
       "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java"
     ],
-    "rank": 93,
+    "rank": 95,
     "score": 3.494,
     "severity": "high",
     "title": "179 duplicated lines in KafkaMonolithQueueFactory and KafkaTbCoreQueueFactory",
@@ -9990,7 +10088,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/MobilePage.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/WebViewPage.java"
     ],
-    "rank": 94,
+    "rank": 96,
     "score": 3.4918,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop AbstractMobilePage → MobilePage → CustomMobilePage → AbstractMobilePage",
@@ -10054,7 +10152,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts"
     ],
-    "rank": 95,
+    "rank": 97,
     "score": 3.4667,
     "severity": "medium",
     "title": "TelemetrySubscriber: 146 dependents, 1,082 LOC, changed 0× in the last year",
@@ -10111,7 +10209,7 @@
       "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts",
       "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts"
     ],
-    "rank": 96,
+    "rank": 98,
     "score": 3.4313,
     "severity": "medium",
     "title": "3 classes in one dependency cycle; shortest loop HomeDialogsService → ManageOwnerAndGroupsDialogComponent → OwnerAndGroupsComponent → HomeDialogsService",
@@ -10181,7 +10279,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/components/js-func.component.ts"
     ],
-    "rank": 97,
+    "rank": 99,
     "score": 3.3633,
     "severity": "medium",
     "title": "JsFuncComponent: 69 dependents, 708 LOC, changed 1× in the last year",
@@ -10233,7 +10331,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TotpTwoFaProviderConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TwoFaProviderConfig.java"
     ],
-    "rank": 98,
+    "rank": 100,
     "score": 3.3558,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TwoFaProviderConfig → BackupCodeTwoFaProviderConfig → TwoFaProviderConfig",
@@ -10285,7 +10383,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/query/SimpleKeyFilterPredicate.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/query/StringFilterPredicate.java"
     ],
-    "rank": 99,
+    "rank": 101,
     "score": 3.2706,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop KeyFilterPredicate → ComplexFilterPredicate → KeyFilterPredicate",
@@ -10334,7 +10432,7 @@
     "nodes": [
       "common/cache/src/main/java/org/thingsboard/server/cache/RedisTbTransactionalCache.java"
     ],
-    "rank": 100,
+    "rank": 102,
     "score": 3.218,
     "severity": "medium",
     "title": "RedisTbTransactionalCache: 43 dependents, 316 LOC, changed 3× in the last year",
@@ -10389,7 +10487,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/device.models.ts"
     ],
-    "rank": 101,
+    "rank": 103,
     "score": 3.2021,
     "severity": "medium",
     "title": "DeviceInfoQuery: 67 dependents, 824 LOC, changed 0× in the last year",
@@ -10440,7 +10538,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DisabledDeviceProfileProvisionConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/X509CertificateChainProvisionConfiguration.java"
     ],
-    "rank": 102,
+    "rank": 104,
     "score": 3.1961,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop DeviceProfileProvisionConfiguration → AllowCreateNewDevicesDeviceProfileProvisionConfiguration → DeviceProfileProvisionConfiguration",
@@ -10509,7 +10607,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/StatefulStep.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/template/AgentAppTemplate.java"
     ],
-    "rank": 103,
+    "rank": 105,
     "score": 3.176,
     "severity": "medium",
     "title": "16 classes in one dependency cycle; shortest loop AgentApplication → AgentAppTemplate → AgentAppStep → AgentApplication",
@@ -10558,7 +10656,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java"
     ],
-    "rank": 104,
+    "rank": 106,
     "score": 3.1445,
     "severity": "medium",
     "title": "TsKvLatestEntity and SearchTsKvLatestRepository depend on each other",
@@ -10600,7 +10698,7 @@
     "nodes": [
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java"
     ],
-    "rank": 105,
+    "rank": 107,
     "score": 3.1002,
     "severity": "medium",
     "title": "56 duplicated lines in TbUtils",
@@ -10642,7 +10740,7 @@
     "nodes": [
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java"
     ],
-    "rank": 106,
+    "rank": 108,
     "score": 3.0806,
     "severity": "medium",
     "title": "49 duplicated lines in TbUtils",
@@ -10684,7 +10782,7 @@
     "nodes": [
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java"
     ],
-    "rank": 107,
+    "rank": 109,
     "score": 3.0581,
     "severity": "medium",
     "title": "41 duplicated lines in TbUtils",
@@ -10746,7 +10844,7 @@
     "nodes": [
       "ui-ngx/src/app/shared/models/unit.models.ts"
     ],
-    "rank": 108,
+    "rank": 110,
     "score": 3.0435,
     "severity": "medium",
     "title": "Converter: 147 dependents, 685 LOC, changed 0× in the last year",
@@ -10800,7 +10898,7 @@
       "common/message/src/main/java/org/thingsboard/server/common/msg/queue/PartitionChangeMsg.java",
       "common/message/src/main/java/org/thingsboard/server/common/msg/queue/QueueToRuleEngineMsg.java"
     ],
-    "rank": 109,
+    "rank": 111,
     "score": 3.0392,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop MsgType → ComponentLifecycleMsg → MsgType",
@@ -10851,7 +10949,7 @@
       "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/CertPemClientCredentials.java",
       "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/MqttClientCredentials.java"
     ],
-    "rank": 110,
+    "rank": 112,
     "score": 3.0309,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop MqttClientCredentials → AzureIotHubSasCredentials → MqttClientCredentials",
@@ -10903,7 +11001,7 @@
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfSingleValueArg.java",
       "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfTsRollingArg.java"
     ],
-    "rank": 111,
+    "rank": 113,
     "score": 2.9433,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop TbelCfArg → TbelCfGeofencingArg → TbelCfArg",
@@ -10946,7 +11044,7 @@
       "ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts",
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts"
     ],
-    "rank": 112,
+    "rank": 114,
     "score": 2.9293,
     "severity": "medium",
     "title": "43 duplicated lines in RangeChartBasicConfigComponent and RangeChartWidgetSettingsComponent",
@@ -10989,7 +11087,7 @@
       "application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java",
       "application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java"
     ],
-    "rank": 113,
+    "rank": 115,
     "score": 2.8613,
     "severity": "medium",
     "title": "73 duplicated lines in V4_2_2_3Migration and V4_3_1_3Migration",
@@ -11042,7 +11140,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/SmsDeliveryMethodNotificationTemplate.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/WebDeliveryMethodNotificationTemplate.java"
     ],
-    "rank": 114,
+    "rank": 116,
     "score": 2.8561,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop DeliveryMethodNotificationTemplate → EmailDeliveryMethodNotificationTemplate → DeliveryMethodNotificationTemplate",
@@ -11085,7 +11183,7 @@
       "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
       "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts"
     ],
-    "rank": 115,
+    "rank": 117,
     "score": 2.8236,
     "severity": "medium",
     "title": "58 duplicated lines in RoundSwitchComponent and SwitchComponent",
@@ -11128,7 +11226,7 @@
       "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
       "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts"
     ],
-    "rank": 116,
+    "rank": 118,
     "score": 2.7932,
     "severity": "medium",
     "title": "46 duplicated lines in RoundSwitchComponent and SwitchComponent",
@@ -11175,7 +11273,7 @@
     "nodes": [
       "common/data/src/main/java/org/thingsboard/server/common/data/permission/Resource.java"
     ],
-    "rank": 117,
+    "rank": 119,
     "score": 2.7586,
     "severity": "medium",
     "title": "Resource: 105 dependents, 296 LOC, changed 1× in the last year",
@@ -11232,7 +11330,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/event/RuleNodeDebugEventFilter.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/event/StatisticsEventFilter.java"
     ],
-    "rank": 118,
+    "rank": 120,
     "score": 2.7467,
     "severity": "medium",
     "title": "11 classes in one dependency cycle; shortest loop EventFilter → ErrorEventFilter → EventFilter",
@@ -11289,7 +11387,7 @@
     "nodes": [
       "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java"
     ],
-    "rank": 119,
+    "rank": 121,
     "score": 2.6758,
     "severity": "medium",
     "title": "LwM2mClient: 52 dependents, 402 LOC, changed 0× in the last year",
@@ -11338,7 +11436,7 @@
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-data-layers.component.ts",
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-settings.component.ts"
     ],
-    "rank": 120,
+    "rank": 122,
     "score": 2.5889,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MapSettingsComponent → MapDataLayersComponent → MapSettingsComponent",
@@ -11391,7 +11489,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/RollBackStepState.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/RunJobStepState.java"
     ],
-    "rank": 121,
+    "rank": 123,
     "score": 2.5824,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop AgentAppStepState → BackupVolumesStepState → AgentAppStepState",
@@ -11440,7 +11538,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/EdgeUtils.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/group/EntityGroup.java"
     ],
-    "rank": 122,
+    "rank": 124,
     "score": 2.4575,
     "severity": "medium",
     "title": "EntityGroup and EdgeUtils depend on each other",
@@ -11489,7 +11587,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/EscalatedNotificationRuleRecipientsConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/NotificationRuleRecipientsConfig.java"
     ],
-    "rank": 123,
+    "rank": 125,
     "score": 2.4463,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop NotificationRuleRecipientsConfig → DefaultNotificationRuleRecipientsConfig → NotificationRuleRecipientsConfig",
@@ -11538,7 +11636,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/timescale/ts/TimescaleTsKvEntity.java",
       "dao/src/main/java/org/thingsboard/server/dao/sqlts/timescale/AggregationRepository.java"
     ],
-    "rank": 124,
+    "rank": 126,
     "score": 2.4463,
     "severity": "medium",
     "title": "TimescaleTsKvEntity and AggregationRepository depend on each other",
@@ -11598,7 +11696,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/RPKClientCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/X509ClientCredential.java"
     ],
-    "rank": 125,
+    "rank": 127,
     "score": 2.433,
     "severity": "medium",
     "title": "7 classes in one dependency cycle; shortest loop LwM2MClientCredential → NoSecClientCredential → AbstractLwM2MClientCredential → LwM2MClientCredential",
@@ -11649,7 +11747,7 @@
       "common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinitionSerializer.java",
       "common/util/src/main/java/org/thingsboard/common/util/geo/PolygonPerimeterDefinition.java"
     ],
-    "rank": 126,
+    "rank": 128,
     "score": 2.4133,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop PerimeterDefinition → PerimeterDefinitionDeserializer → PerimeterDefinition",
@@ -11703,7 +11801,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/WeeklyRepeat.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/YearlyRepeat.java"
     ],
-    "rank": 127,
+    "rank": 129,
     "score": 2.3812,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop SchedulerRepeat → DailyRepeat → SchedulerRepeat",
@@ -11762,7 +11860,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/RPKLwM2MBootstrapServerCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/X509LwM2MBootstrapServerCredential.java"
     ],
-    "rank": 128,
+    "rank": 130,
     "score": 2.3754,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop AbstractLwM2MBootstrapServerCredential → LwM2MBootstrapServerCredential → NoSecLwM2MBootstrapServerCredential → AbstractLwM2MBootstrapServerCredential",
@@ -11811,7 +11909,7 @@
       "application/src/main/java/org/thingsboard/server/service/ai/transport/TbAiChannelPool.java",
       "application/src/main/java/org/thingsboard/server/service/ai/transport/TbAiPooledConnection.java"
     ],
-    "rank": 129,
+    "rank": 131,
     "score": 2.373,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbAiPooledConnection → TbAiChannelExchange → TbAiPooledConnection",
@@ -11863,7 +11961,7 @@
       "dao/src/main/java/org/thingsboard/server/dao/service/RateLimitValidator.java",
       "dao/src/main/java/org/thingsboard/server/dao/service/StringLengthValidator.java"
     ],
-    "rank": 130,
+    "rank": 132,
     "score": 2.3663,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop ConstraintValidator → JsonSchemaValidator → ConstraintValidator",
@@ -11915,11 +12013,50 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/RPKBootstrapClientCredential.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/X509BootstrapClientCredential.java"
     ],
-    "rank": 131,
+    "rank": 133,
     "score": 2.3633,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop LwM2MBootstrapClientCredential → NoSecBootstrapClientCredential → LwM2MBootstrapClientCredential",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "1 of its endpoints has no authorization annotation and calls no recognised permission check (27 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "GET /api/admin/mail/oauth2/code → handleMailOAuth2Callback() at line 519",
+        "other endpoints in this class use @PreAuthorize",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 9,
+        "endpoints": 27,
+        "loc": 545,
+        "module": "java/controller",
+        "mutating": 0,
+        "undeclared": 1
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/controller/AdminController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 567,
+        "file": "application/src/main/java/org/thingsboard/server/controller/AdminController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/AdminController.java#L518-L567",
+        "start_line": 518
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/controller/AdminController.java"
+    ],
+    "rank": 134,
+    "score": 2.3561,
+    "severity": "low",
+    "title": "AdminController: 1 endpoint declares no authorization",
+    "type": "endpoint-auth"
   },
   {
     "evidence": {
@@ -11964,7 +12101,7 @@
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-panel.component.ts",
       "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/dynamic-form/dynamic-form-property-row.component.ts"
     ],
-    "rank": 132,
+    "rank": 135,
     "score": 2.2742,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop DynamicFormPropertiesComponent → DynamicFormPropertyRowComponent → DynamicFormPropertiesComponent",
@@ -12025,7 +12162,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/impl/TelemetryQueryingSnmpCommunicationConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/impl/ToDeviceRpcRequestSnmpCommunicationConfig.java"
     ],
-    "rank": 133,
+    "rank": 136,
     "score": 2.2621,
     "severity": "medium",
     "title": "8 classes in one dependency cycle; shortest loop MultipleMappingsSnmpCommunicationConfig → SnmpCommunicationConfig → ToServerRpcRequestSnmpCommunicationConfig → MultipleMappingsSnmpCommunicationConfig",
@@ -12076,7 +12213,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/V2CaptchaParams.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/V3CaptchaParams.java"
     ],
-    "rank": 134,
+    "rank": 137,
     "score": 2.2409,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop CaptchaParams → EnterpriseCaptchaParams → CaptchaParams",
@@ -12127,7 +12264,7 @@
       "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/JsonHandlerConfiguration.java",
       "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/TextHandlerConfiguration.java"
     ],
-    "rank": 135,
+    "rank": 138,
     "score": 2.1779,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop HandlerConfiguration → BinaryHandlerConfiguration → HandlerConfiguration",
@@ -12177,7 +12314,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/RepeatingAlarmCondition.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/SimpleAlarmCondition.java"
     ],
-    "rank": 136,
+    "rank": 139,
     "score": 2.1596,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmCondition → DurationAlarmCondition → AlarmCondition",
@@ -12220,7 +12357,7 @@
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java"
     ],
-    "rank": 137,
+    "rank": 140,
     "score": 2.1521,
     "severity": "medium",
     "title": "79 duplicated lines in TbBarRenderer and TbXYBarRenderer",
@@ -12263,7 +12400,7 @@
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java"
     ],
-    "rank": 138,
+    "rank": 141,
     "score": 2.1353,
     "severity": "medium",
     "title": "70 duplicated lines in TbBarRenderer and TbXYBarRenderer",
@@ -12306,7 +12443,7 @@
       "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
       "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java"
     ],
-    "rank": 139,
+    "rank": 142,
     "score": 2.1259,
     "severity": "medium",
     "title": "65 duplicated lines in KafkaMonolithQueueFactory and KafkaTbCoreQueueFactory",
@@ -12349,7 +12486,7 @@
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java"
     ],
-    "rank": 140,
+    "rank": 143,
     "score": 2.0995,
     "severity": "medium",
     "title": "51 duplicated lines in TbXYBarRenderer and TbXYLineAndShapeRenderer",
@@ -12392,7 +12529,7 @@
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java"
     ],
-    "rank": 141,
+    "rank": 144,
     "score": 2.0919,
     "severity": "medium",
     "title": "47 duplicated lines in TbBarRenderer and TbXYLineAndShapeRenderer",
@@ -12435,7 +12572,7 @@
       "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
       "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java"
     ],
-    "rank": 142,
+    "rank": 145,
     "score": 2.0899,
     "severity": "medium",
     "title": "46 duplicated lines in KafkaMonolithQueueFactory and KafkaTbCoreQueueFactory",
@@ -12485,11 +12622,50 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/schedule/CustomTimeSchedule.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/schedule/SpecificTimeSchedule.java"
     ],
-    "rank": 143,
+    "rank": 146,
     "score": 1.9971,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmSchedule → AnyTimeSchedule → AlarmSchedule",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "1 of its endpoints has no authorization annotation and calls no recognised permission check (16 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "GET /api/entityGroup/{entityGroupId}/assets → getAssetsByEntityGroupId() at line 431",
+        "other endpoints in this class use @PreAuthorize",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 5,
+        "endpoints": 16,
+        "loc": 464,
+        "module": "java/controller",
+        "mutating": 0,
+        "undeclared": 1
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/controller/AssetController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 451,
+        "file": "application/src/main/java/org/thingsboard/server/controller/AssetController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/AssetController.java#L426-L451",
+        "start_line": 426
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/controller/AssetController.java"
+    ],
+    "rank": 147,
+    "score": 1.9412,
+    "severity": "low",
+    "title": "AssetController: 1 endpoint declares no authorization",
+    "type": "endpoint-auth"
   },
   {
     "evidence": {
@@ -12534,7 +12710,7 @@
       "ui-ngx/src/app/modules/home/components/group/entity-group.component.ts",
       "ui-ngx/src/app/modules/home/components/group/entity-groups-table-config.ts"
     ],
-    "rank": 144,
+    "rank": 148,
     "score": 1.7367,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop EntityGroupsTableConfig → EntityGroupTabsComponent → EntityGroupsTableConfig",
@@ -12584,7 +12760,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/CustomTimeSchedule.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SpecificTimeSchedule.java"
     ],
-    "rank": 145,
+    "rank": 149,
     "score": 1.7026,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmSchedule → AnyTimeSchedule → AlarmSchedule",
@@ -12634,11 +12810,49 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sms/config/SmsProviderConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sms/config/TwilioSmsProviderConfiguration.java"
     ],
-    "rank": 146,
+    "rank": 150,
     "score": 1.6818,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop SmsProviderConfiguration → AwsSnsSmsProviderConfiguration → SmsProviderConfiguration",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "1 of its endpoints has no authorization annotation and calls no recognised permission check (1 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "ANY /error → handleError() at line 107",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 4,
+        "endpoints": 1,
+        "loc": 283,
+        "module": "java/exception",
+        "mutating": 0,
+        "undeclared": 1
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/exception/ThingsboardErrorResponseHandler.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 115,
+        "file": "application/src/main/java/org/thingsboard/server/exception/ThingsboardErrorResponseHandler.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/exception/ThingsboardErrorResponseHandler.java#L106-L115",
+        "start_line": 106
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/exception/ThingsboardErrorResponseHandler.java"
+    ],
+    "rank": 151,
+    "score": 1.6695,
+    "severity": "low",
+    "title": "ThingsboardErrorResponseHandler: 1 endpoint declares no authorization",
+    "type": "endpoint-auth"
   },
   {
     "evidence": {
@@ -12683,7 +12897,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/AttributesOutputStrategy.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/AttributesRuleChainOutputStrategy.java"
     ],
-    "rank": 147,
+    "rank": 152,
     "score": 1.6555,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AttributesOutputStrategy → AttributesImmediateOutputStrategy → AttributesOutputStrategy",
@@ -12739,7 +12953,7 @@
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/adaptors/ProtoMqttAdaptor.java",
       "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/session/DeviceSessionCtx.java"
     ],
-    "rank": 148,
+    "rank": 153,
     "score": 1.649,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MqttTransportContext → ProtoMqttAdaptor → DeviceSessionCtx → MqttTransportContext",
@@ -12788,7 +13002,7 @@
       "netty-mqtt/src/main/java/org/thingsboard/mqtt/MqttClient.java",
       "netty-mqtt/src/main/java/org/thingsboard/mqtt/MqttClientImpl.java"
     ],
-    "rank": 149,
+    "rank": 154,
     "score": 1.644,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MqttClient → MqttClientImpl → MqttClient",
@@ -12837,7 +13051,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/SimpleAlarmConditionExpression.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/TbelAlarmConditionExpression.java"
     ],
-    "rank": 150,
+    "rank": 155,
     "score": 1.637,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AlarmConditionExpression → SimpleAlarmConditionExpression → AlarmConditionExpression",
@@ -12886,7 +13100,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/Output.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesOutput.java"
     ],
-    "rank": 151,
+    "rank": 156,
     "score": 1.598,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop Output → AttributesOutput → Output",
@@ -12935,7 +13149,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/CurrentOwnerDynamicSourceConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/RelationPathQueryDynamicSourceConfiguration.java"
     ],
-    "rank": 152,
+    "rank": 157,
     "score": 1.5886,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CfArgumentDynamicSourceConfiguration → CurrentOwnerDynamicSourceConfiguration → CfArgumentDynamicSourceConfiguration",
@@ -12984,7 +13198,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesOutputStrategy.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/TimeSeriesRuleChainOutputStrategy.java"
     ],
-    "rank": 153,
+    "rank": 158,
     "score": 1.5831,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TimeSeriesImmediateOutputStrategy → TimeSeriesOutputStrategy → TimeSeriesImmediateOutputStrategy",
@@ -13034,7 +13248,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/PlatformUsersNotificationTargetConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/slack/SlackNotificationTargetConfig.java"
     ],
-    "rank": 154,
+    "rank": 159,
     "score": 1.5483,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop PlatformUsersNotificationTargetConfig → NotificationTargetConfig → PlatformUsersNotificationTargetConfig",
@@ -13084,7 +13298,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/JobConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/ReportJobConfiguration.java"
     ],
-    "rank": 155,
+    "rank": 160,
     "score": 1.5057,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop JobConfiguration → CfReprocessingJobConfiguration → JobConfiguration",
@@ -13133,7 +13347,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggInput.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/AggKeyInput.java"
     ],
-    "rank": 156,
+    "rank": 161,
     "score": 1.482,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AggKeyInput → AggInput → AggKeyInput",
@@ -13182,7 +13396,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/settings/NotificationDeliveryMethodConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/notification/settings/SlackNotificationDeliveryMethodConfig.java"
     ],
-    "rank": 157,
+    "rank": 162,
     "score": 1.4256,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop MobileAppNotificationDeliveryMethodConfig → NotificationDeliveryMethodConfig → MobileAppNotificationDeliveryMethodConfig",
@@ -13231,7 +13445,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DefaultCoapDeviceTypeConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/EfentoCoapDeviceTypeConfiguration.java"
     ],
-    "rank": 158,
+    "rank": 163,
     "score": 1.4194,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CoapDeviceTypeConfiguration → DefaultCoapDeviceTypeConfiguration → CoapDeviceTypeConfiguration",
@@ -13280,7 +13494,7 @@
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/font/TbCompositeFontMetrics.java",
       "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/graphics/TbGraphics2D.java"
     ],
-    "rank": 159,
+    "rank": 164,
     "score": 1.4055,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbCompositeFont → TbGraphics2D → TbCompositeFont",
@@ -13330,7 +13544,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/job/JobResult.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/job/ReportJobResult.java"
     ],
-    "rank": 160,
+    "rank": 165,
     "score": 1.3986,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop JobResult → CfReprocessingJobResult → JobResult",
@@ -13379,7 +13593,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/ProtoTransportPayloadConfiguration.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/TransportPayloadTypeConfiguration.java"
     ],
-    "rank": 161,
+    "rank": 166,
     "score": 1.3975,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TransportPayloadTypeConfiguration → JsonTransportPayloadConfiguration → TransportPayloadTypeConfiguration",
@@ -13428,11 +13642,57 @@
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ScheduleValueStrategyGenerator.java",
       "application/src/main/java/org/thingsboard/server/service/solutions/data/values/TelemetryGeneratorFactory.java"
     ],
-    "rank": 162,
+    "rank": 167,
     "score": 1.393,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TelemetryGeneratorFactory → CompositeValueStrategyGenerator → TelemetryGeneratorFactory",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "2 of its endpoints have no authorization annotation and call no recognised permission check (3 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "GET /api/device-connectivity/{protocol}/certificate/download → downloadServerCertificate() at line 112",
+        "GET /api/device-connectivity/gateway-launch/{deviceId}/docker-compose/download → downloadGatewayDockerCompose() at line 140",
+        "other endpoints in this class use @PreAuthorize",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 2,
+        "endpoints": 3,
+        "loc": 148,
+        "module": "java/controller",
+        "mutating": 0,
+        "undeclared": 2
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/controller/DeviceConnectivityController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 124,
+        "file": "application/src/main/java/org/thingsboard/server/controller/DeviceConnectivityController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/DeviceConnectivityController.java#L98-L124",
+        "start_line": 98
+      },
+      {
+        "end_line": 159,
+        "file": "application/src/main/java/org/thingsboard/server/controller/DeviceConnectivityController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/DeviceConnectivityController.java#L126-L159",
+        "start_line": 126
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/controller/DeviceConnectivityController.java"
+    ],
+    "rank": 168,
+    "score": 1.3455,
+    "severity": "low",
+    "title": "DeviceConnectivityController: 2 endpoints declare no authorization",
+    "type": "endpoint-auth"
   },
   {
     "evidence": {
@@ -13478,7 +13738,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/query/AliasEntityIdImpl.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/query/AliasEntityIdSerializer.java"
     ],
-    "rank": 163,
+    "rank": 169,
     "score": 1.3086,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AliasEntityId → AliasEntityIdDeserializer → AliasEntityId",
@@ -13527,7 +13787,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/create/SingleEntityVersionCreateRequest.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/create/VersionCreateRequest.java"
     ],
-    "rank": 164,
+    "rank": 170,
     "score": 1.2512,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop VersionCreateRequest → ComplexVersionCreateRequest → VersionCreateRequest",
@@ -13576,7 +13836,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/load/SingleEntityVersionLoadRequest.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/sync/vc/request/load/VersionLoadRequest.java"
     ],
-    "rank": 165,
+    "rank": 171,
     "score": 1.2512,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop VersionLoadRequest → EntityTypeVersionLoadRequest → VersionLoadRequest",
@@ -13632,7 +13892,7 @@
       "common/actor/src/main/java/org/thingsboard/server/actors/TbActorCreator.java",
       "common/actor/src/main/java/org/thingsboard/server/actors/TbActorCtx.java"
     ],
-    "rank": 166,
+    "rank": 172,
     "score": 1.2344,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TbActorCtx → TbActorCreator → TbActor → TbActorCtx",
@@ -13681,7 +13941,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportRangeChartSettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportTimeSeriesChartSettings.java"
     ],
-    "rank": 167,
+    "rank": 173,
     "score": 1.2199,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ReportTimeSeriesChartSettings → ReportBarChartWithLabelsSettings → ReportTimeSeriesChartSettings",
@@ -13731,7 +13991,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/DefaultDataKeySettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/TimeSeriesChartKeySettings.java"
     ],
-    "rank": 168,
+    "rank": 174,
     "score": 1.1887,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop TimeSeriesChartKeySettings → DataKeySettings → TimeSeriesChartKeySettings",
@@ -13781,7 +14041,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/RepeatingAlarmConditionSpec.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SimpleAlarmConditionSpec.java"
     ],
-    "rank": 169,
+    "rank": 175,
     "score": 1.1826,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop AlarmConditionSpec → DurationAlarmConditionSpec → AlarmConditionSpec",
@@ -13831,7 +14091,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportLatestChartSettings.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/chart/ReportPieChartSettings.java"
     ],
-    "rank": 170,
+    "rank": 176,
     "score": 1.1536,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ReportLatestChartSettings → ReportBarChartSettings → ReportLatestChartSettings",
@@ -13881,7 +14141,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/menu/HomeMenuItem.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/menu/MenuItem.java"
     ],
-    "rank": 171,
+    "rank": 177,
     "score": 1.1406,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop MenuItem → CustomMenuItem → MenuItem",
@@ -13938,7 +14198,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/SelfRegistrationParams.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/WebSelfRegistrationParams.java"
     ],
-    "rank": 172,
+    "rank": 178,
     "score": 1.1328,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop MobileSelfRegistrationParams → AbstractSelfRegistrationParams → SelfRegistrationParams → MobileSelfRegistrationParams",
@@ -13988,7 +14248,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/analytics/latest/ParentEntitiesRelationsQuery.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/analytics/latest/ParentEntitiesSingleEntity.java"
     ],
-    "rank": 173,
+    "rank": 179,
     "score": 1.1293,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ParentEntitiesQuery → ParentEntitiesGroup → ParentEntitiesQuery",
@@ -14038,7 +14298,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/strategy/ProcessingStrategy.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/strategy/SkipProcessingStrategy.java"
     ],
-    "rank": 174,
+    "rank": 180,
     "score": 1.1017,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ProcessingStrategy → DeduplicateProcessingStrategy → ProcessingStrategy",
@@ -14087,7 +14347,7 @@
       "common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/loriot/credentials/LoriotCredentials.java",
       "common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/loriot/credentials/LoriotTokenCredentials.java"
     ],
-    "rank": 175,
+    "rank": 181,
     "score": 1.0926,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop LoriotCredentials → LoriotBasicCredentials → LoriotCredentials",
@@ -14144,7 +14404,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/PdfReportTemplateConfig.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/ReportTemplateConfig.java"
     ],
-    "rank": 176,
+    "rank": 182,
     "score": 1.088,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ReportTemplateConfig → CsvReportTemplateConfig → AbstractReportTemplateConfig → ReportTemplateConfig",
@@ -14193,7 +14453,7 @@
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/settings/ProcessingSettings.java",
       "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/settings/TimeseriesProcessingSettings.java"
     ],
-    "rank": 177,
+    "rank": 183,
     "score": 1.077,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop AttributesProcessingSettings → ProcessingSettings → AttributesProcessingSettings",
@@ -14242,11 +14502,50 @@
       "common/integration/opcua-integrations/src/main/java/org/thingsboard/integration/opcua/IdentityProviderConfiguration.java",
       "common/integration/opcua-integrations/src/main/java/org/thingsboard/integration/opcua/UsernameIdentityProviderConfiguration.java"
     ],
-    "rank": 178,
+    "rank": 184,
     "score": 1.0431,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop IdentityProviderConfiguration → AnonymousIdentityProviderConfiguration → IdentityProviderConfiguration",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "1 of its endpoints has no authorization annotation and calls no recognised permission check (2 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "ANY /apiTrendz/publicApi/** → handleUnauthorizedTrendzRequests() at line 40",
+        "other endpoints in this class use @PreAuthorize",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 0,
+        "endpoints": 2,
+        "loc": 36,
+        "module": "java/controller",
+        "mutating": 0,
+        "undeclared": 1
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/controller/TrendzProxyController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 42,
+        "file": "application/src/main/java/org/thingsboard/server/controller/TrendzProxyController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/TrendzProxyController.java#L36-L42",
+        "start_line": 36
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/controller/TrendzProxyController.java"
+    ],
+    "rank": 185,
+    "score": 1.0354,
+    "severity": "low",
+    "title": "TrendzProxyController: 1 endpoint declares no authorization",
+    "type": "endpoint-auth"
   },
   {
     "evidence": {
@@ -14291,11 +14590,101 @@
       "common/integration/apache-pulsar/src/main/java/org/thingsboard/integration/apache/pulsar/credentials/PulsarCredentials.java",
       "common/integration/apache-pulsar/src/main/java/org/thingsboard/integration/apache/pulsar/credentials/TokenPulsarCredentials.java"
     ],
-    "rank": 179,
+    "rank": 186,
     "score": 1.0334,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop PulsarCredentials → AnonymousPulsarCredentials → PulsarCredentials",
     "type": "class-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "3 of its endpoints have no authorization annotation and call no recognised permission check (3 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "ANY /assets → redirect() at line 18",
+        "ANY /swagger-ui.html → redirectSwagger() at line 23",
+        "ANY /swagger-ui → redirectSwaggerIndex() at line 29",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 0,
+        "endpoints": 3,
+        "loc": 23,
+        "module": "java/controller",
+        "mutating": 0,
+        "undeclared": 3
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/controller/RedirectController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 20,
+        "file": "application/src/main/java/org/thingsboard/server/controller/RedirectController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/RedirectController.java#L17-L20",
+        "start_line": 17
+      },
+      {
+        "end_line": 26,
+        "file": "application/src/main/java/org/thingsboard/server/controller/RedirectController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/RedirectController.java#L22-L26",
+        "start_line": 22
+      },
+      {
+        "end_line": 31,
+        "file": "application/src/main/java/org/thingsboard/server/controller/RedirectController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/RedirectController.java#L28-L31",
+        "start_line": 28
+      }
+    ],
+    "nodes": [
+      "application/src/main/java/org/thingsboard/server/controller/RedirectController.java"
+    ],
+    "rank": 187,
+    "score": 1.0227,
+    "severity": "low",
+    "title": "RedirectController: 3 endpoints declare no authorization",
+    "type": "endpoint-auth"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "1 of its endpoints has no authorization annotation and calls no recognised permission check (1 endpoints in total)",
+        "the repo declares authorization with annotations on 853 of 927 endpoints, mostly @PreAuthorize",
+        "GET /api/edqs/ready → isReady() at line 20",
+        "not proof of a hole: a token in the path, a filter or the security configuration may protect these endpoints, so each needs a reviewer's look"
+      ],
+      "metrics": {
+        "churn": 0,
+        "endpoints": 1,
+        "loc": 21,
+        "module": "java/edqs",
+        "mutating": 0,
+        "undeclared": 1
+      }
+    },
+    "headline": false,
+    "id": "endpoint-auth:edqs/src/main/java/org/thingsboard/server/edqs/EdqsController.java",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 26,
+        "file": "edqs/src/main/java/org/thingsboard/server/edqs/EdqsController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/edqs/src/main/java/org/thingsboard/server/edqs/EdqsController.java#L19-L26",
+        "start_line": 19
+      }
+    ],
+    "nodes": [
+      "edqs/src/main/java/org/thingsboard/server/edqs/EdqsController.java"
+    ],
+    "rank": 188,
+    "score": 1.0208,
+    "severity": "low",
+    "title": "EdqsController: 1 endpoint declares no authorization",
+    "type": "endpoint-auth"
   },
   {
     "evidence": {
@@ -14340,7 +14729,7 @@
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/geofencing/GeofencingPresenceStatus.java",
       "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/geofencing/GeofencingTransitionEvent.java"
     ],
-    "rank": 180,
+    "rank": 189,
     "score": 1.0129,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop GeofencingPresenceStatus → GeofencingEvent → GeofencingPresenceStatus",

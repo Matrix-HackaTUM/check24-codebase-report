@@ -70,7 +70,7 @@ Details of each step follow below.
 | Analyze Java and TypeScript deeply (plus Angular templates), not every language | correct, typed dependencies need per-language import resolution; Java + TS + templates are about 92% of the application code in our repos | CSS, build scripts and tooling code (Python, plain JS) are counted for size but not modeled |
 | Files are the class-level nodes; Angular components include their template and styles | one class per file in Java; components are one unit of change | no separate node for nested classes |
 | Modules come from the code's own folders and packages, split automatically when one holds more than 20% of a language | works on any repo without configuration; newcomers recognise the names | module boundaries are folders, not declared architecture |
-| Few finding types with full evidence: cycles, god classes, hotspots, layer violations, duplication | "two judge dimensions with real evidence beat nine with vague LLM text" | no security findings: a credible security check needs data-flow analysis, and a shallow one would mostly produce false alarms. Documentation is a measured fact (coverage per class, module and repo), not a finding type |
+| Few finding types with full evidence: cycles, god classes, hotspots, layer violations, duplication, endpoint authorization | "two judge dimensions with real evidence beat nine with vague LLM text" | security is limited to one structural check (does every endpoint declare authorization the way the rest of the repo does); finding vulnerabilities needs data-flow analysis, and a shallow scan would mostly produce false alarms. Documentation is a measured fact (coverage per class, module and repo), not a finding type |
 | Layer rules are judged against the repo's own habits | a rule most classes break is a convention to confirm, not 600 warnings (Artemis: 70% of web classes use repositories directly) | a codebase-wide bad habit is reported once, as low severity |
 | Hotspots use the last 12 months and skip commits touching more than 100 files | hotspots should show where work happens now, not mass refactors or license headers | very large real feature commits also do not count toward churn |
 | Cohesion is reported as TCC and narrowly used dependencies, not only LCOM4 | LCOM4 was 1 for almost every large service (cross-cutting fields link everything); TCC and narrow dependencies name concrete extraction candidates | no single "cohesion score" ranking |
@@ -258,6 +258,20 @@ are not counted. Coverage is reported for the whole repo and for the most-used c
 or above the 90th percentile of their language), since those are the APIs newcomers read first;
 each module, god class and hotspot carries its own share.
 
+Endpoint authorization: every Spring (`@GetMapping`, `@PostMapping`, …, `@RequestMapping`) and
+JAX-RS (`@GET`, `@POST`, …) endpoint method is recorded with its verb, full path and line range
+(`endpoints.json`). It counts as declared when it or its class carries an authorization
+annotation (`@PreAuthorize`, `@PostAuthorize`, `@Secured`, `@RolesAllowed`, `@PermitAll`,
+`@DenyAll`, `@Internal` or Artemis' `@Enforce…` family). Otherwise it is public by path (`noauth`,
+`public`, `.well-known`), authenticated by a token in the path (`{deviceToken}`, `{routingKey}`,
+`{secret}`), checked in code (its body calls `check…Permission`, `require…Manage`,
+`isAtLeast…` and similar), or undeclared. Findings are raised only when the repo has an
+annotation convention (≥ 80% of endpoints annotated): Artemis (99%) and ThingsBoard (92%) do;
+Keycloak checks permissions in code, so it gets a coverage note instead of hundreds of false
+alarms. Undeclared endpoints are grouped per controller; medium if one of them changes data
+(POST/PUT/DELETE/PATCH), else low. Every finding says it is not proof of a hole: a filter or the
+security configuration may protect the endpoint, so it needs a reviewer's look.
+
 Modules: the deepest Java package (and TS folder) holding ≥ 80% of the files is the root;
 its direct children are the modules, e.g. `java/exercise` for `de.tum.cit.aet.artemis.exercise`
 and `ts/exercise` for `src/main/webapp/app/exercise`. A module holding more than 20% of its
@@ -274,6 +288,7 @@ Findings (all thresholds are per-language percentiles, so they adapt to each rep
 | `class-cycle`  | strongly connected component in the class graph with ≥ 3 classes or spanning ≥ 2 modules; shows the shortest cycle through the most used class with the import line of every edge | high if ≥ 20 classes or ≥ 3 modules, medium if ≥ 2 modules or ≥ 5 classes |
 | `god-class`    | LOC ≥ p95 and fan-in ≥ p97 | high if both ≥ p99 |
 | `hotspot`      | hotspot percentile ≥ 0.99 (god classes already carry their hotspot facts) | high if ≥ 0.997 |
+| `endpoint-auth` | endpoints with no authorization annotation and no recognised check, in a repo whose convention is annotations; grouped per controller with every endpoint's verb, path and lines | medium if one changes data, else low |
 | `duplication` | clones of at least 20 normalized lines (10-line windows hashed after masking strings and dropping blank lines, comments, imports, annotations, lone braces and identifier lists), with both line ranges; repo-wide duplicated share in the report and overview | high if ≥ 80 lines, medium if ≥ 35 |
 | `layer-violation` | dependencies against the layering, from class roles: web → repository (bypassing services), service → web, repository → service/web, domain → service/repository/web, DTO → service/repository/web, TS model → component/service; TypeScript `import type` ignored | high if ≥ 10 classes; **low** if most classes of the layer do it (≥ 50%: a team convention to confirm, not a slip) |
 
@@ -382,7 +397,8 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
 ## Data contract (frontend)
 
 ```
-meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, modules, edges, functions, core_doc_coverage}}
+meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, modules, edges, functions, core_doc_coverage, endpoints,
+                endpoint_auth_share}}
 graph.json     {schema_version,
                 nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                         label, lang, complexity, commits, churn_lines, authors, first_commit,
@@ -398,13 +414,16 @@ graph.json     {schema_version,
                 module_edges:[{source, target, weight, file_edges}],
                 roots:{java, ts},
                 documentation:{core_rule, core{classes, documented_classes, class_share,
-                               methods, documented_methods, method_share}, all{...}}}
+                               methods, documented_methods, method_share}, all{...}},
+                security:{endpoints, annotated, public_path, token_path, checked, undeclared,
+                          annotated_share, convention, annotations[{name, count}]}}
 findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metrics},
                  locations[{file, start_line, end_line, permalink}], llm_assessment,
                  level, score, headline, llm_citations, llm_confidence, llm_model,
                  llm_dropped_citations, llm_unverified_numbers}]
 treemap.json   [{module, children:[{file, loc, hotspot, label, churn}], lang, loc, hotspot}]
 functions.json {file: [{name, type, start_line, end_line, complexity, public, static, fields[], calls[]}]}
+endpoints.json [{file, class, name, line, start_line, end_line, verb, path, status, auth[], check}]
 index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}],
                  signals{largest_module_cycle, largest_class_cycle, class_cycles, god_classes,
                          hottest, commits, ai_commits, first_agent_file}}]

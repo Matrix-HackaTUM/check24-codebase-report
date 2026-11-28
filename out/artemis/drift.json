@@ -2,9 +2,9 @@
   "after": {
     "date": "2026-11-27",
     "edges": 41050,
-    "files": 6730,
-    "loc": 652390,
-    "modules": 76,
+    "files": 6728,
+    "loc": 652353,
+    "modules": 74,
     "sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
   },
   "architecture": [
@@ -772,17 +772,17 @@
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 16,431; 21 months since: 47,329"
+        "24 months before 2025-03-01: 16,431; 21 months since: 47,326"
       ],
       "id": "signal:code-added-per-month",
       "kind": "signal",
       "metrics": {
-        "after": 47328.5238,
+        "after": 47325.6667,
         "before": 16430.6667,
-        "change": 1.8805
+        "change": 1.8803
       },
       "nodes": [],
-      "title": "Code lines added per month: 16,431 → 47,329",
+      "title": "Code lines added per month: 16,431 → 47,326",
       "verdict": "neutral"
     },
     {
@@ -822,9 +822,9 @@
       "id": "signal:test-ratio",
       "kind": "signal",
       "metrics": {
-        "after": 0.9709,
+        "after": 0.971,
         "before": 0.6519,
-        "change": 0.4893
+        "change": 0.4894
       },
       "nodes": [],
       "title": "Test lines added per code line: 0.65 → 0.97",
@@ -898,7 +898,7 @@
     },
     {
       "facts": [
-        "4,154 of 162,457 lines before, 2,279 of 332,903 now",
+        "4,154 of 162,457 lines before, 2,279 of 332,886 now",
         "115 of 221 current clones involve a file created after 2025-03-01"
       ],
       "id": "signal:duplication",
@@ -927,6 +927,23 @@
       "nodes": [],
       "title": "Documented public methods in the most-used classes: 44.6% → 49.1%",
       "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "before: 887 of 892 endpoints annotated, 0 with no annotation and no recognised check",
+        "now: 1,194 of 1,202 endpoints annotated, 3 with no annotation and no recognised check"
+      ],
+      "id": "signal:endpoint-auth",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.0025,
+        "annotated_after": 0.9933,
+        "annotated_before": 0.9944,
+        "before": 0.0
+      },
+      "nodes": [],
+      "title": "Endpoints with no declared authorization: 0.0% → 0.2%",
+      "verdict": "neutral"
     }
   ]
 }
