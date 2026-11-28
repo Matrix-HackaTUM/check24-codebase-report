@@ -232,6 +232,45 @@ Monthly averages for the 24 months before 2025-03-01 and the 21 months since. De
 78 of 20,490 commits name an AI tool in their metadata (claude 78). That is a lower bound: most AI-assisted commits carry no marker.
 Agent instruction files: 1, the first (`ui-ngx/CLAUDE.md`) added 2026-03-21.
 
+## Before and after 2025-03-01
+
+Same analysis on `441940c` (2025-02-28) and `43adee4` (2026-11-27): 502,879 → 871,819 lines of code, 136 → 177 modules, 30,525 → 53,843 dependencies. Signals, not proof; code is described as changed since the cutoff, never as written by AI.
+
+| Change | Measured | Against the pull requests' goals |
+|---|---|---|
+| `ts/modules/home/components/widget/lib` grew from 99,236 to 125,506 LOC (+26%) | Neutral | **Improvement**: The growth accompanies concrete chart-widget enhancements: synchronized time-window updates on zoom and dynamic Y-axis limits. Although the library also grew in file count, module usage, and dependencies, these changes look like a sensible expansion of its capabilities rather than a warning sign. ([#15886](https://github.com/thingsboard/thingsboard/pull/15886), [#15624](https://github.com/thingsboard/thingsboard/pull/15624), [#14488](https://github.com/thingsboard/thingsboard/pull/14488)) |
+| `ts/shared/models` grew from 17,761 to 35,891 LOC (+102%) | Neutral | **Unclear**: The model layer grew substantially, but its use also expanded from 42 to 61 modules, so the size increase alone does not establish degradation. PR #14225 names a calculated-field feature goal, while the available descriptions provide too little detail to connect the other changes to the overall growth or judge its effects. ([#16844](https://github.com/thingsboard/thingsboard/pull/16844), [#14225](https://github.com/thingsboard/thingsboard/pull/14225), [#14074](https://github.com/thingsboard/thingsboard/pull/14074)) |
+| New module `ts/modules/home/pages/agent`: 16,047 LOC since the cutoff | Neutral |  |
+| New module `java/org.thingsboard.integration`: 14,259 LOC since the cutoff | Neutral |  |
+| `java/report` grew from 24 to 14,180 LOC | Neutral |  |
+| `java/controller` grew from 16,533 to 29,867 LOC (+81%) | Neutral |  |
+| New dependency `java/report` → `java/common.data.report` (259 imports) | Neutral | **Unclear**: The 259 new imports indicate substantial coupling from java/report to java/common.data.report, but the stated report-template styling changes do not explain whether that dependency is appropriately placed. The available facts are insufficient to judge the architectural effect. ([#16287](https://github.com/thingsboard/thingsboard/pull/16287)) |
+| New dependency `java/service.agent` → `java/common.data.agent` (173 imports) | Neutral | **Unclear**: The change adds 173 imports from java/service.agent to java/common.data.agent, but the measured count alone does not show whether this dependency direction supports the architecture. No pull requests were found for these files to provide goals or rationale. |
+| New dependency `ts/modules/home/pages/agent` → `ts/shared/models` (152 imports) | Neutral |  |
+| New dependency `java/dao.agent` → `java/common.data.agent` (140 imports) | Neutral |  |
+| New dependency `java/org.thingsboard.integration` → `java/common.data.(other)` (126 imports) | Neutral |  |
+| New dependency `ts/modules/home/pages/agent` → `ts/core` (116 imports) | Neutral |  |
+| Dependency `java/service.install` → `java/common.data.device` removed (11 imports) | Improvement |  |
+| Dependency `java/service.install` → `java/common.data.query` removed (8 imports) | Improvement |  |
+| Dependency `java/dao.(other)` → `java/service.(other)` removed (4 imports) | Improvement |  |
+| Largest module cycle: 46 → 65 modules | Degradation | **Degradation**: The largest module cycle grew from 46 to 65 modules and now includes additional IoT Hub and home-component modules, a warning sign of increased coupling. PRs #16773 and #16753 describe IoT Hub behavior fixes, but their stated goals do not explain or justify the broader cycle. ([#16773](https://github.com/thingsboard/thingsboard/pull/16773), [#16756](https://github.com/thingsboard/thingsboard/pull/16756), [#16753](https://github.com/thingsboard/thingsboard/pull/16753)) |
+| Largest class cycle: 528 → 1,041 classes | Degradation | **Degradation**: The largest strongly connected set more than doubled, from 528 to 1,041 classes, indicating a substantially larger class cycle. This is a warning sign for architectural coupling, though the evidence does not establish its cause or impact. |
+| TbDeviceInstallDialogComponent: new file, now hotspot #1 | Degradation | **Degradation**: The new component’s 3,127 LOC and 101 commits make it a concentration and churn warning. PR #16753 fixes empty optional fields and PR #16773 removes a misleading converter update flow, but those useful goals do not establish why the functionality belongs in such a large component. ([#16773](https://github.com/thingsboard/thingsboard/pull/16773), [#16756](https://github.com/thingsboard/thingsboard/pull/16756), [#16753](https://github.com/thingsboard/thingsboard/pull/16753)) |
+| TbIotHubBrowseComponent: new file, now hotspot #2 | Degradation | **Unclear**: The new component’s 1,606 LOC across 62 commits makes it a substantial hotspot, but the evidence does not show whether that complexity is warranted or harmful. PR #16255 removes IoT Hub Dashboard items, but its stated goal does not establish whether the new browse component supports that change or conflicts with it. ([#16276](https://github.com/thingsboard/thingsboard/pull/16276), [#16267](https://github.com/thingsboard/thingsboard/pull/16267), [#16255](https://github.com/thingsboard/thingsboard/pull/16255)) |
+| DefaultIotHubService: new file, now hotspot #3 | Degradation |  |
+| TbIotHubHomeComponent: new file, now hotspot #4 | Degradation |  |
+| TbIotHubItemDetailDialogComponent: new file, now hotspot #7 | Degradation |  |
+| DefaultSolutionService: new file, now hotspot #9 | Degradation |  |
+| TbIotHubInstallDialogComponent: new file, now hotspot #13 | Degradation |  |
+| TbIotHubInstalledItemsTableComponent: new file, now hotspot #14 | Degradation |  |
+| Commits per month: 264 → 222 | Neutral |  |
+| Code lines added per month: 24,214 → 30,582 | Neutral |  |
+| Commit size, 90th percentile (lines): 330 → 265 | Improvement |  |
+| Commits over 1,000 lines per month: 5.8 → 3.1 | Improvement |  |
+| Test lines added per code line: 0.24 → 0.37 | Improvement |  |
+| Commits naming an AI tool: 0.0% → 1.7% | Neutral |  |
+| 103 of the 390 largest files (≥ 434 LOC) were created after 2025-03-01 | Neutral |  |
+
 ## More findings
 
 101 × Class cycle, 34 × God class, 17 × Hotspot, 2 × Layer violation, 1 × Module cycle.
@@ -269,7 +308,8 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 |---|---:|---:|---:|---:|
 | Headline assessments | 10 | 14,212 | 5,600 (3,546) | $0.0054 |
 | Module descriptions | 18 | 24,281 | 8,957 (4,312) | $0.0090 |
-| Total | 28 | 38,493 | 14,557 (7,858) | $0.0144 |
+| Before/after verdicts | 8 | 3,630 | 2,140 (1,537) | $0.0017 |
+| Total | 36 | 42,123 | 16,697 (9,395) | $0.0161 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

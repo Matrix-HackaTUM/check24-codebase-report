@@ -5,6 +5,7 @@ from pathlib import Path
 from analyzer.common import load_meta, read_json, write_json
 
 TOP_MODULES = 15
+SNAPSHOT_SUFFIX = "-before"
 MORE_FINDINGS = 20
 MAX_LOCATIONS = 3
 SEVERITY_LABEL = {"high": "HIGH", "medium": "MEDIUM", "low": "LOW"}
@@ -26,7 +27,8 @@ def run(out: Path) -> dict:
     treemap = _treemap(graph)
     write_json(out / "treemap.json", treemap)
     usage = read_json(out / "usage.json") if (out / "usage.json").exists() else None
-    report = _report(meta, graph, findings, history, usage)
+    drift = read_json(out / "drift.json") if (out / "drift.json").exists() else None
+    report = _report(meta, graph, findings, history, usage, drift)
     (out / "report.md").write_text(report)
     index = _write_index(out.parent)
     return {
@@ -59,7 +61,8 @@ def _treemap(graph: dict) -> list[dict]:
     ]
 
 
-def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage: dict | None) -> str:
+def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage: dict | None,
+            drift: dict | None = None) -> str:
     repo, sha, url = meta["repo"], meta["sha"], meta.get("url")
     stats = meta["stats"]
     commit = f"[`{sha[:10]}`]({url}/commit/{sha})" if url else f"`{sha[:10]}`"
@@ -83,6 +86,7 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
 
     lines += _modules_section(graph)
     lines += _history_section(history)
+    lines += _drift_section(drift)
 
     lines += ["## More findings", ""]
     counts = Counter(f["type"] for f in rest)
@@ -245,11 +249,42 @@ def check_summary(f: dict) -> str:
     return "Checked: " + "; ".join(parts) + "."
 
 
+VERDICT = {"improvement": "Improvement", "degradation": "Degradation", "neutral": "Neutral", "unclear": "Unclear"}
+
+
+def _drift_section(drift: dict | None) -> list[str]:
+    if not drift:
+        return []
+    b, a = drift["before"], drift["after"]
+    lines = [
+        f"## Before and after {drift['cutoff']}",
+        "",
+        f"Same analysis on `{b['sha'][:7]}` ({b['date']}) and `{a['sha'][:7]}` ({a['date']}): "
+        f"{b['loc']:,} → {a['loc']:,} lines of code, {b['modules']} → {a['modules']} modules, "
+        f"{b['edges']:,} → {a['edges']:,} dependencies. Signals, not proof; code is described as changed since the "
+        "cutoff, never as written by AI.",
+        "",
+        "| Change | Measured | Against the pull requests' goals |",
+        "|---|---|---|",
+    ]
+    for item in drift["architecture"] + drift["hotspots"] + drift["signals"]:
+        judged = item.get("assessment")
+        prs = ", ".join(f"[#{p['number']}]({p['html_url']})" for p in item.get("prs", []))
+        verdict = ""
+        if judged:
+            verdict = f"**{VERDICT.get(judged['verdict'], judged['verdict'])}**: {_escape(judged['reason'])}"
+            if prs:
+                verdict += f" ({prs})"
+        lines.append(f"| {_code_modules(_escape(item['title']))} | {VERDICT.get(item['verdict'], item['verdict'])} | {verdict} |")
+    lines.append("")
+    return lines
+
+
 def _usage_section(usage: dict | None) -> list[str]:
     if not usage:
         return []
     rows = [("Headline assessments", usage.get("judge")), ("Module descriptions", usage.get("describe")),
-            ("Total", usage.get("total"))]
+            ("Before/after verdicts", usage.get("drift")), ("Total", usage.get("total"))]
     lines = [
         "",
         "## LLM usage for this analysis",
@@ -315,7 +350,7 @@ def _write_index(out_root: Path) -> int:
     repos = []
     for meta_path in sorted(out_root.glob("*/meta.json")):
         folder = meta_path.parent
-        if not (folder / "findings.json").exists():
+        if not (folder / "findings.json").exists() or folder.name.endswith(SNAPSHOT_SUFFIX):
             continue
         meta = read_json(meta_path)
         findings = read_json(folder / "findings.json")

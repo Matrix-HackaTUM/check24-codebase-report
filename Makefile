@@ -10,7 +10,7 @@ URL_artemis := $(ARTEMIS)
 URL_keycloak := $(KEYCLOAK)
 URL_thingsboard := $(THINGSBOARD)
 
-.PHONY: setup run-artemis run-keycloak run-thingsboard run-all rerun-check site-data site serve
+.PHONY: setup run-artemis run-keycloak run-thingsboard run-all rerun-check site-data site serve bonus
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -36,6 +36,11 @@ rerun-check:
 	rm -rf cache/rerun-check && mkdir -p cache && cp -R out/$(REPO) cache/rerun-check
 	$(PY) -m analyzer $(URL_$(REPO)) --out out/$(REPO)/
 	$(PY) -m analyzer.compare cache/rerun-check out/$(REPO)
+
+bonus:
+	$(PY) -m analyzer.snapshot $(REPO)
+	$(PY) -m analyzer x --out out/$(REPO)/ --stage drift
+	$(PY) -m analyzer x --out out/$(REPO)/ --stage export
 
 site-data:
 	$(PY) -m analyzer.site_data

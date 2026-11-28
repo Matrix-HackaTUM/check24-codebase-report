@@ -1,0 +1,847 @@
+{
+  "after": {
+    "date": "2026-11-27",
+    "edges": 53843,
+    "files": 7768,
+    "loc": 871819,
+    "modules": 177,
+    "sha": "43adee4989940b39fe78d45081d0e75c5be79371"
+  },
+  "architecture": [
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14488,
+          15624
+        ],
+        "reason": "The growth accompanies concrete chart-widget enhancements: synchronized time-window updates on zoom and dynamic Y-axis limits. Although the library also grew in file count, module usage, and dependencies, these changes look like a sensible expansion of its capabilities rather than a warning sign.",
+        "unverified_numbers": [],
+        "verdict": "improvement"
+      },
+      "facts": [
+        "ts/modules/home/components/widget/lib: 370 → 440 files, 99,236 → 125,506 LOC",
+        "used by 13 → 17 modules, depends on 14 → 17"
+      ],
+      "id": "module-growth:ts/modules/home/components/widget/lib",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 26270,
+        "loc_after": 125506,
+        "loc_before": 99236
+      },
+      "nodes": [
+        "ts/modules/home/components/widget/lib"
+      ],
+      "prs": [
+        {
+          "body": "Automated cascade merge: rc → master",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/15886",
+          "merged_at": "2026-07-01T12:08:46Z",
+          "number": 15886,
+          "title": "Merge rc into master"
+        },
+        {
+          "body": "## Pull Request description\r\n\r\nAdded \"Update time window on zoom\" option to Time Series Chart and Bar Chart with Labels widgets. When enabled alongside \"Data zoom\", zooming the chart updates the active time window - syncing all widgets on the dashboard if using the dashboard time window, or updating only the current widget if it has its own time window. Disabled by default.\r\n\r\n## General checklist\r\n\r\n  \r\n## Front-End feature checklist\r\n\r\n\r\n## Back-End feature checklist",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/15624",
+          "merged_at": "2026-06-22T09:00:40Z",
+          "number": 15624,
+          "title": "Chart Widgets: zoom interaction now syncs the active time window"
+        },
+        {
+          "body": "## Pull Request description\r\n\r\nAdded support for dynamic y axis limits determination for time series charts:\r\n<img width=\"952\" height=\"996\" alt=\"Знімок екрана 2025-12-03 о 18 02 18\" src=\"https://github.com/user-attachments/assets/06be7242-26f9-48e2-998b-0e08b7818f0a\" />\r\n<img width=\"951\" height=\"477\" alt=\"Знімок екрана 2025-12-03 о 18 03 38\" src=\"https://github.com/user-attachments/assets/d798e80d-0dcc-4e00-91fc-0fdef2627eb9\" />\r\n<img width=\"740\" height=\"493\" alt=\"Знімок екрана 2025-12-03 о 18 02 51\" src=\"https://github.com/user-attachments/assets/39c5305f-cdce-4338-8e1a-00ac9dbffeee\" />\r\n\r\nFixed #9917\r\n\r\n## General checklist\r\n\r\n  \r\n## Front-End feature checklist\r\n\r\n\r\n## Back-End feature che",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/14488",
+          "merged_at": "2025-12-11T11:38:48Z",
+          "number": 14488,
+          "title": "Added support for dynamic Y-axis limits determination in time series charts"
+        }
+      ],
+      "title": "ts/modules/home/components/widget/lib grew from 99,236 to 125,506 LOC (+26%)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14074,
+          14225,
+          16844
+        ],
+        "reason": "The model layer grew substantially, but its use also expanded from 42 to 61 modules, so the size increase alone does not establish degradation. PR #14225 names a calculated-field feature goal, while the available descriptions provide too little detail to connect the other changes to the overall growth or judge its effects.",
+        "unverified_numbers": [],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "ts/shared/models: 107 → 260 files, 17,761 → 35,891 LOC",
+        "used by 42 → 61 modules, depends on 9 → 11"
+      ],
+      "id": "module-growth:ts/shared/models",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 18130,
+        "loc_after": 35891,
+        "loc_before": 17761
+      },
+      "nodes": [
+        "ts/shared/models"
+      ],
+      "prs": [
+        {
+          "body": "Fixed the help (**?**) button on **White labeling > Login**. It opened the docs of the **General** tab (`user-guide/white-labeling/`) instead of the login white labeling docs (`user-guide/white-labeling-login/`).\nThe **General** and **Login** tabs are rendered by the same `white-labeling.component`, which had a static `tb-help=\"whiteLabeling\"`. The component already uses `isLoginWl` to switch the card title, but not the help link.\n## Changes\n| File | Change |\n|---|---|\n| `ui-ngx/src/app/shared/models/constants.ts` | Added the `loginWhiteLabeling` help link: `${docsBase}/user-guide/white-labeling-login/` |\n| `ui-ngx/src/app/modules/home/pages/admin/white-labeling.component.html` | Bound `tb-h",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16844",
+          "merged_at": "2026-11-26T10:08:39Z",
+          "number": 16844,
+          "title": "Fixed help link on Login white labeling page"
+        },
+        {
+          "body": "## Pull Request description\r\n\r\nPE PR: https://github.com/thingsboard/thingsboard-pe/pull/4037\r\n\r\n## General checklist\r\n\r\n\r\n## Back-End feature checklist",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/14225",
+          "merged_at": "2025-11-18T14:04:51Z",
+          "number": 14225,
+          "title": "Calculated field output strategies"
+        },
+        {
+          "body": "## Pull Request description\r\n\r\nPut your PR description here instead of this sentence.   \r\n\r\n## General checklist\r\n\r\n  \r\n## Front-End feature checklist\r\n\r\n\r\n## Back-End feature checklist",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/14074",
+          "merged_at": "2025-11-18T13:57:15Z",
+          "number": 14074,
+          "title": "API keys"
+        }
+      ],
+      "title": "ts/shared/models grew from 17,761 to 35,891 LOC (+102%)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/modules/home/pages/agent did not exist before; it now has 77 files and 16,047 LOC",
+        "used by 4 modules, depends on 18"
+      ],
+      "id": "module-growth:ts/modules/home/pages/agent",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 16047,
+        "loc_after": 16047,
+        "loc_before": 0
+      },
+      "nodes": [
+        "ts/modules/home/pages/agent"
+      ],
+      "title": "New module ts/modules/home/pages/agent: 16,047 LOC since the cutoff",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/org.thingsboard.integration did not exist before; it now has 222 files and 14,259 LOC",
+        "used by 7 modules, depends on 19"
+      ],
+      "id": "module-growth:java/org.thingsboard.integration",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 14259,
+        "loc_after": 14259,
+        "loc_before": 0
+      },
+      "nodes": [
+        "java/org.thingsboard.integration"
+      ],
+      "title": "New module java/org.thingsboard.integration: 14,259 LOC since the cutoff",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/report: 1 → 112 files, 24 → 14,180 LOC",
+        "used by 1 → 3 modules, depends on 0 → 13"
+      ],
+      "id": "module-growth:java/report",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 14156,
+        "loc_after": 14180,
+        "loc_before": 24
+      },
+      "nodes": [
+        "java/report"
+      ],
+      "title": "java/report grew from 24 to 14,180 LOC",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/controller: 64 → 107 files, 16,533 → 29,867 LOC",
+        "used by 3 → 3 modules, depends on 51 → 67"
+      ],
+      "id": "module-growth:java/controller",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 13334,
+        "loc_after": 29867,
+        "loc_before": 16533
+      },
+      "nodes": [
+        "java/controller"
+      ],
+      "title": "java/controller grew from 16,533 to 29,867 LOC (+81%)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          16287
+        ],
+        "reason": "The 259 new imports indicate substantial coupling from java/report to java/common.data.report, but the stated report-template styling changes do not explain whether that dependency is appropriately placed. The available facts are insufficient to judge the architectural effect.",
+        "unverified_numbers": [],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "java/report → java/common.data.report: 259 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/report>java/common.data.report",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 259
+      },
+      "nodes": [
+        "java/report",
+        "java/common.data.report"
+      ],
+      "prs": [
+        {
+          "body": "## Pull Request description\nAdded cell style configurations:\n- Border color\n- Border width (thickness)\n- Border style (solid, dashed, none, etc.)\n<img width=\"774\" height=\"514\" alt=\"2026-07-01_10-51\" src=\"https://github.com/user-attachments/assets/81b0c6cd-dda1-49ff-93e5-443624d16d26\" />\n<img width=\"867\" height=\"662\" alt=\"2026-07-02_10-56\" src=\"https://github.com/user-attachments/assets/e3ae3989-91cd-411d-90b1-da437e092050\" />\n## General checklist\n  \n## Front-End feature checklist\n## Back-End feature checklist",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16287",
+          "merged_at": "2026-11-12T14:56:22Z",
+          "number": 16287,
+          "title": "Report templates: added border color, width and style settings for table columns, and a double line style for borders and dividers"
+        }
+      ],
+      "title": "New dependency java/report → java/common.data.report (259 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [],
+        "reason": "The change adds 173 imports from java/service.agent to java/common.data.agent, but the measured count alone does not show whether this dependency direction supports the architecture. No pull requests were found for these files to provide goals or rationale.",
+        "unverified_numbers": [],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "java/service.agent → java/common.data.agent: 173 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/service.agent>java/common.data.agent",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 173
+      },
+      "nodes": [
+        "java/service.agent",
+        "java/common.data.agent"
+      ],
+      "prs": [],
+      "title": "New dependency java/service.agent → java/common.data.agent (173 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/modules/home/pages/agent → ts/shared/models: 152 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/modules/home/pages/agent>ts/shared/models",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 152
+      },
+      "nodes": [
+        "ts/modules/home/pages/agent",
+        "ts/shared/models"
+      ],
+      "title": "New dependency ts/modules/home/pages/agent → ts/shared/models (152 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/dao.agent → java/common.data.agent: 140 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/dao.agent>java/common.data.agent",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 140
+      },
+      "nodes": [
+        "java/dao.agent",
+        "java/common.data.agent"
+      ],
+      "title": "New dependency java/dao.agent → java/common.data.agent (140 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/org.thingsboard.integration → java/common.data.(other): 126 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/org.thingsboard.integration>java/common.data.(other)",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 126
+      },
+      "nodes": [
+        "java/org.thingsboard.integration",
+        "java/common.data.(other)"
+      ],
+      "title": "New dependency java/org.thingsboard.integration → java/common.data.(other) (126 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/modules/home/pages/agent → ts/core: 116 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/modules/home/pages/agent>ts/core",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 116
+      },
+      "nodes": [
+        "ts/modules/home/pages/agent",
+        "ts/core"
+      ],
+      "title": "New dependency ts/modules/home/pages/agent → ts/core (116 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/service.install imported java/common.data.device 11 times before; it no longer does"
+      ],
+      "id": "removed-dependency:java/service.install>java/common.data.device",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 11
+      },
+      "nodes": [
+        "java/service.install",
+        "java/common.data.device"
+      ],
+      "title": "Dependency java/service.install → java/common.data.device removed (11 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "java/service.install imported java/common.data.query 8 times before; it no longer does"
+      ],
+      "id": "removed-dependency:java/service.install>java/common.data.query",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 8
+      },
+      "nodes": [
+        "java/service.install",
+        "java/common.data.query"
+      ],
+      "title": "Dependency java/service.install → java/common.data.query removed (8 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "java/dao.(other) imported java/service.(other) 4 times before; it no longer does"
+      ],
+      "id": "removed-dependency:java/dao.(other)>java/service.(other)",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 4
+      },
+      "nodes": [
+        "java/dao.(other)",
+        "java/service.(other)"
+      ],
+      "title": "Dependency java/dao.(other) → java/service.(other) removed (4 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          16753,
+          16773
+        ],
+        "reason": "The largest module cycle grew from 46 to 65 modules and now includes additional IoT Hub and home-component modules, a warning sign of increased coupling. PRs #16773 and #16753 describe IoT Hub behavior fixes, but their stated goals do not explain or justify the broader cycle.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "largest module cycle: 46 → 65 modules",
+        "joined the cycle: ts/modules/action, ts/modules/home/components/agent, ts/modules/home/components/ai, ts/modules/home/components/alarm-rules, ts/modules/home/components/converter, ts/modules/home/components/group, ts/modules/home/components/integration, ts/modules/home/components/iot-hub …"
+      ],
+      "id": "module-cycle:largest",
+      "kind": "module-cycle",
+      "metrics": {
+        "after": 65,
+        "before": 46
+      },
+      "nodes": [
+        "ts/app",
+        "ts/core",
+        "ts/modules/action",
+        "ts/modules/common",
+        "ts/modules/dashboard",
+        "ts/modules/home",
+        "ts/modules/home/components",
+        "ts/modules/home/components/(other)",
+        "ts/modules/home/components/agent",
+        "ts/modules/home/components/ai",
+        "ts/modules/home/components/alarm",
+        "ts/modules/home/components/alarm-rules",
+        "ts/modules/home/components/calculated-fields",
+        "ts/modules/home/components/converter",
+        "ts/modules/home/components/dashboard-page",
+        "ts/modules/home/components/device",
+        "ts/modules/home/components/entity",
+        "ts/modules/home/components/filter",
+        "ts/modules/home/components/group",
+        "ts/modules/home/components/integration",
+        "ts/modules/home/components/iot-hub",
+        "ts/modules/home/components/profile",
+        "ts/modules/home/components/role",
+        "ts/modules/home/components/rule-node",
+        "ts/modules/home/components/scheduler",
+        "ts/modules/home/components/vc",
+        "ts/modules/home/components/widget",
+        "ts/modules/home/components/widget/action",
+        "ts/modules/home/components/widget/config",
+        "ts/modules/home/components/widget/dialog",
+        "ts/modules/home/components/widget/lib",
+        "ts/modules/home/dialogs",
+        "ts/modules/home/menu",
+        "ts/modules/home/models",
+        "ts/modules/home/pages",
+        "ts/modules/home/pages/(other)",
+        "ts/modules/home/pages/admin",
+        "ts/modules/home/pages/agent",
+        "ts/modules/home/pages/ai-solution-creator",
+        "ts/modules/home/pages/custom-menu",
+        "ts/modules/home/pages/custom-translation",
+        "ts/modules/home/pages/customer",
+        "ts/modules/home/pages/dashboard",
+        "ts/modules/home/pages/device",
+        "ts/modules/home/pages/edge",
+        "ts/modules/home/pages/integration",
+        "ts/modules/home/pages/iot-hub",
+        "ts/modules/home/pages/mobile",
+        "ts/modules/home/pages/notification",
+        "ts/modules/home/pages/reporting",
+        "ts/modules/home/pages/rulechain",
+        "ts/modules/home/pages/scada-symbol",
+        "ts/modules/home/pages/security",
+        "ts/modules/home/pages/user",
+        "ts/modules/home/pages/widget",
+        "ts/modules/login",
+        "ts/modules/setup",
+        "ts/modules/signup",
+        "ts/shared",
+        "ts/shared/components",
+        "ts/shared/directives",
+        "ts/shared/import-export",
+        "ts/shared/models",
+        "ts/shared/pipe",
+        "ts/ui-ngx/src"
+      ],
+      "prs": [
+        {
+          "body": "## Problem\nIn IoT Hub → Installed items, a **New converter available** button appeared whenever a device package's default converter differed from ThingsBoard's current default template. So a user's own edit of the converter looked like a new template, and applying the \"update\" overwrote the edit.\nThingsBoard doesn't record which template (or template version) a converter was created from, so the UI can't tell a template change from a user's edit. Until the server records it, the check is removed.\n## Changes\n- **Installed items:** the **New converter available** button and the check behind it are removed, together with the converter update dialog.\n- **Device package update wizard:** ThingsBo",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16773",
+          "merged_at": "2026-11-18T09:37:05Z",
+          "number": 16773,
+          "title": "IoT Hub: device package updates no longer offer a user-edited default converter as a new ThingsBoard converter"
+        },
+        {
+          "body": "Automated cascade merge: rc → master",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16756",
+          "merged_at": "2026-11-17T14:22:21Z",
+          "number": 16756,
+          "title": "Merge rc into master"
+        },
+        {
+          "body": "## What\n[IOTHUB-125](https://thingsboard-portal.atlassian.net/browse/IOTHUB-125). The Arduino IDE device packages could not connect a board to an open Wi-Fi network: the install form required the Wi-Fi password. Making the field optional in the packages is not enough, because the install dialog left an empty form value as its placeholder: the sketch got `WIFI_PASSWORD[] = \"${wifiPassword}\"` and the board tried that text as the password.\nNow an optional text field left empty is substituted as an empty string, in the sketch, the guide markdown and the other templates of the dialog (`resolveVariables`, the markdown resolver and `tb-iot-hub-markdown`). Any other empty value keeps its placeholder",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16753",
+          "merged_at": "2026-11-17T14:20:15Z",
+          "number": 16753,
+          "title": "IoT Hub: fixed empty optional install form fields showing up as ${...} placeholders"
+        }
+      ],
+      "title": "Largest module cycle: 46 → 65 modules",
+      "verdict": "degradation"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [],
+        "reason": "The largest strongly connected set more than doubled, from 528 to 1,041 classes, indicating a substantially larger class cycle. This is a warning sign for architectural coupling, though the evidence does not establish its cause or impact.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "largest strongly connected set of classes: 528 before, 1,041 now"
+      ],
+      "id": "class-cycle:largest",
+      "kind": "class-cycle",
+      "metrics": {
+        "after": 1041,
+        "before": 528
+      },
+      "nodes": [],
+      "prs": [],
+      "title": "Largest class cycle: 528 → 1,041 classes",
+      "verdict": "degradation"
+    }
+  ],
+  "before": {
+    "date": "2025-02-28",
+    "edges": 30525,
+    "files": 4654,
+    "loc": 502879,
+    "modules": 136,
+    "sha": "441940c4973d32f6e69f299ea9fe41b6e4fd0a07"
+  },
+  "cutoff": "2025-03-01",
+  "hotspots": [
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          16753,
+          16773
+        ],
+        "reason": "The new component’s 3,127 LOC and 101 commits make it a concentration and churn warning. PR #16753 fixes empty optional fields and PR #16773 removes a misleading converter update flow, but those useful goals do not establish why the functionality belongs in such a large component.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "did not exist before; 3,127 LOC changed in 101 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 101,
+        "loc": 3127,
+        "rank_after": 1,
+        "rank_before": null
+      },
+      "nodes": [
+        "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts"
+      ],
+      "prs": [
+        {
+          "body": "## Problem\nIn IoT Hub → Installed items, a **New converter available** button appeared whenever a device package's default converter differed from ThingsBoard's current default template. So a user's own edit of the converter looked like a new template, and applying the \"update\" overwrote the edit.\nThingsBoard doesn't record which template (or template version) a converter was created from, so the UI can't tell a template change from a user's edit. Until the server records it, the check is removed.\n## Changes\n- **Installed items:** the **New converter available** button and the check behind it are removed, together with the converter update dialog.\n- **Device package update wizard:** ThingsBo",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16773",
+          "merged_at": "2026-11-18T09:37:05Z",
+          "number": 16773,
+          "title": "IoT Hub: device package updates no longer offer a user-edited default converter as a new ThingsBoard converter"
+        },
+        {
+          "body": "Automated cascade merge: rc → master",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16756",
+          "merged_at": "2026-11-17T14:22:21Z",
+          "number": 16756,
+          "title": "Merge rc into master"
+        },
+        {
+          "body": "## What\n[IOTHUB-125](https://thingsboard-portal.atlassian.net/browse/IOTHUB-125). The Arduino IDE device packages could not connect a board to an open Wi-Fi network: the install form required the Wi-Fi password. Making the field optional in the packages is not enough, because the install dialog left an empty form value as its placeholder: the sketch got `WIFI_PASSWORD[] = \"${wifiPassword}\"` and the board tried that text as the password.\nNow an optional text field left empty is substituted as an empty string, in the sketch, the guide markdown and the other templates of the dialog (`resolveVariables`, the markdown resolver and `tb-iot-hub-markdown`). Any other empty value keeps its placeholder",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16753",
+          "merged_at": "2026-11-17T14:20:15Z",
+          "number": 16753,
+          "title": "IoT Hub: fixed empty optional install form fields showing up as ${...} placeholders"
+        }
+      ],
+      "title": "TbDeviceInstallDialogComponent: new file, now hotspot #1",
+      "verdict": "degradation"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          16255
+        ],
+        "reason": "The new component’s 1,606 LOC across 62 commits makes it a substantial hotspot, but the evidence does not show whether that complexity is warranted or harmful. PR #16255 removes IoT Hub Dashboard items, but its stated goal does not establish whether the new browse component supports that change or conflicts with it.",
+        "unverified_numbers": [],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "did not exist before; 1,606 LOC changed in 62 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 62,
+        "loc": 1606,
+        "rank_after": 2,
+        "rank_before": null
+      },
+      "nodes": [
+        "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts"
+      ],
+      "prs": [
+        {
+          "body": "Automated cascade merge: rc → master",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16276",
+          "merged_at": "2026-10-09T13:35:10Z",
+          "number": 16276,
+          "title": "Merge rc into master"
+        },
+        {
+          "body": "Automated cascade merge: rc → master",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16267",
+          "merged_at": "2026-10-08T14:10:17Z",
+          "number": 16267,
+          "title": "Merge rc into master"
+        },
+        {
+          "body": "The IoT Hub no longer has Dashboard items, and Dashboard contributions were already closed. This removes the `DASHBOARD` item type from the platform.\n## Changes\n### Backend\n- `DefaultIotHubService`: removed the `DASHBOARD` branches from install, update, checksum calculation and delete. A `DASHBOARD` version now falls into the existing `Unsupported IoT Hub item type` default.\n- Removed `DashboardInstalledItemDescriptor` and its `@JsonSubTypes` entry in `IotHubInstalledItemDescriptor`.\n- `DefaultIotHubServiceTest`: the install-plan tests used `DASHBOARD` as the root item type. They now use `RULE_CHAIN`, which takes the same path in `isAlreadyInstalled` (a root that is neither a widget nor a so",
+          "html_url": "https://github.com/thingsboard/thingsboard/pull/16255",
+          "merged_at": "2026-10-07T07:22:14Z",
+          "number": 16255,
+          "title": "Remove IoT Hub Dashboard item type"
+        }
+      ],
+      "title": "TbIotHubBrowseComponent: new file, now hotspot #2",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 1,163 LOC changed in 76 commits in the last year"
+      ],
+      "id": "emerging-hotspot:application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 76,
+        "loc": 1163,
+        "rank_after": 3,
+        "rank_before": null
+      },
+      "nodes": [
+        "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java"
+      ],
+      "title": "DefaultIotHubService: new file, now hotspot #3",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 1,412 LOC changed in 52 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 52,
+        "loc": 1412,
+        "rank_after": 4,
+        "rank_before": null
+      },
+      "nodes": [
+        "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts"
+      ],
+      "title": "TbIotHubHomeComponent: new file, now hotspot #4",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 1,170 LOC changed in 57 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 57,
+        "loc": 1170,
+        "rank_after": 7,
+        "rank_before": null
+      },
+      "nodes": [
+        "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts"
+      ],
+      "title": "TbIotHubItemDetailDialogComponent: new file, now hotspot #7",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 1,935 LOC changed in 29 commits in the last year"
+      ],
+      "id": "emerging-hotspot:application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 29,
+        "loc": 1935,
+        "rank_after": 9,
+        "rank_before": null
+      },
+      "nodes": [
+        "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java"
+      ],
+      "title": "DefaultSolutionService: new file, now hotspot #9",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 681 LOC changed in 44 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 44,
+        "loc": 681,
+        "rank_after": 13,
+        "rank_before": null
+      },
+      "nodes": [
+        "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts"
+      ],
+      "title": "TbIotHubInstallDialogComponent: new file, now hotspot #13",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 664 LOC changed in 37 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 37,
+        "loc": 664,
+        "rank_after": 14,
+        "rank_before": null
+      },
+      "nodes": [
+        "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts"
+      ],
+      "title": "TbIotHubInstalledItemsTableComponent: new file, now hotspot #14",
+      "verdict": "degradation"
+    }
+  ],
+  "signals": [
+    {
+      "facts": [
+        "24 months before 2025-03-01: 264; 21 months since: 222"
+      ],
+      "id": "signal:commits-per-month",
+      "kind": "signal",
+      "metrics": {
+        "after": 221.619,
+        "before": 264.125,
+        "change": -0.1609
+      },
+      "nodes": [],
+      "title": "Commits per month: 264 → 222",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 24,214; 21 months since: 30,582"
+      ],
+      "id": "signal:code-added-per-month",
+      "kind": "signal",
+      "metrics": {
+        "after": 30582.1429,
+        "before": 24213.5833,
+        "change": 0.263
+      },
+      "nodes": [],
+      "title": "Code lines added per month: 24,214 → 30,582",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 330; 21 months since: 265"
+      ],
+      "id": "signal:commit-size-p90",
+      "kind": "signal",
+      "metrics": {
+        "after": 265.1429,
+        "before": 330.0,
+        "change": -0.1965
+      },
+      "nodes": [],
+      "title": "Commit size, 90th percentile (lines): 330 → 265",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 5.8; 21 months since: 3.1"
+      ],
+      "id": "signal:large-commits",
+      "kind": "signal",
+      "metrics": {
+        "after": 3.0952,
+        "before": 5.75,
+        "change": -0.4617
+      },
+      "nodes": [],
+      "title": "Commits over 1,000 lines per month: 5.8 → 3.1",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 0.24; 21 months since: 0.37"
+      ],
+      "id": "signal:test-ratio",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.3724,
+        "before": 0.2367,
+        "change": 0.5734
+      },
+      "nodes": [],
+      "title": "Test lines added per code line: 0.24 → 0.37",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 0.0%; 21 months since: 1.7%"
+      ],
+      "id": "signal:ai-share",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.0168,
+        "before": 0.0,
+        "change": null
+      },
+      "nodes": [],
+      "title": "Commits naming an AI tool: 0.0% → 1.7%",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "largest new ones: TbDeviceInstallDialogComponent (3,127), DefaultSolutionService (1,935), SchedulerEventsComponent (1,635), TbIotHubBrowseComponent (1,606), ActivatePlatformComponent (1,595)"
+      ],
+      "id": "signal:large-new-files",
+      "kind": "signal",
+      "metrics": {
+        "new": 103,
+        "older": 287,
+        "threshold": 434
+      },
+      "nodes": [
+        "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
+        "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+        "ui-ngx/src/app/modules/home/components/scheduler/scheduler-events.component.ts",
+        "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+        "ui-ngx/src/app/modules/setup/pages/setup/activate-platform.component.ts",
+        "application/src/main/java/org/thingsboard/server/controller/EntityGroupController.java",
+        "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
+        "ui-ngx/src/app/modules/home/pages/admin/license-management.component.ts",
+        "ui-ngx/src/app/shared/models/ace/tbel-utils.models.ts",
+        "dao/src/main/java/org/thingsboard/server/dao/group/BaseEntityGroupService.java",
+        "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
+        "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+        "ui-ngx/src/app/modules/home/pages/ai-solution-creator/solution-creator.component.ts",
+        "ui-ngx/src/app/modules/home/components/agent/wizard/agent-app-install-flow.component.ts",
+        "ui-ngx/src/app/modules/home/pages/customer/customers-hierarchy.component.ts",
+        "ui-ngx/src/app/modules/home/pages/custom-translation/translation-map-table.component.ts",
+        "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
+        "ui-ngx/src/app/shared/models/report-component.models.ts",
+        "ui-ngx/src/app/modules/home/pages/agent/agent-profile-merged-profiles.component.ts",
+        "ui-ngx/src/app/modules/home/components/converter/converter.component.ts"
+      ],
+      "title": "103 of the 390 largest files (≥ 434 LOC) were created after 2025-03-01",
+      "verdict": "neutral"
+    }
+  ]
+}

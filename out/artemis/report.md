@@ -232,6 +232,45 @@ Monthly averages for the 24 months before 2025-03-01 and the 21 months since. De
 96 of 12,703 commits name an AI tool in their metadata (claude 84, copilot 7, coderabbit 4, jules 2, cursor 1). That is a lower bound: most AI-assisted commits carry no marker.
 Agent instruction files: 16, the first (`AGENTS.md`) added 2025-12-12.
 
+## Before and after 2025-03-01
+
+Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 346,505 → 652,390 lines of code, 52 → 76 modules, 20,558 → 41,050 dependencies. Signals, not proof; code is described as changed since the cutoff, never as written by AI.
+
+| Change | Measured | Against the pull requests' goals |
+|---|---|---|
+| New module `java/hyperion`: 41,906 LOC since the cutoff | Neutral | **Unclear**: A new 41,906-LOC module used by four modules but depending on 19 could represent useful consolidation or a tightly coupled component. The stated goals of PRs #14726 and #14656 concern LLM configuration and cost tracking, and PR #14417 adds agent access, but the evidence does not show how Hyperion relates to those goals or whether its dependencies are appropriate. ([#14726](https://github.com/ls1intum/Artemis/pull/14726), [#14656](https://github.com/ls1intum/Artemis/pull/14656), [#14417](https://github.com/ls1intum/Artemis/pull/14417)) |
+| `java/core` grew from 11,464 to 28,613 LOC (+150%) | Neutral | **Unclear**: Core now serves 8 more modules, and the cited work adds agent and VCS capabilities plus library-maintenance changes that could reasonably account for some growth (#14810, #14809, #14785). But 150% LOC growth alongside only modest increases in module use and dependencies does not reveal whether the expanded functionality is well-factored or whether core has accumulated excess responsibility. ([#14810](https://github.com/ls1intum/Artemis/pull/14810), [#14809](https://github.com/ls1intum/Artemis/pull/14809), [#14785](https://github.com/ls1intum/Artemis/pull/14785)) |
+| `ts/hyperion` grew from 105 to 14,844 LOC | Neutral |  |
+| New module `ts/packages/tum-aet-ui`: 13,679 LOC since the cutoff | Neutral |  |
+| `ts/course` grew from 17,636 to 31,209 LOC (+77%) | Neutral |  |
+| `ts/exercise` grew from 17,364 to 29,808 LOC (+72%) | Neutral |  |
+| New dependency `ts/admin` → `ts/packages/tum-aet-ui` (510 imports) | Neutral | **Improvement**: The new imports align with the goal of replacing duplicated controls with shared TUM AET UI components, and per-component entry points address the package’s earlier bundle-size cost (PR #14294, PR #14808). The 510 imports are a substantial dependency shift, but the stated goals make it a sensible step rather than evidence of harm (PR #14569). ([#14808](https://github.com/ls1intum/Artemis/pull/14808), [#14569](https://github.com/ls1intum/Artemis/pull/14569), [#14294](https://github.com/ls1intum/Artemis/pull/14294)) |
+| New dependency `ts/course` → `ts/packages/tum-aet-ui` (355 imports) | Neutral | **Improvement**: The 355 new imports increase the connection between `ts/course` and the UI package, but PR #14808 introduces per-component entry points to avoid downloading unused components and reduce the initial payload. That makes this dependency change a sensible step toward the stated bundle-size goal, though it is only a signal of improvement. ([#14808](https://github.com/ls1intum/Artemis/pull/14808), [#14776](https://github.com/ls1intum/Artemis/pull/14776), [#14770](https://github.com/ls1intum/Artemis/pull/14770)) |
+| New dependency `ts/exercise` → `ts/packages/tum-aet-ui` (350 imports) | Neutral |  |
+| New dependency `ts/programming` → `ts/packages/tum-aet-ui` (348 imports) | Neutral |  |
+| New dependency `ts/exam` → `ts/packages/tum-aet-ui` (345 imports) | Neutral |  |
+| New dependency `ts/atlas` → `ts/packages/tum-aet-ui` (250 imports) | Neutral |  |
+| Dependency `ts/app` → `ts/tutorialgroup` removed (53 imports) | Improvement |  |
+| Dependency `ts/app` → `ts/communication` removed (39 imports) | Improvement |  |
+| Dependency `ts/app` → `ts/editor` removed (37 imports) | Improvement |  |
+| Largest module cycle: 26 → 34 modules | Degradation | **Degradation**: The largest module cycle grew from 26 to 34 modules, with additional TypeScript modules joining, which is a warning sign of broader cyclic coupling. The listed PRs focus on UI entry points, CSS, and usability rather than cycle reduction, so the evidence does not establish that they caused the change or whether it is an architectural improvement overall. ([#14808](https://github.com/ls1intum/Artemis/pull/14808), [#14776](https://github.com/ls1intum/Artemis/pull/14776), [#14765](https://github.com/ls1intum/Artemis/pull/14765)) |
+| Largest class cycle: 677 → 1,052 classes | Degradation | **Degradation**: The largest strongly connected set grew from 677 to 1,052 classes, suggesting increased cyclic coupling. This is a warning signal, though no pull requests were found to explain the change or establish its impact. |
+| GlobalSearchModalComponent: new file, now hotspot #29 | Degradation | **Degradation**: The new component’s 803 LOC across 20 commits and hotspot status suggest concentrated complexity, a warning sign for maintainability. PR #14631 aimed to migrate the global search modal off Bootstrap and PrimeNG, but the measured facts do not show that this new hotspot supports that goal without adding complexity. ([#14808](https://github.com/ls1intum/Artemis/pull/14808), [#14776](https://github.com/ls1intum/Artemis/pull/14776), [#14631](https://github.com/ls1intum/Artemis/pull/14631)) |
+| CourseManagementContainerComponent: new file, now hotspot #30 | Degradation | **Degradation**: A new 761-line component becoming a hotspot is a warning sign for maintainability. The listed goals include background deletion workflows (#14535), runtime feature toggles (#14698), and a CSS migration (#14776), but the evidence does not show that concentrating these changes in this component is a sensible architectural step. ([#14776](https://github.com/ls1intum/Artemis/pull/14776), [#14698](https://github.com/ls1intum/Artemis/pull/14698), [#14535](https://github.com/ls1intum/Artemis/pull/14535)) |
+| PostingReactionsBarComponent: new file, now hotspot #36 | Degradation |  |
+| PdfViewerComponent: new file, now hotspot #41 | Degradation |  |
+| AttachmentVideoUnitComponent: hotspot rank 598 → 20 | Degradation |  |
+| ExamStudentsComponent: hotspot rank 286 → 34 | Degradation |  |
+| IrisChatService: hotspot rank 221 → 10 | Degradation |  |
+| CodeEditorInstructorAndEditorContainerComponent: hotspot rank 171 → 11 | Degradation |  |
+| Commits per month: 120 → 152 | Neutral |  |
+| Code lines added per month: 16,431 → 47,329 | Neutral |  |
+| Commit size, 90th percentile (lines): 763 → 1,454 | Degradation |  |
+| Commits over 1,000 lines per month: 5.9 → 16.4 | Degradation |  |
+| Test lines added per code line: 0.65 → 0.97 | Improvement |  |
+| Commits naming an AI tool: 0.0% → 3.0% | Neutral |  |
+| 137 of the 339 largest files (≥ 381 LOC) were created after 2025-03-01 | Neutral |  |
+
 ## More findings
 
 35 × Class cycle, 21 × God class, 37 × Hotspot, 4 × Layer violation.
@@ -269,7 +308,8 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 |---|---:|---:|---:|---:|
 | Headline assessments | 10 | 13,075 | 4,945 (3,091) | $0.0048 |
 | Module descriptions | 8 | 10,929 | 4,308 (2,288) | $0.0042 |
-| Total | 18 | 24,004 | 9,253 (5,379) | $0.0090 |
+| Before/after verdicts | 8 | 5,475 | 2,974 (2,259) | $0.0024 |
+| Total | 26 | 29,479 | 12,227 (7,638) | $0.0115 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

@@ -4,11 +4,11 @@
     "findings": 107,
     "high": 29,
     "llm_usage": {
-      "completion_tokens": 9253,
-      "cost_usd": 0.009021,
-      "prompt_tokens": 24004,
-      "reasoning_tokens": 5379,
-      "requests": 18
+      "completion_tokens": 12227,
+      "cost_usd": 0.011462,
+      "prompt_tokens": 29479,
+      "reasoning_tokens": 7638,
+      "requests": 26
     },
     "name": "artemis",
     "repo": "ls1intum/Artemis",
@@ -52,11 +52,11 @@
     "findings": 130,
     "high": 24,
     "llm_usage": {
-      "completion_tokens": 13103,
-      "cost_usd": 0.010732,
-      "prompt_tokens": 30100,
-      "reasoning_tokens": 7805,
-      "requests": 22
+      "completion_tokens": 15602,
+      "cost_usd": 0.012745,
+      "prompt_tokens": 34377,
+      "reasoning_tokens": 9529,
+      "requests": 31
     },
     "name": "keycloak",
     "repo": "keycloak/keycloak",
@@ -100,11 +100,11 @@
     "findings": 165,
     "high": 24,
     "llm_usage": {
-      "completion_tokens": 14557,
-      "cost_usd": 0.014397,
-      "prompt_tokens": 38493,
-      "reasoning_tokens": 7858,
-      "requests": 28
+      "completion_tokens": 16697,
+      "cost_usd": 0.016117,
+      "prompt_tokens": 42123,
+      "reasoning_tokens": 9395,
+      "requests": 36
     },
     "name": "thingsboard",
     "repo": "thingsboard/thingsboard",

@@ -1,0 +1,869 @@
+{
+  "after": {
+    "date": "2026-11-27",
+    "edges": 41050,
+    "files": 6730,
+    "loc": 652390,
+    "modules": 76,
+    "sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
+  },
+  "architecture": [
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14417,
+          14656,
+          14726
+        ],
+        "reason": "A new 41,906-LOC module used by four modules but depending on 19 could represent useful consolidation or a tightly coupled component. The stated goals of PRs #14726 and #14656 concern LLM configuration and cost tracking, and PR #14417 adds agent access, but the evidence does not show how Hyperion relates to those goals or whether its dependencies are appropriate.",
+        "unverified_numbers": [],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "java/hyperion did not exist before; it now has 411 files and 41,906 LOC",
+        "used by 4 modules, depends on 19"
+      ],
+      "id": "module-growth:java/hyperion",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 41906,
+        "loc_after": 41906,
+        "loc_before": 0
+      },
+      "nodes": [
+        "java/hyperion"
+      ],
+      "prs": [
+        {
+          "body": "### Summary\nReplaces the scattered LLM settings (`spring.ai.openai.*`, Atlas model keys, the quiz pool's own endpoint, Deimos, global-search embeddings, the Course Home welcome provider, `artemis.llm.model-costs` and built-in defaults) with one explicit catalog under `artemis.llm`: **endpoints** and **presets**. Each module assigns presets to its tasks with `llm-preset` / `llm-presets` keys. There are no model, endpoint or price defaults in code anymore. Startup fails with one message that lists every missing assignment.\n> **Depends on #14725.** This branch contains its commit (`Move the OpenAI Responses chat model to core`). Review only the commits after it; merge #14725 first.\n> **Breaking",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14726",
+          "merged_at": "2026-11-20T22:41:37Z",
+          "number": 14726,
+          "title": "`Infrastructure`: Configure language models explicitly with endpoints and presets"
+        },
+        {
+          "body": "### Summary\nStore the USD cost returned by Logos for each LLM request and use explicitly configured USD rates when no provider amount is available. Course statistics, Iris dashboards/digests, exports, consistency checks and generation runs now report USD and identify missing prices. Estimate historical USD amounts from the stored rates and remove those tariffs from active storage and reporting.\nCompanion PR: https://github.com/ls1intum/edutelligence/pull/1421\n### Checklist\n#### General\n#### Server\n#### Client\n### Motivation and Context\nLogos returns `usage.cost` with `cost_currency: \"USD\"`. Artemis previously calculated display costs from rate fields documented as EUR, discarding that report",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14656",
+          "merged_at": "2026-11-19T14:25:07Z",
+          "number": 14656,
+          "title": "`General`: Track LLM costs in USD"
+        },
+        {
+          "body": "### Summary\r\n\r\nInstructors increasingly work with local coding agents such as Claude Code or Codex. This PR lets an instructor give such an agent a personal access token that calls a limited, documented part of the Artemis REST API on their behalf, and offers the same capabilities as a small MCP server. It covers competencies, announcements, text, modeling and programming exercises, and lectures with slides. Exercises and lecture units an agent creates get a release date in the future, and the feature is off by default (`artemis.agent-access.enabled=false`).\r\n\r\n### Checklist\r\n#### General\r\n\r\n\r\n#### Server\r\n\r\n\r\n#### Client\r\n\r\n\r\n#### Changes affecting Programming Exercises\r\n\r\n\r\n### Motivation ",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14417",
+          "merged_at": "2026-11-01T12:20:12Z",
+          "number": 14417,
+          "title": "`General`: Add agent access for instructors with an MCP server"
+        }
+      ],
+      "title": "New module java/hyperion: 41,906 LOC since the cutoff",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14785,
+          14809,
+          14810
+        ],
+        "reason": "Core now serves 8 more modules, and the cited work adds agent and VCS capabilities plus library-maintenance changes that could reasonably account for some growth (#14810, #14809, #14785). But 150% LOC growth alongside only modest increases in module use and dependencies does not reveal whether the expanded functionality is well-factored or whether core has accumulated excess responsibility.",
+        "unverified_numbers": [
+          "8"
+        ],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "java/core: 215 → 530 files, 11,464 → 28,613 LOC",
+        "used by 25 → 33 modules, depends on 23 → 25"
+      ],
+      "id": "module-growth:java/core",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 17149,
+        "loc_after": 28613,
+        "loc_before": 11464
+      },
+      "nodes": [
+        "java/core"
+      ],
+      "prs": [
+        {
+          "body": "### Summary\nTwo changes to agent access for instructors:\n1. The MCP endpoint (`/api/core/agent/mcp`) speaks revision **2026-07-28** of the Model Context Protocol and no earlier one.\n2. Coding agents can edit the code of a programming exercise with **git**, using their agent access token as the password, within the same limits that every other use of a token has.\n### Checklist\n#### General\n#### Server\n#### Client\n#### Changes affecting Programming Exercises\n### Motivation and Context\nThe protocol has moved on: 2026-07-28 removes the handshake and the session, which suits the stateless endpoint that Artemis already has, and clients will stop speaking the older revisions. Agents also need to ch",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14810",
+          "merged_at": "2026-11-27T11:50:08Z",
+          "number": 14810,
+          "title": "`General`: Update the MCP server to 2026-07-28 and let agents use git for programming exercises"
+        },
+        {
+          "body": "### Summary\nThe personal VCS access token, one token that opens every repository of its owner, is deprecated. Users can no longer create one. A token that already exists keeps working until it expires, and its owner can still delete it, which is what remains of the feature for a token that leaked. The access tokens of a single participation or repository replace it, and the clone dialog already creates those.\n### Checklist\n#### General\n#### Server\n#### Client\n#### Changes affecting Programming Exercises\n### Motivation and Context\nOne personal token that works for every repository of an account turns a single leak into a leak of all of them, for instructors and teaching assistants as well as ",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14809",
+          "merged_at": "2026-11-26T20:55:07Z",
+          "number": 14809,
+          "title": "`Integrated code lifecycle`: Deprecate the personal VCS access token"
+        },
+        {
+          "body": "### Summary\nReplaces the deprecated calls that the compiler still reports after the Spring Boot 4.2, Spring AI 2.1 and Jackson 3 upgrades, with the replacements the libraries name. What is left in the warnings are the legacy REST path constants that are going to be removed and `UserService.softDeleteUser`, which stay on purpose (see below), and the `ChatMemory` warnings that #14779 removes.\n### Checklist\n#### General\n#### Server\n### Motivation and Context\n`-Xlint:deprecation` shows what the libraries plan to remove. Taking the warnings out keeps the real ones visible and avoids a pile of changes when the next major versions arrive. This continues #14774.\n### Description\n**Server**\n- `RawJson",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14785",
+          "merged_at": "2026-11-26T20:33:46Z",
+          "number": 14785,
+          "title": "`Development`: Remove the remaining deprecation warnings of library upgrades"
+        }
+      ],
+      "title": "java/core grew from 11,464 to 28,613 LOC (+150%)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/hyperion: 3 → 64 files, 105 → 14,844 LOC",
+        "used by 4 → 8 modules, depends on 2 → 14"
+      ],
+      "id": "module-growth:ts/hyperion",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 14739,
+        "loc_after": 14844,
+        "loc_before": 105
+      },
+      "nodes": [
+        "ts/hyperion"
+      ],
+      "title": "ts/hyperion grew from 105 to 14,844 LOC",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/packages/tum-aet-ui did not exist before; it now has 191 files and 13,679 LOC",
+        "used by 33 modules, depends on 0"
+      ],
+      "id": "module-growth:ts/packages/tum-aet-ui",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 13679,
+        "loc_after": 13679,
+        "loc_before": 0
+      },
+      "nodes": [
+        "ts/packages/tum-aet-ui"
+      ],
+      "title": "New module ts/packages/tum-aet-ui: 13,679 LOC since the cutoff",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/course: 79 → 158 files, 17,636 → 31,209 LOC",
+        "used by 20 → 26 modules, depends on 23 → 30"
+      ],
+      "id": "module-growth:ts/course",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 13573,
+        "loc_after": 31209,
+        "loc_before": 17636
+      },
+      "nodes": [
+        "ts/course"
+      ],
+      "title": "ts/course grew from 17,636 to 31,209 LOC (+77%)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/exercise: 137 → 204 files, 17,364 → 29,808 LOC",
+        "used by 21 → 26 modules, depends on 19 → 22"
+      ],
+      "id": "module-growth:ts/exercise",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 12444,
+        "loc_after": 29808,
+        "loc_before": 17364
+      },
+      "nodes": [
+        "ts/exercise"
+      ],
+      "title": "ts/exercise grew from 17,364 to 29,808 LOC (+72%)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14294,
+          14569,
+          14808
+        ],
+        "reason": "The new imports align with the goal of replacing duplicated controls with shared TUM AET UI components, and per-component entry points address the package’s earlier bundle-size cost (PR #14294, PR #14808). The 510 imports are a substantial dependency shift, but the stated goals make it a sensible step rather than evidence of harm (PR #14569).",
+        "unverified_numbers": [],
+        "verdict": "improvement"
+      },
+      "facts": [
+        "ts/admin → ts/packages/tum-aet-ui: 510 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/admin>ts/packages/tum-aet-ui",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 510
+      },
+      "nodes": [
+        "ts/admin",
+        "ts/packages/tum-aet-ui"
+      ],
+      "prs": [
+        {
+          "body": "### Summary\nEvery page of Artemis downloaded all of TUM AET UI, including the charts, the tables, the date picker and the select components, because the Angular build cannot tree-shake the package root. TUM AET UI now has an entry point per component (`@tumaet/ui-angular/button`, `/dialog`, `/table`, ...), and the client imports from them. The first download contains the 10 components of the application shell (49 KB of source) instead of the whole package (271 KB).\n### Checklist\n#### General\n#### Client\n### Motivation and Context\n`main`, the file that every visitor downloads before the first page appears, contained the whole of `@tumaet/ui-angular` (271 KB of source): charts, tables, date pi",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14808",
+          "merged_at": "2026-11-27T11:52:58Z",
+          "number": 14808,
+          "title": "`Development`: Add an entry point per component to TUM AET UI"
+        },
+        {
+          "body": "### Summary\nAll data tables in the client now share one layout: a sticky toolbar of at most 40px that never wraps, a body that is the only part that scrolls under a sticky 30px column header, and a sticky footer of at most 40px with the item range and a slim pager on one line. Columns are sortable wherever the data can be sorted.\n### Checklist\n#### General\n#### Client\n### Motivation and Context\nTables looked and behaved differently on almost every page. Some had a pager under the rows that scrolled out of view, some wrapped their toolbar into several lines on small screens, and column headers had different heights and did not stay visible while scrolling. This unifies them so that the contro",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14569",
+          "merged_at": "2026-11-11T19:46:03Z",
+          "number": 14569,
+          "title": "`General`: Unify all data tables with a sticky toolbar, header and footer"
+        },
+        {
+          "body": "### Summary\nReplace repeated client and server implementations with shared contracts while preserving course/exam behavior, authorization, persistence mappings and asynchronous lifecycles. Convert the extracted controls to TUM AET UI and semantic Tailwind styling.\n### Checklist\n#### General\n#### Server\n#### Client\n### Motivation and Context\nDevelop reports 0.8% duplication: 6,648 duplicated lines at `051acffbcc35`. Repeated behavior makes fixes drift across exercise types, course/exam views and distributed providers.\nThe Sonar analysis on `1df3c0e9e07` (October 22) reports **0.0% duplication**, with **420 duplicated lines in 18 blocks**, compared with 6,648 lines in 321 blocks on the origina",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14294",
+          "merged_at": "2026-10-22T20:43:56Z",
+          "number": 14294,
+          "title": "`Development`: Reduce duplicated client and server implementation"
+        }
+      ],
+      "title": "New dependency ts/admin → ts/packages/tum-aet-ui (510 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14808
+        ],
+        "reason": "The 355 new imports increase the connection between `ts/course` and the UI package, but PR #14808 introduces per-component entry points to avoid downloading unused components and reduce the initial payload. That makes this dependency change a sensible step toward the stated bundle-size goal, though it is only a signal of improvement.",
+        "unverified_numbers": [],
+        "verdict": "improvement"
+      },
+      "facts": [
+        "ts/course → ts/packages/tum-aet-ui: 355 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/course>ts/packages/tum-aet-ui",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 355
+      },
+      "nodes": [
+        "ts/course",
+        "ts/packages/tum-aet-ui"
+      ],
+      "prs": [
+        {
+          "body": "### Summary\nEvery page of Artemis downloaded all of TUM AET UI, including the charts, the tables, the date picker and the select components, because the Angular build cannot tree-shake the package root. TUM AET UI now has an entry point per component (`@tumaet/ui-angular/button`, `/dialog`, `/table`, ...), and the client imports from them. The first download contains the 10 components of the application shell (49 KB of source) instead of the whole package (271 KB).\n### Checklist\n#### General\n#### Client\n### Motivation and Context\n`main`, the file that every visitor downloads before the first page appears, contained the whole of `@tumaet/ui-angular` (271 KB of source): charts, tables, date pi",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14808",
+          "merged_at": "2026-11-27T11:52:58Z",
+          "number": 14808,
+          "title": "`Development`: Add an entry point per component to TUM AET UI"
+        },
+        {
+          "body": "### Summary\nReplaces Sass in the client with plain CSS: both themes become CSS custom properties in one stylesheet, all 476 stylesheets become flat `.css` files with the same rules as before, dead rules and duplicated mixin output are removed, and the scripts that verified this are added to the repository with documentation. TUM AET UI moves to version 0.3.0.\n### Checklist\n#### General\n#### Server\n#### Client\n### Motivation and Context\nAfter #14746 and #14749 the styles of the client were organised, but still written in Sass, and Sass was used for little that CSS cannot do:\n- The two themes were lists of Sass variables. A mixin turned them into custom properties, and the whole application st",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14776",
+          "merged_at": "2026-11-24T14:35:09Z",
+          "number": 14776,
+          "title": "`Development`: Replace Sass in the client with plain CSS and theme tokens as custom properties"
+        },
+        {
+          "body": "### Summary\nShow presentation progress in the overall points card on the student Statistics page. Give the course totals a single row on wider screens in the renamed **Point breakdown** section.\n### Checklist\n#### General\n#### Client\n### Motivation and Context\nStudents had to scroll to the end of Statistics and expand the point breakdown to check their presentation progress. Putting the progress next to the grade or bonus makes it available on the first screen. The course totals in the breakdown previously wrapped into a second row even when there was room for all three.\nFixes #14766.\n### Description\n- Show the completed and required presentation count below **Current bonus points** in Basic",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14770",
+          "merged_at": "2026-11-24T07:14:18Z",
+          "number": 14770,
+          "title": "`Learning analytics`: Show presentation progress in course statistics"
+        }
+      ],
+      "title": "New dependency ts/course → ts/packages/tum-aet-ui (355 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/exercise → ts/packages/tum-aet-ui: 350 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/exercise>ts/packages/tum-aet-ui",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 350
+      },
+      "nodes": [
+        "ts/exercise",
+        "ts/packages/tum-aet-ui"
+      ],
+      "title": "New dependency ts/exercise → ts/packages/tum-aet-ui (350 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/programming → ts/packages/tum-aet-ui: 348 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/programming>ts/packages/tum-aet-ui",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 348
+      },
+      "nodes": [
+        "ts/programming",
+        "ts/packages/tum-aet-ui"
+      ],
+      "title": "New dependency ts/programming → ts/packages/tum-aet-ui (348 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/exam → ts/packages/tum-aet-ui: 345 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/exam>ts/packages/tum-aet-ui",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 345
+      },
+      "nodes": [
+        "ts/exam",
+        "ts/packages/tum-aet-ui"
+      ],
+      "title": "New dependency ts/exam → ts/packages/tum-aet-ui (345 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/atlas → ts/packages/tum-aet-ui: 250 imports that did not exist before"
+      ],
+      "id": "new-dependency:ts/atlas>ts/packages/tum-aet-ui",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 250
+      },
+      "nodes": [
+        "ts/atlas",
+        "ts/packages/tum-aet-ui"
+      ],
+      "title": "New dependency ts/atlas → ts/packages/tum-aet-ui (250 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/app imported ts/tutorialgroup 53 times before; it no longer does"
+      ],
+      "id": "removed-dependency:ts/app>ts/tutorialgroup",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 53
+      },
+      "nodes": [
+        "ts/app",
+        "ts/tutorialgroup"
+      ],
+      "title": "Dependency ts/app → ts/tutorialgroup removed (53 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "ts/app imported ts/communication 39 times before; it no longer does"
+      ],
+      "id": "removed-dependency:ts/app>ts/communication",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 39
+      },
+      "nodes": [
+        "ts/app",
+        "ts/communication"
+      ],
+      "title": "Dependency ts/app → ts/communication removed (39 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "ts/app imported ts/editor 37 times before; it no longer does"
+      ],
+      "id": "removed-dependency:ts/app>ts/editor",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 37
+      },
+      "nodes": [
+        "ts/app",
+        "ts/editor"
+      ],
+      "title": "Dependency ts/app → ts/editor removed (37 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14765,
+          14776,
+          14808
+        ],
+        "reason": "The largest module cycle grew from 26 to 34 modules, with additional TypeScript modules joining, which is a warning sign of broader cyclic coupling. The listed PRs focus on UI entry points, CSS, and usability rather than cycle reduction, so the evidence does not establish that they caused the change or whether it is an architectural improvement overall.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "largest module cycle: 26 → 34 modules",
+        "joined the cycle: ts/account, ts/admin, ts/aiworker, ts/app, ts/assessment, ts/atlas, ts/calendar, ts/communication …",
+        "left the cycle: java/account, java/admin, java/artemis, java/assessment, java/athena, java/atlas, java/buildagent, java/communication …"
+      ],
+      "id": "module-cycle:largest",
+      "kind": "module-cycle",
+      "metrics": {
+        "after": 34,
+        "before": 26
+      },
+      "nodes": [
+        "ts/account",
+        "ts/admin",
+        "ts/aiworker",
+        "ts/app",
+        "ts/assessment",
+        "ts/atlas",
+        "ts/calendar",
+        "ts/communication",
+        "ts/core",
+        "ts/course",
+        "ts/editor",
+        "ts/exam",
+        "ts/exercise",
+        "ts/fileupload",
+        "ts/foundation",
+        "ts/hyperion",
+        "ts/iris",
+        "ts/lecture",
+        "ts/localci",
+        "ts/localvc",
+        "ts/logos",
+        "ts/lti",
+        "ts/modeling",
+        "ts/notification",
+        "ts/plagiarism",
+        "ts/presentation",
+        "ts/programming",
+        "ts/quiz",
+        "ts/shared",
+        "ts/shared-ui",
+        "ts/sharing",
+        "ts/text",
+        "ts/tutorialgroup",
+        "ts/videosource"
+      ],
+      "prs": [
+        {
+          "body": "### Summary\nEvery page of Artemis downloaded all of TUM AET UI, including the charts, the tables, the date picker and the select components, because the Angular build cannot tree-shake the package root. TUM AET UI now has an entry point per component (`@tumaet/ui-angular/button`, `/dialog`, `/table`, ...), and the client imports from them. The first download contains the 10 components of the application shell (49 KB of source) instead of the whole package (271 KB).\n### Checklist\n#### General\n#### Client\n### Motivation and Context\n`main`, the file that every visitor downloads before the first page appears, contained the whole of `@tumaet/ui-angular` (271 KB of source): charts, tables, date pi",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14808",
+          "merged_at": "2026-11-27T11:52:58Z",
+          "number": 14808,
+          "title": "`Development`: Add an entry point per component to TUM AET UI"
+        },
+        {
+          "body": "### Summary\nReplaces Sass in the client with plain CSS: both themes become CSS custom properties in one stylesheet, all 476 stylesheets become flat `.css` files with the same rules as before, dead rules and duplicated mixin output are removed, and the scripts that verified this are added to the repository with documentation. TUM AET UI moves to version 0.3.0.\n### Checklist\n#### General\n#### Server\n#### Client\n### Motivation and Context\nAfter #14746 and #14749 the styles of the client were organised, but still written in Sass, and Sass was used for little that CSS cannot do:\n- The two themes were lists of Sass variables. A mixin turned them into custom properties, and the whole application st",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14776",
+          "merged_at": "2026-11-24T14:35:09Z",
+          "number": 14776,
+          "title": "`Development`: Replace Sass in the client with plain CSS and theme tokens as custom properties"
+        },
+        {
+          "body": "### Summary\nFixes eight small client UI problems that were reported after the UI kit migration (table headers and borders, search fields, FAQ table, message toolbar, editor placeholder, unread badge) and collapses the sidebars while a student takes a running quiz.\n### Checklist\n#### General\n#### Client\n### Motivation and Context\nFixes #14738, fixes #14739, fixes #14740, fixes #14741, fixes #14742, fixes #14686, fixes #14687, fixes #14688, fixes #14675. Related to #14737.\n### Description\nSeveral issues share a root cause, so they are fixed at the shared level where possible.\n- **#14740 sort arrows:** the `fa-icon` of `tumaet-ui-table-sortable-column` was an inline box on the text baseline. It",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14765",
+          "merged_at": "2026-11-24T11:12:04Z",
+          "number": 14765,
+          "title": "`Usability`: Polish tables, search fields and sidebars and focus running quizzes"
+        }
+      ],
+      "title": "Largest module cycle: 26 → 34 modules",
+      "verdict": "degradation"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [],
+        "reason": "The largest strongly connected set grew from 677 to 1,052 classes, suggesting increased cyclic coupling. This is a warning signal, though no pull requests were found to explain the change or establish its impact.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "largest strongly connected set of classes: 677 before, 1,052 now"
+      ],
+      "id": "class-cycle:largest",
+      "kind": "class-cycle",
+      "metrics": {
+        "after": 1052,
+        "before": 677
+      },
+      "nodes": [],
+      "prs": [],
+      "title": "Largest class cycle: 677 → 1,052 classes",
+      "verdict": "degradation"
+    }
+  ],
+  "before": {
+    "date": "2025-02-28",
+    "edges": 20558,
+    "files": 3503,
+    "loc": 346505,
+    "modules": 52,
+    "sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52"
+  },
+  "cutoff": "2025-03-01",
+  "hotspots": [
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14631
+        ],
+        "reason": "The new component’s 803 LOC across 20 commits and hotspot status suggest concentrated complexity, a warning sign for maintainability. PR #14631 aimed to migrate the global search modal off Bootstrap and PrimeNG, but the measured facts do not show that this new hotspot supports that goal without adding complexity.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "did not exist before; 803 LOC changed in 20 commits in the last year"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 20,
+        "loc": 803,
+        "rank_after": 29,
+        "rank_before": null
+      },
+      "nodes": [
+        "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts"
+      ],
+      "prs": [
+        {
+          "body": "### Summary\nEvery page of Artemis downloaded all of TUM AET UI, including the charts, the tables, the date picker and the select components, because the Angular build cannot tree-shake the package root. TUM AET UI now has an entry point per component (`@tumaet/ui-angular/button`, `/dialog`, `/table`, ...), and the client imports from them. The first download contains the 10 components of the application shell (49 KB of source) instead of the whole package (271 KB).\n### Checklist\n#### General\n#### Client\n### Motivation and Context\n`main`, the file that every visitor downloads before the first page appears, contained the whole of `@tumaet/ui-angular` (271 KB of source): charts, tables, date pi",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14808",
+          "merged_at": "2026-11-27T11:52:58Z",
+          "number": 14808,
+          "title": "`Development`: Add an entry point per component to TUM AET UI"
+        },
+        {
+          "body": "### Summary\nReplaces Sass in the client with plain CSS: both themes become CSS custom properties in one stylesheet, all 476 stylesheets become flat `.css` files with the same rules as before, dead rules and duplicated mixin output are removed, and the scripts that verified this are added to the repository with documentation. TUM AET UI moves to version 0.3.0.\n### Checklist\n#### General\n#### Server\n#### Client\n### Motivation and Context\nAfter #14746 and #14749 the styles of the client were organised, but still written in Sass, and Sass was used for little that CSS cannot do:\n- The two themes were lists of Sass variables. A mixin turned them into custom properties, and the whole application st",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14776",
+          "merged_at": "2026-11-24T14:35:09Z",
+          "number": 14776,
+          "title": "`Development`: Replace Sass in the client with plain CSS and theme tokens as custom properties"
+        },
+        {
+          "body": "### Summary\nMigrates the `exercise`, `exam`, `lecture`, `localci`, `foundation`, `modeling`, `hyperion`, `lti`, `logos`, `localvc`, `fileupload` and `plagiarism` client modules off Bootstrap (CSS classes, ng-bootstrap, `--bs-*` variables) and PrimeNG, onto TUM AET UI and Tailwind. It then locks these and the already migrated modules (`account`, `admin`, `aiworker`, `assessment`, `calendar`, `iris`, `notification`, `presentation`, `shared`, `sharing`, `tutorialgroup`, `videosource`) plus the components `core/alert`, `shared-ui/user-registration-modal` and the global search modal against Bootstrap and PrimeNG with stricter lint, and fixes and migrates what the stricter lint found. Develop is m",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14631",
+          "merged_at": "2026-11-15T18:26:29Z",
+          "number": 14631,
+          "title": "`Development`: Migrate client modules to TUM AET UI and lock them against Bootstrap and PrimeNG"
+        }
+      ],
+      "title": "GlobalSearchModalComponent: new file, now hotspot #29",
+      "verdict": "degradation"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          14535,
+          14698,
+          14776
+        ],
+        "reason": "A new 761-line component becoming a hotspot is a warning sign for maintainability. The listed goals include background deletion workflows (#14535), runtime feature toggles (#14698), and a CSS migration (#14776), but the evidence does not show that concentrating these changes in this component is a sensible architectural step.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "did not exist before; 761 LOC changed in 21 commits in the last year"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 21,
+        "loc": 761,
+        "rank_after": 30,
+        "rank_before": null
+      },
+      "nodes": [
+        "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts"
+      ],
+      "prs": [
+        {
+          "body": "### Summary\nReplaces Sass in the client with plain CSS: both themes become CSS custom properties in one stylesheet, all 476 stylesheets become flat `.css` files with the same rules as before, dead rules and duplicated mixin output are removed, and the scripts that verified this are added to the repository with documentation. TUM AET UI moves to version 0.3.0.\n### Checklist\n#### General\n#### Server\n#### Client\n### Motivation and Context\nAfter #14746 and #14749 the styles of the client were organised, but still written in Sass, and Sass was used for little that CSS cannot do:\n- The two themes were lists of Sass variables. A mixin turned them into custom properties, and the whole application st",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14776",
+          "merged_at": "2026-11-24T14:35:09Z",
+          "number": 14776,
+          "title": "`Development`: Replace Sass in the client with plain CSS and theme tokens as custom properties"
+        },
+        {
+          "body": "### Summary\nAdd **Smart Quizzes** to the runtime feature switches in **Administration → Configuration → Features**. The switch is off by default.\n### Checklist\n#### General\n#### Server\n#### Client\n### Motivation and Context\nSmart Quizzes is currently available wherever Hyperion and Atlas are configured. Administrators need a way to pause the course question pool and its scheduled generation across the instance without taking other Hyperion tools offline.\n### Description\n- Reuse the shared runtime toggle for the sidebar, direct navigation and quiz question pool API.\n- Check the switch before scheduled generation and between courses in the overnight run.\n- Let an admitted build finish and keep",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14698",
+          "merged_at": "2026-11-19T13:19:49Z",
+          "number": 14698,
+          "title": "`Hyperion`: Add a runtime toggle for Smart Quizzes"
+        },
+        {
+          "body": "### Summary\r\nDeleting a course, an exercise, an exam or an exercise group now shows exactly what will be removed with it, and the deletion runs in the background while a progress dialog reports each step. Instructors no longer wait on one long request that can time out, and they see before confirming if an item holds a lot of student data.\r\n\r\nCloses #10901\r\n\r\n### Checklist\r\n#### General\r\n\r\n\r\n#### Server\r\n\r\n\r\n#### Client\r\n\r\n\r\n#### Changes affecting Programming Exercises\r\n\r\n\r\n### Motivation and Context\r\nDeleting a course, an exercise or an exam removes participations, submissions, results, repositories, build plans and posts. For large courses, exercises and exams this ran for minutes inside a",
+          "html_url": "https://github.com/ls1intum/Artemis/pull/14535",
+          "merged_at": "2026-11-09T06:32:30Z",
+          "number": 14535,
+          "title": "`General`: Show what will be deleted and delete courses, exercises, exams and exercise groups in the background"
+        }
+      ],
+      "title": "CourseManagementContainerComponent: new file, now hotspot #30",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 896 LOC changed in 16 commits in the last year"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 16,
+        "loc": 896,
+        "rank_after": 36,
+        "rank_before": null
+      },
+      "nodes": [
+        "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts"
+      ],
+      "title": "PostingReactionsBarComponent: new file, now hotspot #36",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 1,253 LOC changed in 10 commits in the last year"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 10,
+        "loc": 1253,
+        "rank_after": 41,
+        "rank_before": null
+      },
+      "nodes": [
+        "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts"
+      ],
+      "title": "PdfViewerComponent: new file, now hotspot #41",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "changes in the year before each snapshot: 3 → 17 commits",
+        "size: 135 → 1,197 LOC",
+        "moved from src/main/webapp/app/overview/course-lectures/attachment-unit/attachment-unit.component.ts"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 17,
+        "loc": 1197,
+        "rank_after": 20,
+        "rank_before": 598
+      },
+      "nodes": [
+        "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts"
+      ],
+      "title": "AttachmentVideoUnitComponent: hotspot rank 598 → 20",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "changes in the year before each snapshot: 2 → 13 commits",
+        "size: 566 → 1,159 LOC"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/exam/manage/students/exam-students.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 13,
+        "loc": 1159,
+        "rank_after": 34,
+        "rank_before": 286
+      },
+      "nodes": [
+        "src/main/webapp/app/exam/manage/students/exam-students.component.ts"
+      ],
+      "title": "ExamStudentsComponent: hotspot rank 286 → 34",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "changes in the year before each snapshot: 6 → 28 commits",
+        "size: 263 → 1,038 LOC",
+        "moved from src/main/webapp/app/iris/iris-chat.service.ts"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 28,
+        "loc": 1038,
+        "rank_after": 10,
+        "rank_before": 221
+      },
+      "nodes": [
+        "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+      ],
+      "title": "IrisChatService: hotspot rank 221 → 10",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "changes in the year before each snapshot: 11 → 23 commits",
+        "size: 202 → 1,260 LOC",
+        "moved from src/main/webapp/app/exercises/programming/manage/code-editor/code-editor-instructor-and-editor-container.component.ts"
+      ],
+      "id": "emerging-hotspot:src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 23,
+        "loc": 1260,
+        "rank_after": 11,
+        "rank_before": 171
+      },
+      "nodes": [
+        "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts"
+      ],
+      "title": "CodeEditorInstructorAndEditorContainerComponent: hotspot rank 171 → 11",
+      "verdict": "degradation"
+    }
+  ],
+  "signals": [
+    {
+      "facts": [
+        "24 months before 2025-03-01: 120; 21 months since: 152"
+      ],
+      "id": "signal:commits-per-month",
+      "kind": "signal",
+      "metrics": {
+        "after": 152.4762,
+        "before": 120.4583,
+        "change": 0.2658
+      },
+      "nodes": [],
+      "title": "Commits per month: 120 → 152",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 16,431; 21 months since: 47,329"
+      ],
+      "id": "signal:code-added-per-month",
+      "kind": "signal",
+      "metrics": {
+        "after": 47328.5238,
+        "before": 16430.6667,
+        "change": 1.8805
+      },
+      "nodes": [],
+      "title": "Code lines added per month: 16,431 → 47,329",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 763; 21 months since: 1,454"
+      ],
+      "id": "signal:commit-size-p90",
+      "kind": "signal",
+      "metrics": {
+        "after": 1454.2857,
+        "before": 763.1667,
+        "change": 0.9056
+      },
+      "nodes": [],
+      "title": "Commit size, 90th percentile (lines): 763 → 1,454",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 5.9; 21 months since: 16.4"
+      ],
+      "id": "signal:large-commits",
+      "kind": "signal",
+      "metrics": {
+        "after": 16.4286,
+        "before": 5.875,
+        "change": 1.7964
+      },
+      "nodes": [],
+      "title": "Commits over 1,000 lines per month: 5.9 → 16.4",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 0.65; 21 months since: 0.97"
+      ],
+      "id": "signal:test-ratio",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.9709,
+        "before": 0.6519,
+        "change": 0.4893
+      },
+      "nodes": [],
+      "title": "Test lines added per code line: 0.65 → 0.97",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 0.0%; 21 months since: 3.0%"
+      ],
+      "id": "signal:ai-share",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.03,
+        "before": 0.0,
+        "change": null
+      },
+      "nodes": [],
+      "title": "Commits naming an AI tool: 0.0% → 3.0%",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "largest new ones: ExerciseVariantAiModalWizardComponent (1,897), QuizQuestionPoolComponent (1,546), ChecklistPanelComponent (1,421), PdfViewerComponent (1,253), MessageEditorComponent (1,187)"
+      ],
+      "id": "signal:large-new-files",
+      "kind": "signal",
+      "metrics": {
+        "new": 137,
+        "older": 202,
+        "threshold": 381
+      },
+      "nodes": [
+        "src/main/webapp/app/hyperion/variants/exercise-variant-ai-modal-wizard.component.ts",
+        "src/main/webapp/app/hyperion/manage/quiz-question-pool/quiz-question-pool.component.ts",
+        "src/main/webapp/app/hyperion/problem-statement/checklist-panel/checklist-panel.component.ts",
+        "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
+        "src/main/webapp/app/communication/message-editor/message-editor.component.ts",
+        "src/main/webapp/app/presentation/manage/presentation-assessment-management.component.ts",
+        "src/main/webapp/app/core/navbar/global-search/components/views/iris-answer/global-search-iris-answer.component.ts",
+        "src/main/webapp/app/tutorialgroup/shared/tutorial-group-detail/tutorial-group-detail.component.ts",
+        "src/main/webapp/app/exercise/review/review-comment-thread-widget/review-comment-thread-widget.component.ts",
+        "src/main/java/de/tum/cit/aet/artemis/admin/service/export/CourseStudentDataExportService.java",
+        "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/persistence/GenerationPersistenceService.java",
+        "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
+        "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/GenerationAttemptLoop.java",
+        "src/main/java/de/tum/cit/aet/artemis/hyperion/runtime/agent/AgentLoopRunner.java",
+        "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/StagedGenerationRunner.java",
+        "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/verification/StageChecks.java",
+        "src/main/webapp/app/communication/message-editor/message-editor-dom.ts",
+        "src/main/webapp/app/hyperion/exercise-generation/hyperion-generation-activity.facade.ts",
+        "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
+        "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecificationReviewCritic.java"
+      ],
+      "title": "137 of the 339 largest files (≥ 381 LOC) were created after 2025-03-01",
+      "verdict": "neutral"
+    }
+  ]
+}

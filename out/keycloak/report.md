@@ -229,6 +229,46 @@ Monthly averages for the 24 months before 2025-03-01 and the 21 months since. De
 185 of 28,090 commits name an AI tool in their metadata (copilot 162, claude 22, cursor 3). That is a lower bound: most AI-assisted commits carry no marker.
 Agent instruction files: 6, the first (`.github/copilot-instructions.md`) added 2026-07-14.
 
+## Before and after 2025-03-01
+
+Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 406,308 → 522,135 lines of code, 107 → 120 modules, 29,912 → 37,909 dependencies. Signals, not proof; code is described as changed since the cutoff, never as written by AI.
+
+| Change | Measured | Against the pull requests' goals |
+|---|---|---|
+| `java/protocol` grew from 30,674 to 46,150 LOC (+50%) | Neutral | **Improvement**: The added protocol code supports client authentication and pre-authorized-code tracking for OID4VCI, while also addressing session-takeover and replay-related security issues. Although the 50% LOC increase alone is neutral evidence, these stated goals make the growth look like a sensible step rather than a warning sign. ([#54942](https://github.com/keycloak/keycloak/pull/54942), [#54236](https://github.com/keycloak/keycloak/pull/54236), [#54083](https://github.com/keycloak/keycloak/pull/54083)) |
+| `java/models` grew from 52,976 to 66,036 LOC (+25%) | Neutral | **Unclear**: The package grew substantially and is used by more modules, but those measurements alone do not show whether the architectural change is beneficial. The listed PRs address realm-correct lookups, caching, and Quarkus 4 entity joins, which are targeted changes but do not establish the net effect of the growth. ([#55555](https://github.com/keycloak/keycloak/pull/55555), [#55240](https://github.com/keycloak/keycloak/pull/55240), [#55198](https://github.com/keycloak/keycloak/pull/55198)) |
+| New module `java/ssf`: 12,264 LOC since the cutoff | Neutral |  |
+| `java/services` grew from 40,689 to 49,712 LOC (+22%) | Neutral |  |
+| New module `java/scim`: 6,498 LOC since the cutoff | Neutral |  |
+| `java/broker` grew from 7,606 to 12,322 LOC (+62%) | Neutral |  |
+| New dependency `java/ssf` → `java/models` (150 imports) | Neutral | **Unclear**: The 150 new imports indicate substantially more coupling from java/ssf to java/models, but the facts do not show whether that dependency is necessary or creates problematic architectural costs. The cited SSF changes address receiver subject authorization and ignored subjects (PR #53765, PR #54297), but their goals alone do not establish whether this dependency shift is a sensible tradeoff. ([#54297](https://github.com/keycloak/keycloak/pull/54297), [#54138](https://github.com/keycloak/keycloak/pull/54138), [#53765](https://github.com/keycloak/keycloak/pull/53765)) |
+| New dependency `java/scim` → `java/models` (93 imports) | Neutral | **Improvement**: The new dependency is consistent with the stated effort to reuse SCIM type-provider logic and keep shared framework behavior separate from REST-layer concerns. The 93 imports indicate a substantial change, but the available facts do not show whether it introduces problematic coupling. ([#52304](https://github.com/keycloak/keycloak/pull/52304), [#51910](https://github.com/keycloak/keycloak/pull/51910), [#50887](https://github.com/keycloak/keycloak/pull/50887)) |
+| New dependency `java/spi` → `java/connections` (42 imports) | Degradation |  |
+| New dependency `java/ssf` → `java/events` (30 imports) | Neutral |  |
+| New dependency `java/sdjwt` → `java/keycloak` (27 imports) | Neutral |  |
+| New dependency `java/ssf` → `java/services` (23 imports) | Neutral |  |
+| Dependency `ts/apps/account-ui` → `ts/libs/ui-shared` removed (9 imports) | Improvement |  |
+| Dependency `java/federation` → (removed code) removed (8 imports) | Improvement |  |
+| Dependency `java/protocol` → `java/component` removed (6 imports) | Improvement |  |
+| Largest module cycle: 60 → 71 modules | Degradation | **Degradation**: The largest module cycle grew from 60 to 71 modules and now includes additional modules, which is a warning sign for dependency structure. Although PRs #52304 and #51910 aim to remove ClientService and move logic into the type provider, the measured cycle growth does not look like progress toward that goal. ([#52304](https://github.com/keycloak/keycloak/pull/52304), [#51910](https://github.com/keycloak/keycloak/pull/51910), [#50887](https://github.com/keycloak/keycloak/pull/50887)) |
+| Largest class cycle: 383 → 352 classes | Improvement | **Improvement**: The largest strongly connected set of classes decreased from 383 to 352, indicating a smaller class-cycle problem. This is a positive signal, though the evidence alone does not establish the broader architectural impact. |
+| Core module `java/representations`: instability 0.16 → 0.22 | Degradation | **Degradation**: The increase in instability from 0.16 to 0.22 and dependencies from 6 to 11 is a warning sign for a module used by 39 others, since it may be harder to change safely. PR #52304 aimed to simplify the API layer and separate framework concerns from REST layers, but the stated goal does not offset the measured increase in dependencies. ([#52304](https://github.com/keycloak/keycloak/pull/52304), [#50276](https://github.com/keycloak/keycloak/pull/50276), [#50160](https://github.com/keycloak/keycloak/pull/50160)) |
+| SecurityEventTokenMapper: new file, now hotspot #26 | Degradation | **Improvement**: The new mapper supports the stated SSF goal of turning session-deletion admin events into session-specific CaepSessionRevoked events, a concrete capability that was previously missing. Its 710 changed lines and hotspot status indicate substantial churn, but the listed goals make that complexity look purposeful; the evidence does not establish how well it works in practice. ([#54138](https://github.com/keycloak/keycloak/pull/54138), [#53630](https://github.com/keycloak/keycloak/pull/53630)) |
+| UserResourceTypeProvider: new file, now hotspot #34 | Degradation | **Degradation**: The new provider centralizes logic in line with the refactoring goals in PRs #52304 and #51910, but becoming a hotspot after 274 LOC changed across 33 commits is a warning sign of concentrated churn. PR #51910 also describes changed delete-permission behavior and a potential resource-existence disclosure, so the evidence suggests risk despite the intended reuse and simplification. ([#52304](https://github.com/keycloak/keycloak/pull/52304), [#51910](https://github.com/keycloak/keycloak/pull/51910), [#50887](https://github.com/keycloak/keycloak/pull/50887)) |
+| DefaultWorkflowProvider: new file, now hotspot #38 | Degradation |  |
+| SsfAdminResource: new file, now hotspot #48 | Degradation |  |
+| Attribute: new file, now hotspot #49 | Degradation |  |
+| OID4VCLoginProtocolFactory: hotspot rank 585 → 44 | Degradation |  |
+| DatabasePropertyMappers: hotspot rank 366 → 22 | Degradation |  |
+| details/ScopeForm.tsx: hotspot rank 303 → 10 | Degradation |  |
+| Commits per month: 257 → 255 | Neutral |  |
+| Code lines added per month: 9,817 → 13,817 | Neutral |  |
+| Commit size, 90th percentile (lines): 309 → 276 | Improvement |  |
+| Commits over 1,000 lines per month: 3.3 → 2.3 | Improvement |  |
+| Test lines added per code line: 0.63 → 1.56 | Improvement |  |
+| Commits naming an AI tool: 0.0% → 3.5% | Neutral |  |
+| 44 of the 318 largest files (≥ 282 LOC) were created after 2025-03-01 | Neutral |  |
+
 ## More findings
 
 74 × Class cycle, 24 × God class, 20 × Hotspot, 1 × Layer violation, 1 × Module cycle.
@@ -266,7 +306,8 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 |---|---:|---:|---:|---:|
 | Headline assessments | 10 | 14,365 | 6,053 (3,887) | $0.0041 |
 | Module descriptions | 12 | 15,735 | 7,050 (3,918) | $0.0066 |
-| Total | 22 | 30,100 | 13,103 (7,805) | $0.0107 |
+| Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
+| Total | 31 | 34,377 | 15,602 (9,529) | $0.0127 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

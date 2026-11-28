@@ -1,0 +1,941 @@
+{
+  "after": {
+    "date": "2026-11-27",
+    "edges": 37909,
+    "files": 6303,
+    "loc": 522135,
+    "modules": 120,
+    "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717"
+  },
+  "architecture": [
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          54083,
+          54236,
+          54942
+        ],
+        "reason": "The added protocol code supports client authentication and pre-authorized-code tracking for OID4VCI, while also addressing session-takeover and replay-related security issues. Although the 50% LOC increase alone is neutral evidence, these stated goals make the growth look like a sensible step rather than a warning sign.",
+        "unverified_numbers": [],
+        "verdict": "improvement"
+      },
+      "facts": [
+        "java/protocol: 381 → 532 files, 30,674 → 46,150 LOC",
+        "used by 16 → 18 modules, depends on 40 → 42"
+      ],
+      "id": "module-growth:java/protocol",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 15476,
+        "loc_after": 46150,
+        "loc_before": 30674
+      },
+      "nodes": [
+        "java/protocol"
+      ],
+      "prs": [
+        {
+          "body": "consolidated session cleanup, and changed how createOrJoinLogoutSession uses the userSession\r\n\r\nalso adding more test coverage for orphaned state\r\n\r\ncloses: #54691\r\ncloses: CVE-2026-107124",
+          "html_url": "https://github.com/keycloak/keycloak/pull/54942",
+          "merged_at": "2026-11-12T09:01:09Z",
+          "number": 54942,
+          "title": "fix: prevent a stale id token from allowing session takeover"
+        },
+        {
+          "body": "Closes #54168",
+          "html_url": "https://github.com/keycloak/keycloak/pull/54236",
+          "merged_at": "2026-11-02T11:25:40Z",
+          "number": 54236,
+          "title": "[OID4VCI] Authenticate clients during pre-authorized code grant"
+        },
+        {
+          "body": "closes #54531\r\n\r\n`PreAuthorizedCodeGrantType` enforces single use of a pre-authorized code by storing a hash of the raw `pre-authorized_code` string, but the JWT code is decoded leniently: `Base64Url.decode` drops everything from the first `=` and `JWSInput` verifies the signature over the untouched `header.payload`. Sending `<code>=` after the code was already redeemed passes signature verification under a new single-use key and the token endpoint issues another access token for the offer's target user, for as long as the offer state exists (until a credential is issued, or indefinitely if the wallet never completes). The single-use entry is now keyed on the credential offer id the verified",
+          "html_url": "https://github.com/keycloak/keycloak/pull/54083",
+          "merged_at": "2026-11-02T11:04:12Z",
+          "number": 54083,
+          "title": "Track used OID4VCI pre-authorized codes by credential offer id"
+        }
+      ],
+      "title": "java/protocol grew from 30,674 to 46,150 LOC (+50%)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          55198,
+          55240,
+          55555
+        ],
+        "reason": "The package grew substantially and is used by more modules, but those measurements alone do not show whether the architectural change is beneficial. The listed PRs address realm-correct lookups, caching, and Quarkus 4 entity joins, which are targeted changes but do not establish the net effect of the growth.",
+        "unverified_numbers": [],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "java/models: 563 → 757 files, 52,976 → 66,036 LOC",
+        "used by 56 → 67 modules, depends on 39 → 42"
+      ],
+      "id": "module-growth:java/models",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 13060,
+        "loc_after": 66036,
+        "loc_before": 52976
+      },
+      "nodes": [
+        "java/models"
+      ],
+      "prs": [
+        {
+          "body": "…tches the realm\r\n\r\ngetUserById already falls back to a fresh lookup when a managed user with the same id belongs to a different realm; getUserByUsername/getUserByEmail (added in #54646) only used that check to decide whether to cache the query, but still returned the managed user regardless of a realm mismatch.\r\n\r\nCloses #55554",
+          "html_url": "https://github.com/keycloak/keycloak/pull/55555",
+          "merged_at": "2026-11-27T18:20:48Z",
+          "number": 55555,
+          "title": "Only use a managed user for getUserByUsername/getUserByEmail if it ma…"
+        },
+        {
+          "body": "Closes #55237",
+          "html_url": "https://github.com/keycloak/keycloak/pull/55240",
+          "merged_at": "2026-11-27T18:16:32Z",
+          "number": 55240,
+          "title": "Cache federated-identity/service-account queries for already-managed users"
+        },
+        {
+          "body": "Closes: #55197\nThis can land directly in main - all join types match their entity mappings, including Map<String, String> configuration,\njoin names, join types, predicates and query execution remain unchanged.",
+          "html_url": "https://github.com/keycloak/keycloak/pull/55198",
+          "merged_at": "2026-11-16T16:36:59Z",
+          "number": 55198,
+          "title": "[Quarkus 4] Use entity types in criteria joins"
+        }
+      ],
+      "title": "java/models grew from 52,976 to 66,036 LOC (+25%)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/ssf did not exist before; it now has 154 files and 12,264 LOC",
+        "used by 0 modules, depends on 25"
+      ],
+      "id": "module-growth:java/ssf",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 12264,
+        "loc_after": 12264,
+        "loc_before": 0
+      },
+      "nodes": [
+        "java/ssf"
+      ],
+      "title": "New module java/ssf: 12,264 LOC since the cutoff",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/services: 405 → 486 files, 40,689 → 49,712 LOC",
+        "used by 25 → 37 modules, depends on 55 → 60"
+      ],
+      "id": "module-growth:java/services",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 9023,
+        "loc_after": 49712,
+        "loc_before": 40689
+      },
+      "nodes": [
+        "java/services"
+      ],
+      "title": "java/services grew from 40,689 to 49,712 LOC (+22%)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/scim did not exist before; it now has 77 files and 6,498 LOC",
+        "used by 2 modules, depends on 16"
+      ],
+      "id": "module-growth:java/scim",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 6498,
+        "loc_after": 6498,
+        "loc_before": 0
+      },
+      "nodes": [
+        "java/scim"
+      ],
+      "title": "New module java/scim: 6,498 LOC since the cutoff",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/broker: 62 → 118 files, 7,606 → 12,322 LOC",
+        "used by 10 → 11 modules, depends on 23 → 28"
+      ],
+      "id": "module-growth:java/broker",
+      "kind": "module-growth",
+      "metrics": {
+        "delta": 4716,
+        "loc_after": 12322,
+        "loc_before": 7606
+      },
+      "nodes": [
+        "java/broker"
+      ],
+      "title": "java/broker grew from 7,606 to 12,322 LOC (+62%)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          53765,
+          54297
+        ],
+        "reason": "The 150 new imports indicate substantially more coupling from java/ssf to java/models, but the facts do not show whether that dependency is necessary or creates problematic architectural costs. The cited SSF changes address receiver subject authorization and ignored subjects (PR #53765, PR #54297), but their goals alone do not establish whether this dependency shift is a sensible tradeoff.",
+        "unverified_numbers": [],
+        "verdict": "unclear"
+      },
+      "facts": [
+        "java/ssf → java/models: 150 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/ssf>java/models",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 150
+      },
+      "nodes": [
+        "java/ssf",
+        "java/models"
+      ],
+      "prs": [
+        {
+          "body": "* closes: https://github.com/keycloak/keycloak/issues/54045",
+          "html_url": "https://github.com/keycloak/keycloak/pull/54297",
+          "merged_at": "2026-10-26T12:44:22Z",
+          "number": 54297,
+          "title": "Keep an admin ignore when an SSF receiver removes the subject"
+        },
+        {
+          "body": "Three javadoc blocks in StreamService and one in SecurityEventTokenMapper had become detached from their methods and sat stacked on top of other methods' documentation. Move them back onto the methods they describe, correct the return description of generateVerificationEvent, and give the SsfEventsConfig record a complete javadoc.",
+          "html_url": "https://github.com/keycloak/keycloak/pull/54138",
+          "merged_at": "2026-10-20T11:09:22Z",
+          "number": 54138,
+          "title": "SSF: reattach orphaned javadoc blocks to their methods"
+        },
+        {
+          "body": "Any SSF receiver with ssf.manage could subscribe to security events for every user in the realm, since subjects/add only verified stream ownership. Receiver adds are now gated by ssf.receiverSubjectAddPolicy (AUTHENTICATED by default, ANY, NONE), and can no longer override a subject an administrator explicitly ignored.\nFixes #53695\nAssisted-by: Claude Opus 5.5",
+          "html_url": "https://github.com/keycloak/keycloak/pull/53765",
+          "merged_at": "2026-10-14T18:45:18Z",
+          "number": 53765,
+          "title": "Authorize receiver-driven SSF subject adds per subject"
+        }
+      ],
+      "title": "New dependency java/ssf → java/models (150 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          51910,
+          52304
+        ],
+        "reason": "The new dependency is consistent with the stated effort to reuse SCIM type-provider logic and keep shared framework behavior separate from REST-layer concerns. The 93 imports indicate a substantial change, but the available facts do not show whether it introduces problematic coupling.",
+        "unverified_numbers": [],
+        "verdict": "improvement"
+      },
+      "facts": [
+        "java/scim → java/models: 93 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/scim>java/models",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 93
+      },
+      "nodes": [
+        "java/scim",
+        "java/models"
+      ],
+      "prs": [
+        {
+          "body": "This is unfortunately larger than I would have liked.\r\n\r\nThe main goal was to remove DefaultClientService and use the type provider as much as possible. \r\n\r\nA good bit of the sort logic was removed from the api layer as we generally won't expect client logic to include the services module, so we just want it to be simple there.\r\n\r\nThere are now some additional differences between what we are doing in v2 and scim:\r\n\r\n* SearchOptions was added to account for the difference between v2 and scim sorting. This was just a quick copy-paste, but the general idea is that we'll want what the framework utilizes to be free from the respective rest layers.\r\n  * I know I pushed for supporting multiple sort",
+          "html_url": "https://github.com/keycloak/keycloak/pull/52304",
+          "merged_at": "2026-09-18T14:40:43Z",
+          "number": 52304,
+          "title": "refactor: remove clientdefaultservice / move logic to the type provider"
+        },
+        {
+          "body": "This is about halfway towards the remaining realignment. Basically we want to get to the point where ClientService is removed, and instead we're using as much of the scim type provider logic as possible to represent the client type.\r\n\r\nThere is a small difference in delete permission evaluation due to this refactoring - manage clients is required to get a 404 on a non-existing client. Instead a forbidden response is now seen without manage clients.\r\n\r\nAt first glance it looks like scim (not v2) will produce a 404 in the rest layer on get / update / delete when the resource doesn't exist - without first checking for view or manage which would allow for phishing.\r\n\r\nAttempting to reuse the bas",
+          "html_url": "https://github.com/keycloak/keycloak/pull/51910",
+          "merged_at": "2026-08-26T19:26:51Z",
+          "number": 51910,
+          "title": "refactor: migrating more logic to the type provider"
+        },
+        {
+          "body": "Closes #50471",
+          "html_url": "https://github.com/keycloak/keycloak/pull/50887",
+          "merged_at": "2026-07-15T19:08:51Z",
+          "number": 50887,
+          "title": "Add lower-bound validation on SCIM count parameter"
+        }
+      ],
+      "title": "New dependency java/scim → java/models (93 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/spi → java/connections: 42 imports that did not exist before",
+        "java/connections → java/spi also exists (4 imports), so this pair now depends on itself"
+      ],
+      "id": "new-dependency:java/spi>java/connections",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": true,
+        "weight": 42
+      },
+      "nodes": [
+        "java/spi",
+        "java/connections"
+      ],
+      "title": "New dependency java/spi → java/connections (42 imports)",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "java/ssf → java/events: 30 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/ssf>java/events",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 30
+      },
+      "nodes": [
+        "java/ssf",
+        "java/events"
+      ],
+      "title": "New dependency java/ssf → java/events (30 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/sdjwt → java/keycloak: 27 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/sdjwt>java/keycloak",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 27
+      },
+      "nodes": [
+        "java/sdjwt",
+        "java/keycloak"
+      ],
+      "title": "New dependency java/sdjwt → java/keycloak (27 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "java/ssf → java/services: 23 imports that did not exist before"
+      ],
+      "id": "new-dependency:java/ssf>java/services",
+      "kind": "new-dependency",
+      "metrics": {
+        "two_way": false,
+        "weight": 23
+      },
+      "nodes": [
+        "java/ssf",
+        "java/services"
+      ],
+      "title": "New dependency java/ssf → java/services (23 imports)",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "ts/apps/account-ui imported ts/libs/ui-shared 9 times before; it no longer does"
+      ],
+      "id": "removed-dependency:ts/apps/account-ui>ts/libs/ui-shared",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 9
+      },
+      "nodes": [
+        "ts/apps/account-ui",
+        "ts/libs/ui-shared"
+      ],
+      "title": "Dependency ts/apps/account-ui → ts/libs/ui-shared removed (9 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "java/federation imported (removed code) 8 times before; it no longer does"
+      ],
+      "id": "removed-dependency:java/federation>(removed code)",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 8
+      },
+      "nodes": [
+        "java/federation",
+        "(removed code)"
+      ],
+      "title": "Dependency java/federation → (removed code) removed (8 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "java/protocol imported java/component 6 times before; it no longer does"
+      ],
+      "id": "removed-dependency:java/protocol>java/component",
+      "kind": "removed-dependency",
+      "metrics": {
+        "weight": 6
+      },
+      "nodes": [
+        "java/protocol",
+        "java/component"
+      ],
+      "title": "Dependency java/protocol → java/component removed (6 imports)",
+      "verdict": "improvement"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          51910,
+          52304
+        ],
+        "reason": "The largest module cycle grew from 60 to 71 modules and now includes additional modules, which is a warning sign for dependency structure. Although PRs #52304 and #51910 aim to remove ClientService and move logic into the type provider, the measured cycle growth does not look like progress toward that goal.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "largest module cycle: 60 → 71 modules",
+        "joined the cycle: java/admin, java/cache, java/compatibility, java/constants, java/expiration, java/json, java/logging, java/mdoc …"
+      ],
+      "id": "module-cycle:largest",
+      "kind": "module-cycle",
+      "metrics": {
+        "after": 71,
+        "before": 60
+      },
+      "nodes": [
+        "java/admin",
+        "java/authentication",
+        "java/authorization",
+        "java/broker",
+        "java/cache",
+        "java/client",
+        "java/cluster",
+        "java/compatibility",
+        "java/component",
+        "java/connections",
+        "java/constants",
+        "java/cookie",
+        "java/credential",
+        "java/crl",
+        "java/crypto",
+        "java/deployment",
+        "java/device",
+        "java/email",
+        "java/encoding",
+        "java/events",
+        "java/exceptions",
+        "java/executors",
+        "java/expiration",
+        "java/exportimport",
+        "java/federation",
+        "java/forms",
+        "java/headers",
+        "java/health",
+        "java/http",
+        "java/infinispan",
+        "java/jgroups",
+        "java/jose",
+        "java/json",
+        "java/keycloak",
+        "java/keys",
+        "java/locale",
+        "java/logging",
+        "java/marshalling",
+        "java/mdoc",
+        "java/migration",
+        "java/models",
+        "java/organization",
+        "java/partialimport",
+        "java/policy",
+        "java/protocol",
+        "java/provider",
+        "java/rar",
+        "java/representations",
+        "java/scim",
+        "java/scripting",
+        "java/sdjwt",
+        "java/securityprofile",
+        "java/services",
+        "java/sessions",
+        "java/social",
+        "java/spi",
+        "java/storage",
+        "java/theme",
+        "java/timer",
+        "java/tracing",
+        "java/transaction",
+        "java/truststore",
+        "java/urls",
+        "java/userprofile",
+        "java/util",
+        "java/utils",
+        "java/validate",
+        "java/validation",
+        "java/vault",
+        "java/wellknown",
+        "java/workflow"
+      ],
+      "prs": [
+        {
+          "body": "This is unfortunately larger than I would have liked.\r\n\r\nThe main goal was to remove DefaultClientService and use the type provider as much as possible. \r\n\r\nA good bit of the sort logic was removed from the api layer as we generally won't expect client logic to include the services module, so we just want it to be simple there.\r\n\r\nThere are now some additional differences between what we are doing in v2 and scim:\r\n\r\n* SearchOptions was added to account for the difference between v2 and scim sorting. This was just a quick copy-paste, but the general idea is that we'll want what the framework utilizes to be free from the respective rest layers.\r\n  * I know I pushed for supporting multiple sort",
+          "html_url": "https://github.com/keycloak/keycloak/pull/52304",
+          "merged_at": "2026-09-18T14:40:43Z",
+          "number": 52304,
+          "title": "refactor: remove clientdefaultservice / move logic to the type provider"
+        },
+        {
+          "body": "This is about halfway towards the remaining realignment. Basically we want to get to the point where ClientService is removed, and instead we're using as much of the scim type provider logic as possible to represent the client type.\r\n\r\nThere is a small difference in delete permission evaluation due to this refactoring - manage clients is required to get a 404 on a non-existing client. Instead a forbidden response is now seen without manage clients.\r\n\r\nAt first glance it looks like scim (not v2) will produce a 404 in the rest layer on get / update / delete when the resource doesn't exist - without first checking for view or manage which would allow for phishing.\r\n\r\nAttempting to reuse the bas",
+          "html_url": "https://github.com/keycloak/keycloak/pull/51910",
+          "merged_at": "2026-08-26T19:26:51Z",
+          "number": 51910,
+          "title": "refactor: migrating more logic to the type provider"
+        },
+        {
+          "body": "Closes #50471",
+          "html_url": "https://github.com/keycloak/keycloak/pull/50887",
+          "merged_at": "2026-07-15T19:08:51Z",
+          "number": 50887,
+          "title": "Add lower-bound validation on SCIM count parameter"
+        }
+      ],
+      "title": "Largest module cycle: 60 → 71 modules",
+      "verdict": "degradation"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [],
+        "reason": "The largest strongly connected set of classes decreased from 383 to 352, indicating a smaller class-cycle problem. This is a positive signal, though the evidence alone does not establish the broader architectural impact.",
+        "unverified_numbers": [],
+        "verdict": "improvement"
+      },
+      "facts": [
+        "largest strongly connected set of classes: 383 before, 352 now"
+      ],
+      "id": "class-cycle:largest",
+      "kind": "class-cycle",
+      "metrics": {
+        "after": 352,
+        "before": 383
+      },
+      "nodes": [],
+      "prs": [],
+      "title": "Largest class cycle: 383 → 352 classes",
+      "verdict": "improvement"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          52304
+        ],
+        "reason": "The increase in instability from 0.16 to 0.22 and dependencies from 6 to 11 is a warning sign for a module used by 39 others, since it may be harder to change safely. PR #52304 aimed to simplify the API layer and separate framework concerns from REST layers, but the stated goal does not offset the measured increase in dependencies.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "java/representations is used by 39 modules; it now depends on 11 (was 6)",
+        "a widely used module that depends on more becomes harder to change safely"
+      ],
+      "id": "core-instability:java/representations",
+      "kind": "core-instability",
+      "metrics": {
+        "after": 0.22,
+        "before": 0.162
+      },
+      "nodes": [
+        "java/representations"
+      ],
+      "prs": [
+        {
+          "body": "This is unfortunately larger than I would have liked.\r\n\r\nThe main goal was to remove DefaultClientService and use the type provider as much as possible. \r\n\r\nA good bit of the sort logic was removed from the api layer as we generally won't expect client logic to include the services module, so we just want it to be simple there.\r\n\r\nThere are now some additional differences between what we are doing in v2 and scim:\r\n\r\n* SearchOptions was added to account for the difference between v2 and scim sorting. This was just a quick copy-paste, but the general idea is that we'll want what the framework utilizes to be free from the respective rest layers.\r\n  * I know I pushed for supporting multiple sort",
+          "html_url": "https://github.com/keycloak/keycloak/pull/52304",
+          "merged_at": "2026-09-18T14:40:43Z",
+          "number": 52304,
+          "title": "refactor: remove clientdefaultservice / move logic to the type provider"
+        },
+        {
+          "body": "Closes #50087\r\n\r\nThe rendered output has minor cosmetic differences vs the old hand-written tables:\r\n- field order - follows mapper registration order (e.g. `protocol` first in common fields),\r\n- descriptions - come from `@JsonPropertyDescription` annotations, thus the slightly different wording,\r\n- Enum values for `loginFlows` and `nameIdFormat` are no longer inlined (they're documented in the `Flow`/`NameIdFormat` enum schemas in the reference guide)\r\n\r\nAlso, I adjusted the `Auth.method` `@JsonPropertyDescription` from `\"Which authentication method is used for this client\"` to `\"Client authentication method (e.g. client-secret, client-secret-jwt)\"` to include example values, since this fie",
+          "html_url": "https://github.com/keycloak/keycloak/pull/50276",
+          "merged_at": "2026-06-29T10:13:14Z",
+          "number": 50276,
+          "title": "Generate queryable fields documentation from code"
+        },
+        {
+          "body": "fixes: #50159\nSigned-off-by: Erik Jan de Wit <erikjan.dewit@gmail.com>",
+          "html_url": "https://github.com/keycloak/keycloak/pull/50160",
+          "merged_at": "2026-07-08T17:47:18Z",
+          "number": 50160,
+          "title": "make uuid unmodified more generic"
+        }
+      ],
+      "title": "Core module java/representations: instability 0.16 → 0.22",
+      "verdict": "degradation"
+    }
+  ],
+  "before": {
+    "date": "2025-02-28",
+    "edges": 29912,
+    "files": 5172,
+    "loc": 406308,
+    "modules": 107,
+    "sha": "cc4a413db0fc3bf090e381ea4585bbed4561be8e"
+  },
+  "cutoff": "2025-03-01",
+  "hotspots": [
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          53630,
+          54138
+        ],
+        "reason": "The new mapper supports the stated SSF goal of turning session-deletion admin events into session-specific CaepSessionRevoked events, a concrete capability that was previously missing. Its 710 changed lines and hotspot status indicate substantial churn, but the listed goals make that complexity look purposeful; the evidence does not establish how well it works in practice.",
+        "unverified_numbers": [],
+        "verdict": "improvement"
+      },
+      "facts": [
+        "did not exist before; 710 LOC changed in 18 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 18,
+        "loc": 710,
+        "rank_after": 26,
+        "rank_before": null
+      },
+      "nodes": [
+        "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java"
+      ],
+      "prs": [
+        {
+          "body": "Three javadoc blocks in StreamService and one in SecurityEventTokenMapper had become detached from their methods and sat stacked on top of other methods' documentation. Move them back onto the methods they describe, correct the return description of generateVerificationEvent, and give the SsfEventsConfig record a complete javadoc.",
+          "html_url": "https://github.com/keycloak/keycloak/pull/54138",
+          "merged_at": "2026-10-20T11:09:22Z",
+          "number": 54138,
+          "title": "SSF: reattach orphaned javadoc blocks to their methods"
+        },
+        {
+          "body": "DELETE /admin/realms/{realm}/sessions/{id} (the per-session \"Sign out\" in the admin console) fired only a ResourceType.USER_SESSION admin event, which the SSF transmitter ignored, and backchannelLogout emits no LOGOUT user event.\r\n\r\nRealmAdminResource.deleteSession now attaches the session's user as the Details.USER_ID admin event detail (the path only names the session, which is already removed when listeners run). The SSF mapper maps that event to a synthetic LOGOUT carrying the concrete session id, so the resulting CaepSessionRevoked SET names exactly the revoked session.\r\n\r\nAlso pass the admin event through for \"log out all user sessions\" so its SET reports initiating_entity admin instea",
+          "html_url": "https://github.com/keycloak/keycloak/pull/53630",
+          "merged_at": "2026-10-13T11:49:32Z",
+          "number": 53630,
+          "title": "Emit CaepSessionRevoked when an admin deletes a single user session (#53627)"
+        }
+      ],
+      "title": "SecurityEventTokenMapper: new file, now hotspot #26",
+      "verdict": "degradation"
+    },
+    {
+      "assessment": {
+        "model": "gpt-6-luna",
+        "prs": [
+          51910,
+          52304
+        ],
+        "reason": "The new provider centralizes logic in line with the refactoring goals in PRs #52304 and #51910, but becoming a hotspot after 274 LOC changed across 33 commits is a warning sign of concentrated churn. PR #51910 also describes changed delete-permission behavior and a potential resource-existence disclosure, so the evidence suggests risk despite the intended reuse and simplification.",
+        "unverified_numbers": [],
+        "verdict": "degradation"
+      },
+      "facts": [
+        "did not exist before; 274 LOC changed in 33 commits in the last year"
+      ],
+      "id": "emerging-hotspot:scim/model/src/main/java/org/keycloak/scim/model/user/UserResourceTypeProvider.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 33,
+        "loc": 274,
+        "rank_after": 34,
+        "rank_before": null
+      },
+      "nodes": [
+        "scim/model/src/main/java/org/keycloak/scim/model/user/UserResourceTypeProvider.java"
+      ],
+      "prs": [
+        {
+          "body": "This is unfortunately larger than I would have liked.\r\n\r\nThe main goal was to remove DefaultClientService and use the type provider as much as possible. \r\n\r\nA good bit of the sort logic was removed from the api layer as we generally won't expect client logic to include the services module, so we just want it to be simple there.\r\n\r\nThere are now some additional differences between what we are doing in v2 and scim:\r\n\r\n* SearchOptions was added to account for the difference between v2 and scim sorting. This was just a quick copy-paste, but the general idea is that we'll want what the framework utilizes to be free from the respective rest layers.\r\n  * I know I pushed for supporting multiple sort",
+          "html_url": "https://github.com/keycloak/keycloak/pull/52304",
+          "merged_at": "2026-09-18T14:40:43Z",
+          "number": 52304,
+          "title": "refactor: remove clientdefaultservice / move logic to the type provider"
+        },
+        {
+          "body": "This is about halfway towards the remaining realignment. Basically we want to get to the point where ClientService is removed, and instead we're using as much of the scim type provider logic as possible to represent the client type.\r\n\r\nThere is a small difference in delete permission evaluation due to this refactoring - manage clients is required to get a 404 on a non-existing client. Instead a forbidden response is now seen without manage clients.\r\n\r\nAt first glance it looks like scim (not v2) will produce a 404 in the rest layer on get / update / delete when the resource doesn't exist - without first checking for view or manage which would allow for phishing.\r\n\r\nAttempting to reuse the bas",
+          "html_url": "https://github.com/keycloak/keycloak/pull/51910",
+          "merged_at": "2026-08-26T19:26:51Z",
+          "number": 51910,
+          "title": "refactor: migrating more logic to the type provider"
+        },
+        {
+          "body": "Closes #50471",
+          "html_url": "https://github.com/keycloak/keycloak/pull/50887",
+          "merged_at": "2026-07-15T19:08:51Z",
+          "number": 50887,
+          "title": "Add lower-bound validation on SCIM count parameter"
+        }
+      ],
+      "title": "UserResourceTypeProvider: new file, now hotspot #34",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 420 LOC changed in 20 commits in the last year"
+      ],
+      "id": "emerging-hotspot:model/jpa/src/main/java/org/keycloak/models/workflow/DefaultWorkflowProvider.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 20,
+        "loc": 420,
+        "rank_after": 38,
+        "rank_before": null
+      },
+      "nodes": [
+        "model/jpa/src/main/java/org/keycloak/models/workflow/DefaultWorkflowProvider.java"
+      ],
+      "title": "DefaultWorkflowProvider: new file, now hotspot #38",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 1,170 LOC changed in 6 commits in the last year"
+      ],
+      "id": "emerging-hotspot:ssf/services/src/main/java/org/keycloak/ssf/services/admin/SsfAdminResource.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 6,
+        "loc": 1170,
+        "rank_after": 48,
+        "rank_before": null
+      },
+      "nodes": [
+        "ssf/services/src/main/java/org/keycloak/ssf/services/admin/SsfAdminResource.java"
+      ],
+      "title": "SsfAdminResource: new file, now hotspot #48",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "did not exist before; 402 LOC changed in 17 commits in the last year"
+      ],
+      "id": "emerging-hotspot:scim/core/src/main/java/org/keycloak/scim/resource/schema/attribute/Attribute.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 17,
+        "loc": 402,
+        "rank_after": 49,
+        "rank_before": null
+      },
+      "nodes": [
+        "scim/core/src/main/java/org/keycloak/scim/resource/schema/attribute/Attribute.java"
+      ],
+      "title": "Attribute: new file, now hotspot #49",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "changes in the year before each snapshot: 4 → 19 commits",
+        "size: 82 → 388 LOC"
+      ],
+      "id": "emerging-hotspot:services/src/main/java/org/keycloak/protocol/oid4vc/OID4VCLoginProtocolFactory.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 19,
+        "loc": 388,
+        "rank_after": 44,
+        "rank_before": 585
+      },
+      "nodes": [
+        "services/src/main/java/org/keycloak/protocol/oid4vc/OID4VCLoginProtocolFactory.java"
+      ],
+      "title": "OID4VCLoginProtocolFactory: hotspot rank 585 → 44",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "changes in the year before each snapshot: 6 → 25 commits",
+        "size: 110 → 651 LOC"
+      ],
+      "id": "emerging-hotspot:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 25,
+        "loc": 651,
+        "rank_after": 22,
+        "rank_before": 366
+      },
+      "nodes": [
+        "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java"
+      ],
+      "title": "DatabasePropertyMappers: hotspot rank 366 → 22",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
+        "changes in the year before each snapshot: 4 → 25 commits",
+        "size: 198 → 936 LOC"
+      ],
+      "id": "emerging-hotspot:js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 25,
+        "loc": 936,
+        "rank_after": 10,
+        "rank_before": 303
+      },
+      "nodes": [
+        "js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx"
+      ],
+      "title": "details/ScopeForm.tsx: hotspot rank 303 → 10",
+      "verdict": "degradation"
+    }
+  ],
+  "signals": [
+    {
+      "facts": [
+        "24 months before 2025-03-01: 257; 21 months since: 255"
+      ],
+      "id": "signal:commits-per-month",
+      "kind": "signal",
+      "metrics": {
+        "after": 254.5238,
+        "before": 257.25,
+        "change": -0.0106
+      },
+      "nodes": [],
+      "title": "Commits per month: 257 → 255",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 9,817; 21 months since: 13,817"
+      ],
+      "id": "signal:code-added-per-month",
+      "kind": "signal",
+      "metrics": {
+        "after": 13816.9048,
+        "before": 9816.75,
+        "change": 0.4075
+      },
+      "nodes": [],
+      "title": "Code lines added per month: 9,817 → 13,817",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 309; 21 months since: 276"
+      ],
+      "id": "signal:commit-size-p90",
+      "kind": "signal",
+      "metrics": {
+        "after": 276.381,
+        "before": 309.0833,
+        "change": -0.1058
+      },
+      "nodes": [],
+      "title": "Commit size, 90th percentile (lines): 309 → 276",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 3.3; 21 months since: 2.3"
+      ],
+      "id": "signal:large-commits",
+      "kind": "signal",
+      "metrics": {
+        "after": 2.3333,
+        "before": 3.2917,
+        "change": -0.2911
+      },
+      "nodes": [],
+      "title": "Commits over 1,000 lines per month: 3.3 → 2.3",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 0.63; 21 months since: 1.56"
+      ],
+      "id": "signal:test-ratio",
+      "kind": "signal",
+      "metrics": {
+        "after": 1.5583,
+        "before": 0.6264,
+        "change": 1.4879
+      },
+      "nodes": [],
+      "title": "Test lines added per code line: 0.63 → 1.56",
+      "verdict": "improvement"
+    },
+    {
+      "facts": [
+        "24 months before 2025-03-01: 0.0%; 21 months since: 3.5%"
+      ],
+      "id": "signal:ai-share",
+      "kind": "signal",
+      "metrics": {
+        "after": 0.0346,
+        "before": 0.0,
+        "change": null
+      },
+      "nodes": [],
+      "title": "Commits naming an AI tool: 0.0% → 3.5%",
+      "verdict": "neutral"
+    },
+    {
+      "facts": [
+        "largest new ones: SsfAdminResource (1,170), tabs/ReceiverTab.tsx (943), tabs/StreamTab.tsx (787), StreamService (783), SecurityEventTokenMapper (710)"
+      ],
+      "id": "signal:large-new-files",
+      "kind": "signal",
+      "metrics": {
+        "new": 44,
+        "older": 274,
+        "threshold": 282
+      },
+      "nodes": [
+        "ssf/services/src/main/java/org/keycloak/ssf/services/admin/SsfAdminResource.java",
+        "js/apps/admin-ui/src/clients/ssf/tabs/ReceiverTab.tsx",
+        "js/apps/admin-ui/src/clients/ssf/tabs/StreamTab.tsx",
+        "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/StreamService.java",
+        "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
+        "services/src/main/java/org/keycloak/protocol/oauth2/cimd/clientpolicy/executor/AbstractClientIdMetadataDocumentExecutor.java",
+        "rest/admin-v2/services/src/main/java/org/keycloak/admin/internal/openapi/JavaDocExampleGenerator.java",
+        "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/storage/client/ClientStreamStore.java",
+        "model/jpa/src/main/java/org/keycloak/events/outbox/OutboxStore.java",
+        "services/src/main/java/org/keycloak/broker/oid4vp/OID4VPIdentityProviderEndpoint.java",
+        "rest/admin-v2/services/src/main/java/org/keycloak/services/client/scim/ClientResourceTypeProvider.java",
+        "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/jpa/DatabaseIndexChecker.java",
+        "rest/admin-v2/services/src/main/java/org/keycloak/admin/internal/openapi/ValidationAnnotationScanner.java",
+        "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/DefaultSsfTransmitterProviderFactory.java",
+        "model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/embedded/CacheConfigurator.java",
+        "js/apps/admin-ui/src/organizations/Invitations.tsx",
+        "model/jpa/src/main/java/org/keycloak/models/workflow/DefaultWorkflowProvider.java",
+        "core/src/main/java/org/keycloak/sdjwt/ClaimVerifier.java",
+        "js/apps/admin-ui/src/clients/ssf/tabs/EmitEventsTab.tsx",
+        "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/admin/cli/v2/KcAdmV2DescriptorBuilder.java"
+      ],
+      "title": "44 of the 318 largest files (≥ 282 LOC) were created after 2025-03-01",
+      "verdict": "neutral"
+    }
+  ]
+}

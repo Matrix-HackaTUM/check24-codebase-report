@@ -2,14 +2,15 @@ import shutil
 import sys
 from pathlib import Path
 
-FILES = ("meta.json", "findings.json", "graph.json", "treemap.json", "report.md")
+FILES = ("meta.json", "findings.json", "graph.json", "treemap.json", "report.md", "drift.json")
 
 
 def main(out_root: str = "out", target: str = "web/public/data") -> None:
     src, dst = Path(out_root), Path(target)
     dst.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src / "index.json", dst / "index.json")
-    for repo in sorted(p for p in src.iterdir() if (p / "findings.json").is_file()):
+    repos = [p for p in src.iterdir() if (p / "findings.json").is_file() and not p.name.endswith("-before")]
+    for repo in sorted(repos):
         (dst / repo.name).mkdir(exist_ok=True)
         for name in FILES:
             if (repo / name).is_file():

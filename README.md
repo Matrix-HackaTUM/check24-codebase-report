@@ -39,12 +39,45 @@ that analysis), plus `out/index.json` across repos. Intermediate files (`parse.j
 
 | Repository | Commit | LOC | Findings | LLM requests | Input tokens | Output tokens | Cost |
 |---|---|---:|---:|---:|---:|---:|---:|
-| [ls1intum/Artemis](out/artemis/report.md) | `d8fc451` | 681,086 | 107 (29 high) | 18 | 24,004 | 9,253 | $0.009 |
-| [keycloak/keycloak](out/keycloak/report.md) | `94ec569` | 530,207 | 130 (24 high) | 22 | 30,100 | 13,103 | $0.011 |
-| [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 882,860 | 165 (24 high) | 28 | 38,493 | 14,557 | $0.014 |
+| [ls1intum/Artemis](out/artemis/report.md) | `d8fc451` | 681,086 | 107 (29 high) | 26 | 29,479 | 12,227 | $0.011 |
+| [keycloak/keycloak](out/keycloak/report.md) | `94ec569` | 530,207 | 130 (24 high) | 31 | 34,377 | 15,602 | $0.013 |
+| [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 882,860 | 165 (24 high) | 36 | 42,123 | 16,697 | $0.016 |
 
 Token usage counts every request behind the analysis (10 headline assessments and the module
 descriptions), whether it was answered fresh or from the cache, so it is the same on every rerun.
+
+## Bonus: before and after March 2025
+
+```bash
+make bonus REPO=artemis   # before snapshot + drift + report; run after make run-artemis
+```
+
+`analyzer.snapshot` runs the deterministic stages on the last mainline commit before 2025-03-01
+(`git rev-list --first-parent --before`) into `out/<repo>-before/` (not committed); the `drift`
+stage then compares it with the analyzed commit and writes `out/<repo>/drift.json`.
+
+- **Same module scheme for both snapshots.** A before-file is matched to its current file through
+  the rename map the history pass builds commit by commit (`renamed_from` in `history.json`;
+  7,153 moved paths in Artemis, whose client and packages were restructured), otherwise through
+  its folder. Without it, moved code looks like new modules and new files.
+- **Architectural drift:** modules that grew most or are new or gone, new and removed module
+  dependencies (a new dependency that closes a two-way pair is a degradation), the largest module
+  and class cycles before and after, and instability of the most used modules.
+- **Emerging hotspots:** files whose rank by changes × size rose most (each snapshot counts the
+  year before its own commit), including files that did not exist before.
+- **Change activity:** monthly averages for the 24 months before vs since the cutoff (commits,
+  code added, commit size p90, commits over 1,000 lines, test lines per code line, commits naming
+  an AI tool) and how many of the largest files were created after the cutoff.
+- **Measured verdicts** follow fixed rules (a cycle that grew is a degradation, more test lines per
+  code line an improvement, growth alone is neutral).
+- **Against the pull requests' goals:** for up to 9 items per repo, the pull requests that changed
+  the involved files after the cutoff are found from commit subjects (`(#1234)`, `Merge pull
+  request #1234`) and fetched with `gh` (cached in `cache/github/`). One LLM request per item weighs
+  the measured change against their stated goals: improvement, degradation or unclear, citing only
+  those pull requests; numbers in the reason are checked like the headline assessments.
+- Wording throughout: signals, not proof; code is "changed since the cutoff", never "written by AI".
+
+Shown on each repository's Before / after page and as a table in `report.md`.
 
 ## Setup
 
@@ -60,7 +93,7 @@ make setup
 python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
 ```
 
-- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`, `judge`, `describe`, `export`); default is all.
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`, `judge`, `describe`, `drift`, `export`); default is all.
   Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
 - `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
 - `--dry-run` makes `judge` build its prompts (written to `cache/judge-prompts/`) without calling the LLM.
@@ -103,6 +136,7 @@ clears the parse and history caches for its first run, so it compares a cold run
 | `findings`  | `findings.json`  | deterministic findings, ranked; top 10 are the headline |
 | `judge`     | `findings.json`  | LLM assessment for the 10 headline findings only |
 | `describe`  | `graph.json`     | one-sentence LLM description per module, from class names, roles and dependencies |
+| `drift`     | `drift.json`     | before/after March 2025 comparison with PR context (needs `make bonus`) |
 | `export`    | `treemap.json`, `report.md`, `../index.json` | treemap data, the per-repo quality report, and an index of all analyzed repos |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports
@@ -181,6 +215,12 @@ commits that touched any of those files, so a change to `.ts` and `.html` in one
 once. Without this, template-heavy components looked small (Artemis' IrisBaseChatbotComponent is
 1,216 TS + 1,143 template/style lines).
 
+An Angular component is sized as one unit: its TypeScript class plus its `templateUrl` and
+`styleUrl(s)` files (node `loc`, with `own_loc` and `companions`), and its churn counts the unique
+commits that touched any of those files, so a change to `.ts` and `.html` in one commit counts
+once. Without this, template-heavy components looked small (Artemis' IrisBaseChatbotComponent is
+1,216 TS + 1,143 template/style lines).
+
 Angular templates (`templateUrl` files and inline `template`s) are scanned for the element tags,
 attribute directives and pipes of the repo's own components, directives and pipes (selectors and
 pipe names come from their decorators; compound selectors such as `input[ngModel][jhiX]` must
@@ -232,7 +272,7 @@ graph.json     {schema_version,
                 nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                         label, lang, complexity, commits, churn_lines, authors, first_commit,
                         instability, hotspot_raw, start_line, end_line,
-                        kind, role, methods, public_methods, fields, companions?, own_loc?,
+                        kind, role, methods, public_methods, fields, companions?, own_loc?, companions?, own_loc?,
                         cohesion{lcom4, stateful_groups, methods, fields, tcc, narrow_fields,
                                  dependencies, narrow_dependencies, narrow_examples[], groups[]}}],
                 edges:[{source, target, weight, line, file?, kinds[]}],

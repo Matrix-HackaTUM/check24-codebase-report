@@ -17,7 +17,7 @@ RECENT_DAYS = 365
 MAX_COCHANGE_FILES = 30
 BULK_COMMIT_FILES = 100
 HISTORY_JOBS = 6
-HISTORY_VERSION = "2"
+HISTORY_VERSION = "3"
 HISTORY_CACHE = Path("cache/history")
 MIN_COCHANGE = 5
 LARGE_COMMIT_LINES = 1000
@@ -200,6 +200,7 @@ def _analyze(root: Path, sha: str, tracked: set[str], units: dict[str, list[str]
         "files": file_out,
         "cochange": cochange,
         "bulk_commits": bulk_commits,
+        "renamed_from": {old: current for old, current in sorted(alias.items()) if current in tracked and old != current},
         "monthly": monthly,
         "ai": {
             "attributed_commits": ai_commits,

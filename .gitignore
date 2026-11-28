@@ -3,6 +3,7 @@ out/*/parse.json
 out/*/history.json
 out/*/inventory.json
 out/artemis-pre2025/
+out/*-before/
 cache/
 repos/
 .venv/
