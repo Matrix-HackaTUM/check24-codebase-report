@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ClassNode, Finding, ModuleNode, RepoData, codeLink } from "./data";
 import { CYCLE, HEAT_LEGEND, INK, heat } from "./heat";
 import { ExternalIcon } from "./Icons";
+import { FunctionList } from "./FunctionList";
 
 cytoscape.use(fcose);
 
@@ -15,6 +16,7 @@ const LANG_NAME: Record<string, string> = { java: "Java", ts: "TypeScript" };
 const MAX_MODULE_FILES = 220;
 
 type Props = {
+  repo: string;
   data: RepoData;
   finding: Finding | null;
   mode: GraphMode;
@@ -24,7 +26,7 @@ type Props = {
 
 type Inspected = { kind: "module"; node: ModuleNode } | { kind: "class"; node: ClassNode } | null;
 
-export function GraphView({ data, finding, mode, onMode, onSelectFinding }: Props) {
+export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const cyRef = useRef<Core | null>(null);
   const [inspected, setInspected] = useState<Inspected>(null);
@@ -133,6 +135,7 @@ export function GraphView({ data, finding, mode, onMode, onSelectFinding }: Prop
       <Legend />
       {inspected && (
         <Inspector
+          repo={repo}
           inspected={inspected}
           data={data}
           onOpen={(id) => onMode({ kind: "module", id })}
@@ -159,13 +162,14 @@ function Legend() {
 }
 
 type InspectorProps = {
+  repo: string;
   inspected: NonNullable<Inspected>;
   data: RepoData;
   onOpen: (id: string) => void;
   onSelectFinding: (id: string) => void;
 };
 
-function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps) {
+function Inspector({ repo, inspected, data, onOpen, onSelectFinding }: InspectorProps) {
   const id = inspected.node.id;
   const related = data.findings.filter((f) => f.nodes.includes(id));
   const findingLinks = related.length > 0 && (
@@ -268,6 +272,7 @@ function Inspector({ inspected, data, onOpen, onSelectFinding }: InspectorProps)
         </a>
       )}
       {findingLinks}
+      <FunctionList repo={repo} file={n.id} meta={data.meta} />
     </div>
   );
 }

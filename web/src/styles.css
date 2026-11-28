@@ -1111,3 +1111,66 @@ button {
   display: grid;
   gap: 3px;
 }
+
+.inspector {
+  max-height: calc(100% - 80px);
+  overflow-y: auto;
+}
+
+.functions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.functions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.functions-head h4 {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.function-list {
+  list-style: none;
+  margin: 8px 0 6px;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+.function-list li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.cc {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+  color: var(--muted);
+}
+
+.cc.high {
+  color: var(--high);
+}
+
+.fn-main {
+  overflow-wrap: anywhere;
+}
+
+.fn-main a {
+  text-decoration: none;
+}
+
+.fn-meta {
+  font-size: 0.78rem;
+}

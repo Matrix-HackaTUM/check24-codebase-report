@@ -122,18 +122,19 @@ Code: [`ProgrammingExercise.java:53`](https://github.com/ls1intum/Artemis/blob/d
 - 2,359 lines of code, cyclomatic complexity 376
 - 17 authors over its lifetime, used by 5 classes
 - hotspot #1 of 6,730 files (changes × size)
+- most complex of its 71 functions: constructor (complexity 60, lines 523–795); handleKey (complexity 13, lines 1275–1308); filterSessionsBetween (complexity 12, lines 1477–1503)
 - methods share little state: 5% of method pairs use a common field (TCC); 44 of 146 fields are used by at most 2 of 70 methods
 - 6 of its 12 injected dependencies serve at most 2 methods: alertService only in onDeleteSession; clipboard only in fallbackCopy; confirmationService only in onDeleteSession
 - methods fall into 7 groups that share no fields (LCOM4 16): 30 methods using aboutIrisModalVisible, acceptButton, accountService; 17 methods using anchoredMessageId, displayedLiveAssistantDraftText, draftSwapScrollRafId; 6 methods using clipboard, copiedMessageKey, copyResetTimeoutId
 - usually changes together with IrisChatService (21×), AbstractIrisChatSessionService (8×), ChatHistoryItemComponent (7×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion component combining several distinct responsibilities, including chat interaction, session history, copying, and live-draft animation; its many injected dependencies and separate method clusters support that diagnosis [`iris-base-chatbot.component.ts:150-162`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L150-L162), [`iris-base-chatbot.component.ts:1002-1025`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1002-L1025), [`iris-base-chatbot.component.ts:1063-1190`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1063-L1190). Because this large, complex class changes frequently, unrelated edits risk interacting through shared state and make changes harder to reason about; a concrete first step is to extract live-draft animation and anchored scrolling into a focused collaborator, then test that boundary before broader decomposition.
+> **Assessment (gpt-6-luna):** This points to a low-cohesion hotspot: clipboard/copy handling and live-draft animation/scrolling sit alongside chat and session behavior, consistent with the reported low field sharing and LCOM4 of 16 [`iris-base-chatbot.component.ts:1002-1025`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1002-L1025); [`iris-base-chatbot.component.ts:1063-1150`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1063-L1150). Because the class is frequently changed and highly complex, a change to one concern requires navigating a large component and risks regressions in unrelated behavior. First extract clipboard/copy handling, including its narrowly used dependency and state, into a focused collaborator [`iris-base-chatbot.component.ts:160`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L160); [`iris-base-chatbot.component.ts:1002-1025`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1002-L1025).
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 3 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
 >
-> Cited: `iris-base-chatbot.component.ts:150-162`, `iris-base-chatbot.component.ts:1002-1025`, `iris-base-chatbot.component.ts:1063-1190`
+> Cited: `iris-base-chatbot.component.ts:1002-1025`, `iris-base-chatbot.component.ts:1063-1150`, `iris-base-chatbot.component.ts:160`
 
-Code: [`iris-base-chatbot.component.ts:150-1557`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L150-L1557)
+Code: [`iris-base-chatbot.component.ts:150-1557`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L150-L1557), [`iris-base-chatbot.component.ts:523-795`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L523-L795), [`iris-base-chatbot.component.ts:1275-1308`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1275-L1308) and 1 more
 
 ### 8. ProgrammingExerciseUpdateComponent: 1,566 LOC changed 33× in the last year
 
@@ -143,17 +144,18 @@ Code: [`iris-base-chatbot.component.ts:150-1557`](https://github.com/ls1intum/Ar
 - 1,566 lines of code, cyclomatic complexity 473
 - 67 authors over its lifetime, used by 1 class
 - hotspot #2 of 6,730 files (changes × size)
+- most complex of its 93 functions: ngOnInit (complexity 27, lines 603–699); validateExercisePackageName (complexity 17, lines 1541–1598); persistExercise (complexity 15, lines 946–1001)
 - methods share little state: 5% of method pairs use a common field (TCC); 67 of 101 fields are used by at most 2 of 85 methods
 - 15 of its 21 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; destroyRef only in revalidateGenerationContents; exerciseService only in loadCourseExerciseCategories
 - usually changes together with ProgrammingExercise (32×), ProgrammingExerciseService (28×), ModelingExerciseUpdateComponent (25×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion component combining distinct responsibilities, including form state, persistence, and validation; the many changes and high complexity make edits harder to isolate and increase regression risk. Start by extracting the validation methods into a focused validator, beginning with the grading and build-time-window checks, and preserve their behavior with tests.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, overly complex update component: it combines many injected services with initialization, persistence, and extensive validation responsibilities [[`programming-exercise-update.component.ts:125-139`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L125-L139)] [[`programming-exercise-update.component.ts:1337-1691`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L1337-L1691)]. Because this large, frequently changed component is difficult to change in isolation, a concrete first step is to extract the validation methods into a focused unit and test it independently.
 >
 > Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `programming-exercise-update.component.ts:899-946`, `programming-exercise-update.component.ts:1337-1376`
+> Cited: `programming-exercise-update.component.ts:125-139`, `programming-exercise-update.component.ts:1337-1691`
 
-Code: [`programming-exercise-update.component.ts:125-1815`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L125-L1815)
+Code: [`programming-exercise-update.component.ts:125-1815`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L125-L1815), [`programming-exercise-update.component.ts:603-699`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L603-L699), [`programming-exercise-update.component.ts:1541-1598`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L1541-L1598) and 1 more
 
 ### 9. 12 model classes depend on components or services
 
@@ -181,17 +183,18 @@ Code: [`hyperion-activity.model.ts:1`](https://github.com/ls1intum/Artemis/blob/
 - 1,822 lines of code, cyclomatic complexity 139
 - 55 authors over its lifetime, used by 1 class
 - hotspot #3 of 6,730 files (changes × size)
+- most complex of its 53 functions: ngOnInit (complexity 19, lines 306–490); save (complexity 17, lines 648–702)
 - methods share little state: 21% of method pairs use a common field (TCC); 44 of 73 fields are used by at most 2 of 51 methods
 - 14 of its 15 injected dependencies serve at most 2 methods: accountService only in ngOnInit; activatedRoute only in ngOnInit; competencyOrchestrationApiService only in ngOnInit
 - usually changes together with Course (25×), Course (22×), Constants (11×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, oversized component: high churn and complexity coincide with many narrowly used dependencies and a broad mix of form, save, organization, and image behavior. Changes are therefore harder to isolate and review, increasing the risk that edits for one concern affect another. Start by extracting organization synchronization into a focused service, beginning with `syncCourseOrganizations` and `toOrganizationIdSet`.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, oversized component: it combines initialization, validation, persistence, and other course-management behavior, while many injected dependencies serve few methods (lines 148–162, 648–797). Its high complexity and frequent changes make edits harder to isolate and increase regression risk; first extract the course-save and organization-sync orchestration into a focused service, keeping the component responsible for UI interaction.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 named classes and members exist; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
 >
-> Cited: `course-update.component.ts:148-161`, `course-update.component.ts:737-759`
+> Cited: `course-update.component.ts:148-162`, `course-update.component.ts:648-797`
 
-Code: [`course-update.component.ts:148-1129`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L148-L1129)
+Code: [`course-update.component.ts:148-1129`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L148-L1129), [`course-update.component.ts:306-490`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L306-L490), [`course-update.component.ts:648-702`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L648-L702)
 
 ## Main modules
 
@@ -199,21 +202,21 @@ The 15 largest of 76 modules. Depends on / used by count other modules; instabil
 
 | Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `java/hyperion` | Provides services and data structures for generation jobs, prompts, and specification-fidelity and agent-verification reports. | 411 | 41,906 | 19 | 4 | 0.83 | 365 |
-| `ts/course` | Provides course models, management services, and course interface components. | 158 | 31,209 | 30 | 26 | 0.54 | 500 |
-| `ts/exercise` | Provides exercise, submission, result, and participation models, services, and components. | 204 | 29,808 | 22 | 26 | 0.46 | 490 |
-| `ts/programming` | Provides models, services, and components for programming exercises, submissions, configuration, and code editing. | 195 | 29,705 | 20 | 17 | 0.54 | 462 |
-| `java/core` | Provides shared domain types, configuration, services, repositories, and exceptions. | 530 | 28,613 | 25 | 33 | 0.43 | 579 |
-| `ts/exam` | Provides exam models, management and participation services, and user-interface components for exam workflows. | 139 | 24,895 | 18 | 14 | 0.56 | 329 |
-| `java/programming` | Manages programming exercises, submissions, participations, repositories, build configurations, and test cases. | 267 | 24,740 | 21 | 22 | 0.49 | 549 |
-| `ts/communication` | Provides conversation and post models, communication services, and components. | 119 | 23,092 | 15 | 9 | 0.62 | 280 |
-| `ts/quiz` | Provides models, services, and components for quiz exercises, question types, answers, and submissions. | 115 | 21,057 | 14 | 7 | 0.67 | 253 |
-| `java/exercise` | Manages exercises, participation, submissions, teams, and their related services and data transfer objects. | 248 | 19,985 | 24 | 27 | 0.47 | 447 |
-| `ts/admin` | Provides administrative interfaces and services for organizations, metrics, notifications, legal documents, and other management data. | 127 | 18,327 | 15 | 10 | 0.60 | 247 |
-| `ts/lecture` | Provides lecture and lecture-unit models, services, and components for lecture content. | 81 | 17,590 | 14 | 7 | 0.67 | 237 |
-| `java/assessment` | Models assessment results, feedback, grading criteria and scales, example submissions, and related repositories, services, and web endpoints. | 216 | 15,987 | 17 | 22 | 0.44 | 273 |
-| `java/atlas` | Manages course competencies, taxonomies, prerequisites, learning-object links and progress through domain models, APIs, repositories, and services. | 216 | 15,010 | 15 | 17 | 0.47 | 361 |
-| `ts/hyperion` | Provides services and components for AI-assisted exercise generation and related quiz-generation workflows. | 64 | 14,844 | 14 | 8 | 0.64 | 82 |
+| `java/hyperion` |  | 411 | 41,906 | 19 | 4 | 0.83 | 365 |
+| `ts/course` |  | 158 | 31,209 | 30 | 26 | 0.54 | 500 |
+| `ts/exercise` |  | 204 | 29,808 | 22 | 26 | 0.46 | 490 |
+| `ts/programming` |  | 195 | 29,705 | 20 | 17 | 0.54 | 462 |
+| `java/core` |  | 530 | 28,613 | 25 | 33 | 0.43 | 579 |
+| `ts/exam` |  | 139 | 24,895 | 18 | 14 | 0.56 | 329 |
+| `java/programming` |  | 267 | 24,740 | 21 | 22 | 0.49 | 549 |
+| `ts/communication` |  | 119 | 23,092 | 15 | 9 | 0.62 | 280 |
+| `ts/quiz` |  | 115 | 21,057 | 14 | 7 | 0.67 | 253 |
+| `java/exercise` |  | 248 | 19,985 | 24 | 27 | 0.47 | 447 |
+| `ts/admin` |  | 127 | 18,327 | 15 | 10 | 0.60 | 247 |
+| `ts/lecture` |  | 81 | 17,590 | 14 | 7 | 0.67 | 237 |
+| `java/assessment` |  | 216 | 15,987 | 17 | 22 | 0.44 | 273 |
+| `java/atlas` |  | 216 | 15,010 | 15 | 17 | 0.47 | 361 |
+| `ts/hyperion` |  | 64 | 14,844 | 14 | 8 | 0.64 | 82 |
 
 Module descriptions are written by an LLM from class names, roles and dependencies only.
 
@@ -306,10 +309,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 13,075 | 4,945 (3,091) | $0.0048 |
+| Headline assessments | 10 | 13,224 | 5,409 (3,488) | $0.0051 |
 | Module descriptions | 8 | 10,929 | 4,308 (2,288) | $0.0042 |
 | Before/after verdicts | 8 | 5,475 | 2,974 (2,259) | $0.0024 |
-| Total | 26 | 29,479 | 12,227 (7,638) | $0.0115 |
+| Total | 26 | 29,628 | 12,691 (8,035) | $0.0118 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

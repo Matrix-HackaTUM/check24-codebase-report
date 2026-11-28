@@ -26,6 +26,7 @@ def run(out: Path) -> dict:
         module_of.update(_assign_modules(files, root, lang, sep, outside_depth))
 
     nodes = {}
+    all_functions: dict[str, list[dict]] = {}
     for f in parsed:
         path = f["file"]
         inv = inventory.get(path, {})
@@ -56,6 +57,10 @@ def run(out: Path) -> dict:
         if parts:
             nodes[path]["companions"] = parts
             nodes[path]["own_loc"] = inv.get("code", 0)
+        functions = _functions(f)
+        all_functions[path] = functions
+        nodes[path]["functions"] = len(functions)
+        nodes[path]["max_complexity"] = max((fn["complexity"] for fn in functions), default=0)
         cohesion = (primary or {}).get("cohesion")
         if cohesion:
             nodes[path]["cohesion"] = cohesion
@@ -96,7 +101,9 @@ def run(out: Path) -> dict:
         "roots": roots,
         "schema_version": SCHEMA_VERSION,
     }, compact=True)
-    update_stats(out, modules=len(modules), edges=len(edge_list))
+    write_json(out / "functions.json", {k: v for k, v in sorted(all_functions.items()) if v}, compact=True)
+    update_stats(out, modules=len(modules), edges=len(edge_list),
+                 functions=sum(len(v) for v in all_functions.values()))
     return _summary(node_list, edge_list, modules, module_edges)
 
 
@@ -181,6 +188,12 @@ def _edge(a: str, b: str, weight: int, first_line: dict, template_ref: dict, rel
     else:
         edge["file"], edge["line"] = template_ref[(a, b)]
     return edge
+
+
+def _functions(f: dict) -> list[dict]:
+    found = [{**fn, "type": t["name"]} for t in f["types"] for fn in t.get("functions", [])]
+    found += [{**fn, "type": None} for fn in f.get("functions", [])]
+    return sorted(found, key=lambda fn: (fn["start_line"], fn["name"]))
 
 
 def _instability(fan_in: int, fan_out: int) -> float:

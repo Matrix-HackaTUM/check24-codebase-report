@@ -43,6 +43,8 @@ export type ClassNode = {
   kind?: string;
   role?: string;
   methods?: number;
+  functions?: number;
+  max_complexity?: number;
   public_methods?: number;
   fields?: number;
   cohesion?: { tcc: number; dependencies?: number; narrow_dependencies?: number; lcom4: number; methods: number };
@@ -165,4 +167,23 @@ export function shortFile(path: string): string {
 
 export function span(loc: Location): string {
   return loc.start_line === loc.end_line ? `${loc.start_line}` : `${loc.start_line}–${loc.end_line}`;
+}
+
+export type FunctionInfo = {
+  name: string;
+  type: string | null;
+  start_line: number;
+  end_line: number;
+  complexity: number;
+  public: boolean;
+  static: boolean;
+  fields: string[];
+  calls: string[];
+};
+
+const functionCache = new Map<string, Promise<Record<string, FunctionInfo[]>>>();
+
+export function loadFunctions(repo: string): Promise<Record<string, FunctionInfo[]>> {
+  if (!functionCache.has(repo)) functionCache.set(repo, load<Record<string, FunctionInfo[]>>(`${repo}/functions.json`));
+  return functionCache.get(repo)!;
 }

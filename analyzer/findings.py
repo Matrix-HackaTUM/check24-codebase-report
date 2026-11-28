@@ -30,9 +30,11 @@ MAX_LOCATIONS = 12
 def run(out: Path) -> dict:
     meta = load_meta(out)
     graph = read_json(out / "graph.json")
+    functions = read_json(out / "functions.json") if (out / "functions.json").exists() else {}
     parsed = read_json(out / "parse.json")["files"]
     cochange = read_json(out / "history.json")["cochange"]
     ctx = Context(meta["permalink_base"], graph, parsed, cochange)
+    ctx.functions = functions
 
     findings = []
     findings += _module_cycles(ctx)
@@ -270,6 +272,8 @@ def _god_classes(ctx: Context, member_of: dict[str, str], crossing: dict[str, li
         if node["hotspot"] >= t["hotspot"]:
             facts.append(f"also hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
         facts += crossing.get(node["id"], [])
+        locations = [ctx.class_location(node["id"])]
+        _add_functions(ctx, node, facts, locations)
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         high = node["loc"] >= t["loc_high"] and node["fan_in"] >= t["fan_in_high"]
@@ -278,7 +282,7 @@ def _god_classes(ctx: Context, member_of: dict[str, str], crossing: dict[str, li
             f"{node['label']}: {node['fan_in']} dependents, {node['loc']:,} LOC, "
             f"changed {node['churn']}× in the last year",
             [node["id"]], facts, _node_metrics(node, len(dependent_modules)),
-            [ctx.class_location(node["id"])], "class",
+            locations, "class",
         ))
     return findings
 
@@ -372,6 +376,8 @@ def _hotspots(ctx: Context, member_of: dict[str, str], crossing: dict[str, list[
             facts.append(f"part of {member_of[node['id']]}")
         facts.append(f"hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
         facts += crossing.get(node["id"], [])
+        locations = [ctx.class_location(node["id"])]
+        _add_functions(ctx, node, facts, locations)
         _add_cohesion(node, facts)
         _add_cochange(ctx, node["id"], facts)
         dependent_modules = {ctx.nodes[p]["module"] for p in ctx.g.predecessors(node["id"])}
@@ -379,9 +385,28 @@ def _hotspots(ctx: Context, member_of: dict[str, str], crossing: dict[str, list[
             "hotspot", node["id"], "high" if node["hotspot"] >= t["hotspot_high"] else "medium",
             f"{node['label']}: {node['loc']:,} LOC changed {node['churn']}× in the last year",
             [node["id"]], facts, _node_metrics(node, len(dependent_modules)),
-            [ctx.class_location(node["id"])], "class",
+            locations, "class",
         ))
     return findings
+
+
+COMPLEX_FUNCTION = 10
+LISTED_FUNCTIONS = 3
+
+
+def _complex_functions(ctx: "Context", file: str) -> list[dict]:
+    fns = [fn for fn in ctx.functions.get(file, []) if fn["complexity"] >= COMPLEX_FUNCTION]
+    return sorted(fns, key=lambda fn: (-fn["complexity"], fn["start_line"]))[:LISTED_FUNCTIONS]
+
+
+def _add_functions(ctx: "Context", node: dict, facts: list[str], locations: list[dict]) -> None:
+    complex_ones = _complex_functions(ctx, node["id"])
+    if not complex_ones:
+        return
+    total = len(ctx.functions.get(node["id"], []))
+    facts.append(f"most complex of its {total} functions: " + "; ".join(
+        f"{fn['name']} (complexity {fn['complexity']}, lines {fn['start_line']}–{fn['end_line']})" for fn in complex_ones))
+    locations += [ctx.link(node["id"], fn["start_line"], fn["end_line"]) for fn in complex_ones]
 
 
 def _add_cohesion(node: dict, facts: list[str]) -> None:

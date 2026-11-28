@@ -140,17 +140,18 @@ Code: [`UserCoreModelSchema.java:23`](https://github.com/keycloak/keycloak/blob/
 - 26 authors over its lifetime, used by 6 classes
 - part of the 352-class dependency cycle through OIDCLoginProtocol
 - hotspot #1 of 6,303 files (changes × size)
+- most complex of its 53 functions: requestCredential (complexity 45, lines 781–1112); createCredentialOffer (complexity 23, lines 463–626); validateRequestEncryption (complexity 20, lines 1120–1207)
 - methods share little state: 26% of method pairs use a common field (TCC); 4 of 6 fields are used by at most 2 of 47 methods
 - 1 of its 1 injected dependencies serve at most 2 methods: timeProvider only in createCredentialOffer, getVCToSign
 - usually changes together with PreAuthorizedCodeGrantType (24×), OID4VCAuthorizationDetailsProcessor (18×), OID4VCIssuerWellKnownProvider (12×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion endpoint: despite 1,451 LOC and 72 changes in the past year, only 26% of method pairs share a field, and the class spans offer creation, request encryption/decryption, proof handling, and response encryption [`OID4VCIssuerEndpoint.java:393-466`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L393-L466); [`OID4VCIssuerEndpoint.java:1120-1217`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L1120-L1217); [`OID4VCIssuerEndpoint.java:1397-1501`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L1397-L1501). Concentrating these frequently changing responsibilities in one class makes edits harder to isolate and increases regression and coordination risk; the excerpt does not establish specific behavioral coupling between those paths. First, extract request encryption and decryption into a focused collaborator, leaving the endpoint to orchestrate that work.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion endpoint combining credential-offer creation with credential-request validation, encryption, and issuance; the large, complex request flow and low shared-field use suggest these responsibilities can be separated [`OID4VCIssuerEndpoint.java:466-628`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L466-L628); [`OID4VCIssuerEndpoint.java:785-1217`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L785-L1217). With frequent changes and tightly coupled neighboring classes, modifying this endpoint risks making unrelated issuance paths harder to reason about and increasing regression risk. First, extract request parsing, encryption, and validation from `requestCredential` into a dedicated collaborator, keeping the endpoint as the orchestration boundary.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; all 3 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; no numbers to check.
 >
-> Cited: `OID4VCIssuerEndpoint.java:393-466`, `OID4VCIssuerEndpoint.java:1120-1217`, `OID4VCIssuerEndpoint.java:1397-1501`
+> Cited: `OID4VCIssuerEndpoint.java:466-628`, `OID4VCIssuerEndpoint.java:785-1217`
 
-Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L161-L2048)
+Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L161-L2048), [`OID4VCIssuerEndpoint.java:781-1112`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L781-L1112), [`OID4VCIssuerEndpoint.java:463-626`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L463-L626) and 1 more
 
 ### 9. AuthenticationManager: 79 dependents, 1,396 LOC, changed 28× in the last year
 
@@ -163,15 +164,16 @@ Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloa
 - part of the 352-class dependency cycle through OIDCLoginProtocol
 - also hotspot #4 of 6,303 files (changes × size)
 - crosses the layering (1 dependency): depends on the web layer
+- most complex of its 74 functions: createOrJoinLogoutSession (complexity 21, lines 414–482); verifyIdentityToken (complexity 16, lines 1639–1737); executeAction (complexity 11, lines 1428–1495)
 - usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a god class combining distinct authentication responsibilities, including logout flows, required-action handling, and token verification [`AuthenticationManager.java:306-516`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L516); [`AuthenticationManager.java:1233-1413`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1413); [`AuthenticationManager.java:1639-1770`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1770). With 79 dependents and frequent changes, edits to one concern can have a broad regression surface and are harder to isolate. First, map the callers and contracts of the logout methods, then extract that cohesive flow into a focused component.
+> **Assessment (gpt-6-luna):** The evidence points to a god class combining distinct authentication, logout, required-action, and token-verification responsibilities, as shown by the separate method groups in `AuthenticationManager` [`AuthenticationManager.java:306-414`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L414); [`AuthenticationManager.java:1233-1408`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1408); [`AuthenticationManager.java:1639-1737`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1737). With 79 dependents across 10 modules and frequent changes, modifying one flow risks unintended effects across other flows and callers. First, extract the logout lifecycle into a focused component, initially keeping the existing methods as delegating entry points to limit disruption.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
+> Checked: 3 cited line ranges exist in the code it was shown; the named class exists; all 2 numbers found in the facts or code.
 >
-> Cited: `AuthenticationManager.java:306-516`, `AuthenticationManager.java:1233-1413`, `AuthenticationManager.java:1639-1770`
+> Cited: `AuthenticationManager.java:306-414`, `AuthenticationManager.java:1233-1408`, `AuthenticationManager.java:1639-1737`
 
-Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L1924)
+Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L1924), [`AuthenticationManager.java:414-482`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L414-L482), [`AuthenticationManager.java:1639-1737`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1737) and 1 more
 
 ### 10. KeycloakProcessor: 1,046 LOC changed 31× in the last year
 
@@ -181,15 +183,16 @@ Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keyclo
 - 1,046 lines of code, cyclomatic complexity 198
 - 30 authors over its lifetime, used by 1 class
 - hotspot #7 of 6,303 files (changes × size)
+- most complex of its 64 functions: produceUserDefinedPersistenceUnits (complexity 24, lines 516–587); enlistMappingFileEntities (complexity 17, lines 589–639); loadDeployedScriptProviders (complexity 10, lines 1126–1160)
 - usually changes together with KeycloakRecorder (54×), PropertyMappers (35×), Picocli (22×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a high-churn, high-complexity processor that combines distinct responsibilities, including datasource checks, persistence-unit handling, and provider loading [`KeycloakProcessor.java:362-477`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L362-L477); [`KeycloakProcessor.java:589-762`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L762); [`KeycloakProcessor.java:1075-1162`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L1075-L1162). Changes are therefore harder to isolate and may affect unrelated build-time behavior; a concrete first step is to extract persistence-unit discovery and configuration into a focused component, with tests around its current behavior.
+> **Assessment (gpt-6-luna):** The evidence points to a high-churn, high-complexity processor combining distinct build-time responsibilities, including persistence-unit handling, routing/configuration, health checks, and script-provider loading [`KeycloakProcessor.java:296-362`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L296-L362); [`KeycloakProcessor.java:477-589`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L477-L589); [`KeycloakProcessor.java:1126-1162`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L1126-L1162). With 31 changes and complexity 198, modifying one concern risks regressions in others and makes behavior harder to understand and verify. Start by extracting persistence-unit handling into a focused component, beginning with the most complex persistence-unit method identified in the findings.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 3 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
 >
-> Cited: `KeycloakProcessor.java:362-477`, `KeycloakProcessor.java:589-762`, `KeycloakProcessor.java:1075-1162`
+> Cited: `KeycloakProcessor.java:296-362`, `KeycloakProcessor.java:477-589`, `KeycloakProcessor.java:1126-1162`
 
-Code: [`KeycloakProcessor.java:200-1315`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L200-L1315)
+Code: [`KeycloakProcessor.java:200-1315`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L200-L1315), [`KeycloakProcessor.java:516-587`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L516-L587), [`KeycloakProcessor.java:589-639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L639) and 1 more
 
 ## Main modules
 
@@ -305,10 +308,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,379 | 6,540 (4,390) | $0.0048 |
+| Headline assessments | 10 | 14,555 | 6,019 (3,920) | $0.0054 |
 | Module descriptions | 12 | 15,735 | 7,050 (3,918) | $0.0066 |
 | Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
-| Total | 31 | 34,391 | 16,089 (10,032) | $0.0134 |
+| Total | 31 | 34,567 | 15,568 (9,562) | $0.0140 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

@@ -4,10 +4,10 @@
     "findings": 107,
     "high": 29,
     "llm_usage": {
-      "completion_tokens": 12227,
-      "cost_usd": 0.011462,
-      "prompt_tokens": 29479,
-      "reasoning_tokens": 7638,
+      "completion_tokens": 12691,
+      "cost_usd": 0.011763,
+      "prompt_tokens": 29628,
+      "reasoning_tokens": 8035,
       "requests": 26
     },
     "name": "artemis",
@@ -26,6 +26,7 @@
     "stats": {
       "edges": 41050,
       "files": 8399,
+      "functions": 38115,
       "loc": 681086,
       "modules": 76
     },
@@ -52,10 +53,10 @@
     "findings": 130,
     "high": 24,
     "llm_usage": {
-      "completion_tokens": 16089,
-      "cost_usd": 0.01341,
-      "prompt_tokens": 34391,
-      "reasoning_tokens": 10032,
+      "completion_tokens": 15568,
+      "cost_usd": 0.013957,
+      "prompt_tokens": 34567,
+      "reasoning_tokens": 9562,
       "requests": 31
     },
     "name": "keycloak",
@@ -74,6 +75,7 @@
     "stats": {
       "edges": 37909,
       "files": 6516,
+      "functions": 49335,
       "loc": 530207,
       "modules": 120
     },
@@ -100,10 +102,10 @@
     "findings": 165,
     "high": 24,
     "llm_usage": {
-      "completion_tokens": 16697,
-      "cost_usd": 0.016117,
-      "prompt_tokens": 42123,
-      "reasoning_tokens": 9395,
+      "completion_tokens": 16650,
+      "cost_usd": 0.016109,
+      "prompt_tokens": 42259,
+      "reasoning_tokens": 9175,
       "requests": 36
     },
     "name": "thingsboard",
@@ -122,6 +124,7 @@
     "stats": {
       "edges": 53843,
       "files": 9883,
+      "functions": 49792,
       "loc": 882860,
       "modules": 177
     },

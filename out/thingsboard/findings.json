@@ -4463,6 +4463,7 @@
         "6 authors over its lifetime, used by 2 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #1 of 7,768 files (changes × size)",
+        "most complex of its 129 functions: initFormStep (complexity 21, lines 1312–1366); planEntityStep (complexity 21, lines 2407–2446); resolveVariable (complexity 20, lines 952–990)",
         "methods share little state: 13% of method pairs use a common field (TCC); 18 of 48 fields are used by at most 2 of 120 methods",
         "6 of its 17 injected dependencies serve at most 2 methods: destroyRef only in generateDashboardWithAi; dialogService only in checkConnection; resourcesService only in addDefaultConverters",
         "usually changes together with DefaultIotHubService (21×), iot-hub/iot-hub-installed-item.models.ts (18×), IotHubApiService (17×)"
@@ -4485,20 +4486,15 @@
     "headline": true,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion, high-complexity dialog combining wizard navigation, template resolution, and package planning in one class (ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:623-674, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:941-1016, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:2358-2481). With frequent changes and little shared state between methods, edits to one concern can increase regression risk in others; a concrete first step is to extract package/entity planning, starting with planPackage and its related helpers, into a service and leave the component to coordinate the UI.",
+    "llm_assessment": "The evidence points to a low-cohesion component combining wizard form setup with entity construction and package planning, alongside high complexity and frequent change. That makes changes harder to isolate and verify, since a modification to one workflow risks affecting others in a heavily changed component. First, extract the entity-planning and construction responsibilities into a focused service, starting with the package-planning and entity-building methods (ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:1996-2079, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:2358-2588).",
     "llm_citations": [
       {
-        "end_line": 674,
+        "end_line": 2079,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
-        "start_line": 623
+        "start_line": 1996
       },
       {
-        "end_line": 1016,
-        "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
-        "start_line": 941
-      },
-      {
-        "end_line": 2481,
+        "end_line": 2588,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
         "start_line": 2358
       }
@@ -4516,6 +4512,24 @@
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L368-L2616",
         "start_line": 368
+      },
+      {
+        "end_line": 1366,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L1312-L1366",
+        "start_line": 1312
+      },
+      {
+        "end_line": 2446,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L2407-L2446",
+        "start_line": 2407
+      },
+      {
+        "end_line": 990,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L952-L990",
+        "start_line": 952
       }
     ],
     "nodes": [
@@ -4535,6 +4549,7 @@
         "5 authors over its lifetime, used by 3 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #2 of 7,768 files (changes × size)",
+        "most complex of its 69 functions: loadItems (complexity 12, lines 684–723)",
         "methods share little state: 14% of method pairs use a common field (TCC); 24 of 54 fields are used by at most 2 of 66 methods",
         "4 of its 6 injected dependencies serve at most 2 methods: route only in ngOnInit; router only in navigateToCreator; translate only in getSubtypeLabel",
         "usually changes together with TbIotHubHomeComponent (23×), TbIotHubItemDetailDialogComponent (18×), TbIotHubSearchComponent (16×)"
@@ -4557,17 +4572,17 @@
     "headline": true,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion component that combines browsing, filtering and pagination with installed-item actions and navigation (ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:255-479; ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:533-596). Its size, complexity and frequent changes make modifications harder to isolate and validate; a concrete first step is to extract filter state and operations into a focused unit, then test that boundary before splitting further.",
+    "llm_assessment": "The evidence points to a low-cohesion, high-churn component that combines browsing and filter state with item-management actions and navigation (ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:255-452; ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:547-596). This makes changes risky because a change to one concern can interact with others in a complex, frequently modified class; first extract the filter state and operations into a focused unit, with tests for its behavior.",
     "llm_citations": [
       {
-        "end_line": 479,
+        "end_line": 452,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
         "start_line": 255
       },
       {
         "end_line": 596,
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
-        "start_line": 533
+        "start_line": 547
       }
     ],
     "llm_confidence": "high",
@@ -4583,6 +4598,12 @@
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724",
         "start_line": 38
+      },
+      {
+        "end_line": 723,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L684-L723",
+        "start_line": 684
       }
     ],
     "nodes": [
@@ -4601,6 +4622,7 @@
         "1,163 lines of code, cyclomatic complexity 325",
         "6 authors over its lifetime, used by 1 class",
         "hotspot #3 of 7,768 files (changes × size)",
+        "most complex of its 47 functions: updateItemVersion (complexity 20, lines 424–515); findKeptEntities (complexity 19, lines 862–916); installPlan (complexity 17, lines 1206–1294)",
         "methods share little state: 11% of method pairs use a common field (TCC); 13 of 26 fields are used by at most 2 of 37 methods",
         "11 of its 24 injected dependencies serve at most 2 methods: accessControlService only in checkEntityGroup; assetProfileService only in setAsDefaultRuleChain; converterService only in findDevicePackageEntity",
         "usually changes together with TbDeviceInstallDialogComponent (21×), IotHubService (20×), IotHubApiService (17×)"
@@ -4623,17 +4645,22 @@
     "headline": true,
     "id": "hotspot:application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion service combining item installation and updates, device-package/entity management, deletion, and install-plan orchestration, alongside high complexity and frequent churn; changing one workflow therefore risks regressions in other behaviors that share the class. Start by extracting the install-plan and rollback workflow into a dedicated collaborator, then test it independently of the item lifecycle operations.",
+    "llm_assessment": "The evidence points to a low-cohesion service combining distinct installation, update, kept-entity, deletion, and install-plan workflows, with little shared state across methods; the excerpt shows these responsibilities collected in one class (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:112-112, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:425-425, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:863-863, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1207-1207). With frequent changes and high complexity, changing one workflow risks unintended effects on other responsibilities; a concrete first step is to extract the kept-entity and device-package validation/deletion cluster into a focused service (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:863-863, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:980-980, application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java:1014-1014).",
     "llm_citations": [
       {
-        "end_line": 407,
+        "end_line": 112,
         "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
-        "start_line": 162
+        "start_line": 112
       },
       {
-        "end_line": 1345,
+        "end_line": 425,
         "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
-        "start_line": 1089
+        "start_line": 425
+      },
+      {
+        "end_line": 863,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+        "start_line": 863
       }
     ],
     "llm_confidence": "high",
@@ -4649,6 +4676,24 @@
         "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L108-L1353",
         "start_line": 108
+      },
+      {
+        "end_line": 515,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L424-L515",
+        "start_line": 424
+      },
+      {
+        "end_line": 916,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L862-L916",
+        "start_line": 862
+      },
+      {
+        "end_line": 1294,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java#L1206-L1294",
+        "start_line": 1206
       }
     ],
     "nodes": [
@@ -4795,6 +4840,7 @@
         "1,412 lines of code, cyclomatic complexity 122",
         "4 authors over its lifetime, used by 2 classes",
         "hotspot #4 of 7,768 files (changes × size)",
+        "most complex of its 38 functions: deleteInstalledItem (complexity 13, lines 418–439)",
         "methods share little state: 9% of method pairs use a common field (TCC); 23 of 41 fields are used by at most 2 of 37 methods",
         "2 of its 5 injected dependencies serve at most 2 methods: translate only in getItemTypeLabel; breakpointObserver only in ngOnInit, updateCardCounts",
         "usually changes together with TbIotHubBrowseComponent (23×), TbIotHubSearchComponent (16×), TbIotHubItemDetailDialogComponent (14×)"
@@ -4824,6 +4870,12 @@
         "file": "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts#L55-L555",
         "start_line": 55
+      },
+      {
+        "end_line": 439,
+        "file": "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts#L418-L439",
+        "start_line": 418
       }
     ],
     "nodes": [
@@ -4842,6 +4894,7 @@
         "2,474 lines of code, cyclomatic complexity 356",
         "15 authors over its lifetime, used by 10 classes",
         "hotspot #6 of 7,768 files (changes × size)",
+        "most complex of its 118 functions: init (complexity 21, lines 519–586); ngOnInit (complexity 17, lines 400–502); updateMainLayoutSize (complexity 17, lines 884–924)",
         "methods share little state: 30% of method pairs use a common field (TCC); 32 of 98 fields are used by at most 2 of 112 methods",
         "10 of its 30 injected dependencies serve at most 2 methods: breakpointObserver only in ngOnInit; document only in cleanupDashboardCss; entityService only in init",
         "usually changes together with DashboardUtilsService (26×), LayoutWidgetsArray (23×), DashboardLayoutComponent (20×)"
@@ -4871,6 +4924,24 @@
         "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L154-L1986",
         "start_line": 154
+      },
+      {
+        "end_line": 586,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L519-L586",
+        "start_line": 519
+      },
+      {
+        "end_line": 502,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L400-L502",
+        "start_line": 400
+      },
+      {
+        "end_line": 924,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts#L884-L924",
+        "start_line": 884
       }
     ],
     "nodes": [
@@ -4889,6 +4960,7 @@
         "5,799 lines of code, cyclomatic complexity 845",
         "30 authors over its lifetime, used by 3 classes",
         "hotspot #5 of 7,768 files (changes × size)",
+        "most complex of its 629 functions: getCalculatedFields (complexity 10, lines 4361–4399)",
         "methods share little state: 92% of method pairs use a common field (TCC); 8 of 11 fields are used by at most 2 of 572 methods",
         "1 of its 2 injected dependencies serve at most 2 methods: loginRestTemplate only in doLogin, refreshToken",
         "usually changes together with EdgeController (12×), DeviceController (8×), BaseController (5×)"
@@ -4918,6 +4990,12 @@
         "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java#L304-L6563",
         "start_line": 304
+      },
+      {
+        "end_line": 4399,
+        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java#L4361-L4399",
+        "start_line": 4361
       }
     ],
     "nodes": [
@@ -5089,6 +5167,7 @@
         "changed in 13 commits in the last 12 months by 30 authors overall",
         "part of the 3-class dependency cycle through BaseController",
         "also hotspot #18 of 7,768 files (changes × size)",
+        "most complex of its 140 functions: checkEntityId (complexity 46, lines 1056–1110); handleException (complexity 18, lines 616–655); saveGroupEntity (complexity 16, lines 971–1015)",
         "methods share little state: 1% of method pairs use a common field (TCC); 53 of 88 fields are used by at most 2 of 120 methods",
         "52 of its 84 injected dependencies serve at most 2 methods: agentAppEventService only in checkAgentAppEventId; agentAppService only in checkAgentAppId; agentAppUnitService only in checkAgentAppUnitId",
         "usually changes together with DeviceController (45×), RuleChainController (25×), AlarmController (22×)"
@@ -5118,6 +5197,24 @@
         "file": "application/src/main/java/org/thingsboard/server/controller/BaseController.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/BaseController.java#L311-L1776",
         "start_line": 311
+      },
+      {
+        "end_line": 1110,
+        "file": "application/src/main/java/org/thingsboard/server/controller/BaseController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/BaseController.java#L1056-L1110",
+        "start_line": 1056
+      },
+      {
+        "end_line": 655,
+        "file": "application/src/main/java/org/thingsboard/server/controller/BaseController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/BaseController.java#L616-L655",
+        "start_line": 616
+      },
+      {
+        "end_line": 1015,
+        "file": "application/src/main/java/org/thingsboard/server/controller/BaseController.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/BaseController.java#L971-L1015",
+        "start_line": 971
       }
     ],
     "nodes": [
@@ -5136,6 +5233,7 @@
         "1,068 lines of code, cyclomatic complexity 336",
         "12 authors over its lifetime, used by 0 classes",
         "hotspot #8 of 7,768 files (changes × size)",
+        "most complex of its 43 functions: customOpenApiCustomizer (complexity 32, lines 452–622); mapAwareConverter (complexity 20, lines 332–404); resolvePropertyOrder (complexity 20, lines 1254–1311)",
         "methods share little state: 1% of method pairs use a common field (TCC); 19 of 19 fields are used by at most 2 of 27 methods",
         "methods fall into 2 groups that share no fields (LCOM4 6): 19 methods using apiPath, excludeApiPath, groupName; 4 methods using appVersion, contactEmail, contactName",
         "usually changes together with AdminController (6×), DashboardController (5×), EntityRelationController (5×)"
@@ -5165,6 +5263,24 @@
         "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L88-L1321",
         "start_line": 88
+      },
+      {
+        "end_line": 622,
+        "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L452-L622",
+        "start_line": 452
+      },
+      {
+        "end_line": 404,
+        "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L332-L404",
+        "start_line": 332
+      },
+      {
+        "end_line": 1311,
+        "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java#L1254-L1311",
+        "start_line": 1254
       }
     ],
     "nodes": [
@@ -5295,6 +5411,7 @@
         "1,935 lines of code, cyclomatic complexity 354",
         "3 authors over its lifetime, used by 0 classes",
         "hotspot #9 of 7,768 files (changes × size)",
+        "most complex of its 87 functions: deleteEntity (complexity 20, lines 2140–2202); prepareInstructions (complexity 19, lines 650–762); parseTimeExpression (complexity 16, lines 1908–1933)",
         "methods share little state: 4% of method pairs use a common field (TCC); 30 of 43 fields are used by at most 2 of 75 methods",
         "24 of its 37 injected dependencies serve at most 2 methods: calculatedFieldReprocessingService only in reprocessCf; deviceConnectivityService only in prepareDockerComposeFile; deviceCredentialsService only in provisionDevices",
         "usually changes together with DefaultIotHubService (10×), TbIotHubInstallDialogComponent (9×)"
@@ -5324,6 +5441,24 @@
         "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L190-L2221",
         "start_line": 190
+      },
+      {
+        "end_line": 2202,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L2140-L2202",
+        "start_line": 2140
+      },
+      {
+        "end_line": 762,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L650-L762",
+        "start_line": 650
+      },
+      {
+        "end_line": 1933,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java#L1908-L1933",
+        "start_line": 1908
       }
     ],
     "nodes": [
@@ -5505,6 +5640,7 @@
         "2,913 lines of code, cyclomatic complexity 239",
         "12 authors over its lifetime, used by 3 classes",
         "hotspot #10 of 7,768 files (changes × size)",
+        "most complex of its 86 functions: createRuleChainModel (complexity 20, lines 574–703); pasteRuleChainObjects (complexity 18, lines 1241–1333); initHotKeys (complexity 13, lines 399–504)",
         "methods share little state: 22% of method pairs use a common field (TCC); 26 of 69 fields are used by at most 2 of 67 methods",
         "7 of its 14 injected dependencies serve at most 2 methods: changeDetector only in ngAfterViewChecked; popoverService only in toggleVersionControl; renderer only in toggleVersionControl",
         "usually changes together with RuleNodeConfigurationComponent (24×), RuleNodeDetailsComponent (23×), RuleChainModule (9×)"
@@ -5534,6 +5670,24 @@
         "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L104-L1979",
         "start_line": 104
+      },
+      {
+        "end_line": 703,
+        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L574-L703",
+        "start_line": 574
+      },
+      {
+        "end_line": 1333,
+        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L1241-L1333",
+        "start_line": 1241
+      },
+      {
+        "end_line": 504,
+        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts#L399-L504",
+        "start_line": 399
       }
     ],
     "nodes": [
@@ -5555,6 +5709,7 @@
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "also hotspot #11 of 7,768 files (changes × size)",
         "crosses the layering (1 dependency): depends on components or services",
+        "most complex of its 11 functions: menuItemToMenuSection (complexity 16, lines 2386–2430); buildCustomMenuSection (complexity 10, lines 2474–2530)",
         "usually changes together with MenuService (10×), HomePagesModule (7×), AdminRoutingModule (6×)"
       ],
       "metrics": {
@@ -5582,6 +5737,18 @@
         "file": "ui-ngx/src/app/core/services/menu.models.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/menu.models.ts#L1-L2585",
         "start_line": 1
+      },
+      {
+        "end_line": 2430,
+        "file": "ui-ngx/src/app/core/services/menu.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/menu.models.ts#L2386-L2430",
+        "start_line": 2386
+      },
+      {
+        "end_line": 2530,
+        "file": "ui-ngx/src/app/core/services/menu.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/menu.models.ts#L2474-L2530",
+        "start_line": 2474
       }
     ],
     "nodes": [
@@ -5600,6 +5767,7 @@
         "1,916 lines of code, cyclomatic complexity 212",
         "5 authors over its lifetime, used by 3 classes",
         "hotspot #12 of 7,768 files (changes × size)",
+        "most complex of its 72 functions: constructor (complexity 17, lines 297–426); sortInstalledVersions (complexity 13, lines 911–934)",
         "methods share little state: 5% of method pairs use a common field (TCC); 19 of 60 fields are used by at most 2 of 64 methods",
         "4 of its 8 injected dependencies serve at most 2 methods: cd only in reloadIotHubWidgets; iotHubBuiltInService only in selectBuiltInWidget; iotHubActions only in onIotHubWidgetClicked, selectBuiltInWidget",
         "usually changes together with WidgetService (10×), TbIotHubBrowseComponent (10×), DashboardPageComponent (9×)"
@@ -5629,6 +5797,18 @@
         "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts#L95-L946",
         "start_line": 95
+      },
+      {
+        "end_line": 426,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts#L297-L426",
+        "start_line": 297
+      },
+      {
+        "end_line": 934,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts#L911-L934",
+        "start_line": 911
       }
     ],
     "nodes": [
@@ -5758,6 +5938,7 @@
         "5 authors over its lifetime, used by 2 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #13 of 7,768 files (changes × size)",
+        "most complex of its 22 functions: handlePlanResult (complexity 16, lines 329–365)",
         "methods share little state: 32% of method pairs use a common field (TCC); 16 of 28 fields are used by at most 2 of 21 methods",
         "8 of its 12 injected dependencies serve at most 2 methods: assetProfileService only in resolveOverwrite; destroyRef only in initRuleChainForm; deviceProfileService only in resolveOverwrite",
         "usually changes together with DefaultIotHubService (17×), TbIotHubItemDetailDialogComponent (12×), TbIotHubUpdateDialogComponent (12×)"
@@ -5787,6 +5968,12 @@
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts#L74-L415",
         "start_line": 74
+      },
+      {
+        "end_line": 365,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts#L329-L365",
+        "start_line": 329
       }
     ],
     "nodes": [
@@ -6202,6 +6389,7 @@
         "6 authors over its lifetime, used by 3 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #14 of 7,768 files (changes × size)",
+        "most complex of its 27 functions: loadData (complexity 12, lines 356–395)",
         "methods share little state: 13% of method pairs use a common field (TCC); 19 of 31 fields are used by at most 2 of 26 methods",
         "3 of its 7 injected dependencies serve at most 2 methods: cd only in loadUpdatesCount; router only in openEntity; translate only in getItemTypeLabel, openLabel",
         "methods fall into 2 groups that share no fields (LCOM4 6): 19 methods using cd, countRun, dataSource; 3 methods using translate",
@@ -6232,6 +6420,12 @@
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts#L47-L396",
         "start_line": 47
+      },
+      {
+        "end_line": 395,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts#L356-L395",
+        "start_line": 356
       }
     ],
     "nodes": [
@@ -6251,6 +6445,7 @@
         "5 authors over its lifetime, used by 4 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #15 of 7,768 files (changes × size)",
+        "most complex of its 17 functions: getSubtypeLabel (complexity 14, lines 91–112); getPlaceholderIcon (complexity 10, lines 71–89)",
         "methods share little state: 78% of method pairs use a common field (TCC); 11 of 17 fields are used by at most 2 of 16 methods",
         "2 of its 2 injected dependencies serve at most 2 methods: iotHubApiService only in getPreviewUrl; translate only in getSubtypeLabel",
         "usually changes together with TbIotHubBrowseComponent (15×), TbIotHubItemDetailDialogComponent (12×), IotHubApiService (7×)"
@@ -6280,6 +6475,18 @@
         "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts#L17-L160",
         "start_line": 17
+      },
+      {
+        "end_line": 112,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts#L91-L112",
+        "start_line": 91
+      },
+      {
+        "end_line": 89,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts#L71-L89",
+        "start_line": 71
       }
     ],
     "nodes": [
@@ -6346,6 +6553,7 @@
         "978 lines of code, cyclomatic complexity 362",
         "2 authors over its lifetime, used by 0 classes",
         "hotspot #16 of 7,768 files (changes × size)",
+        "most complex of its 50 functions: applySteps (complexity 34, lines 422–536); validatePlan (complexity 25, lines 349–384); placement (complexity 15, lines 290–309)",
         "methods share little state: 3% of method pairs use a common field (TCC); 16 of 18 fields are used by at most 2 of 32 methods",
         "14 of its 16 injected dependencies serve at most 2 methods: attributesService only in saveConnector; converterService only in saveConverter; deviceProfileService only in saveDeviceProfile",
         "usually changes together with TbDeviceInstallDialogComponent (15×), DevicePackageRequest (9×), iot-hub/iot-hub-installed-item.models.ts (9×)"
@@ -6375,6 +6583,24 @@
         "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java#L102-L1157",
         "start_line": 102
+      },
+      {
+        "end_line": 536,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java#L422-L536",
+        "start_line": 422
+      },
+      {
+        "end_line": 384,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java#L349-L384",
+        "start_line": 349
+      },
+      {
+        "end_line": 309,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java#L290-L309",
+        "start_line": 290
       }
     ],
     "nodes": [
@@ -6457,6 +6683,7 @@
         "changed in 24 commits in the last 12 months by 5 authors overall",
         "part of the 28-class dependency cycle through ActorSystemContext",
         "also hotspot #19 of 7,768 files (changes × size)",
+        "most complex of its 53 functions: hasContextOnlyChanges (complexity 22, lines 655–701); CalculatedFieldCtx (complexity 17, lines 126–209); init (complexity 13, lines 248–290)",
         "methods share little state: 15% of method pairs use a common field (TCC); 18 of 39 fields are used by at most 2 of 39 methods",
         "1 of its 4 injected dependencies serve at most 2 methods: tbelInvokeService only in initEngine, initTbelExpression",
         "usually changes together with CalculatedFieldEntityMessageProcessor (46×), CalculatedFieldManagerMessageProcessor (46×), DefaultCalculatedFieldProcessingService (31×)"
@@ -6486,6 +6713,24 @@
         "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java#L71-L811",
         "start_line": 71
+      },
+      {
+        "end_line": 701,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java#L655-L701",
+        "start_line": 655
+      },
+      {
+        "end_line": 209,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java#L126-L209",
+        "start_line": 126
+      },
+      {
+        "end_line": 290,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java#L248-L290",
+        "start_line": 248
       }
     ],
     "nodes": [
@@ -6622,6 +6867,7 @@
         "part of the 3-class dependency cycle through EntityKeyMapping",
         "hotspot #20 of 7,768 files (changes × size)",
         "crosses the layering (1 dependency): depends on services or the web layer",
+        "most complex of its 73 functions: getOwnerId (complexity 36, lines 1085–1183); countEntitiesByQuery (complexity 26, lines 638–763); buildEntityDataSql (complexity 26, lines 843–983)",
         "methods share little state: 1% of method pairs use a common field (TCC); 25 of 28 fields are used by at most 2 of 60 methods",
         "14 of its 16 injected dependencies serve at most 2 methods: alarmRepository only in getOwnerId; assetRepository only in getOwnerId; blobEntityRepository only in getOwnerId",
         "usually changes together with EntityKeyMapping (29×), DefaultTbEntityDataSubscriptionService (6×), EntityFilterType (6×)"
@@ -6651,6 +6897,24 @@
         "file": "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java#L113-L2746",
         "start_line": 113
+      },
+      {
+        "end_line": 1183,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java#L1085-L1183",
+        "start_line": 1085
+      },
+      {
+        "end_line": 763,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java#L638-L763",
+        "start_line": 638
+      },
+      {
+        "end_line": 983,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java#L843-L983",
+        "start_line": 843
       }
     ],
     "nodes": [
@@ -6670,6 +6934,7 @@
         "11 authors over its lifetime, used by 26 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #21 of 7,768 files (changes × size)",
+        "most complex of its 56 functions: validateAndUpdateDashboard (complexity 31, lines 88–227); updateLayoutSettings (complexity 23, lines 913–983); validateAndUpdateWidgetConfig (complexity 19, lines 309–370)",
         "methods share little state: 2% of method pairs use a common field (TCC); 2 of 5 fields are used by at most 2 of 55 methods",
         "2 of its 4 injected dependencies serve at most 2 methods: entityGroupService only in createSingleEntityFilter; translate only in getBreakpointName",
         "methods fall into 2 groups that share no fields (LCOM4 16): 31 methods using timeService, utils; 6 methods using systemBreakpoints",
@@ -6700,6 +6965,24 @@
         "file": "ui-ngx/src/app/core/services/dashboard-utils.service.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/dashboard-utils.service.ts#L78-L1341",
         "start_line": 78
+      },
+      {
+        "end_line": 227,
+        "file": "ui-ngx/src/app/core/services/dashboard-utils.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/dashboard-utils.service.ts#L88-L227",
+        "start_line": 88
+      },
+      {
+        "end_line": 983,
+        "file": "ui-ngx/src/app/core/services/dashboard-utils.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/dashboard-utils.service.ts#L913-L983",
+        "start_line": 913
+      },
+      {
+        "end_line": 370,
+        "file": "ui-ngx/src/app/core/services/dashboard-utils.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/services/dashboard-utils.service.ts#L309-L370",
+        "start_line": 309
       }
     ],
     "nodes": [
@@ -6719,6 +7002,7 @@
         "14 authors over its lifetime, used by 18 classes",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "hotspot #22 of 7,768 files (changes × size)",
+        "most complex of its 49 functions: handleMobileAction (complexity 60, lines 1228–1482); handleWidgetAction (complexity 24, lines 1132–1226); openDashboardStateInSeparateDialog (complexity 17, lines 1579–1629)",
         "methods share little state: 46% of method pairs use a common field (TCC); 43 of 64 fields are used by at most 2 of 48 methods",
         "26 of its 31 injected dependencies serve at most 2 methods: alarmDataService only in ngOnInit; dashboardPageComponent only in openDashboardStateInPopover; dashboardService only in ngOnInit",
         "usually changes together with WidgetSettingsComponent (38×), WidgetSubscriptionContext (35×), WidgetContext (35×)"
@@ -6748,6 +7032,24 @@
         "file": "ui-ngx/src/app/modules/home/components/widget/widget.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget.component.ts#L132-L1875",
         "start_line": 132
+      },
+      {
+        "end_line": 1482,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget.component.ts#L1228-L1482",
+        "start_line": 1228
+      },
+      {
+        "end_line": 1226,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget.component.ts#L1132-L1226",
+        "start_line": 1132
+      },
+      {
+        "end_line": 1629,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget.component.ts#L1579-L1629",
+        "start_line": 1579
       }
     ],
     "nodes": [
@@ -6992,6 +7294,7 @@
         "depends on 43 classes itself (instability 0.422)",
         "changed in 7 commits in the last 12 months by 8 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "most complex of its 50 functions: setupDefaultConfig (complexity 32, lines 491–604); doValidate (complexity 14, lines 1010–1059); generateDataKey (complexity 13, lines 782–822)",
         "methods share little state: 32% of method pairs use a common field (TCC); 26 of 55 fields are used by at most 2 of 49 methods",
         "7 of its 10 injected dependencies serve at most 2 methods: cd only in setupBasicModeConfig; destroyRef only in ngOnInit; timeService only in setupDefaultConfig",
         "methods fall into 2 groups that share no fields (LCOM4 4): 39 methods using actionsSettings, actionsSettingsSubscription, advancedSettings; 8 methods using aliasController, dashboard, dialog",
@@ -7022,6 +7325,24 @@
         "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts#L101-L1061",
         "start_line": 101
+      },
+      {
+        "end_line": 604,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts#L491-L604",
+        "start_line": 491
+      },
+      {
+        "end_line": 1059,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts#L1010-L1059",
+        "start_line": 1010
+      },
+      {
+        "end_line": 822,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts#L782-L822",
+        "start_line": 782
       }
     ],
     "nodes": [
@@ -7040,7 +7361,8 @@
         "1,005 lines of code, cyclomatic complexity 120",
         "depends on 96 classes itself (instability 0.676)",
         "changed in 10 commits in the last 12 months by 3 authors overall",
-        "crosses the layering (2 dependencies): depends on the web layer"
+        "crosses the layering (2 dependencies): depends on the web layer",
+        "most complex of its 89 functions: getEntityAndFixLwm2mBootstrapShortServerId (complexity 13, lines 361–386); constructDeviceRpcMsg (complexity 11, lines 415–452); constructEntityDataMsg (complexity 11, lines 669–725)"
       ],
       "metrics": {
         "authors": 3,
@@ -7067,6 +7389,24 @@
         "file": "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java#L177-L1123",
         "start_line": 177
+      },
+      {
+        "end_line": 386,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java#L361-L386",
+        "start_line": 361
+      },
+      {
+        "end_line": 452,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java#L415-L452",
+        "start_line": 415
+      },
+      {
+        "end_line": 725,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java#L669-L725",
+        "start_line": 669
       }
     ],
     "nodes": [
@@ -7135,6 +7475,7 @@
         "depends on 7 classes itself (instability 0.01)",
         "changed in 7 commits in the last 12 months by 16 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "most complex of its 115 functions: deepClean (complexity 18, lines 913–970); parseHttpErrorMessage (complexity 14, lines 1007–1042); trimDefaultValues (complexity 11, lines 1208–1231)",
         "usually changes together with LeafletMap (27×), MapWidgetController (23×), maps-legacy/map-models.ts (20×)"
       ],
       "metrics": {
@@ -7162,6 +7503,24 @@
         "file": "ui-ngx/src/app/core/utils.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/utils.ts#L1-L1285",
         "start_line": 1
+      },
+      {
+        "end_line": 970,
+        "file": "ui-ngx/src/app/core/utils.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/utils.ts#L913-L970",
+        "start_line": 913
+      },
+      {
+        "end_line": 1042,
+        "file": "ui-ngx/src/app/core/utils.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/utils.ts#L1007-L1042",
+        "start_line": 1007
+      },
+      {
+        "end_line": 1231,
+        "file": "ui-ngx/src/app/core/utils.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/utils.ts#L1208-L1231",
+        "start_line": 1208
       }
     ],
     "nodes": [
@@ -7181,6 +7540,7 @@
         "depends on 27 classes itself (instability 0.36)",
         "changed in 6 commits in the last 12 months by 6 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "most complex of its 40 functions: init (complexity 39, lines 213–391); ngAfterViewInit (complexity 13, lines 393–441)",
         "methods share little state: 44% of method pairs use a common field (TCC); 28 of 54 fields are used by at most 2 of 39 methods",
         "6 of its 14 injected dependencies serve at most 2 methods: dialog only in addEntity; domSanitizer only in cellContent; elementRef only in ngOnInit",
         "usually changes together with EntityTableConfig (16×), AlarmsTableWidgetComponent (10×), EntitiesTableWidgetComponent (10×)"
@@ -7210,6 +7570,18 @@
         "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts#L74-L854",
         "start_line": 74
+      },
+      {
+        "end_line": 391,
+        "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts#L213-L391",
+        "start_line": 213
+      },
+      {
+        "end_line": 441,
+        "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts#L393-L441",
+        "start_line": 393
       }
     ],
     "nodes": [
@@ -7291,6 +7663,7 @@
         "depends on 64 classes itself (instability 0.598)",
         "changed in 12 commits in the last 12 months by 9 authors overall",
         "part of the 39-class dependency cycle through BaseEdgeProcessor",
+        "most complex of its 38 functions: processEntityNotification (complexity 20, lines 252–313); constructEntityId (complexity 16, lines 384–407); changeOwnerIfRequired (complexity 16, lines 500–557)",
         "methods share little state: 22% of method pairs use a common field (TCC); 1 of 5 fields are used by at most 2 of 33 methods",
         "1 of its 5 injected dependencies serve at most 2 methods: ownersCacheService only in changeOwnerIfRequired",
         "usually changes together with DeviceEdgeProcessor (34×), AssetEdgeProcessor (21×), DashboardEdgeProcessor (18×)"
@@ -7320,6 +7693,24 @@
         "file": "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java#L87-L642",
         "start_line": 87
+      },
+      {
+        "end_line": 313,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java#L252-L313",
+        "start_line": 252
+      },
+      {
+        "end_line": 407,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java#L384-L407",
+        "start_line": 384
+      },
+      {
+        "end_line": 557,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java#L500-L557",
+        "start_line": 500
       }
     ],
     "nodes": [
@@ -7544,6 +7935,7 @@
         "changed in 3 commits in the last 12 months by 5 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "crosses the layering (2 dependencies): depends on components or services",
+        "most complex of its 49 functions: initModelFromDefaultTimewindow (complexity 45, lines 314–462); calculateIntervalStartTime (complexity 27, lines 731–791); calculateIntervalComparisonStartTime (complexity 26, lines 980–1030)",
         "usually changes together with TimewindowPanelComponent (22×), TimewindowConfigDialogComponent (18×), TimewindowComponent (13×)"
       ],
       "metrics": {
@@ -7571,6 +7963,24 @@
         "file": "ui-ngx/src/app/shared/models/time/time.models.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/time/time.models.ts#L58-L74",
         "start_line": 58
+      },
+      {
+        "end_line": 462,
+        "file": "ui-ngx/src/app/shared/models/time/time.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/time/time.models.ts#L314-L462",
+        "start_line": 314
+      },
+      {
+        "end_line": 791,
+        "file": "ui-ngx/src/app/shared/models/time/time.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/time/time.models.ts#L731-L791",
+        "start_line": 731
+      },
+      {
+        "end_line": 1030,
+        "file": "ui-ngx/src/app/shared/models/time/time.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/time/time.models.ts#L980-L1030",
+        "start_line": 980
       }
     ],
     "nodes": [
@@ -7634,6 +8044,7 @@
         "1,724 lines of code, cyclomatic complexity 302",
         "depends on 93 classes itself (instability 0.689)",
         "changed in 2 commits in the last 12 months by 11 authors overall",
+        "most complex of its 96 functions: fromProto (complexity 19, lines 965–1011); fromProto (complexity 15, lines 484–501); toProto (complexity 14, lines 466–482)",
         "usually changes together with DefaultTbClusterService (14×), DefaultCalculatedFieldProcessingService (11×), DefaultTbCoreConsumerService (11×)"
       ],
       "metrics": {
@@ -7661,6 +8072,24 @@
         "file": "common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java#L122-L1901",
         "start_line": 122
+      },
+      {
+        "end_line": 1011,
+        "file": "common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java#L965-L1011",
+        "start_line": 965
+      },
+      {
+        "end_line": 501,
+        "file": "common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java#L484-L501",
+        "start_line": 484
+      },
+      {
+        "end_line": 482,
+        "file": "common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java#L466-L482",
+        "start_line": 466
       }
     ],
     "nodes": [
@@ -7815,6 +8244,7 @@
         "depends on 74 classes itself (instability 0.525)",
         "changed in 1 commits in the last 12 months by 13 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "most complex of its 49 functions: getEntitiesByPageLinkObservable (complexity 55, lines 544–739); resolveAliasFilter (complexity 45, lines 1389–1520); getEntityObservable (complexity 35, lines 160–265)",
         "methods share little state: 8% of method pairs use a common field (TCC); 10 of 37 fields are used by at most 2 of 48 methods",
         "10 of its 37 injected dependencies serve at most 2 methods: alarmService only in getEntityObservable; attributeService only in saveEntityData; aiModelService only in getEntitiesByPageLinkObservable, getEntityObservable",
         "methods fall into 3 groups that share no fields (LCOM4 3): 27 methods using agentService, aiModelService, alarmService; 15 methods using http; 6 methods using utils",
@@ -7845,6 +8275,24 @@
         "file": "ui-ngx/src/app/core/http/entity.service.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/entity.service.ts#L118-L2070",
         "start_line": 118
+      },
+      {
+        "end_line": 739,
+        "file": "ui-ngx/src/app/core/http/entity.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/entity.service.ts#L544-L739",
+        "start_line": 544
+      },
+      {
+        "end_line": 1520,
+        "file": "ui-ngx/src/app/core/http/entity.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/entity.service.ts#L1389-L1520",
+        "start_line": 1389
+      },
+      {
+        "end_line": 265,
+        "file": "ui-ngx/src/app/core/http/entity.service.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/entity.service.ts#L160-L265",
+        "start_line": 160
       }
     ],
     "nodes": [
@@ -8068,6 +8516,7 @@
         "changed in 2 commits in the last 12 months by 7 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "crosses the layering (4 dependencies): depends on components or services",
+        "most complex of its 96 functions: sortedColorRange (complexity 22, lines 280–306); computeFromRange (complexity 19, lines 586–607); compareDateFormats (complexity 18, lines 806–821)",
         "methods share little state: 47% of method pairs use a common field (TCC); 2 of 4 fields are used by at most 2 of 6 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "usually changes together with BatteryLevelWidgetComponent (8×), TbCanvasDigitalGauge (7×), ColorSettingsPanelComponent (6×)"
@@ -8097,6 +8546,24 @@
         "file": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget-settings.models.ts#L617-L710",
         "start_line": 617
+      },
+      {
+        "end_line": 306,
+        "file": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget-settings.models.ts#L280-L306",
+        "start_line": 280
+      },
+      {
+        "end_line": 607,
+        "file": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget-settings.models.ts#L586-L607",
+        "start_line": 586
+      },
+      {
+        "end_line": 821,
+        "file": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget-settings.models.ts#L806-L821",
+        "start_line": 806
       }
     ],
     "nodes": [
@@ -8321,6 +8788,7 @@
         "changed in 3 commits in the last 12 months by 11 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "crosses the layering (1 dependency): depends on components or services",
+        "most complex of its 36 functions: alarmFilterConfigEquals (complexity 14, lines 765–793); simpleKeyFilterPredicateToText (complexity 13, lines 484–531); entityDataToEntityInfo (complexity 13, lines 907–941)",
         "usually changes together with EntityDataSubscription (14×), EntityService (11×), WidgetSubscriptionContext (9×)"
       ],
       "metrics": {
@@ -8348,6 +8816,24 @@
         "file": "ui-ngx/src/app/shared/models/query/query.models.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/query/query.models.ts#L1-L1013",
         "start_line": 1
+      },
+      {
+        "end_line": 793,
+        "file": "ui-ngx/src/app/shared/models/query/query.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/query/query.models.ts#L765-L793",
+        "start_line": 765
+      },
+      {
+        "end_line": 531,
+        "file": "ui-ngx/src/app/shared/models/query/query.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/query/query.models.ts#L484-L531",
+        "start_line": 484
+      },
+      {
+        "end_line": 941,
+        "file": "ui-ngx/src/app/shared/models/query/query.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/query/query.models.ts#L907-L941",
+        "start_line": 907
       }
     ],
     "nodes": [
@@ -8367,6 +8853,7 @@
         "depends on 30 classes itself (instability 0.349)",
         "changed in 9 commits in the last 12 months by 5 authors overall",
         "part of the 8-class dependency cycle through EntityExportData",
+        "most complex of its 26 functions: newInstance (complexity 25, lines 135–162)",
         "methods share little state: 8% of method pairs use a common field (TCC); 4 of 4 fields are used by at most 2 of 9 methods",
         "usually changes together with BaseEntityImportService (14×), DeviceExportData (11×), DefaultEntitiesExportImportService (10×)"
       ],
@@ -8395,6 +8882,12 @@
         "file": "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java#L45-L340",
         "start_line": 45
+      },
+      {
+        "end_line": 162,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java#L135-L162",
+        "start_line": 135
       }
     ],
     "nodes": [
@@ -8413,6 +8906,7 @@
         "697 lines of code, cyclomatic complexity 205",
         "depends on 4 classes itself (instability 0.01)",
         "changed in 4 commits in the last 12 months by 18 authors overall",
+        "most complex of its 65 functions: replaceByMapping (complexity 20, lines 658–716); replaceUuidsRecursively (complexity 18, lines 394–434); replaceAll (complexity 13, lines 607–640)",
         "usually changes together with TbAbstractGetAttributesNode (5×)"
       ],
       "metrics": {
@@ -8440,6 +8934,24 @@
         "file": "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java#L55-L777",
         "start_line": 55
+      },
+      {
+        "end_line": 716,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java#L658-L716",
+        "start_line": 658
+      },
+      {
+        "end_line": 434,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java#L394-L434",
+        "start_line": 394
+      },
+      {
+        "end_line": 640,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java#L607-L640",
+        "start_line": 607
       }
     ],
     "nodes": [
@@ -9155,6 +9667,7 @@
         "402 lines of code, cyclomatic complexity 60",
         "depends on 14 classes itself (instability 0.064)",
         "changed in 4 commits in the last 12 months by 15 authors overall",
+        "most complex of its 47 functions: TbMsg (complexity 12, lines 109–142); fromProto (complexity 10, lines 197–231)",
         "methods share little state: 13% of method pairs use a common field (TCC); 8 of 17 fields are used by at most 2 of 14 methods",
         "methods fall into 4 groups that share no fields (LCOM4 5): 6 methods using ctx, ruleChainId, ruleNodeId; 3 methods using internalType, type; 2 methods using callback",
         "usually changes together with DefaultTbContext (31×), RuleChainActorMessageProcessor (21×), TbContext (18×)"
@@ -9184,6 +9697,18 @@
         "file": "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java#L35-L503",
         "start_line": 35
+      },
+      {
+        "end_line": 142,
+        "file": "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java#L109-L142",
+        "start_line": 109
+      },
+      {
+        "end_line": 231,
+        "file": "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java#L197-L231",
+        "start_line": 197
       }
     ],
     "nodes": [
@@ -9263,6 +9788,7 @@
         "changed in 0 commits in the last 12 months by 7 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
         "crosses the layering (2 dependencies): depends on components or services",
+        "most complex of its 68 functions: processEntityData (complexity 12, lines 640–667); processAlarmData (complexity 11, lines 689–720)",
         "methods share little state: 67% of method pairs use a common field (TCC); 8 of 17 fields are used by at most 2 of 10 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "usually changes together with EntityDataSubscription (15×), WidgetSubscription (12×), TelemetryWebsocketService (12×)"
@@ -9292,6 +9818,18 @@
         "file": "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts#L923-L1138",
         "start_line": 923
+      },
+      {
+        "end_line": 667,
+        "file": "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts#L640-L667",
+        "start_line": 640
+      },
+      {
+        "end_line": 720,
+        "file": "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts#L689-L720",
+        "start_line": 689
       }
     ],
     "nodes": [
@@ -9368,6 +9906,7 @@
         "depends on 18 classes itself (instability 0.207)",
         "changed in 1 commits in the last 12 months by 5 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "most complex of its 29 functions: validateJsFunc (complexity 20, lines 362–451); ngOnInit (complexity 10, lines 173–240); updateByChangesPropName (complexity 10, lines 544–573)",
         "methods share little state: 36% of method pairs use a common field (TCC); 35 of 51 fields are used by at most 2 of 26 methods",
         "8 of its 10 injected dependencies serve at most 2 methods: popoverService only in editModules; raf only in onAceEditorResize; renderer only in editModules",
         "usually changes together with CustomActionPrettyResourcesTabsComponent (7×), JsonContentComponent (7×), Range (6×)"
@@ -9397,6 +9936,24 @@
         "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/js-func.component.ts#L61-L657",
         "start_line": 61
+      },
+      {
+        "end_line": 451,
+        "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/js-func.component.ts#L362-L451",
+        "start_line": 362
+      },
+      {
+        "end_line": 240,
+        "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/js-func.component.ts#L173-L240",
+        "start_line": 173
+      },
+      {
+        "end_line": 573,
+        "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/js-func.component.ts#L544-L573",
+        "start_line": 544
       }
     ],
     "nodes": [
@@ -9567,6 +10124,7 @@
         "depends on 23 classes itself (instability 0.256)",
         "changed in 0 commits in the last 12 months by 18 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "most complex of its 15 functions: deviceProfileAlarmValidator (complexity 12, lines 547–572)",
         "usually changes together with HomeComponentsModule (19×), DeviceProfileComponent (16×), MqttDeviceProfileTransportConfigurationComponent (12×)"
       ],
       "metrics": {
@@ -9594,6 +10152,12 @@
         "file": "ui-ngx/src/app/shared/models/device.models.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/device.models.ts#L737-L766",
         "start_line": 737
+      },
+      {
+        "end_line": 572,
+        "file": "ui-ngx/src/app/shared/models/device.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/device.models.ts#L547-L572",
+        "start_line": 547
       }
     ],
     "nodes": [
@@ -9782,6 +10346,7 @@
         "depends on 88 classes itself (instability 0.374)",
         "changed in 0 commits in the last 12 months by 3 authors overall",
         "part of the 1,041-class dependency cycle through core/core.state.ts",
+        "most complex of its 19 functions: convert (complexity 12, lines 437–480); unitsGroupByMeasure (complexity 11, lines 537–573)",
         "methods share little state: 22% of method pairs use a common field (TCC); 1 of 2 fields are used by at most 2 of 10 methods",
         "usually changes together with UnitInputComponent (10×), UnitService (8×)"
       ],
@@ -9810,6 +10375,18 @@
         "file": "ui-ngx/src/app/shared/models/unit.models.ts",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/unit.models.ts#L421-L602",
         "start_line": 421
+      },
+      {
+        "end_line": 480,
+        "file": "ui-ngx/src/app/shared/models/unit.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/unit.models.ts#L437-L480",
+        "start_line": 437
+      },
+      {
+        "end_line": 573,
+        "file": "ui-ngx/src/app/shared/models/unit.models.ts",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/unit.models.ts#L537-L573",
+        "start_line": 537
       }
     ],
     "nodes": [
@@ -10141,6 +10718,7 @@
         "depends on 12 classes itself (instability 0.188)",
         "changed in 0 commits in the last 12 months by 8 authors overall",
         "part of the 33-class dependency cycle through LwM2mClient",
+        "most complex of its 29 functions: getNewResourcesForInstance (complexity 13, lines 290–330)",
         "methods share little state: 15% of method pairs use a common field (TCC); 15 of 26 fields are used by at most 2 of 27 methods",
         "methods fall into 3 groups that share no fields (LCOM4 4): 22 methods using clientSupportContentFormats, defaultContentFormat, defaultObjectIDVer; 2 methods using firstEdrxDownlink, lastUplinkTime; 2 methods using lock",
         "usually changes together with DefaultLwM2mDownlinkMsgHandler (53×), DefaultLwM2mUplinkMsgHandler (53×), LwM2MTransportUtil (37×)"
@@ -10170,6 +10748,12 @@
         "file": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java",
         "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java#L64-L463",
         "start_line": 64
+      },
+      {
+        "end_line": 330,
+        "file": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java",
+        "permalink": "https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java#L290-L330",
+        "start_line": 290
       }
     ],
     "nodes": [

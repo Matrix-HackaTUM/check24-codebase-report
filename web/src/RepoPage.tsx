@@ -113,7 +113,14 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           <FindingList findings={data.findings} selected={finding?.id ?? null} onSelect={select} />
           <section className="canvas" aria-label={VIEW_LABEL[route.view]}>
             {route.view === "graph" && (
-              <GraphView data={data} finding={finding} mode={mode} onMode={setMode} onSelectFinding={select} />
+              <GraphView
+                repo={route.repo}
+                data={data}
+                finding={finding}
+                mode={mode}
+                onMode={setMode}
+                onSelectFinding={select}
+              />
             )}
             {route.view === "treemap" && (
               <Suspense fallback={<p className="muted page-loading">Loading the map…</p>}>

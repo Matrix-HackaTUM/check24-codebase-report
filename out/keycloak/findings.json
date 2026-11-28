@@ -3320,6 +3320,7 @@
         "26 authors over its lifetime, used by 6 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #1 of 6,303 files (changes × size)",
+        "most complex of its 53 functions: requestCredential (complexity 45, lines 781–1112); createCredentialOffer (complexity 23, lines 463–626); validateRequestEncryption (complexity 20, lines 1120–1207)",
         "methods share little state: 26% of method pairs use a common field (TCC); 4 of 6 fields are used by at most 2 of 47 methods",
         "1 of its 1 injected dependencies serve at most 2 methods: timeProvider only in createCredentialOffer, getVCToSign",
         "usually changes together with PreAuthorizedCodeGrantType (24×), OID4VCAuthorizationDetailsProcessor (18×), OID4VCIssuerWellKnownProvider (12×)"
@@ -3342,29 +3343,24 @@
     "headline": true,
     "id": "hotspot:services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion endpoint: despite 1,451 LOC and 72 changes in the past year, only 26% of method pairs share a field, and the class spans offer creation, request encryption/decryption, proof handling, and response encryption (services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java:393-466; services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java:1120-1217; services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java:1397-1501). Concentrating these frequently changing responsibilities in one class makes edits harder to isolate and increases regression and coordination risk; the excerpt does not establish specific behavioral coupling between those paths. First, extract request encryption and decryption into a focused collaborator, leaving the endpoint to orchestrate that work.",
+    "llm_assessment": "The evidence points to a low-cohesion endpoint combining credential-offer creation with credential-request validation, encryption, and issuance; the large, complex request flow and low shared-field use suggest these responsibilities can be separated (services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java:466-628; services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java:785-1217). With frequent changes and tightly coupled neighboring classes, modifying this endpoint risks making unrelated issuance paths harder to reason about and increasing regression risk. First, extract request parsing, encryption, and validation from `requestCredential` into a dedicated collaborator, keeping the endpoint as the orchestration boundary.",
     "llm_citations": [
       {
-        "end_line": 466,
+        "end_line": 628,
         "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
-        "start_line": 393
+        "start_line": 466
       },
       {
         "end_line": 1217,
         "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
-        "start_line": 1120
-      },
-      {
-        "end_line": 1501,
-        "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
-        "start_line": 1397
+        "start_line": 785
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 3,
-    "llm_symbols_checked": 0,
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -3373,6 +3369,24 @@
         "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L161-L2048",
         "start_line": 161
+      },
+      {
+        "end_line": 1112,
+        "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L781-L1112",
+        "start_line": 781
+      },
+      {
+        "end_line": 626,
+        "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L463-L626",
+        "start_line": 463
+      },
+      {
+        "end_line": 1207,
+        "file": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L1120-L1207",
+        "start_line": 1120
       }
     ],
     "nodes": [
@@ -3394,6 +3408,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "also hotspot #4 of 6,303 files (changes × size)",
         "crosses the layering (1 dependency): depends on the web layer",
+        "most complex of its 74 functions: createOrJoinLogoutSession (complexity 21, lines 414–482); verifyIdentityToken (complexity 16, lines 1639–1737); executeAction (complexity 11, lines 1428–1495)",
         "usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)"
       ],
       "metrics": {
@@ -3414,20 +3429,20 @@
     "headline": true,
     "id": "god-class:services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a god class combining distinct authentication responsibilities, including logout flows, required-action handling, and token verification (services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:306-516; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1233-1413; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1639-1770). With 79 dependents and frequent changes, edits to one concern can have a broad regression surface and are harder to isolate. First, map the callers and contracts of the logout methods, then extract that cohesive flow into a focused component.",
+    "llm_assessment": "The evidence points to a god class combining distinct authentication, logout, required-action, and token-verification responsibilities, as shown by the separate method groups in `AuthenticationManager` (services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:306-414; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1233-1408; services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:1639-1737). With 79 dependents across 10 modules and frequent changes, modifying one flow risks unintended effects across other flows and callers. First, extract the logout lifecycle into a focused component, initially keeping the existing methods as delegating entry points to limit disruption.",
     "llm_citations": [
       {
-        "end_line": 516,
+        "end_line": 414,
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "start_line": 306
       },
       {
-        "end_line": 1413,
+        "end_line": 1408,
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "start_line": 1233
       },
       {
-        "end_line": 1770,
+        "end_line": 1737,
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "start_line": 1639
       }
@@ -3435,8 +3450,8 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 1,
-    "llm_symbols_checked": 0,
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -3445,6 +3460,24 @@
         "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L1924",
         "start_line": 143
+      },
+      {
+        "end_line": 482,
+        "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L414-L482",
+        "start_line": 414
+      },
+      {
+        "end_line": 1737,
+        "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1737",
+        "start_line": 1639
+      },
+      {
+        "end_line": 1495,
+        "file": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1428-L1495",
+        "start_line": 1428
       }
     ],
     "nodes": [
@@ -3463,6 +3496,7 @@
         "1,046 lines of code, cyclomatic complexity 198",
         "30 authors over its lifetime, used by 1 class",
         "hotspot #7 of 6,303 files (changes × size)",
+        "most complex of its 64 functions: produceUserDefinedPersistenceUnits (complexity 24, lines 516–587); enlistMappingFileEntities (complexity 17, lines 589–639); loadDeployedScriptProviders (complexity 10, lines 1126–1160)",
         "usually changes together with KeycloakRecorder (54×), PropertyMappers (35×), Picocli (22×)"
       ],
       "metrics": {
@@ -3483,28 +3517,28 @@
     "headline": true,
     "id": "hotspot:quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
     "level": "class",
-    "llm_assessment": "The evidence points to a high-churn, high-complexity processor that combines distinct responsibilities, including datasource checks, persistence-unit handling, and provider loading (quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:362-477; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:589-762; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:1075-1162). Changes are therefore harder to isolate and may affect unrelated build-time behavior; a concrete first step is to extract persistence-unit discovery and configuration into a focused component, with tests around its current behavior.",
+    "llm_assessment": "The evidence points to a high-churn, high-complexity processor combining distinct build-time responsibilities, including persistence-unit handling, routing/configuration, health checks, and script-provider loading (quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:296-362; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:477-589; quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:1126-1162). With 31 changes and complexity 198, modifying one concern risks regressions in others and makes behavior harder to understand and verify. Start by extracting persistence-unit handling into a focused component, beginning with the most complex persistence-unit method identified in the findings.",
     "llm_citations": [
       {
-        "end_line": 477,
+        "end_line": 362,
         "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
-        "start_line": 362
+        "start_line": 296
       },
       {
-        "end_line": 762,
+        "end_line": 589,
         "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
-        "start_line": 589
+        "start_line": 477
       },
       {
         "end_line": 1162,
         "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
-        "start_line": 1075
+        "start_line": 1126
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
+    "llm_numbers_checked": 2,
     "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
@@ -3514,6 +3548,24 @@
         "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L200-L1315",
         "start_line": 200
+      },
+      {
+        "end_line": 587,
+        "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L516-L587",
+        "start_line": 516
+      },
+      {
+        "end_line": 639,
+        "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L639",
+        "start_line": 589
+      },
+      {
+        "end_line": 1160,
+        "file": "quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L1126-L1160",
+        "start_line": 1126
       }
     ],
     "nodes": [
@@ -4333,6 +4385,7 @@
         "38 authors over its lifetime, used by 3 classes",
         "part of the 9-class dependency cycle through UserStoragePrivateUtil",
         "hotspot #6 of 6,303 files (changes × size)",
+        "most complex of its 47 functions: importRealm (complexity 109, lines 215–558); updateRealm (complexity 102, lines 829–1043); convertDeprecatedApplications (complexity 32, lines 1127–1194)",
         "methods share little state: 62% of method pairs use a common field (TCC); 0 of 1 fields are used by at most 2 of 10 methods",
         "usually changes together with ModelToRepresentation (27×), RepresentationToModel (19×), RealmAdapter (17×)"
       ],
@@ -4361,6 +4414,24 @@
         "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java#L169-L1919",
         "start_line": 169
+      },
+      {
+        "end_line": 558,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java#L215-L558",
+        "start_line": 215
+      },
+      {
+        "end_line": 1043,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java#L829-L1043",
+        "start_line": 829
+      },
+      {
+        "end_line": 1194,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java#L1127-L1194",
+        "start_line": 1127
       }
     ],
     "nodes": [
@@ -4381,6 +4452,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #8 of 6,303 files (changes × size)",
         "crosses the layering (2 dependencies): depends on the web layer",
+        "most complex of its 59 functions: authenticated (complexity 22, lines 722–865); getTokenV1 (complexity 17, lines 630–720); performAccountLinking (complexity 17, lines 1196–1287)",
         "methods share little state: 51% of method pairs use a common field (TCC); 1 of 7 fields are used by at most 2 of 49 methods",
         "usually changes together with LoginActionsService (35×), AuthenticationManager (30×), AbstractOAuth2IdentityProvider (25×)"
       ],
@@ -4409,6 +4481,24 @@
         "file": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java#L146-L1646",
         "start_line": 146
+      },
+      {
+        "end_line": 865,
+        "file": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java#L722-L865",
+        "start_line": 722
+      },
+      {
+        "end_line": 720,
+        "file": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java#L630-L720",
+        "start_line": 630
+      },
+      {
+        "end_line": 1287,
+        "file": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java#L1196-L1287",
+        "start_line": 1196
       }
     ],
     "nodes": [
@@ -4427,6 +4517,7 @@
         "1,156 lines of code, cyclomatic complexity 161",
         "45 authors over its lifetime, used by 1 class",
         "hotspot #9 of 6,303 files (changes × size)",
+        "most complex of its 87 functions: predicates (complexity 26, lines 1272–1369)",
         "methods share little state: 50% of method pairs use a common field (TCC); 0 of 3 fields are used by at most 2 of 63 methods",
         "0 of its 1 injected dependencies serve at most 2 methods",
         "usually changes together with UserCacheSession (51×), UserProvider (42×), UserStorageManager (33×)"
@@ -4456,6 +4547,12 @@
         "file": "model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java#L102-L1418",
         "start_line": 102
+      },
+      {
+        "end_line": 1369,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java#L1272-L1369",
+        "start_line": 1272
       }
     ],
     "nodes": [
@@ -4476,6 +4573,7 @@
         "changed in 21 commits in the last 12 months by 39 authors overall",
         "part of the 31-class dependency cycle through KeycloakModelUtils",
         "also hotspot #16 of 6,303 files (changes × size)",
+        "most complex of its 96 functions: cloneContextToSession (complexity 19, lines 451–502); isFlowUsed (complexity 16, lines 1258–1281)",
         "usually changes together with RepresentationToModel (30×), ModelToRepresentation (29×), RealmAdapter (24×)"
       ],
       "metrics": {
@@ -4503,6 +4601,18 @@
         "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java#L112-L1501",
         "start_line": 112
+      },
+      {
+        "end_line": 502,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java#L451-L502",
+        "start_line": 451
+      },
+      {
+        "end_line": 1281,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java#L1258-L1281",
+        "start_line": 1258
       }
     ],
     "nodes": [
@@ -4523,6 +4633,7 @@
         "changed in 51 commits in the last 12 months by 59 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "also hotspot #2 of 6,303 files (changes × size)",
+        "most complex of its 90 functions: isValidScope (complexity 28, lines 730–851); generateUserInfoClaims (complexity 28, lines 996–1085); verifyConfirmationBinding (complexity 27, lines 421–492)",
         "usually changes together with AuthenticationManager (87×), OIDCLoginProtocolService (55×), RealmManager (41×)"
       ],
       "metrics": {
@@ -4550,6 +4661,24 @@
         "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L165-L1798",
         "start_line": 165
+      },
+      {
+        "end_line": 851,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L730-L851",
+        "start_line": 730
+      },
+      {
+        "end_line": 1085,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L996-L1085",
+        "start_line": 996
+      },
+      {
+        "end_line": 492,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java#L421-L492",
+        "start_line": 421
       }
     ],
     "nodes": [
@@ -4765,6 +4894,7 @@
         "part of the 30-class dependency cycle through AuthorizationProvider",
         "also hotspot #3 of 6,303 files (changes × size)",
         "crosses the layering (1 dependency): depends on services, repositories or the web layer",
+        "most complex of its 70 functions: createClient (complexity 22, lines 367–444); updateComponent (complexity 20, lines 1213–1264); updateClient (complexity 19, lines 455–533)",
         "usually changes together with ModelToRepresentation (136×), RealmAdapter (74×), RealmModel (55×)"
       ],
       "metrics": {
@@ -4792,6 +4922,24 @@
         "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java#L153-L2021",
         "start_line": 153
+      },
+      {
+        "end_line": 444,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java#L367-L444",
+        "start_line": 367
+      },
+      {
+        "end_line": 1264,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java#L1213-L1264",
+        "start_line": 1213
+      },
+      {
+        "end_line": 533,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java#L455-L533",
+        "start_line": 455
       }
     ],
     "nodes": [
@@ -4913,6 +5061,7 @@
         "part of the 30-class dependency cycle through AuthorizationProvider",
         "also hotspot #5 of 6,303 files (changes × size)",
         "crosses the layering (1 dependency): depends on services, repositories or the web layer",
+        "most complex of its 74 functions: toRepresentation (complexity 18, lines 494–698); toRepresentation (complexity 11, lines 314–358); toRepresentation (complexity 10, lines 1000–1053)",
         "usually changes together with RepresentationToModel (136×), RealmAdapter (103×), RealmModel (80×)"
       ],
       "metrics": {
@@ -4940,6 +5089,24 @@
         "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java#L158-L1598",
         "start_line": 158
+      },
+      {
+        "end_line": 698,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java#L494-L698",
+        "start_line": 494
+      },
+      {
+        "end_line": 358,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java#L314-L358",
+        "start_line": 314
+      },
+      {
+        "end_line": 1053,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java#L1000-L1053",
+        "start_line": 1000
       }
     ],
     "nodes": [
@@ -5073,6 +5240,7 @@
         "depends on 3 classes itself (instability 0.011)",
         "changed in 54 commits in the last 12 months by 53 authors overall",
         "also hotspot #13 of 6,303 files (changes × size)",
+        "most complex of its 47 functions: configure (complexity 22, lines 380–447)",
         "methods share little state: 36% of method pairs use a common field (TCC); 2 of 3 fields are used by at most 2 of 10 methods",
         "usually changes together with KeycloakProcessor (16×), ServerInfoAdminResource (13×), utils/useIsFeatureEnabled.ts (10×)"
       ],
@@ -5101,6 +5269,12 @@
         "file": "common/src/main/java/org/keycloak/common/Profile.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/common/src/main/java/org/keycloak/common/Profile.java#L47-L650",
         "start_line": 47
+      },
+      {
+        "end_line": 447,
+        "file": "common/src/main/java/org/keycloak/common/Profile.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/common/src/main/java/org/keycloak/common/Profile.java#L380-L447",
+        "start_line": 380
       }
     ],
     "nodes": [
@@ -5172,6 +5346,7 @@
         "25 authors over its lifetime, used by 3 classes",
         "part of the 347-class dependency cycle through src/routes.tsx",
         "hotspot #10 of 6,303 files (changes × size)",
+        "most complex of its 2 functions: ScopeForm (complexity 115, lines 97–1006)",
         "usually changes together with client-scopes/ClientScopesSection.tsx (6×), details/oid4vciAttributes.ts (6×), ClientScopeModel (6×)"
       ],
       "metrics": {
@@ -5199,6 +5374,12 @@
         "file": "js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx#L1-L1006",
         "start_line": 1
+      },
+      {
+        "end_line": 1006,
+        "file": "js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx#L97-L1006",
+        "start_line": 97
       }
     ],
     "nodes": [
@@ -5218,6 +5399,7 @@
         "42 authors over its lifetime, used by 11 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #12 of 6,303 files (changes × size)",
+        "most complex of its 58 functions: extractIdentity (complexity 28, lines 451–568); validateToken (complexity 12, lines 792–825); validateJwt (complexity 12, lines 926–982)",
         "usually changes together with AbstractOAuth2IdentityProvider (48×), TwitterIdentityProvider (22×), IdentityBrokerService (21×)"
       ],
       "metrics": {
@@ -5245,6 +5427,24 @@
         "file": "services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java#L108-L1204",
         "start_line": 108
+      },
+      {
+        "end_line": 568,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java#L451-L568",
+        "start_line": 451
+      },
+      {
+        "end_line": 825,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java#L792-L825",
+        "start_line": 792
+      },
+      {
+        "end_line": 982,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java#L926-L982",
+        "start_line": 926
       }
     ],
     "nodes": [
@@ -5265,6 +5465,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #11 of 6,303 files (changes × size)",
         "crosses the layering (3 dependencies): depends on the web layer",
+        "most complex of its 69 functions: loginRequest (complexity 34, lines 481–609); logoutRequest (complexity 25, lines 637–773); handleSamlRequest (complexity 16, lines 315–388)",
         "methods share little state: 1% of method pairs use a common field (TCC); 4 of 4 fields are used by at most 2 of 19 methods",
         "usually changes together with SamlProtocol (48×), SAMLEndpoint (25×), AuthenticationManager (25×)"
       ],
@@ -5293,6 +5494,24 @@
         "file": "services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlService.java#L161-L1644",
         "start_line": 161
+      },
+      {
+        "end_line": 609,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlService.java#L481-L609",
+        "start_line": 481
+      },
+      {
+        "end_line": 773,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlService.java#L637-L773",
+        "start_line": 637
+      },
+      {
+        "end_line": 388,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlService.java#L315-L388",
+        "start_line": 315
       }
     ],
     "nodes": [
@@ -5312,6 +5531,7 @@
         "58 authors over its lifetime, used by 2 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #14 of 6,303 files (changes × size)",
+        "most complex of its 52 functions: updateUser (complexity 24, lines 195–296); updateUserFromRep (complexity 14, lines 319–354); matchesSearch (complexity 13, lines 629–647)",
         "methods share little state: 70% of method pairs use a common field (TCC); 3 of 8 fields are used by at most 2 of 43 methods",
         "usually changes together with UsersResource (18×), AccountRestService (15×), AuthenticationManager (14×)"
       ],
@@ -5340,6 +5560,24 @@
         "file": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java#L160-L1541",
         "start_line": 160
+      },
+      {
+        "end_line": 296,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java#L195-L296",
+        "start_line": 195
+      },
+      {
+        "end_line": 354,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java#L319-L354",
+        "start_line": 319
+      },
+      {
+        "end_line": 647,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java#L629-L647",
+        "start_line": 629
       }
     ],
     "nodes": [
@@ -5359,6 +5597,7 @@
         "32 authors over its lifetime, used by 4 classes",
         "part of the 40-class dependency cycle through RealmCacheManager",
         "hotspot #15 of 6,303 files (changes × size)",
+        "most complex of its 101 functions: getUserByFederatedIdentity (complexity 13, lines 536–586); findServiceAccount (complexity 12, lines 624–681); getUserByUsername (complexity 11, lines 281–343)",
         "methods share little state: 18% of method pairs use a common field (TCC); 2 of 11 fields are used by at most 2 of 71 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "usually changes together with JpaUserProvider (51×), UserStorageManager (45×), UserProvider (41×)"
@@ -5388,6 +5627,24 @@
         "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java#L100-L1265",
         "start_line": 100
+      },
+      {
+        "end_line": 586,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java#L536-L586",
+        "start_line": 536
+      },
+      {
+        "end_line": 681,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java#L624-L681",
+        "start_line": 624
+      },
+      {
+        "end_line": 343,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java#L281-L343",
+        "start_line": 281
       }
     ],
     "nodes": [
@@ -5407,6 +5664,7 @@
         "51 authors over its lifetime, used by 4 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #20 of 6,303 files (changes × size)",
+        "most complex of its 46 functions: updateClientFromRep (complexity 13, lines 858–898)",
         "methods share little state: 85% of method pairs use a common field (TCC); 2 of 7 fields are used by at most 2 of 38 methods",
         "usually changes together with RealmAdminResource (46×), ClientsResource (44×), UsersResource (33×)"
       ],
@@ -5435,6 +5693,12 @@
         "file": "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java#L121-L982",
         "start_line": 121
+      },
+      {
+        "end_line": 898,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java#L858-L898",
+        "start_line": 858
       }
     ],
     "nodes": [
@@ -5454,6 +5718,7 @@
         "28 authors over its lifetime, used by 1 class",
         "part of the 9-class dependency cycle through UserStoragePrivateUtil",
         "hotspot #18 of 6,303 files (changes × size)",
+        "most complex of its 90 functions: query (complexity 15, lines 318–393); getGroupMembersStream (complexity 11, lines 625–653); getUserByCredential (complexity 10, lines 225–265)",
         "usually changes together with UserCacheSession (45×), JpaUserProvider (33×), UserProvider (27×)"
       ],
       "metrics": {
@@ -5481,6 +5746,24 @@
         "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java#L96-L1355",
         "start_line": 96
+      },
+      {
+        "end_line": 393,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java#L318-L393",
+        "start_line": 318
+      },
+      {
+        "end_line": 653,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java#L625-L653",
+        "start_line": 625
+      },
+      {
+        "end_line": 265,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java#L225-L265",
+        "start_line": 225
       }
     ],
     "nodes": [
@@ -5594,6 +5877,7 @@
         "37 authors over its lifetime, used by 9 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #21 of 6,303 files (changes × size)",
+        "most complex of its 60 functions: handleLoginResponse (complexity 55, lines 551–753); logoutRequest (complexity 22, lines 361–447); handleSamlArt (complexity 11, lines 449–527)",
         "methods share little state: 3% of method pairs use a common field (TCC); 4 of 10 fields are used by at most 2 of 15 methods",
         "1 of its 1 injected dependencies serve at most 2 methods: provider only in getSPDescriptor",
         "usually changes together with SAMLIdentityProvider (29×), SamlService (25×), SAMLIdentityProviderConfig (19×)"
@@ -5623,6 +5907,24 @@
         "file": "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java#L143-L1234",
         "start_line": 143
+      },
+      {
+        "end_line": 753,
+        "file": "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java#L551-L753",
+        "start_line": 551
+      },
+      {
+        "end_line": 447,
+        "file": "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java#L361-L447",
+        "start_line": 361
+      },
+      {
+        "end_line": 527,
+        "file": "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java#L449-L527",
+        "start_line": 449
       }
     ],
     "nodes": [
@@ -5642,6 +5944,7 @@
         "15 authors over its lifetime, used by 3 classes",
         "part of the 85-class dependency cycle through Configuration",
         "hotspot #22 of 6,303 files (changes × size)",
+        "most complex of its 38 functions: appendDatasourceMappers (complexity 10, lines 604–656)",
         "usually changes together with DatabaseOptions (28×), PropertyMapper (21×), Database (19×)"
       ],
       "metrics": {
@@ -5669,6 +5972,12 @@
         "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java#L57-L809",
         "start_line": 57
+      },
+      {
+        "end_line": 656,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java#L604-L656",
+        "start_line": 604
       }
     ],
     "nodes": [
@@ -5687,6 +5996,7 @@
         "1,975 lines of code, cyclomatic complexity 244",
         "57 authors over its lifetime, used by 1 class",
         "hotspot #23 of 6,303 files (changes × size)",
+        "most complex of its 299 functions: getWebAuthnPolicy (complexity 26, lines 1034–1123)",
         "methods share little state: 26% of method pairs use a common field (TCC); 2 of 5 fields are used by at most 2 of 280 methods",
         "0 of its 1 injected dependencies serve at most 2 methods",
         "usually changes together with RealmModel (142×), RealmAdapter (118×), ModelToRepresentation (103×)"
@@ -5716,6 +6026,12 @@
         "file": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java#L104-L2420",
         "start_line": 104
+      },
+      {
+        "end_line": 1123,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java#L1034-L1123",
+        "start_line": 1034
       }
     ],
     "nodes": [
@@ -5735,6 +6051,7 @@
         "57 authors over its lifetime, used by 3 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #24 of 6,303 files (changes × size)",
+        "most complex of its 60 functions: updateRealm (complexity 23, lines 471–559); getEvents (complexity 21, lines 1013–1110); getEvents (complexity 16, lines 911–992)",
         "methods share little state: 74% of method pairs use a common field (TCC); 2 of 6 fields are used by at most 2 of 54 methods",
         "usually changes together with ClientResource (46×), UsersResource (38×), ModelToRepresentation (34×)"
       ],
@@ -5763,6 +6080,24 @@
         "file": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java#L141-L1485",
         "start_line": 141
+      },
+      {
+        "end_line": 559,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java#L471-L559",
+        "start_line": 471
+      },
+      {
+        "end_line": 1110,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java#L1013-L1110",
+        "start_line": 1013
+      },
+      {
+        "end_line": 992,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java#L911-L992",
+        "start_line": 911
       }
     ],
     "nodes": [
@@ -5839,6 +6174,7 @@
         "710 lines of code, cyclomatic complexity 167",
         "3 authors over its lifetime, used by 6 classes",
         "hotspot #26 of 6,303 files (changes × size)",
+        "most complex of its 47 functions: toSecurityEventToken (complexity 15, lines 1043–1149); buildTenantSubject (complexity 11, lines 762–811); toSecurityEventToken (complexity 10, lines 1256–1304)",
         "methods share little state: 4% of method pairs use a common field (TCC); 4 of 6 fields are used by at most 2 of 41 methods",
         "usually changes together with SsfTransmitterEventListener (6×), PurgedUserSnapshot (6×)"
       ],
@@ -5867,6 +6203,24 @@
         "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java#L60-L1425",
         "start_line": 60
+      },
+      {
+        "end_line": 1149,
+        "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java#L1043-L1149",
+        "start_line": 1043
+      },
+      {
+        "end_line": 811,
+        "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java#L762-L811",
+        "start_line": 762
+      },
+      {
+        "end_line": 1304,
+        "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java#L1256-L1304",
+        "start_line": 1256
       }
     ],
     "nodes": [
@@ -5886,6 +6240,7 @@
         "37 authors over its lifetime, used by 11 classes",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #25 of 6,303 files (changes × size)",
+        "most complex of its 76 functions: exchangeStoredToken (complexity 19, lines 567–642); exchangeSessionToken (complexity 17, lines 644–731); authResponse (complexity 17, lines 1009–1082)",
         "usually changes together with OIDCIdentityProvider (48×), TwitterIdentityProvider (27×), IdentityBrokerService (25×)"
       ],
       "metrics": {
@@ -5913,6 +6268,24 @@
         "file": "services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java#L121-L1372",
         "start_line": 121
+      },
+      {
+        "end_line": 642,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java#L567-L642",
+        "start_line": 567
+      },
+      {
+        "end_line": 731,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java#L644-L731",
+        "start_line": 644
+      },
+      {
+        "end_line": 1082,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java#L1009-L1082",
+        "start_line": 1009
       }
     ],
     "nodes": [
@@ -5933,6 +6306,7 @@
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
         "hotspot #27 of 6,303 files (changes × size)",
         "crosses the layering (4 dependencies): depends on the web layer",
+        "most complex of its 51 functions: handleActionToken (complexity 22, lines 571–730); brokerLoginFlow (complexity 12, lines 898–992); processRequireAction (complexity 12, lines 1198–1283)",
         "methods share little state: 34% of method pairs use a common field (TCC); 1 of 6 fields are used by at most 2 of 41 methods",
         "usually changes together with AuthenticationManager (83×), AuthenticationProcessor (47×), OIDCLoginProtocolService (41×)"
       ],
@@ -5961,6 +6335,24 @@
         "file": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/LoginActionsService.java#L128-L1311",
         "start_line": 128
+      },
+      {
+        "end_line": 730,
+        "file": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/LoginActionsService.java#L571-L730",
+        "start_line": 571
+      },
+      {
+        "end_line": 992,
+        "file": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/LoginActionsService.java#L898-L992",
+        "start_line": 898
+      },
+      {
+        "end_line": 1283,
+        "file": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/resources/LoginActionsService.java#L1198-L1283",
+        "start_line": 1198
       }
     ],
     "nodes": [
@@ -5980,6 +6372,7 @@
         "depends on 33 classes itself (instability 0.44)",
         "changed in 23 commits in the last 12 months by 14 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
+        "most complex of its 32 functions: resolveOrganization (complexity 15, lines 465–539); getDomainValidationError (complexity 10, lines 343–381)",
         "usually changes together with JpaOrganizationProvider (21×), OrganizationAuthenticator (14×), OrganizationAdapter (12×)"
       ],
       "metrics": {
@@ -6007,6 +6400,18 @@
         "file": "services/src/main/java/org/keycloak/organization/utils/Organizations.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/organization/utils/Organizations.java#L72-L603",
         "start_line": 72
+      },
+      {
+        "end_line": 539,
+        "file": "services/src/main/java/org/keycloak/organization/utils/Organizations.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/organization/utils/Organizations.java#L465-L539",
+        "start_line": 465
+      },
+      {
+        "end_line": 381,
+        "file": "services/src/main/java/org/keycloak/organization/utils/Organizations.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/organization/utils/Organizations.java#L343-L381",
+        "start_line": 343
       }
     ],
     "nodes": [
@@ -6026,6 +6431,7 @@
         "24 authors over its lifetime, used by 2 classes",
         "part of the 347-class dependency cycle through src/routes.tsx",
         "hotspot #28 of 6,303 files (changes × size)",
+        "most complex of its 3 functions: DetailSettings (complexity 56, lines 284–971); Header (complexity 22, lines 109–260)",
         "usually changes together with add/AddIdentityProvider.tsx (10×), identity-providers/routes.ts (9×), identity-providers/IdentityProvidersSection.tsx (8×)"
       ],
       "metrics": {
@@ -6053,6 +6459,18 @@
         "file": "js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx#L1-L971",
         "start_line": 1
+      },
+      {
+        "end_line": 971,
+        "file": "js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx#L284-L971",
+        "start_line": 284
+      },
+      {
+        "end_line": 260,
+        "file": "js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx#L109-L260",
+        "start_line": 109
       }
     ],
     "nodes": [
@@ -6072,6 +6490,7 @@
         "depends on 61 classes itself (instability 0.61)",
         "changed in 10 commits in the last 12 months by 36 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
+        "most complex of its 130 functions: handleBrowserException (complexity 23, lines 826–916); attachSession (complexity 20, lines 1159–1258)",
         "methods share little state: 22% of method pairs use a common field (TCC); 7 of 18 fields are used by at most 2 of 56 methods",
         "methods fall into 2 groups that share no fields (LCOM4 7): 49 methods using afterResetListener, authenticationSession, browserFlow; 2 methods using client",
         "usually changes together with LoginActionsService (47×), AuthenticationManager (38×), DefaultAuthenticationFlow (23×)"
@@ -6101,6 +6520,18 @@
         "file": "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java#L91-L1355",
         "start_line": 91
+      },
+      {
+        "end_line": 916,
+        "file": "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java#L826-L916",
+        "start_line": 826
+      },
+      {
+        "end_line": 1258,
+        "file": "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java#L1159-L1258",
+        "start_line": 1159
       }
     ],
     "nodes": [
@@ -6171,6 +6602,7 @@
         "depends on 39 classes itself (instability 0.328)",
         "changed in 17 commits in the last 12 months by 14 authors overall",
         "part of the 30-class dependency cycle through AuthorizationProvider",
+        "most complex of its 37 functions: removeResourceObject (complexity 11, lines 500–535)",
         "methods share little state: 0% of method pairs use a common field (TCC); 2 of 2 fields are used by at most 2 of 28 methods",
         "methods fall into 2 groups that share no fields (LCOM4 5): 22 methods using policyEvaluator; 2 methods using partialEvaluator",
         "usually changes together with PartialEvaluator (9×), UserPermissionsV2 (8×), AuthorizationProvider (6×)"
@@ -6200,6 +6632,12 @@
         "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java#L78-L706",
         "start_line": 78
+      },
+      {
+        "end_line": 535,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java#L500-L535",
+        "start_line": 500
       }
     ],
     "nodes": [
@@ -6333,6 +6771,7 @@
         "depends on 72 classes itself (instability 0.643)",
         "changed in 7 commits in the last 12 months by 25 authors overall",
         "part of the 36-class dependency cycle through LDAPStorageProvider",
+        "most complex of its 60 functions: searchLDAPByAttributes (complexity 16, lines 543–601); paginatedSearchLDAP (complexity 15, lines 1151–1221); validPassword (complexity 13, lines 823–881)",
         "methods share little state: 24% of method pairs use a common field (TCC); 3 of 11 fields are used by at most 2 of 56 methods",
         "0 of its 2 injected dependencies serve at most 2 methods",
         "methods fall into 2 groups that share no fields (LCOM4 6): 49 methods using editMode, factory, kerberosConfig; 3 methods using supportedCredentialTypes",
@@ -6363,6 +6802,24 @@
         "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java#L116-L1325",
         "start_line": 116
+      },
+      {
+        "end_line": 601,
+        "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java#L543-L601",
+        "start_line": 543
+      },
+      {
+        "end_line": 1221,
+        "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java#L1151-L1221",
+        "start_line": 1151
+      },
+      {
+        "end_line": 881,
+        "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java#L823-L881",
+        "start_line": 823
       }
     ],
     "nodes": [
@@ -6443,6 +6900,7 @@
         "depends on 53 classes itself (instability 0.293)",
         "changed in 13 commits in the last 12 months by 43 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
+        "most complex of its 28 functions: authenticated (complexity 22, lines 228–367); translateError (complexity 10, lines 484–505)",
         "methods share little state: 19% of method pairs use a common field (TCC); 4 of 8 fields are used by at most 2 of 23 methods",
         "usually changes together with OIDCLoginProtocolService (47×), AuthenticationManager (46×), TokenManager (38×)"
       ],
@@ -6471,6 +6929,18 @@
         "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java#L86-L617",
         "start_line": 86
+      },
+      {
+        "end_line": 367,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java#L228-L367",
+        "start_line": 228
+      },
+      {
+        "end_line": 505,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java#L484-L505",
+        "start_line": 484
       }
     ],
     "nodes": [
@@ -6688,6 +7158,7 @@
         "depends on 19 classes itself (instability 0.352)",
         "changed in 9 commits in the last 12 months by 11 authors overall",
         "part of the 85-class dependency cycle through Configuration",
+        "most complex of its 72 functions: getConfigValue (complexity 17, lines 145–193); transformValue (complexity 15, lines 315–345); validateValues (complexity 14, lines 643–693)",
         "methods share little state: 12% of method pairs use a common field (TCC); 16 of 17 fields are used by at most 2 of 38 methods",
         "methods fall into 3 groups that share no fields (LCOM4 11): 26 methods using cliFormat, envVarFormat, from; 2 methods using enabledWhen; 2 methods using enabled",
         "usually changes together with PropertyMappers (38×), Picocli (37×), DatabasePropertyMappers (21×)"
@@ -6717,6 +7188,24 @@
         "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java#L62-L742",
         "start_line": 62
+      },
+      {
+        "end_line": 193,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java#L145-L193",
+        "start_line": 145
+      },
+      {
+        "end_line": 345,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java#L315-L345",
+        "start_line": 315
+      },
+      {
+        "end_line": 693,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java#L643-L693",
+        "start_line": 643
       }
     ],
     "nodes": [
@@ -6970,6 +7459,7 @@
         "depends on 73 classes itself (instability 0.689)",
         "changed in 3 commits in the last 12 months by 32 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
+        "most complex of its 46 functions: authenticated (complexity 24, lines 487–622); getLogoutBindingTypeForClientSession (complexity 15, lines 375–415); backchannelLogout (complexity 12, lines 827–911)",
         "methods share little state: 21% of method pairs use a common field (TCC); 3 of 7 fields are used by at most 2 of 38 methods",
         "1 of its 1 injected dependencies serve at most 2 methods: singleUseStore only in getSingleUseStore",
         "usually changes together with SamlService (48×), AuthenticationManager (20×), SAML2LoginResponseBuilder (18×)"
@@ -6999,6 +7489,24 @@
         "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java#L124-L1133",
         "start_line": 124
+      },
+      {
+        "end_line": 622,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java#L487-L622",
+        "start_line": 487
+      },
+      {
+        "end_line": 415,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java#L375-L415",
+        "start_line": 375
+      },
+      {
+        "end_line": 911,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java#L827-L911",
+        "start_line": 827
       }
     ],
     "nodes": [
@@ -7166,6 +7674,7 @@
         "depends on 42 classes itself (instability 0.575)",
         "changed in 2 commits in the last 12 months by 13 authors overall",
         "part of the 347-class dependency cycle through src/routes.tsx",
+        "most complex of its 2 functions: ClientDetails (complexity 45, lines 194–840)",
         "usually changes together with realm-roles/RealmRoleTabs.tsx (17×), credentials/Credentials.tsx (13×), table/KeycloakDataTable.tsx (11×)"
       ],
       "metrics": {
@@ -7193,6 +7702,12 @@
         "file": "js/apps/admin-ui/src/clients/ClientDetails.tsx",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/clients/ClientDetails.tsx#L1-L840",
         "start_line": 1
+      },
+      {
+        "end_line": 840,
+        "file": "js/apps/admin-ui/src/clients/ClientDetails.tsx",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/clients/ClientDetails.tsx#L194-L840",
+        "start_line": 194
       }
     ],
     "nodes": [
@@ -7320,6 +7835,7 @@
         "depends on 15 classes itself (instability 0.319)",
         "changed in 4 commits in the last 12 months by 24 authors overall",
         "part of the 352-class dependency cycle through OIDCLoginProtocol",
+        "most complex of its 28 functions: convertToType (complexity 19, lines 195–235)",
         "usually changes together with UserAttributeMapper (13×), TokenManager (8×), UserPropertyMapper (8×)"
       ],
       "metrics": {
@@ -7347,6 +7863,12 @@
         "file": "services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java#L53-L545",
         "start_line": 53
+      },
+      {
+        "end_line": 235,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java#L195-L235",
+        "start_line": 195
       }
     ],
     "nodes": [
@@ -7846,6 +8368,7 @@
         "depends on 22 classes itself (instability 0.183)",
         "changed in 2 commits in the last 12 months by 7 authors overall",
         "part of the 30-class dependency cycle through AuthorizationProvider",
+        "most complex of its 15 functions: createPolicyWrapper (complexity 15, lines 291–460)",
         "methods share little state: 34% of method pairs use a common field (TCC); 3 of 5 fields are used by at most 2 of 14 methods",
         "usually changes together with StoreFactoryCacheSession (12×), RepresentationToModel (8×), JPAPolicyStore (6×)"
       ],
@@ -7874,6 +8397,12 @@
         "file": "server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
         "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java#L78-L563",
         "start_line": 78
+      },
+      {
+        "end_line": 460,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
+        "permalink": "https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java#L291-L460",
+        "start_line": 291
       }
     ],
     "nodes": [

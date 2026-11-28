@@ -8,6 +8,7 @@
   "stats": {
     "edges": 41050,
     "files": 8399,
+    "functions": 38115,
     "loc": 681086,
     "modules": 76
   },

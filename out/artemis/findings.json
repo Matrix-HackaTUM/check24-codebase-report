@@ -2016,6 +2016,7 @@
         "2,359 lines of code, cyclomatic complexity 376",
         "17 authors over its lifetime, used by 5 classes",
         "hotspot #1 of 6,730 files (changes × size)",
+        "most complex of its 71 functions: constructor (complexity 60, lines 523–795); handleKey (complexity 13, lines 1275–1308); filterSessionsBetween (complexity 12, lines 1477–1503)",
         "methods share little state: 5% of method pairs use a common field (TCC); 44 of 146 fields are used by at most 2 of 70 methods",
         "6 of its 12 injected dependencies serve at most 2 methods: alertService only in onDeleteSession; clipboard only in fallbackCopy; confirmationService only in onDeleteSession",
         "methods fall into 7 groups that share no fields (LCOM4 16): 30 methods using aboutIrisModalVisible, acceptButton, accountService; 17 methods using anchoredMessageId, displayedLiveAssistantDraftText, draftSwapScrollRafId; 6 methods using clipboard, copiedMessageKey, copyResetTimeoutId",
@@ -2039,28 +2040,28 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion component combining several distinct responsibilities, including chat interaction, session history, copying, and live-draft animation; its many injected dependencies and separate method clusters support that diagnosis (src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:150-162, src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1002-1025, src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1063-1190). Because this large, complex class changes frequently, unrelated edits risk interacting through shared state and make changes harder to reason about; a concrete first step is to extract live-draft animation and anchored scrolling into a focused collaborator, then test that boundary before broader decomposition.",
+    "llm_assessment": "This points to a low-cohesion hotspot: clipboard/copy handling and live-draft animation/scrolling sit alongside chat and session behavior, consistent with the reported low field sharing and LCOM4 of 16 (src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1002-1025; src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1063-1150). Because the class is frequently changed and highly complex, a change to one concern requires navigating a large component and risks regressions in unrelated behavior. First extract clipboard/copy handling, including its narrowly used dependency and state, into a focused collaborator (src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:160; src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1002-1025).",
     "llm_citations": [
-      {
-        "end_line": 162,
-        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
-        "start_line": 150
-      },
       {
         "end_line": 1025,
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
         "start_line": 1002
       },
       {
-        "end_line": 1190,
+        "end_line": 1150,
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
         "start_line": 1063
+      },
+      {
+        "end_line": 160,
+        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
+        "start_line": 160
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
+    "llm_numbers_checked": 1,
     "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
@@ -2070,6 +2071,24 @@
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L150-L1557",
         "start_line": 150
+      },
+      {
+        "end_line": 795,
+        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L523-L795",
+        "start_line": 523
+      },
+      {
+        "end_line": 1308,
+        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1275-L1308",
+        "start_line": 1275
+      },
+      {
+        "end_line": 1503,
+        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1477-L1503",
+        "start_line": 1477
       }
     ],
     "nodes": [
@@ -2088,6 +2107,7 @@
         "1,566 lines of code, cyclomatic complexity 473",
         "67 authors over its lifetime, used by 1 class",
         "hotspot #2 of 6,730 files (changes × size)",
+        "most complex of its 93 functions: ngOnInit (complexity 27, lines 603–699); validateExercisePackageName (complexity 17, lines 1541–1598); persistExercise (complexity 15, lines 946–1001)",
         "methods share little state: 5% of method pairs use a common field (TCC); 67 of 101 fields are used by at most 2 of 85 methods",
         "15 of its 21 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; destroyRef only in revalidateGenerationContents; exerciseService only in loadCourseExerciseCategories",
         "usually changes together with ProgrammingExercise (32×), ProgrammingExerciseService (28×), ModelingExerciseUpdateComponent (25×)"
@@ -2110,15 +2130,15 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion component combining distinct responsibilities, including form state, persistence, and validation; the many changes and high complexity make edits harder to isolate and increase regression risk. Start by extracting the validation methods into a focused validator, beginning with the grading and build-time-window checks, and preserve their behavior with tests.",
+    "llm_assessment": "The evidence points to a low-cohesion, overly complex update component: it combines many injected services with initialization, persistence, and extensive validation responsibilities [src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:125-139] [src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:1337-1691]. Because this large, frequently changed component is difficult to change in isolation, a concrete first step is to extract the validation methods into a focused unit and test it independently.",
     "llm_citations": [
       {
-        "end_line": 946,
+        "end_line": 139,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
-        "start_line": 899
+        "start_line": 125
       },
       {
-        "end_line": 1376,
+        "end_line": 1691,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
         "start_line": 1337
       }
@@ -2136,6 +2156,24 @@
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L125-L1815",
         "start_line": 125
+      },
+      {
+        "end_line": 699,
+        "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L603-L699",
+        "start_line": 603
+      },
+      {
+        "end_line": 1598,
+        "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L1541-L1598",
+        "start_line": 1541
+      },
+      {
+        "end_line": 1001,
+        "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L946-L1001",
+        "start_line": 946
       }
     ],
     "nodes": [
@@ -2432,6 +2470,7 @@
         "1,822 lines of code, cyclomatic complexity 139",
         "55 authors over its lifetime, used by 1 class",
         "hotspot #3 of 6,730 files (changes × size)",
+        "most complex of its 53 functions: ngOnInit (complexity 19, lines 306–490); save (complexity 17, lines 648–702)",
         "methods share little state: 21% of method pairs use a common field (TCC); 44 of 73 fields are used by at most 2 of 51 methods",
         "14 of its 15 injected dependencies serve at most 2 methods: accountService only in ngOnInit; activatedRoute only in ngOnInit; competencyOrchestrationApiService only in ngOnInit",
         "usually changes together with Course (25×), Course (22×), Constants (11×)"
@@ -2454,24 +2493,24 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/course/manage/update/course-update.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion, oversized component: high churn and complexity coincide with many narrowly used dependencies and a broad mix of form, save, organization, and image behavior. Changes are therefore harder to isolate and review, increasing the risk that edits for one concern affect another. Start by extracting organization synchronization into a focused service, beginning with `syncCourseOrganizations` and `toOrganizationIdSet`.",
+    "llm_assessment": "The evidence points to a low-cohesion, oversized component: it combines initialization, validation, persistence, and other course-management behavior, while many injected dependencies serve few methods (lines 148–162, 648–797). Its high complexity and frequent changes make edits harder to isolate and increase regression risk; first extract the course-save and organization-sync orchestration into a focused service, keeping the component responsible for UI interaction.",
     "llm_citations": [
       {
-        "end_line": 161,
+        "end_line": 162,
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
         "start_line": 148
       },
       {
-        "end_line": 759,
+        "end_line": 797,
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
-        "start_line": 737
+        "start_line": 648
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
-    "llm_symbols_checked": 2,
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -2480,6 +2519,18 @@
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L148-L1129",
         "start_line": 148
+      },
+      {
+        "end_line": 490,
+        "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L306-L490",
+        "start_line": 306
+      },
+      {
+        "end_line": 702,
+        "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L648-L702",
+        "start_line": 648
       }
     ],
     "nodes": [
@@ -4871,6 +4922,7 @@
         "1,662 lines of code, cyclomatic complexity 215",
         "17 authors over its lifetime, used by 1 class",
         "hotspot #4 of 6,730 files (changes × size)",
+        "most complex of its 45 functions: reconcileMappingReferences (complexity 21, lines 813–833); init (complexity 17, lines 383–434); ngOnInit (complexity 16, lines 283–361)",
         "methods share little state: 3% of method pairs use a common field (TCC); 41 of 78 fields are used by at most 2 of 44 methods",
         "12 of its 15 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; confirmationService only in validateItemLimit; destroyRef only in submitGlobalRefinement",
         "usually changes together with QuizQuestionListEditComponent (6×), HyperionQuizQuestionGenerationService (5×), QuizAiGenerationService (5×)"
@@ -4900,6 +4952,24 @@
         "file": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts#L125-L1039",
         "start_line": 125
+      },
+      {
+        "end_line": 833,
+        "file": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts#L813-L833",
+        "start_line": 813
+      },
+      {
+        "end_line": 434,
+        "file": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts#L383-L434",
+        "start_line": 383
+      },
+      {
+        "end_line": 361,
+        "file": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts#L283-L361",
+        "start_line": 283
       }
     ],
     "nodes": [
@@ -4918,6 +4988,7 @@
         "1,411 lines of code, cyclomatic complexity 172",
         "63 authors over its lifetime, used by 1 class",
         "hotspot #5 of 6,730 files (changes × size)",
+        "most complex of its 34 functions: addBreadcrumbForUrlSegment (complexity 34, lines 565–642); addBreadcrumbForNumberSegment (complexity 32, lines 481–557); checkExamActive (complexity 14, lines 975–1008)",
         "methods share little state: 12% of method pairs use a common field (TCC); 48 of 75 fields are used by at most 2 of 33 methods",
         "13 of its 16 injected dependencies serve at most 2 methods: alertService only in changeLanguage; courseStorageService only in getManagementViewLinkFromRoute; entityTitleService only in addResolvedTitleAsCrumb",
         "usually changes together with manage/course-management.route.ts (18×), manage/exam-management.route.ts (14×), CourseOverviewComponent (9×)"
@@ -4947,6 +5018,24 @@
         "file": "src/main/webapp/app/core/navbar/navbar.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/navbar.component.ts#L100-L1092",
         "start_line": 100
+      },
+      {
+        "end_line": 642,
+        "file": "src/main/webapp/app/core/navbar/navbar.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/navbar.component.ts#L565-L642",
+        "start_line": 565
+      },
+      {
+        "end_line": 557,
+        "file": "src/main/webapp/app/core/navbar/navbar.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/navbar.component.ts#L481-L557",
+        "start_line": 481
+      },
+      {
+        "end_line": 1008,
+        "file": "src/main/webapp/app/core/navbar/navbar.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/navbar.component.ts#L975-L1008",
+        "start_line": 975
       }
     ],
     "nodes": [
@@ -5147,6 +5236,7 @@
         "1,367 lines of code, cyclomatic complexity 229",
         "40 authors over its lifetime, used by 4 classes",
         "hotspot #8 of 6,730 files (changes × size)",
+        "most complex of its 58 functions: examStarted (complexity 20, lines 518–594); triggerSave (complexity 16, lines 1204–1278); studentFailedToSubmit (complexity 11, lines 794–811)",
         "methods share little state: 27% of method pairs use a common field (TCC); 39 of 78 fields are used by at most 2 of 56 methods",
         "15 of its 18 injected dependencies serve at most 2 methods: courseExerciseService only in createParticipationForExercise; courseOverviewTabDataService only in ngOnInit; courseService only in handleNoStudentExam",
         "methods fall into 2 groups that share no fields (LCOM4 2): 54 methods using activeExamPage, alertService, attendanceChecked; 2 methods using isSidebarCollapsed, sidebarToggle",
@@ -5177,6 +5267,24 @@
         "file": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts#L105-L1466",
         "start_line": 105
+      },
+      {
+        "end_line": 594,
+        "file": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts#L518-L594",
+        "start_line": 518
+      },
+      {
+        "end_line": 1278,
+        "file": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts#L1204-L1278",
+        "start_line": 1204
+      },
+      {
+        "end_line": 811,
+        "file": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts#L794-L811",
+        "start_line": 794
       }
     ],
     "nodes": [
@@ -5195,6 +5303,7 @@
         "1,404 lines of code, cyclomatic complexity 253",
         "35 authors over its lifetime, used by 3 classes",
         "hotspot #9 of 6,730 files (changes × size)",
+        "most complex of its 44 functions: updateLiveHeaderInfo (complexity 16, lines 1229–1253); ngOnInit (complexity 15, lines 250–289); subscribeToWebsocketChannels (complexity 12, lines 470–509)",
         "methods share little state: 43% of method pairs use a common field (TCC); 56 of 100 fields are used by at most 2 of 43 methods",
         "8 of its 13 injected dependencies serve at most 2 methods: durationFromSecondsPipe only in updateLiveHeaderInfo; quizExerciseBatchApi only in joinBatch; router only in ngOnInit",
         "usually changes together with QuizExamSubmissionComponent (9×), CourseExerciseDetailsComponent (8×), QuizSubmissionResource (7×)"
@@ -5224,6 +5333,24 @@
         "file": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts#L90-L1266",
         "start_line": 90
+      },
+      {
+        "end_line": 1253,
+        "file": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts#L1229-L1253",
+        "start_line": 1229
+      },
+      {
+        "end_line": 289,
+        "file": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts#L250-L289",
+        "start_line": 250
+      },
+      {
+        "end_line": 509,
+        "file": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts#L470-L509",
+        "start_line": 470
       }
     ],
     "nodes": [
@@ -5294,6 +5421,7 @@
         "18 authors over its lifetime, used by 19 classes",
         "part of the 3-class dependency cycle through IrisChatService",
         "hotspot #10 of 6,730 files (changes × size)",
+        "most complex of its 76 functions: navigateToVersionedPointOut (complexity 21, lines 1292–1344); handleMessageWebsocketPayload (complexity 13, lines 784–815); handleWebsocketMessage (complexity 12, lines 696–731)",
         "methods share little state: 11% of method pairs use a common field (TCC); 21 of 63 fields are used by at most 2 of 74 methods",
         "4 of its 9 injected dependencies serve at most 2 methods: alertService only in navigateToVersionedPointOut; userService only in updateLLMUsageConsent; irisStatusService only in handleWebsocketMessage, setCourseId",
         "usually changes together with IrisBaseChatbotComponent (21×), IrisSessionService (9×), AbstractIrisChatSessionService (9×)"
@@ -5323,6 +5451,24 @@
         "file": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/services/iris-chat.service.ts#L55-L1446",
         "start_line": 55
+      },
+      {
+        "end_line": 1344,
+        "file": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/services/iris-chat.service.ts#L1292-L1344",
+        "start_line": 1292
+      },
+      {
+        "end_line": 815,
+        "file": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/services/iris-chat.service.ts#L784-L815",
+        "start_line": 784
+      },
+      {
+        "end_line": 731,
+        "file": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/services/iris-chat.service.ts#L696-L731",
+        "start_line": 696
       }
     ],
     "nodes": [
@@ -5341,6 +5487,7 @@
         "1,260 lines of code, cyclomatic complexity 305",
         "19 authors over its lifetime, used by 1 class",
         "hotspot #11 of 6,730 files (changes × size)",
+        "most complex of its 47 functions: navigateToLocation (complexity 21, lines 978–1053); startAdaptation (complexity 16, lines 659–714); canRefreshAfterHyperionRepositoryChange (complexity 11, lines 460–468)",
         "methods share little state: 14% of method pairs use a common field (TCC); 30 of 83 fields are used by at most 2 of 45 methods",
         "8 of its 9 injected dependencies serve at most 2 methods: consistencyCheckService only in checkConsistencies; editorDestroyRef only in startAdaptation; generationActivity only in startAdaptation",
         "usually changes together with CodeEditorInstructorBaseContainerComponent (13×), ProgrammingExerciseEditableInstructionComponent (12×), CodeEditorContainerComponent (10×)"
@@ -5370,6 +5517,24 @@
         "file": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts#L124-L1129",
         "start_line": 124
+      },
+      {
+        "end_line": 1053,
+        "file": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts#L978-L1053",
+        "start_line": 978
+      },
+      {
+        "end_line": 714,
+        "file": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts#L659-L714",
+        "start_line": 659
+      },
+      {
+        "end_line": 468,
+        "file": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts#L460-L468",
+        "start_line": 460
       }
     ],
     "nodes": [
@@ -5441,6 +5606,7 @@
         "58 authors over its lifetime, used by 7 classes",
         "part of the 1,052-class dependency cycle through User",
         "hotspot #12 of 6,730 files (changes × size)",
+        "most complex of its 66 functions: getStatsForChecklist (complexity 25, lines 1405–1528); validateForStudentExamGeneration (complexity 19, lines 1306–1386); selectExamResultInputs (complexity 17, lines 605–639)",
         "methods share little state: 8% of method pairs use a common field (TCC); 22 of 29 fields are used by at most 2 of 56 methods",
         "18 of its 25 injected dependencies serve at most 2 methods: auditEventRepository only in cleanupExam; bonusService only in calculateStudentBonus; courseExamExportService only in archiveExam",
         "usually changes together with ExamResource (63×), StudentExamService (34×), StudentExamResource (32×)"
@@ -5470,6 +5636,24 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java#L140-L1910",
         "start_line": 140
+      },
+      {
+        "end_line": 1528,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java#L1405-L1528",
+        "start_line": 1405
+      },
+      {
+        "end_line": 1386,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java#L1306-L1386",
+        "start_line": 1306
+      },
+      {
+        "end_line": 639,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java#L605-L639",
+        "start_line": 605
       }
     ],
     "nodes": [
@@ -5488,6 +5672,7 @@
         "1,916 lines of code, cyclomatic complexity 118",
         "32 authors over its lifetime, used by 2 classes",
         "hotspot #13 of 6,730 files (changes × size)",
+        "most complex of its 53 functions: ngAfterViewInit (complexity 12, lines 269–301)",
         "methods share little state: 34% of method pairs use a common field (TCC); 9 of 52 fields are used by at most 2 of 52 methods",
         "0 of its 3 injected dependencies serve at most 2 methods",
         "methods fall into 2 groups that share no fields (LCOM4 4): 48 methods using CLICK_LAYER_DIMENSION, addNewFile, adjustClickLayerWidthSubscription; 2 methods using dropAllowed",
@@ -5518,6 +5703,12 @@
         "file": "src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts#L107-L1135",
         "start_line": 107
+      },
+      {
+        "end_line": 301,
+        "file": "src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts#L269-L301",
+        "start_line": 269
       }
     ],
     "nodes": [
@@ -6201,6 +6392,7 @@
         "part of the 1,052-class dependency cycle through User",
         "hotspot #15 of 6,730 files (changes × size)",
         "crosses the layering (8 dependencies): uses repositories directly, bypassing services",
+        "most complex of its 58 functions: updateExam (complexity 22, lines 302–406); updateExamWorkingTime (complexity 13, lines 416–491); checkExamForDatesConflictsElseThrow (complexity 12, lines 687–709)",
         "methods share little state: 42% of method pairs use a common field (TCC); 17 of 27 fields are used by at most 2 of 56 methods",
         "14 of its 23 injected dependencies serve at most 2 methods: assessmentDashboardService only in getExamForAssessmentDashboard; channelRepository only in getExam; examDeletionSummaryService only in getDeletionSummary",
         "usually changes together with ExamService (63×), ExamManagementService (38×), ExamRepository (24×)"
@@ -6230,6 +6422,24 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java#L159-L1720",
         "start_line": 159
+      },
+      {
+        "end_line": 406,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java#L302-L406",
+        "start_line": 302
+      },
+      {
+        "end_line": 491,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java#L416-L491",
+        "start_line": 416
+      },
+      {
+        "end_line": 709,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java#L687-L709",
+        "start_line": 687
       }
     ],
     "nodes": [
@@ -6248,6 +6458,7 @@
         "1,139 lines of code, cyclomatic complexity 177",
         "47 authors over its lifetime, used by 2 classes",
         "hotspot #14 of 6,730 files (changes × size)",
+        "most complex of its 55 functions: updateModelingSubmission (complexity 30, lines 398–479)",
         "methods share little state: 15% of method pairs use a common field (TCC); 25 of 69 fields are used by at most 2 of 55 methods",
         "3 of its 8 injected dependencies serve at most 2 methods: localeConversionService only in feedbackPoints; route only in ngOnInit; translateService only in feedbackPoints, unloadNotification",
         "usually changes together with TextEditorComponent (29×), FileUploadSubmissionComponent (15×), ModelingAssessmentEditorComponent (13×)"
@@ -6277,6 +6488,12 @@
         "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts#L78-L843",
         "start_line": 78
+      },
+      {
+        "end_line": 479,
+        "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts#L398-L479",
+        "start_line": 398
       }
     ],
     "nodes": [
@@ -6295,6 +6512,7 @@
         "1,019 lines of code, cyclomatic complexity 129",
         "16 authors over its lifetime, used by 25 classes",
         "hotspot #16 of 6,730 files (changes × size)",
+        "most complex of its 51 functions: ngAfterViewInit (complexity 15, lines 502–580); onTabChange (complexity 10, lines 776–812)",
         "methods share little state: 13% of method pairs use a common field (TCC); 55 of 91 fields are used by at most 2 of 49 methods",
         "7 of its 9 injected dependencies serve at most 2 methods: alertService only in embedFiles; artemisMarkdown only in parseMarkdown; exerciseReviewCommentService only in getReviewCommentManager",
         "usually changes together with MonacoEditorComponent (15×), PostingMarkdownEditorComponent (10×), ProgrammingExerciseEditableInstructionComponent (10×)"
@@ -6324,6 +6542,18 @@
         "file": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts#L136-L1080",
         "start_line": 136
+      },
+      {
+        "end_line": 580,
+        "file": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts#L502-L580",
+        "start_line": 502
+      },
+      {
+        "end_line": 812,
+        "file": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts#L776-L812",
+        "start_line": 776
       }
     ],
     "nodes": [
@@ -6342,6 +6572,7 @@
         "1,081 lines of code, cyclomatic complexity 128",
         "57 authors over its lifetime, used by 1 class",
         "hotspot #18 of 6,730 files (changes × size)",
+        "most complex of its 29 functions: handleRouteData (complexity 15, lines 285–370); getExerciseDetailsLanguageSection (complexity 13, lines 543–622)",
         "methods share little state: 28% of method pairs use a common field (TCC); 45 of 86 fields are used by at most 2 of 29 methods",
         "16 of its 19 injected dependencies serve at most 2 methods: accountService only in handleRouteData; activatedRoute only in ngOnInit; consistencyCheckService only in checkAndAlertInconsistencies",
         "usually changes together with ProgrammingExerciseService (25×), ProgrammingExerciseService (16×), ProgrammingExerciseUpdateComponent (14×)"
@@ -6371,6 +6602,18 @@
         "file": "src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts#L113-L981",
         "start_line": 113
+      },
+      {
+        "end_line": 370,
+        "file": "src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts#L285-L370",
+        "start_line": 285
+      },
+      {
+        "end_line": 622,
+        "file": "src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts#L543-L622",
+        "start_line": 543
       }
     ],
     "nodes": [
@@ -6389,6 +6632,7 @@
         "1,700 lines of code, cyclomatic complexity 142",
         "50 authors over its lifetime, used by 2 classes",
         "hotspot #17 of 6,730 files (changes × size)",
+        "most complex of its 34 functions: loadAll (complexity 28, lines 438–611); getSubmissionWithoutAssessmentForCorrectionRound (complexity 10, lines 778–827)",
         "methods share little state: 20% of method pairs use a common field (TCC); 59 of 106 fields are used by at most 2 of 34 methods",
         "13 of its 17 injected dependencies serve at most 2 methods: artemisMarkdown only in loadAll; datePipe only in getSubmissionWithoutAssessmentForCorrectionRound; destroyRef only in ngOnInit",
         "usually changes together with AssessmentDashboardComponent (24×), ModelingAssessmentEditorComponent (18×), ExerciseResource (15×)"
@@ -6418,6 +6662,18 @@
         "file": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts#L134-L1092",
         "start_line": 134
+      },
+      {
+        "end_line": 611,
+        "file": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts#L438-L611",
+        "start_line": 438
+      },
+      {
+        "end_line": 827,
+        "file": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts#L778-L827",
+        "start_line": 778
       }
     ],
     "nodes": [
@@ -6493,6 +6749,7 @@
         "1,127 lines of code, cyclomatic complexity 170",
         "25 authors over its lifetime, used by 2 classes",
         "hotspot #19 of 6,730 files (changes × size)",
+        "most complex of its 50 functions: subscribeToQueryParameter (complexity 13, lines 411–469); subscribeToActiveConversation (complexity 11, lines 510–538)",
         "methods share little state: 26% of method pairs use a common field (TCC); 31 of 64 fields are used by at most 2 of 49 methods",
         "6 of its 14 injected dependencies serve at most 2 methods: alertService only in enableCommunication; courseTabRefreshService only in ngOnInit; eventManager only in enableCommunication",
         "methods fall into 2 groups that share no fields (LCOM4 3): 46 methods using _courseWideSearchConfig, accordionConversationGroups, activatedRoute; 2 methods using pinnedCount, showOnlyPinned",
@@ -6523,6 +6780,18 @@
         "file": "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts#L157-L1021",
         "start_line": 157
+      },
+      {
+        "end_line": 469,
+        "file": "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts#L411-L469",
+        "start_line": 411
+      },
+      {
+        "end_line": 538,
+        "file": "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts#L510-L538",
+        "start_line": 510
       }
     ],
     "nodes": [
@@ -6542,6 +6811,7 @@
         "12 authors over its lifetime, used by 3 classes",
         "part of the 6-class dependency cycle through CourseLectureDetailsComponent",
         "hotspot #20 of 6,730 files (changes × size)",
+        "most complex of its 47 functions: getAttachmentIcon (complexity 35, lines 1171–1226); constructor (complexity 23, lines 305–411); isPointOutUnreachable (complexity 14, lines 585–602)",
         "methods share little state: 10% of method pairs use a common field (TCC); 28 of 77 fields are used by at most 2 of 46 methods",
         "4 of its 10 injected dependencies serve at most 2 methods: attachmentVideoUnitService only in toggleCollapse; chatService only in acknowledgeAsDropped; injector only in openFullscreen",
         "usually changes together with CourseLectureDetailsComponent (10×), FileResource (6×), FileService (5×)"
@@ -6571,6 +6841,24 @@
         "file": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts#L107-L1227",
         "start_line": 107
+      },
+      {
+        "end_line": 1226,
+        "file": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts#L1171-L1226",
+        "start_line": 1171
+      },
+      {
+        "end_line": 411,
+        "file": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts#L305-L411",
+        "start_line": 305
+      },
+      {
+        "end_line": 602,
+        "file": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts#L585-L602",
+        "start_line": 585
       }
     ],
     "nodes": [
@@ -6589,6 +6877,7 @@
         "819 lines of code, cyclomatic complexity 240",
         "56 authors over its lifetime, used by 2 classes",
         "hotspot #21 of 6,730 files (changes × size)",
+        "most complex of its 50 functions: subscribeForNewResults (complexity 18, lines 512–577); handleNewExercise (complexity 14, lines 404–444)",
         "methods share little state: 11% of method pairs use a common field (TCC); 44 of 90 fields are used by at most 2 of 45 methods",
         "11 of its 15 injected dependencies serve at most 2 methods: artemisMarkdown only in showIfExampleSolutionPresent; complaintService only in loadComplaintAndLatestRatedResult; courseStorageService only in propagateParticipationsToCachedCourse",
         "methods fall into 3 groups that share no fields (LCOM4 4): 40 methods using QUIZ_EDITABLE_STATUS, QUIZ_ENDED_STATUS, _allowComplaintsForAutomaticAssessments; 2 methods using splitPanel; 2 methods using isSidebarCollapsed, sidebarToggle",
@@ -6619,6 +6908,18 @@
         "file": "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts#L73-L964",
         "start_line": 73
+      },
+      {
+        "end_line": 577,
+        "file": "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts#L512-L577",
+        "start_line": 512
+      },
+      {
+        "end_line": 444,
+        "file": "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts#L404-L444",
+        "start_line": 404
       }
     ],
     "nodes": [
@@ -6638,6 +6939,7 @@
         "16 authors over its lifetime, used by 8 classes",
         "part of the 1,052-class dependency cycle through User",
         "hotspot #23 of 6,730 files (changes × size)",
+        "most complex of its 29 functions: authenticateAndAuthorizeGitRequest (complexity 14, lines 175–272); authenticateUser (complexity 12, lines 314–396); checkAccessToStaffRepository (complexity 11, lines 802–838)",
         "methods share little state: 13% of method pairs use a common field (TCC); 17 of 21 fields are used by at most 2 of 23 methods",
         "13 of its 17 injected dependencies serve at most 2 methods: authenticationManager only in authenticateUser; authorizationCheckService only in checkAccessToStaffRepository; buildAgentAuthenticationService only in authenticateAndAuthorizeGitRequest",
         "usually changes together with ArtemisGitServletService (12×), SshGitLocationResolverService (9×), LocalVCPrePushHook (8×)"
@@ -6667,6 +6969,24 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java#L78-L934",
         "start_line": 78
+      },
+      {
+        "end_line": 272,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java#L175-L272",
+        "start_line": 175
+      },
+      {
+        "end_line": 396,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java#L314-L396",
+        "start_line": 314
+      },
+      {
+        "end_line": 838,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java#L802-L838",
+        "start_line": 802
       }
     ],
     "nodes": [
@@ -6736,6 +7056,7 @@
         "60 authors over its lifetime, used by 21 classes",
         "part of the 1,052-class dependency cycle through User",
         "hotspot #24 of 6,730 files (changes × size)",
+        "most complex of its 40 functions: mapToManagementDTO (complexity 28, lines 1282–1352); startExercise (complexity 21, lines 193–297); startPracticeMode (complexity 11, lines 543–600)",
         "methods share little state: 35% of method pairs use a common field (TCC); 11 of 17 fields are used by at most 2 of 35 methods",
         "8 of its 13 injected dependencies serve at most 2 methods: courseConfigurationRepository only in copyRepository; gitService only in copyRepository; programmingExerciseBuildConfigRepository only in getOnlineIdeFiles",
         "usually changes together with ParticipationResource (75×), StudentParticipationRepository (43×), ResultResource (39×)"
@@ -6765,6 +7086,24 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java#L90-L1381",
         "start_line": 90
+      },
+      {
+        "end_line": 1352,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java#L1282-L1352",
+        "start_line": 1282
+      },
+      {
+        "end_line": 297,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java#L193-L297",
+        "start_line": 193
+      },
+      {
+        "end_line": 600,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java#L543-L600",
+        "start_line": 543
       }
     ],
     "nodes": [
@@ -6783,6 +7122,7 @@
         "1,158 lines of code, cyclomatic complexity 133",
         "29 authors over its lifetime, used by 2 classes",
         "hotspot #22 of 6,730 files (changes × size)",
+        "most complex of its 40 functions: loadPage (complexity 11, lines 496–530)",
         "methods share little state: 18% of method pairs use a common field (TCC); 32 of 77 fields are used by at most 2 of 39 methods",
         "9 of its 12 injected dependencies serve at most 2 methods: accountService only in ngOnInit; exerciseService only in loadExercise; gradingService only in loadGradingScale",
         "usually changes together with ParticipationResource (9×), ProgrammingExerciseDetailComponent (8×), ProgrammingSubmissionService (7×)"
@@ -6812,6 +7152,12 @@
         "file": "src/main/webapp/app/exercise/participation/participation.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exercise/participation/participation.component.ts#L144-L886",
         "start_line": 144
+      },
+      {
+        "end_line": 530,
+        "file": "src/main/webapp/app/exercise/participation/participation.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exercise/participation/participation.component.ts#L496-L530",
+        "start_line": 496
       }
     ],
     "nodes": [
@@ -6830,6 +7176,7 @@
         "946 lines of code, cyclomatic complexity 138",
         "37 authors over its lifetime, used by 1 class",
         "hotspot #25 of 6,730 files (changes × size)",
+        "most complex of its 49 functions: isValidConfiguration (complexity 14, lines 423–448); ngOnInit (complexity 12, lines 138–176); validateWorkingTime (complexity 11, lines 544–566)",
         "methods share little state: 3% of method pairs use a common field (TCC); 17 of 32 fields are used by at most 2 of 46 methods",
         "6 of its 6 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; eventManager only in onSaveSuccess; route only in ngOnInit",
         "usually changes together with ExamResource (16×), Exam (7×), Exam (7×)"
@@ -6859,6 +7206,24 @@
         "file": "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts#L82-L722",
         "start_line": 82
+      },
+      {
+        "end_line": 448,
+        "file": "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts#L423-L448",
+        "start_line": 423
+      },
+      {
+        "end_line": 176,
+        "file": "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts#L138-L176",
+        "start_line": 138
+      },
+      {
+        "end_line": 566,
+        "file": "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts#L544-L566",
+        "start_line": 544
       }
     ],
     "nodes": [
@@ -6877,6 +7242,7 @@
         "857 lines of code, cyclomatic complexity 125",
         "37 authors over its lifetime, used by 2 classes",
         "hotspot #26 of 6,730 files (changes × size)",
+        "most complex of its 38 functions: loadFeedbackSuggestions (complexity 14, lines 477–522)",
         "methods share little state: 39% of method pairs use a common field (TCC); 36 of 79 fields are used by at most 2 of 36 methods",
         "10 of its 16 injected dependencies serve at most 2 methods: athenaService only in loadFeedbackSuggestions; programmingExerciseService only in initializeCodeEditorTutorAssessmentContainerComponent; repositoryFileService only in initializeCodeEditorTutorAssessmentContainerComponent",
         "usually changes together with ModelingAssessmentEditorComponent (25×), FileUploadAssessmentComponent (22×), TextSubmissionAssessmentComponent (21×)"
@@ -6906,6 +7272,12 @@
         "file": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts#L77-L921",
         "start_line": 77
+      },
+      {
+        "end_line": 522,
+        "file": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts#L477-L522",
+        "start_line": 477
       }
     ],
     "nodes": [
@@ -6924,6 +7296,7 @@
         "761 lines of code, cyclomatic complexity 88",
         "14 authors over its lifetime, used by 1 class",
         "hotspot #30 of 6,730 files (changes × size)",
+        "most complex of its 29 functions: getSidebarItems (complexity 24, lines 380–446)",
         "methods share little state: 8% of method pairs use a common field (TCC); 17 of 45 fields are used by at most 2 of 29 methods",
         "4 of its 8 injected dependencies serve at most 2 methods: accountService only in recoverRunningDeletion; featureToggleService only in initializeCourseManagementContainerComponent; websocketService only in subscribeToOperationProgress",
         "methods fall into 2 groups that share no fields (LCOM4 4): 25 methods using accountService, announcedDeletionOfCourseId, autoOrchestrationActive; 2 methods using activatedComponentReference, courseBody",
@@ -6954,6 +7327,12 @@
         "file": "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts#L77-L690",
         "start_line": 77
+      },
+      {
+        "end_line": 446,
+        "file": "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts#L380-L446",
+        "start_line": 380
       }
     ],
     "nodes": [
@@ -6973,6 +7352,7 @@
         "depends on 20 classes itself (instability 0.106)",
         "changed in 7 commits in the last 12 months by 30 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "most complex of its 92 functions: checkHasAtLeastRoleInCourseElseThrow (complexity 11, lines 481–502); isUserAllowedToGetResult (complexity 10, lines 926–934)",
         "methods share little state: 12% of method pairs use a common field (TCC); 3 of 4 fields are used by at most 2 of 61 methods",
         "2 of its 3 injected dependencies serve at most 2 methods: teamRepository only in isOwnerOfParticipation; userCourseRoleRepository only in hasCourseRole, hasCourseRoleAtLeast",
         "usually changes together with ResultResource (11×), CourseService (11×), ExerciseService (9×)"
@@ -7002,6 +7382,18 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java#L47-L1264",
         "start_line": 47
+      },
+      {
+        "end_line": 502,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java#L481-L502",
+        "start_line": 481
+      },
+      {
+        "end_line": 934,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java#L926-L934",
+        "start_line": 926
       }
     ],
     "nodes": [
@@ -7020,6 +7412,7 @@
         "803 lines of code, cyclomatic complexity 203",
         "4 authors over its lifetime, used by 1 class",
         "hotspot #29 of 6,730 files (changes × size)",
+        "most complex of its 39 functions: constructor (complexity 34, lines 234–434); handleKeyboardEvent (complexity 34, lines 750–853); onSearchInput (complexity 10, lines 523–554)",
         "methods share little state: 25% of method pairs use a common field (TCC); 24 of 67 fields are used by at most 2 of 38 methods",
         "8 of its 13 injected dependencies serve at most 2 methods: accountService only in isToggleShortcut; courseOverviewGuard only in coursePageResults; courseStorageService only in coursePageResults",
         "usually changes together with GlobalSearchNavigationViewComponent (13×), SearchInputComponent (7×), IrisGlobalSearchResource (5×)"
@@ -7049,6 +7442,24 @@
         "file": "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts#L64-L961",
         "start_line": 64
+      },
+      {
+        "end_line": 434,
+        "file": "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts#L234-L434",
+        "start_line": 234
+      },
+      {
+        "end_line": 853,
+        "file": "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts#L750-L853",
+        "start_line": 750
+      },
+      {
+        "end_line": 554,
+        "file": "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts#L523-L554",
+        "start_line": 523
       }
     ],
     "nodes": [
@@ -7068,6 +7479,7 @@
         "12 authors over its lifetime, used by 5 classes",
         "part of the 7-class dependency cycle through CodeEditorRepositoryService",
         "hotspot #27 of 6,730 files (changes × size)",
+        "most complex of its 50 functions: selectFileInEditor (complexity 16, lines 342–392); handleInputChangeCascade (complexity 14, lines 281–329); loadImagePreview (complexity 11, lines 394–424)",
         "methods share little state: 22% of method pairs use a common field (TCC); 36 of 64 fields are used by at most 2 of 48 methods",
         "6 of its 7 injected dependencies serve at most 2 methods: fileService only in onFileChange; injector only in renderFeedbackWidgets; viewContainerRef only in getReviewCommentManager",
         "usually changes together with CodeEditorContainerComponent (14×), MonacoEditorComponent (12×), CodeEditorInstructorAndEditorContainerComponent (8×)"
@@ -7097,6 +7509,24 @@
         "file": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts#L63-L1032",
         "start_line": 63
+      },
+      {
+        "end_line": 392,
+        "file": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts#L342-L392",
+        "start_line": 342
+      },
+      {
+        "end_line": 329,
+        "file": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts#L281-L329",
+        "start_line": 281
+      },
+      {
+        "end_line": 424,
+        "file": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts#L394-L424",
+        "start_line": 394
       }
     ],
     "nodes": [
@@ -7162,6 +7592,7 @@
         "1,047 lines of code, cyclomatic complexity 257",
         "16 authors over its lifetime, used by 1 class",
         "hotspot #32 of 6,730 files (changes × size)",
+        "most complex of its 55 functions: constructor (complexity 18, lines 183–250); groupPosts (complexity 14, lines 494–560); scrollToStoredId (complexity 12, lines 380–408)",
         "methods share little state: 18% of method pairs use a common field (TCC); 27 of 68 fields are used by at most 2 of 53 methods",
         "2 of its 5 injected dependencies serve at most 2 methods: accountService only in ngOnInit; courseConversationsService only in displayedLastReadDate, subscribeToActiveConversation",
         "usually changes together with CourseConversationsComponent (15×), PostComponent (9×), CommunicationService (9×)"
@@ -7191,6 +7622,24 @@
         "file": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts#L90-L1137",
         "start_line": 90
+      },
+      {
+        "end_line": 250,
+        "file": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts#L183-L250",
+        "start_line": 183
+      },
+      {
+        "end_line": 560,
+        "file": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts#L494-L560",
+        "start_line": 494
+      },
+      {
+        "end_line": 408,
+        "file": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts#L380-L408",
+        "start_line": 380
       }
     ],
     "nodes": [
@@ -7210,6 +7659,7 @@
         "31 authors over its lifetime, used by 12 classes",
         "part of the 1,052-class dependency cycle through User",
         "hotspot #33 of 6,730 files (changes × size)",
+        "most complex of its 54 functions: applyShortAnswerSolutionsFromDTOs (complexity 19, lines 364–436); addNewShortAnswerMappingFromDTO (complexity 12, lines 462–503); deriveCalendarEventDTOsForIndividualAndBatchedQuizExercises (complexity 10, lines 1386–1408)",
         "methods share little state: 5% of method pairs use a common field (TCC); 17 of 19 fields are used by at most 2 of 36 methods",
         "12 of its 14 injected dependencies serve at most 2 methods: exerciseConfigurationService only in createQuizExercise; exerciseService only in performUpdate; exerciseSpecificationService only in getAllOnPageWithSize",
         "usually changes together with QuizExerciseResource (33×), QuizScheduleService (16×), QuizExercise (15×)"
@@ -7239,6 +7689,24 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java#L110-L1526",
         "start_line": 110
+      },
+      {
+        "end_line": 436,
+        "file": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java#L364-L436",
+        "start_line": 364
+      },
+      {
+        "end_line": 503,
+        "file": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java#L462-L503",
+        "start_line": 462
+      },
+      {
+        "end_line": 1408,
+        "file": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java#L1386-L1408",
+        "start_line": 1386
       }
     ],
     "nodes": [
@@ -7602,6 +8070,7 @@
         "1,159 lines of code, cyclomatic complexity 135",
         "18 authors over its lifetime, used by 1 class",
         "hotspot #34 of 6,730 files (changes × size)",
+        "most complex of its 38 functions: setExercisePreparationStatus (complexity 19, lines 861–900)",
         "methods share little state: 19% of method pairs use a common field (TCC); 31 of 86 fields are used by at most 2 of 36 methods",
         "3 of its 11 injected dependencies serve at most 2 methods: router only in openVerifyAttendance; confirmationService only in confirmRegistration, handleGenerateStudentExams; serverDateService only in confirmRegistration, scheduleRegistrationDeadline",
         "usually changes together with ExamManagementService (11×), ExamResource (10×), ExamService (6×)"
@@ -7631,6 +8100,12 @@
         "file": "src/main/webapp/app/exam/manage/students/exam-students.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/students/exam-students.component.ts#L120-L921",
         "start_line": 120
+      },
+      {
+        "end_line": 900,
+        "file": "src/main/webapp/app/exam/manage/students/exam-students.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/students/exam-students.component.ts#L861-L900",
+        "start_line": 861
       }
     ],
     "nodes": [
@@ -7698,6 +8173,7 @@
         "896 lines of code, cyclomatic complexity 148",
         "7 authors over its lifetime, used by 3 classes",
         "hotspot #36 of 6,730 files (changes × size)",
+        "most complex of its 36 functions: openForwardMessageView (complexity 17, lines 605–688); addOrRemoveReaction (complexity 12, lines 389–446); setMayDelete (complexity 12, lines 705–718)",
         "methods share little state: 26% of method pairs use a common field (TCC); 38 of 67 fields are used by at most 2 of 35 methods",
         "6 of its 7 injected dependencies serve at most 2 methods: accountService only in setCanPin; conversationService only in openForwardMessageView; courseSidebarService only in forwardPost",
         "usually changes together with PostComponent (9×), ConversationMessagesComponent (6×), CourseConversationsComponent (5×)"
@@ -7727,6 +8203,24 @@
         "file": "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts#L109-L739",
         "start_line": 109
+      },
+      {
+        "end_line": 688,
+        "file": "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts#L605-L688",
+        "start_line": 605
+      },
+      {
+        "end_line": 446,
+        "file": "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts#L389-L446",
+        "start_line": 389
+      },
+      {
+        "end_line": 718,
+        "file": "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts#L705-L718",
+        "start_line": 705
       }
     ],
     "nodes": [
@@ -7746,6 +8240,7 @@
         "15 authors over its lifetime, used by 6 classes",
         "part of the 2-class dependency cycle through GradingComponent",
         "hotspot #35 of 6,730 files (changes × size)",
+        "most complex of its 53 functions: validPresentationsConfig (complexity 24, lines 633–675); gradeStepStructureErrors (complexity 22, lines 536–592); presentationsConfigErrorMessage (complexity 18, lines 599–628)",
         "methods share little state: 9% of method pairs use a common field (TCC); 6 of 44 fields are used by at most 2 of 52 methods",
         "4 of its 6 injected dependencies serve at most 2 methods: courseService only in handleFindObservable; examService only in handleFindObservable; gradingScaleApi only in delete"
       ],
@@ -7774,6 +8269,24 @@
         "file": "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/assessment/manage/grading/grading.component.ts#L123-L1268",
         "start_line": 123
+      },
+      {
+        "end_line": 675,
+        "file": "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/assessment/manage/grading/grading.component.ts#L633-L675",
+        "start_line": 633
+      },
+      {
+        "end_line": 592,
+        "file": "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/assessment/manage/grading/grading.component.ts#L536-L592",
+        "start_line": 536
+      },
+      {
+        "end_line": 628,
+        "file": "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/assessment/manage/grading/grading.component.ts#L599-L628",
+        "start_line": 599
       }
     ],
     "nodes": [
@@ -7840,6 +8353,7 @@
         "758 lines of code, cyclomatic complexity 130",
         "22 authors over its lifetime, used by 3 classes",
         "hotspot #38 of 6,730 files (changes × size)",
+        "most complex of its 36 functions: persistRevalidatedProblemStatement (complexity 10, lines 320–350); initializeProblemStatementSync (complexity 10, lines 670–719)",
         "methods share little state: 18% of method pairs use a common field (TCC); 33 of 66 fields are used by at most 2 of 35 methods",
         "6 of its 9 injected dependencies serve at most 2 methods: destroyRef only in persistProblemStatement; exerciseReviewCommentService only in onApplyInlineFix; programmingExerciseParticipationService only in loadTestCasesFromTemplateParticipationResult",
         "usually changes together with ProgrammingExerciseInstructionComponent (15×), CodeEditorInstructorAndEditorContainerComponent (12×), MarkdownEditorMonacoComponent (10×)"
@@ -7869,6 +8383,18 @@
         "file": "src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts#L86-L781",
         "start_line": 86
+      },
+      {
+        "end_line": 350,
+        "file": "src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts#L320-L350",
+        "start_line": 320
+      },
+      {
+        "end_line": 719,
+        "file": "src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts#L670-L719",
+        "start_line": 670
       }
     ],
     "nodes": [
@@ -7887,6 +8413,7 @@
         "794 lines of code, cyclomatic complexity 140",
         "40 authors over its lifetime, used by 2 classes",
         "hotspot #40 of 6,730 files (changes × size)",
+        "most complex of its 34 functions: handleReceivedSubmission (complexity 17, lines 282–348); fetchAndApplyFeedbackSuggestions (complexity 10, lines 350–385)",
         "methods share little state: 45% of method pairs use a common field (TCC); 20 of 52 fields are used by at most 2 of 33 methods",
         "9 of its 14 injected dependencies serve at most 2 methods: accountService only in ngOnInit; athenaService only in loadFeedbackSuggestions; exampleSubmissionApi only in useStudentSubmissionAsExampleSubmission",
         "usually changes together with FileUploadAssessmentComponent (27×), TextSubmissionAssessmentComponent (26×), CodeEditorTutorAssessmentContainerComponent (25×)"
@@ -7916,6 +8443,18 @@
         "file": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts#L81-L716",
         "start_line": 81
+      },
+      {
+        "end_line": 348,
+        "file": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts#L282-L348",
+        "start_line": 282
+      },
+      {
+        "end_line": 385,
+        "file": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts#L350-L385",
+        "start_line": 350
       }
     ],
     "nodes": [
@@ -7934,6 +8473,7 @@
         "853 lines of code, cyclomatic complexity 158",
         "29 authors over its lifetime, used by 9 classes",
         "hotspot #39 of 6,730 files (changes × size)",
+        "most complex of its 29 functions: mountEditorRegions (complexity 24, lines 381–425); constructor (complexity 22, lines 139–232); initializeApollonEditor (complexity 13, lines 252–308)",
         "methods share little state: 21% of method pairs use a common field (TCC); 29 of 56 fields are used by at most 2 of 27 methods",
         "4 of its 5 injected dependencies serve at most 2 methods: contentObserver only in observeChromeMount; sanitizer only in renderReadOnlyDiagram; translateService only in initializeApollonEditor",
         "usually changes together with ModelingAssessmentComponent (11×), ModelingSubmissionComponent (11×), ModelingAssessmentService (8×)"
@@ -7963,6 +8503,24 @@
         "file": "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts#L66-L651",
         "start_line": 66
+      },
+      {
+        "end_line": 425,
+        "file": "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts#L381-L425",
+        "start_line": 381
+      },
+      {
+        "end_line": 232,
+        "file": "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts#L139-L232",
+        "start_line": 139
+      },
+      {
+        "end_line": 308,
+        "file": "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts#L252-L308",
+        "start_line": 252
       }
     ],
     "nodes": [
@@ -7981,6 +8539,7 @@
         "1,253 lines of code, cyclomatic complexity 149",
         "2 authors over its lifetime, used by 1 class",
         "hotspot #41 of 6,730 files (changes × size)",
+        "most complex of its 43 functions: renderPage (complexity 11, lines 342–373)",
         "methods share little state: 16% of method pairs use a common field (TCC); 22 of 66 fields are used by at most 2 of 42 methods",
         "2 of its 7 injected dependencies serve at most 2 methods: hostElementRef only in applyFullscreenLayering; http only in loadPdf",
         "usually changes together with AttachmentVideoUnitComponent (5×)"
@@ -8010,6 +8569,12 @@
         "file": "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts#L103-L873",
         "start_line": 103
+      },
+      {
+        "end_line": 373,
+        "file": "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts#L342-L373",
+        "start_line": 342
       }
     ],
     "nodes": [
@@ -8074,6 +8639,7 @@
         "1,940 lines of code, cyclomatic complexity 252",
         "22 authors over its lifetime, used by 1 class",
         "hotspot #43 of 6,730 files (changes × size)",
+        "most complex of its 61 functions: calculateFilterDependentStatistics (complexity 22, lines 329–414); convertToExportRow (complexity 17, lines 838–886); ngOnInit (complexity 16, lines 183–268)",
         "methods share little state: 30% of method pairs use a common field (TCC); 21 of 51 fields are used by at most 2 of 61 methods",
         "7 of its 9 injected dependencies serve at most 2 methods: alertService only in ngOnInit; courseManagementService only in ngOnInit; examService only in ngOnInit",
         "usually changes together with CourseScoresComponent (15×), AggregatedExamResult (9×), ExamService (8×)"
@@ -8103,6 +8669,24 @@
         "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L113-L1672",
         "start_line": 113
+      },
+      {
+        "end_line": 414,
+        "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L329-L414",
+        "start_line": 329
+      },
+      {
+        "end_line": 886,
+        "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L838-L886",
+        "start_line": 838
+      },
+      {
+        "end_line": 268,
+        "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L183-L268",
+        "start_line": 183
       }
     ],
     "nodes": [
@@ -8122,6 +8706,7 @@
         "depends on 14 classes itself (instability 0.304)",
         "changed in 19 commits in the last 12 months by 43 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "most complex of its 49 functions: checkoutRepositoryLocked (complexity 11, lines 270–337); listFilesAndFolders (complexity 10, lines 839–890)",
         "methods share little state: 2% of method pairs use a common field (TCC); 1 of 2 fields are used by at most 2 of 41 methods",
         "usually changes together with ProgrammingExerciseExportService (35×), ProgrammingExerciseService (28×), RepositoryResource (28×)"
       ],
@@ -8150,6 +8735,18 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java#L69-L1000",
         "start_line": 69
+      },
+      {
+        "end_line": 337,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java#L270-L337",
+        "start_line": 270
+      },
+      {
+        "end_line": 890,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java#L839-L890",
+        "start_line": 839
       }
     ],
     "nodes": [
@@ -8486,6 +9083,7 @@
         "changed in 12 commits in the last 12 months by 34 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "crosses the layering (1 dependency): depends on services, repositories or the web layer",
+        "most complex of its 77 functions: calculateTotalPointsForProgrammingExercises (complexity 13, lines 865–921)",
         "methods share little state: 8% of method pairs use a common field (TCC); 4 of 19 fields are used by at most 2 of 72 methods",
         "methods fall into 5 groups that share no fields (LCOM4 6): 59 methods using assessmentType, codeIssueCount, completionDate; 5 methods using assessmentNote, assessor; 3 methods using exerciseId",
         "usually changes together with AssessmentService (19×), Exercise (19×), ProgrammingExerciseGradingService (18×)"
@@ -8515,6 +9113,12 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java#L62-L965",
         "start_line": 62
+      },
+      {
+        "end_line": 921,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java#L865-L921",
+        "start_line": 865
       }
     ],
     "nodes": [
@@ -8535,6 +9139,7 @@
         "changed in 12 commits in the last 12 months by 44 authors overall",
         "part of the 1,052-class dependency cycle through User",
         "crosses the layering (3 dependencies): depends on services, repositories or the web layer",
+        "most complex of its 80 functions: validateStaticCodeAnalysisSettings (complexity 20, lines 786–833)",
         "methods share little state: 2% of method pairs use a common field (TCC); 12 of 21 fields are used by at most 2 of 79 methods",
         "methods fall into 7 groups that share no fields (LCOM4 13): 47 methods using allowOfflineIde, allowOnlineEditor, allowOnlineIde; 7 methods using buildAndTestStudentSubmissionsAfterDueDate; 6 methods using staticCodeAnalysisCategories, testCases",
         "usually changes together with ProgrammingExerciseService (28×), Exercise (26×), ProgrammingExercise (25×)"
@@ -8564,6 +9169,12 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java#L63-L872",
         "start_line": 63
+      },
+      {
+        "end_line": 833,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java#L786-L833",
+        "start_line": 786
       }
     ],
     "nodes": [
@@ -8632,6 +9243,7 @@
         "depends on 29 classes itself (instability 0.509)",
         "changed in 11 commits in the last 12 months by 5 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "most complex of its 26 functions: determineSynchronizationForActiveEditors (complexity 12, lines 463–504); sessionOwningCommit (complexity 11, lines 719–734); fetchExerciseEagerly (complexity 10, lines 417–442)",
         "methods share little state: 2% of method pairs use a common field (TCC); 18 of 18 fields are used by at most 2 of 16 methods",
         "11 of its 11 injected dependencies serve at most 2 methods: channelRepository only in fetchExerciseEagerly; exerciseReviewVersionChangeService only in captureExerciseVersion; exerciseVersionRepository only in captureExerciseVersion"
       ],
@@ -8660,6 +9272,24 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java#L56-L750",
         "start_line": 56
+      },
+      {
+        "end_line": 504,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java#L463-L504",
+        "start_line": 463
+      },
+      {
+        "end_line": 734,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java#L719-L734",
+        "start_line": 719
+      },
+      {
+        "end_line": 442,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java#L417-L442",
+        "start_line": 417
       }
     ],
     "nodes": [
@@ -8822,7 +9452,8 @@
         "37 classes depend on it, from 12 modules",
         "544 lines of code, cyclomatic complexity 103",
         "depends on 9 classes itself (instability 0.196)",
-        "changed in 8 commits in the last 12 months by 5 authors overall"
+        "changed in 8 commits in the last 12 months by 5 authors overall",
+        "most complex of its 44 functions: replacePlaceholderSections (complexity 14, lines 646–707); generateTargetFilenameBase (complexity 11, lines 469–483)"
       ],
       "metrics": {
         "authors": 5,
@@ -8849,6 +9480,18 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java#L55-L1077",
         "start_line": 55
+      },
+      {
+        "end_line": 707,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java#L646-L707",
+        "start_line": 646
+      },
+      {
+        "end_line": 483,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java#L469-L483",
+        "start_line": 469
       }
     ],
     "nodes": [
@@ -8920,6 +9563,7 @@
         "depends on 28 classes itself (instability 0.509)",
         "changed in 6 commits in the last 12 months by 4 authors overall",
         "part of the 1,052-class dependency cycle through User",
+        "most complex of its 50 functions: updateExercisesAsync (complexity 10, lines 360–387)",
         "methods share little state: 1% of method pairs use a common field (TCC); 8 of 10 fields are used by at most 2 of 47 methods",
         "2 of its 3 injected dependencies serve at most 2 methods: embeddingClient only in embedQuery; outboxRepository only in save"
       ],
@@ -8948,6 +9592,12 @@
         "file": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
         "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java#L85-L993",
         "start_line": 85
+      },
+      {
+        "end_line": 387,
+        "file": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java#L360-L387",
+        "start_line": 360
       }
     ],
     "nodes": [

@@ -9,7 +9,7 @@ from analyzer.parsers import parse_file
 from analyzer.resolve import JavaResolver, TsResolver
 from analyzer.templates import TemplateIndex, companions, template_edges
 
-PARSER_VERSION = 7
+PARSER_VERSION = 8
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 
@@ -54,6 +54,7 @@ def run(out: Path, jobs: int | None = None) -> dict:
         else:
             edges = ts_resolver.resolve(f, info) + template_edges(f, info["types"], template_index, root, repo_paths)
         record = {"file": f, "lang": lang, "types": info["types"], "imports": edges,
+                  "functions": info.get("functions", []),
                   "relations": _relations(f, info["types"], edges, type_names)}
         if lang == "java":
             record["package"] = info["package"]

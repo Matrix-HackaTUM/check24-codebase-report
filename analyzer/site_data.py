@@ -2,7 +2,7 @@ import shutil
 import sys
 from pathlib import Path
 
-FILES = ("meta.json", "findings.json", "graph.json", "treemap.json", "report.md", "drift.json")
+FILES = ("meta.json", "findings.json", "graph.json", "treemap.json", "report.md", "drift.json", "functions.json")
 
 
 def main(out_root: str = "out", target: str = "web/public/data") -> None:

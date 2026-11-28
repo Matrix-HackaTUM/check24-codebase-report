@@ -151,7 +151,7 @@ def _java_type_detail(src: bytes, node) -> dict:
         "methods": methods,
         "public_methods": public_methods,
         "field_count": field_count,
-        "cohesion": _java_cohesion(src, node, members),
+        **_java_members(src, node, members, is_interface),
     }
 
 
@@ -160,7 +160,66 @@ def _is_static(src: bytes, member) -> bool:
     return mods is not None and "static" in _text(src, mods).split()
 
 
-def _java_cohesion(src: bytes, node, members: list) -> dict | None:
+JAVA_BRANCHES = {
+    "if_statement", "for_statement", "enhanced_for_statement", "while_statement", "do_statement",
+    "catch_clause", "ternary_expression", "switch_label",
+}
+TS_BRANCHES = {
+    "if_statement", "for_statement", "for_in_statement", "while_statement", "do_statement",
+    "catch_clause", "ternary_expression", "switch_case",
+}
+SHORT_CIRCUIT = {"&&", "||", "??"}
+MAX_LISTED = 6
+
+
+def _complexity(src: bytes, node, branches: set[str]) -> int:
+    count = 1
+    for n in _descendants(node, tuple(branches) + ("binary_expression",)):
+        if n.type != "binary_expression":
+            count += 1
+        else:
+            op = n.child_by_field_name("operator")
+            if op is not None and _text(src, op) in SHORT_CIRCUIT:
+                count += 1
+    return count
+
+
+def _function(name: str, node, complexity: int, public: bool, static: bool, uses: set, calls: set) -> dict:
+    start, end = _span(node)
+    return {
+        "name": name,
+        "start_line": start,
+        "end_line": end,
+        "complexity": complexity,
+        "public": public,
+        "static": static,
+        "fields": sorted(uses)[:MAX_LISTED],
+        "calls": sorted(calls)[:MAX_LISTED],
+    }
+
+
+def _java_members(src: bytes, node, members: list, is_interface: bool) -> dict:
+    cohesion, uses, calls = _java_cohesion(src, node, members)
+    functions = []
+    for m in members:
+        if m.type not in ("method_declaration", "constructor_declaration"):
+            continue
+        name_node = m.child_by_field_name("name")
+        if name_node is None:
+            continue
+        name = _text(src, name_node)
+        mods = _first_child(m, "modifiers")
+        words = _text(src, mods).split() if mods is not None else []
+        public = "public" in words or (is_interface and "private" not in words)
+        body = m.child_by_field_name("body")
+        functions.append(_function(
+            name, m, _complexity(src, body, JAVA_BRANCHES) if body is not None else 1, public, "static" in words,
+            uses.get(name, set()), calls.get(name, set()),
+        ))
+    return {"cohesion": cohesion, "functions": functions}
+
+
+def _java_cohesion(src: bytes, node, members: list) -> tuple[dict | None, dict, dict]:
     fields, deps = set(), set()
     for member in members:
         if member.type == "field_declaration" and not _is_static(src, member):
@@ -195,7 +254,7 @@ def _java_cohesion(src: bytes, node, members: list) -> dict | None:
                     called.add(text)
             elif text in fields:
                 used.add(text)
-    return _lcom4(uses, calls, fields, deps)
+    return _lcom4(uses, calls, fields, deps), uses, calls
 
 
 def _descendants(node, types: tuple):
@@ -370,7 +429,28 @@ def parse_ts(src: bytes, tsx: bool = False) -> dict:
         stack.extend(node.children)
     imports.sort(key=lambda i: (i["line"], i["spec"], i["kind"]))
     types.sort(key=lambda t: (t["start_line"], t["name"]))
-    return {"imports": imports, "types": types}
+    return {"imports": imports, "types": types, "functions": _ts_top_functions(src, root)}
+
+
+def _ts_top_functions(src: bytes, root) -> list[dict]:
+    functions = []
+    for node in root.named_children:
+        decl = node.child_by_field_name("declaration") if node.type == "export_statement" else node
+        if decl is None:
+            continue
+        if decl.type == "function_declaration":
+            name = decl.child_by_field_name("name")
+            if name is not None:
+                functions.append(_function(_text(src, name), node, _complexity(src, decl, TS_BRANCHES),
+                                           node.type == "export_statement", False, set(), set()))
+        elif decl.type == "lexical_declaration":
+            for d in decl.named_children:
+                value = d.child_by_field_name("value")
+                name = d.child_by_field_name("name")
+                if value is not None and name is not None and value.type in ("arrow_function", "function_expression"):
+                    functions.append(_function(_text(src, name), node, _complexity(src, value, TS_BRANCHES),
+                                               node.type == "export_statement", False, set(), set()))
+    return functions
 
 
 def _add_ts_import(src: bytes, source, kind: str, out: list, statement=None) -> None:
@@ -454,7 +534,7 @@ def _ts_type_detail(src: bytes, node) -> dict:
         "methods": methods,
         "public_methods": public_methods,
         "field_count": field_count,
-        "cohesion": _ts_cohesion(src, body) if node.type in ("class_declaration", "abstract_class_declaration") else None,
+        **_ts_members(src, body, node.type in ("class_declaration", "abstract_class_declaration")),
     }
 
 
@@ -462,9 +542,37 @@ def _ts_static(member) -> bool:
     return any(child.type == "static" for child in member.children)
 
 
-def _ts_cohesion(src: bytes, body) -> dict | None:
+def _ts_members(src: bytes, body, is_class: bool) -> dict:
     if body is None:
-        return None
+        return {"cohesion": None, "functions": []}
+    cohesion, uses, calls = _ts_cohesion(src, body)
+    functions = []
+    for member in body.named_children:
+        name_node = member.child_by_field_name("name")
+        if name_node is None:
+            continue
+        name = _text(src, name_node)
+        if member.type == "method_definition":
+            target = member.child_by_field_name("body")
+        elif member.type == "public_field_definition":
+            value = member.child_by_field_name("value")
+            if value is None or value.type != "arrow_function":
+                continue
+            target = value
+        elif member.type == "method_signature":
+            target = None
+        else:
+            continue
+        access = _first_child(member, "accessibility_modifier")
+        public = not (access is not None and _text(src, access) in ("private", "protected")) and not name.startswith("#")
+        functions.append(_function(
+            name, member, _complexity(src, target, TS_BRANCHES) if target is not None else 1, public,
+            _ts_static(member), uses.get(name, set()), calls.get(name, set()),
+        ))
+    return {"cohesion": cohesion if is_class else None, "functions": functions}
+
+
+def _ts_cohesion(src: bytes, body) -> tuple[dict | None, dict, dict]:
     fields, deps, bodies = set(), set(), {}
     for member in body.named_children:
         name_node = member.child_by_field_name("name")
@@ -506,7 +614,7 @@ def _ts_cohesion(src: bytes, body) -> dict | None:
                 used.add(text)
             elif text in bodies:
                 called.add(text)
-    return _lcom4(uses, calls, fields, deps)
+    return _lcom4(uses, calls, fields, deps), uses, calls
 
 
 def _walk_types(node, types: tuple, stop: str):
