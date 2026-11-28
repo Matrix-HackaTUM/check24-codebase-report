@@ -157,7 +157,7 @@ def _module_cycles(ctx: Context) -> list[dict]:
         severity = "high" if len(members) >= 3 else "medium"
         findings.append(_finding(
             "module-cycle", members[0], severity,
-            f"{len(members)} {lang} modules are tangled in one dependency cycle",
+            _module_cycle_title(len(members), lang, cuts),
             members, facts,
             {"modules": len(members), "loc": loc, "churn": churn, "bidirectional_pairs": len(two_way),
              "module_edges": sub.number_of_edges(), "cuts": cuts},
@@ -207,7 +207,11 @@ def _class_cycles(ctx: Context) -> tuple[list[dict], dict[str, str]]:
         if len(members) == 2:
             title = f"{labels[0]} and {labels[1]} depend on each other"
         else:
-            title = f"{len(members):,} classes form a dependency cycle through {ctx.nodes[hub]['label']}"
+            loop = labels + [labels[0]]
+            if len(cycle) <= 3:
+                title = f"{len(members):,} classes in one dependency cycle; shortest loop {' → '.join(loop)}"
+            else:
+                title = f"{len(members):,} classes in one dependency cycle through {ctx.nodes[hub]['label']}"
         findings.append(_finding(
             "class-cycle", hub, severity, title, members, facts,
             {"classes": len(members), "modules": len(modules), "loc": loc, "churn": churn,
@@ -407,6 +411,21 @@ KIND_TEXT = {
     "uses": "other use",
     "type": "type-only",
 }
+
+
+LANG_NAME = {"java": "Java", "ts": "TypeScript"}
+
+
+def _short(module: str) -> str:
+    return module.split("/", 1)[-1]
+
+
+def _module_cycle_title(count: int, lang: str, cuts: list[dict]) -> str:
+    title = f"{count} {LANG_NAME.get(lang, lang)} modules in one dependency cycle"
+    if cuts:
+        c = cuts[0]
+        title += f"; cheapest cut: {_short(c['from'])} → {_short(c['to'])} ({_count(c['imports'], 'import', 'imports')})"
+    return title
 
 
 def _strongest(kinds: list[str]) -> str:

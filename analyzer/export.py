@@ -216,6 +216,21 @@ def _escape(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
 
 
+KINDS = (("module-cycle", "class-cycle"), ("hotspot", "god-class"), ("layer-violation",))
+
+
+def _top_per_kind(findings: list[dict], count: int = 3) -> list[dict]:
+    headline = [f for f in findings if f["headline"]] or findings
+    picked = [next((f for f in headline if f["type"] in kinds), None) for kinds in KINDS]
+    picked = [f for f in picked if f]
+    for f in headline:
+        if len(picked) >= count:
+            break
+        if f not in picked:
+            picked.append(f)
+    return sorted(picked[:count], key=lambda f: f["rank"])
+
+
 def _signals(findings: list[dict], history: dict) -> dict:
     module_cycles = [f for f in findings if f["type"] == "module-cycle"]
     class_cycles = [f for f in findings if f["type"] == "class-cycle"]
@@ -251,7 +266,7 @@ def _write_index(out_root: Path) -> int:
             "stats": meta["stats"],
             "findings": len(findings),
             "high": sum(f["severity"] == "high" for f in findings),
-            "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in findings[:3]],
+            "top": [{"rank": f["rank"], "severity": f["severity"], "title": f["title"]} for f in _top_per_kind(findings)],
             "signals": _signals(findings, history),
         })
     write_json(out_root / "index.json", repos)

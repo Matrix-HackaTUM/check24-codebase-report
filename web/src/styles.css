@@ -70,9 +70,9 @@ button {
 
 
 .overview {
-  max-width: 1080px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 72px 32px 48px;
+  padding: 72px 48px 48px;
 }
 
 .overview-head h1 {
@@ -96,7 +96,7 @@ button {
 
 .repo-row {
   display: grid;
-  grid-template-columns: minmax(220px, 1.1fr) 120px 2fr;
+  grid-template-columns: minmax(260px, 1fr) 150px minmax(0, 2.4fr);
   gap: 32px;
   padding: 28px 0;
   border-bottom: 1px solid var(--line);
