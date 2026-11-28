@@ -1,6 +1,9 @@
 import json
 import subprocess
+from collections import Counter
 from pathlib import Path
+
+ROOT_SHARE = 0.8
 
 
 def git(repo, *args: str) -> str:
@@ -30,3 +33,15 @@ def update_stats(out: Path, **stats) -> None:
     meta = load_meta(out)
     meta.setdefault("stats", {}).update(stats)
     write_json(out / "meta.json", meta)
+
+
+def common_root(paths: list[list[str]]) -> list[str]:
+    root: list[str] = []
+    while True:
+        counts = Counter(p[len(root)] for p in paths if len(p) > len(root) and p[:len(root)] == root)
+        if not counts:
+            return root
+        segment, n = min(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        if n / len(paths) < ROOT_SHARE:
+            return root
+        root = root + [segment]

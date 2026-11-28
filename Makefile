@@ -1,8 +1,16 @@
 PYTHON ?= python3
 PY := .venv/bin/python
-ARTEMIS := https://github.com/ls1intum/Artemis.git
 
-.PHONY: setup run-artemis rerun-check
+ARTEMIS := https://github.com/ls1intum/Artemis.git
+KEYCLOAK := https://github.com/keycloak/keycloak.git
+THINGSBOARD := https://github.com/thingsboard/thingsboard.git
+
+REPO ?= artemis
+URL_artemis := $(ARTEMIS)
+URL_keycloak := $(KEYCLOAK)
+URL_thingsboard := $(THINGSBOARD)
+
+.PHONY: setup run-artemis run-keycloak run-thingsboard run-all rerun-check
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -14,9 +22,17 @@ setup:
 run-artemis:
 	$(PY) -m analyzer $(ARTEMIS) --out out/artemis/
 
+run-keycloak:
+	$(PY) -m analyzer $(KEYCLOAK) --out out/keycloak/
+
+run-thingsboard:
+	$(PY) -m analyzer $(THINGSBOARD) --out out/thingsboard/
+
+run-all: run-artemis run-keycloak run-thingsboard
+
 rerun-check:
 	rm -rf cache/parse
-	$(PY) -m analyzer $(ARTEMIS) --out out/artemis/
-	rm -rf cache/rerun-check && mkdir -p cache && cp -R out/artemis cache/rerun-check
-	$(PY) -m analyzer $(ARTEMIS) --out out/artemis/
-	$(PY) -m analyzer.compare cache/rerun-check out/artemis
+	$(PY) -m analyzer $(URL_$(REPO)) --out out/$(REPO)/
+	rm -rf cache/rerun-check && mkdir -p cache && cp -R out/$(REPO) cache/rerun-check
+	$(PY) -m analyzer $(URL_$(REPO)) --out out/$(REPO)/
+	$(PY) -m analyzer.compare cache/rerun-check out/$(REPO)

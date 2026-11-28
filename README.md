@@ -38,9 +38,16 @@ python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev S
 - `--dry-run` makes `judge` build its prompts (written to `cache/judge-prompts/`) without calling the LLM.
 
 ```bash
-make run-artemis   # full pipeline on ls1intum/Artemis
-make rerun-check   # cold run vs warm run, outputs must be identical
+make run-all                          # Artemis, Keycloak, ThingsBoard
+make run-keycloak                     # one repo
+make rerun-check REPO=thingsboard     # cold run vs warm run, outputs must be identical
 ```
+
+| Repo | Why | Commit analyzed | LOC (after filters) |
+|------|-----|-----------------|---------------------|
+| [ls1intum/Artemis](https://github.com/ls1intum/Artemis) | required | `d8fc451` (2026-11-27) | 681k (Java 306k, TS 237k) |
+| [keycloak/keycloak](https://github.com/keycloak/keycloak) | Java + React TS, since 2013, has CLAUDE.md/AGENTS.md/Copilot instructions | `94ec569` (2026-11-27) | 530k |
+| [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | Spring + Angular like Artemis, since 2016, one agent instruction file (since 2026-03) | `43adee4` (2026-11-27) | 883k (Java 383k, TS 331k) |
 
 ## Stages
 
@@ -70,9 +77,11 @@ their first commit. Attribution is a lower bound: most AI-assisted commits carry
 
 Modules: the deepest Java package (and TS folder) holding ≥ 80% of the files is the root;
 its direct children are the modules, e.g. `java/exercise` for `de.tum.cit.aet.artemis.exercise`
-and `ts/exercise` for `src/main/webapp/app/exercise`. Files outside the root group by their
-first path segments. Hotspot = commits in the last 365 days × LOC, reported as a percentile
-(0–1) for coloring; `hotspot_raw` keeps the product.
+and `ts/exercise` for `src/main/webapp/app/exercise`. A module holding more than 20% of its
+language's files is split into its subfolders (stepping through single-folder levels like
+`src/`); the 19 largest become modules and the rest are grouped as `(other)`. Files outside
+the root group by their first path segments. Hotspot = commits in the last 365 days × LOC,
+reported as a percentile (0–1) for coloring; `hotspot_raw` keeps the product.
 
 Findings (all thresholds are per-language percentiles, so they adapt to each repo):
 

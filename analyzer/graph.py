@@ -3,18 +3,25 @@ from pathlib import Path
 
 import networkx as nx
 
-from analyzer.common import read_json, update_stats, write_json
+from analyzer.common import common_root, read_json, update_stats, write_json
 
-ROOT_SHARE = 0.8
-
+SPLIT_SHARE = 0.2
+MAX_CHILDREN = 20
 
 def run(out: Path) -> dict:
     parsed = read_json(out / "parse.json")["files"]
     inventory = {f["file"]: f for f in read_json(out / "inventory.json")["files"]}
     history = read_json(out / "history.json")["files"]
 
-    java_root = _common_root([f["package"].split(".") for f in parsed if f["lang"] == "java" and f["package"]])
-    ts_root = _common_root([f["file"].split("/")[:-1] for f in parsed if f["lang"] == "ts"])
+    module_of, roots = {}, {}
+    for lang, sep, outside_depth in (("java", ".", 3), ("ts", "/", 2)):
+        files = {
+            f["file"]: [s for s in (_package(f).split(".") if lang == "java" else f["file"].split("/")[:-1]) if s]
+            for f in parsed if f["lang"] == lang
+        }
+        root = common_root(list(files.values()))
+        roots[lang] = sep.join(root)
+        module_of.update(_assign_modules(files, root, lang, sep, outside_depth))
 
     nodes = {}
     for f in parsed:
@@ -26,7 +33,7 @@ def run(out: Path) -> dict:
             "id": path,
             "label": primary["name"] if primary else path.rsplit("/", 1)[-1],
             "lang": f["lang"],
-            "module": _java_module(_package(f), java_root) if f["lang"] == "java" else _ts_module(path, ts_root),
+            "module": module_of[path],
             "loc": inv.get("code", 0),
             "complexity": inv.get("complexity", 0),
             "commits": hist.get("commits", 0),
@@ -62,22 +69,10 @@ def run(out: Path) -> dict:
         "edges": edge_list,
         "modules": modules,
         "module_edges": module_edges,
-        "roots": {"java": ".".join(java_root), "ts": "/".join(ts_root)},
+        "roots": roots,
     }, compact=True)
     update_stats(out, modules=len(modules), edges=len(edge_list))
     return _summary(node_list, edge_list, modules, module_edges)
-
-
-def _common_root(paths: list[list[str]]) -> list[str]:
-    root: list[str] = []
-    while True:
-        counts = Counter(p[len(root)] for p in paths if len(p) > len(root) and p[:len(root)] == root)
-        if not counts:
-            return root
-        segment, n = min(counts.items(), key=lambda kv: (-kv[1], kv[0]))
-        if n / len(paths) < ROOT_SHARE:
-            return root
-        root = root + [segment]
 
 
 def _package(f: dict) -> str:
@@ -87,20 +82,58 @@ def _package(f: dict) -> str:
     return rest.rsplit("/", 1)[0].replace("/", ".") if marker else ""
 
 
-def _java_module(package: str, root: list[str]) -> str:
-    parts = package.split(".") if package else []
-    if parts[:len(root)] == root:
-        rest = parts[len(root):]
-        return "java/" + (rest[0] if rest else root[-1])
-    return "java/" + ".".join(parts[:3] or ["(default)"])
+def _assign_modules(files: dict[str, list[str]], root: list[str], lang: str, sep: str, outside_depth: int) -> dict[str, str]:
+    result, inside = {}, {}
+    for f, segs in files.items():
+        if segs[:len(root)] == root:
+            inside[f] = tuple(segs[len(root):])
+        else:
+            result[f] = f"{lang}/" + sep.join(segs[:outside_depth] or ["(root)"])
+
+    modules = {(): (root[-1] if root else "(root)",)}
+    for rest in inside.values():
+        if rest:
+            modules[rest[:1]] = rest[:1]
+    blocked = set()
+    while inside:
+        owner = {f: _owner(rest, modules) for f, rest in inside.items()}
+        counts = Counter(owner.values())
+        candidates = [m for m, n in counts.items() if n / len(inside) > SPLIT_SHARE and m not in blocked]
+        if not candidates:
+            break
+        prefix = min(candidates, key=lambda m: (-counts[m], m))
+        members = [inside[f] for f, m in owner.items() if m == prefix]
+        deeper = prefix
+        while True:
+            children = {r[len(deeper)] for r in members if len(r) > len(deeper)}
+            if len(children) != 1:
+                break
+            deeper = deeper + (children.pop(),)
+        children = sorted({r[len(deeper)] for r in members if len(r) > len(deeper)})
+        if len(children) < 2:
+            blocked.add(prefix)
+            continue
+        size = Counter(r[len(deeper)] for r in members if len(r) > len(deeper))
+        kept = set(sorted(children, key=lambda c: (-size[c], c))[:MAX_CHILDREN - 1])
+        name = modules.pop(prefix)
+        for child in children:
+            modules[deeper + (child,)] = name + ((child,) if child in kept else ("(other)",))
+            if child not in kept:
+                blocked.add(deeper + (child,))
+        if any(len(r) <= len(deeper) for r in members):
+            modules[prefix] = name
+            blocked.add(prefix)
+
+    for f, rest in inside.items():
+        result[f] = f"{lang}/" + sep.join(modules[_owner(rest, modules)])
+    return result
 
 
-def _ts_module(path: str, root: list[str]) -> str:
-    parts = path.split("/")[:-1]
-    if root and parts[:len(root)] == root:
-        rest = parts[len(root):]
-        return "ts/" + (rest[0] if rest else root[-1])
-    return "ts/" + "/".join(parts[:2] or ["(root)"])
+def _owner(rest: tuple, modules: dict) -> tuple:
+    for k in range(len(rest), -1, -1):
+        if rest[:k] in modules:
+            return rest[:k]
+    return ()
 
 
 def _primary_type(path: str, types: list[dict]) -> dict | None:
@@ -110,7 +143,7 @@ def _primary_type(path: str, types: list[dict]) -> dict | None:
     for t in top:
         if t["name"].lower() == stem:
             return t
-    classes = [t for t in top if t["kind"] == "class"] or top
+    classes = [t for t in top if t["kind"] == "class"]
     if not classes:
         return None
     return min(classes, key=lambda t: (t["start_line"] - t["end_line"], t["start_line"]))

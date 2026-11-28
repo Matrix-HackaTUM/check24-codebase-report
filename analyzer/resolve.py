@@ -3,6 +3,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+from analyzer.common import common_root
 from analyzer.tsconfig import TsConfig, load_jsonc, load_tsconfig
 
 TS_PROBE_SUFFIXES = ("", ".ts", ".tsx", ".d.ts", "/index.ts", "/index.tsx")
@@ -24,6 +25,7 @@ class JavaResolver:
                 if "." not in t["name"]:
                     self.package_types[pkg].setdefault(t["name"], path)
         self.packages = {info["package"] for info in parsed.values()}
+        self.root = ".".join(common_root([info["package"].split(".") for info in parsed.values() if info["package"]]))
         self.excluded = {
             _java_fqn(p) for p in repo_paths if p.endswith(".java") and p not in parsed and _java_fqn(p)
         }
@@ -60,9 +62,18 @@ class JavaResolver:
         for i in range(len(parts), 0, -1):
             if ".".join(parts[:i]) in self.excluded:
                 return [(None, "excluded")]
-        if any(".".join(parts[:i]) in self.packages for i in (len(parts) - 1, len(parts) - 2)):
-            return [(None, "generated" if parts[-1].endswith("_") else "unresolved")]
+        in_root = bool(self.root) and (name + ".").startswith(self.root + ".")
+        if in_root and any(".".join(parts[:i]) in self.packages for i in (len(parts) - 1, len(parts) - 2)):
+            return [(None, "generated" if _looks_generated(parts) else "unresolved")]
         return [(None, "external")]
+
+
+def _looks_generated(parts: list[str]) -> bool:
+    return (
+        parts[-1].endswith("_")
+        or parts[-1].endswith(("Protos", "Grpc", "OuterClass"))
+        or any(p in ("gen", "generated") for p in parts[:-1])
+    )
 
 
 def _java_fqn(path: str) -> str | None:
@@ -133,7 +144,7 @@ class TsResolver:
             base = posixpath.normpath(posixpath.join(posixpath.dirname(path), spec))
             return self._probe_result(base)
         cfg = self.config_for(posixpath.dirname(path))
-        matched = False
+        matched, candidates = False, []
         if cfg:
             matched, candidates = cfg.alias_candidates(spec)
             for candidate in candidates:
@@ -147,11 +158,13 @@ class TsResolver:
         hit = self._workspace_target(spec)
         if hit:
             return self._status(hit)
+        if matched and all("node_modules/" in c for c in candidates):
+            return {"target": None, "status": "external"}
         if matched:
             return {"target": None, "status": "unresolved"}
         if _package_name(spec) in self.packages or spec.startswith("node:") or spec in NODE_BUILTINS:
             return {"target": None, "status": "external"}
-        return {"target": None, "status": "unresolved"}
+        return {"target": None, "status": "undeclared"}
 
     def _probe_result(self, base: str) -> dict:
         hit = self._probe(base)

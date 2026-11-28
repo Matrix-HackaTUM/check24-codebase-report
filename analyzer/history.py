@@ -73,6 +73,7 @@ def run(out: Path) -> dict:
     months: dict[str, MonthStats] = defaultdict(MonthStats)
     pairs: Counter = Counter()
     alias: dict[str, str] = {}
+    seen: set[str] = set()
     instruction_files: dict[str, dict] = {}
     ai_commits = []
     tools = Counter()
@@ -91,8 +92,10 @@ def run(out: Path) -> dict:
 
         touched = []
         code_lines = 0
+        _implicit_moves(commit.changes, tracked, seen, alias)
         for path, old, lines, added, deleted in commit.changes:
             current = alias.get(path, path)
+            seen.add(path)
             if old:
                 alias[old] = current
             if AI_INSTRUCTION_FILE.search(path):
@@ -157,7 +160,7 @@ class Commit:
 
 def _commits(root: Path, sha: str):
     cmd = [
-        "git", "-C", str(root), "-c", "diff.renameLimit=10000", "log", "--no-merges", "-M", "--numstat", "-z",
+        "git", "-C", str(root), "log", "--no-merges", "-M", "--numstat", "-z",
         "--format=%x1e%H%x1f%at%x1f%aN%x1f%aE%x1f%B%x1f", sha,
     ]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -195,6 +198,20 @@ def _parse_commit(record: str) -> Commit:
     author = email.lower() or name.lower()
     match = AI_AUTHOR.search(f"{name} {email}")
     return Commit(sha, int(ts), author, body, match.group(1).lower() if match else "", changes)
+
+
+def _implicit_moves(changes: list, tracked: set[str], seen: set[str], alias: dict[str, str]) -> None:
+    by_name: dict[str, list[str]] = defaultdict(list)
+    for path, old, *_ in changes:
+        if old is None:
+            by_name[path.rsplit("/", 1)[-1]].append(path)
+    for paths in by_name.values():
+        if len(paths) != 2:
+            continue
+        known = [p for p in paths if p in tracked or p in seen or p in alias]
+        if len(known) == 1:
+            unknown = paths[1] if known[0] == paths[0] else paths[0]
+            alias[unknown] = alias.get(known[0], known[0])
 
 
 def _ai_tools(commit: Commit) -> set[str]:

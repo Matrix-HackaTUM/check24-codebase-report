@@ -2,7 +2,10 @@ import re
 
 VENDOR_DIRS = {"node_modules", "vendor", "third_party", "bower_components"}
 BUILD_DIRS = {"build", "dist", "target", "out", "coverage", ".gradle", ".angular", ".next", ".nuxt", ".cache"}
-TEST_DIRS = {"test", "tests", "__tests__", "__mocks__", "e2e", "cypress", "playwright", "testfixtures", "jmh"}
+TEST_DIRS = {
+    "test", "tests", "__tests__", "__mocks__", "e2e", "cypress", "playwright", "testfixtures", "jmh",
+    "testsuite", "test-framework", "testframework", "integration-tests", "test-utils", "testutils",
+}
 ASSET_DIRS = {"assets", "fonts", "images", "img"}
 DOC_DIRS = {"docs", "documentation"}
 GENERATED_DIRS = {"generated", "__generated__"}
@@ -35,10 +38,10 @@ def exclusion_reason(path: str, language: str) -> str | None:
         return "template"
     production = path.startswith(PRODUCTION_ROOT) or f"/{PRODUCTION_ROOT}" in path
     parts = [p.lower() for p in path.split("/")[:-1]]
+    module_parts = parts[:_source_root(parts)] if production else parts
     for reason, dirs in DIR_RULES:
-        if production and reason in ("build", "test"):
-            continue
-        if any(p in dirs for p in parts):
+        scope = module_parts if reason in ("build", "test") else parts
+        if any(p in dirs for p in scope):
             return reason
     filename = path.rsplit("/", 1)[-1]
     if not production and any("template" in p for p in parts):
@@ -50,6 +53,13 @@ def exclusion_reason(path: str, language: str) -> str | None:
     if language in NON_CODE_LANGUAGES:
         return "non-code"
     return None
+
+
+def _source_root(parts: list[str]) -> int:
+    for i in range(len(parts) - 1):
+        if parts[i] == "src" and parts[i + 1] == "main":
+            return i
+    return len(parts)
 
 
 def scc_exclude_dirs() -> list[str]:
