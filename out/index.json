@@ -176,7 +176,8 @@
         "title": "IrisBaseChatbotComponent: 2,359 LOC changed 35× in the last year",
         "type": "hotspot"
       }
-    ]
+    ],
+    "url": "https://github.com/ls1intum/Artemis"
   },
   {
     "commit_date": "2026-11-27T15:23:47-03:00",
@@ -330,7 +331,8 @@
         "title": "OID4VCIssuerEndpoint: 1,451 LOC changed 72× in the last year",
         "type": "hotspot"
       }
-    ]
+    ],
+    "url": "https://github.com/keycloak/keycloak"
   },
   {
     "commit_date": "2026-11-27T12:23:46+02:00",
@@ -489,6 +491,7 @@
         "title": "TbDeviceInstallDialogComponent: 3,127 LOC changed 101× in the last year",
         "type": "hotspot"
       }
-    ]
+    ],
+    "url": "https://github.com/thingsboard/thingsboard"
   }
 ]

@@ -494,6 +494,7 @@ def _write_index(out_root: Path) -> int:
         repos.append({
             "name": folder.name,
             "repo": meta["repo"],
+            "url": meta.get("url"),
             "sha": meta["sha"],
             "commit_date": meta["commit_date"],
             "stats": meta["stats"],

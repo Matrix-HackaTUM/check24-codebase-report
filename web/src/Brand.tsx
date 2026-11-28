@@ -21,7 +21,7 @@ export function BrandBar() {
         <BrandMark />
         <span>{PRODUCT}</span>
       </a>
-      <span className="brand-note">Codebase reports for three open-source repositories</span>
+      <span className="brand-note">Codebase reports</span>
     </div>
   );
 }

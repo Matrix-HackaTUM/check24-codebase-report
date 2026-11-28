@@ -135,6 +135,7 @@ export type FindingBrief = { id?: string; rank: number; severity: string; type?:
 export type IndexEntry = {
   name: string;
   repo: string;
+  url?: string | null;
   sha: string;
   commit_date: string;
   stats: Meta["stats"];

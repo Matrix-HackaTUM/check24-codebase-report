@@ -1,5 +1,5 @@
 import { Finding, FindingBrief, IndexEntry } from "../data";
-import { TypeIcon } from "../Icons";
+import { ExternalIcon, TypeIcon } from "../Icons";
 import { BrandBar } from "../Brand";
 import { LlmTag } from "../LlmChecks";
 import { Matrix } from "./Matrix";
@@ -30,8 +30,25 @@ export function Triage({ repos }: { repos: IndexEntry[] }) {
                 {compact(r.stats.loc)} lines in {fmt.format(r.stats.files)} files, {r.stats.modules} modules
               </p>
               <p className="muted">
-                Commit {r.sha.slice(0, 7)} from {r.commit_date.slice(0, 10)}
+                Commit{" "}
+                {r.url ? (
+                  <a href={`${r.url}/commit/${r.sha}`} target="_blank" rel="noreferrer">
+                    {r.sha.slice(0, 7)}
+                    <ExternalIcon />
+                  </a>
+                ) : (
+                  r.sha.slice(0, 7)
+                )}{" "}
+                from {r.commit_date.slice(0, 10)}
               </p>
+              {r.url && (
+                <p className="triage-source">
+                  <a href={r.url} target="_blank" rel="noreferrer">
+                    {r.url.replace(/^https?:\/\//, "")}
+                    <ExternalIcon />
+                  </a>
+                </p>
+              )}
             </div>
 
             <div className="triage-first">
@@ -84,7 +101,7 @@ export function Triage({ repos }: { repos: IndexEntry[] }) {
               <p className="tally-total">
                 <strong>{r.high}</strong> high-severity of {r.findings} findings
               </p>
-              <a className="triage-open" href={repoHref(r)}>
+              <a className="triage-open" href={repoHref(r, "report")}>
                 Open the full report
               </a>
             </div>
