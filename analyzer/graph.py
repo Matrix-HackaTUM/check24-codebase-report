@@ -104,13 +104,16 @@ def _ts_module(path: str, root: list[str]) -> str:
 
 
 def _primary_type(path: str, types: list[dict]) -> dict | None:
-    stem = path.rsplit("/", 1)[-1].split(".")[0]
+    filename = path.rsplit("/", 1)[-1]
+    stem = filename.rsplit(".", 1)[0].replace("-", "").replace(".", "").replace("_", "").lower()
     top = [t for t in types if "." not in t["name"]]
     for t in top:
-        if t["name"] == stem:
+        if t["name"].lower() == stem:
             return t
-    classes = [t for t in top if t["kind"] == "class"]
-    return (classes or top or [None])[0]
+    classes = [t for t in top if t["kind"] == "class"] or top
+    if not classes:
+        return None
+    return min(classes, key=lambda t: (t["start_line"] - t["end_line"], t["start_line"]))
 
 
 def _instability(fan_in: int, fan_out: int) -> float:

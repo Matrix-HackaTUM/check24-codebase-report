@@ -1,0 +1,327 @@
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import networkx as nx
+
+from analyzer.common import load_meta, read_json, write_json
+
+HEADLINE = 10
+HEADLINE_QUOTA = {"module-cycle": 2, "class-cycle": 3, "god-class": 3, "hotspot": 3}
+SEVERITY_WEIGHT = {"high": 3, "medium": 2, "low": 1}
+MAX_CUTS = 5
+MAX_LOCATIONS = 12
+
+
+def run(out: Path) -> dict:
+    meta = load_meta(out)
+    graph = read_json(out / "graph.json")
+    parsed = read_json(out / "parse.json")["files"]
+    cochange = read_json(out / "history.json")["cochange"]
+    ctx = Context(meta["permalink_base"], graph, parsed, cochange)
+
+    findings = []
+    findings += _module_cycles(ctx)
+    class_cycles, member_of = _class_cycles(ctx)
+    findings += class_cycles
+    gods = _god_classes(ctx, member_of)
+    findings += gods
+    findings += _hotspots(ctx, member_of, skip={f["nodes"][0] for f in gods})
+    _rank(findings)
+    write_json(out / "findings.json", findings)
+    return _summary(findings)
+
+
+class Context:
+    def __init__(self, permalink_base: str | None, graph: dict, parsed: list[dict], cochange: list[dict]):
+        self.base = permalink_base
+        self.nodes = {n["id"]: n for n in graph["nodes"]}
+        self.modules = {m["id"]: m for m in graph["modules"]}
+        self.g = nx.DiGraph()
+        self.g.add_nodes_from(self.nodes)
+        self.g.add_weighted_edges_from((e["source"], e["target"], e["weight"]) for e in graph["edges"])
+        self.mg = nx.DiGraph()
+        self.mg.add_weighted_edges_from((e["source"], e["target"], e["weight"]) for e in graph["module_edges"])
+        self.import_lines: dict[tuple[str, str], list[int]] = defaultdict(list)
+        for f in parsed:
+            for imp in f["imports"]:
+                if imp["status"] == "internal" and imp.get("target") in self.nodes and imp["target"] != f["file"]:
+                    self.import_lines[(f["file"], imp["target"])].append(imp["line"])
+        ranked = sorted(self.nodes.values(), key=lambda n: (-n["hotspot_raw"], n["id"]))
+        self.hotspot_rank = {n["id"]: i for i, n in enumerate(ranked, start=1)}
+        self.partners: dict[str, list[dict]] = defaultdict(list)
+        for pair in cochange:
+            self.partners[pair["a"]].append({"file": pair["b"], "count": pair["count"]})
+            self.partners[pair["b"]].append({"file": pair["a"], "count": pair["count"]})
+
+    def link(self, file: str, start: int, end: int) -> dict:
+        anchor = f"#L{start}" if start == end else f"#L{start}-L{end}"
+        return {
+            "file": file,
+            "start_line": start,
+            "end_line": end,
+            "permalink": f"{self.base}{file}{anchor}" if self.base else None,
+        }
+
+    def import_location(self, src: str, dst: str) -> dict:
+        line = min(self.import_lines[(src, dst)])
+        return self.link(src, line, line)
+
+    def class_location(self, file: str) -> dict:
+        n = self.nodes[file]
+        return self.link(file, n["start_line"], n["end_line"])
+
+    def module_examples(self, a: str, b: str, limit: int = 3) -> list[tuple[str, str]]:
+        pairs = [
+            (s, t) for s, t in self.g.edges
+            if self.nodes[s]["module"] == a and self.nodes[t]["module"] == b
+        ]
+        return sorted(pairs)[:limit]
+
+
+def _finding(type_: str, key: str, severity: str, title: str, nodes: list[str], facts: list[str],
+             metrics: dict, locations: list[dict], level: str) -> dict:
+    return {
+        "id": f"{type_}:{key}",
+        "type": type_,
+        "level": level,
+        "severity": severity,
+        "title": title,
+        "nodes": nodes,
+        "evidence": {"facts": facts, "metrics": metrics},
+        "locations": locations[:MAX_LOCATIONS],
+        "llm_assessment": None,
+    }
+
+
+def _module_cycles(ctx: Context) -> list[dict]:
+    findings = []
+    for comp in nx.strongly_connected_components(ctx.mg):
+        if len(comp) < 2:
+            continue
+        members = sorted(comp)
+        lang = ctx.modules[members[0]]["lang"]
+        total_modules = sum(1 for m in ctx.modules.values() if m["lang"] == lang)
+        loc = sum(ctx.modules[m]["loc"] for m in members)
+        lang_loc = sum(m["loc"] for m in ctx.modules.values() if m["lang"] == lang)
+        churn = sum(ctx.modules[m]["churn"] for m in members)
+        sub = ctx.mg.subgraph(comp)
+
+        two_way = []
+        for a, b in sub.edges:
+            if a < b and sub.has_edge(b, a):
+                wa, wb = sub[a][b]["weight"], sub[b][a]["weight"]
+                minor, major = ((a, b), (b, a)) if (wa, a) <= (wb, b) else ((b, a), (a, b))
+                two_way.append((sub[minor[0]][minor[1]]["weight"], -sub[major[0]][major[1]]["weight"], minor, major))
+        two_way.sort()
+
+        cuts, locations = [], []
+        for minor_w, neg_major_w, (src, dst), _ in two_way[:MAX_CUTS]:
+            cuts.append({"from": src, "to": dst, "imports": minor_w, "reverse_imports": -neg_major_w})
+            for s, t in ctx.module_examples(src, dst, limit=2):
+                locations.append(ctx.import_location(s, t))
+
+        facts = [
+            f"{len(members)} of {total_modules} {lang} modules form one dependency cycle "
+            f"({loc:,} LOC, {loc / lang_loc:.1%} of {lang} code)",
+            f"{len(two_way)} module pairs import each other in both directions",
+        ]
+        facts += [
+            f"cheapest cut: {c['from']} → {c['to']} has only {_count(c['imports'], 'import', 'imports')}, "
+            f"while {c['to']} → {c['from']} has {c['reverse_imports']}"
+            for c in cuts[:3]
+        ]
+        severity = "high" if len(members) >= 3 else "medium"
+        findings.append(_finding(
+            "module-cycle", members[0], severity,
+            f"{len(members)} {lang} modules are tangled in one dependency cycle",
+            members, facts,
+            {"modules": len(members), "loc": loc, "churn": churn, "bidirectional_pairs": len(two_way),
+             "module_edges": sub.number_of_edges(), "cuts": cuts},
+            locations, "module",
+        ))
+    return findings
+
+
+def _class_cycles(ctx: Context) -> tuple[list[dict], dict[str, str]]:
+    findings, member_of = [], {}
+    for comp in nx.strongly_connected_components(ctx.g):
+        if len(comp) < 2:
+            continue
+        members = sorted(comp)
+        modules = Counter(ctx.nodes[m]["module"] for m in members)
+        if len(members) < 3 and len(modules) < 2:
+            continue
+        hub = min(members, key=lambda m: (-ctx.nodes[m]["fan_in"], m))
+        cycle = _shortest_cycle(ctx.g.subgraph(comp), hub)
+        cycle_name = f"the {len(members):,}-class dependency cycle through {ctx.nodes[hub]['label']}"
+        for m in members:
+            member_of[m] = cycle_name
+
+        loc = sum(ctx.nodes[m]["loc"] for m in members)
+        churn = sum(ctx.nodes[m]["churn"] for m in members)
+        labels = [ctx.nodes[c]["label"] for c in cycle]
+        top = sorted(members, key=lambda m: (-ctx.nodes[m]["fan_in"], m))[:5]
+        facts = [
+            f"{len(members)} classes depend on each other in a cycle across {len(modules)} module(s) ({loc:,} LOC)",
+            "shortest cycle through the most used class: " + " → ".join(labels + [labels[0]]),
+            "most used classes in the cycle: " + ", ".join(
+                f"{ctx.nodes[m]['label']} ({ctx.nodes[m]['fan_in']} dependents)" for m in top),
+        ]
+        if len(modules) > 1:
+            facts.append("modules involved: " + ", ".join(f"{m} ({n})" for m, n in modules.most_common(6)))
+        locations = [ctx.import_location(a, b) for a, b in zip(cycle, cycle[1:] + cycle[:1])]
+
+        if len(members) >= 20 or len(modules) >= 3:
+            severity = "high"
+        elif len(modules) >= 2 or len(members) >= 5:
+            severity = "medium"
+        else:
+            severity = "low"
+        if len(members) == 2:
+            title = f"{labels[0]} and {labels[1]} depend on each other"
+        else:
+            title = f"{len(members):,} classes form a dependency cycle through {ctx.nodes[hub]['label']}"
+        findings.append(_finding(
+            "class-cycle", hub, severity, title, members, facts,
+            {"classes": len(members), "modules": len(modules), "loc": loc, "churn": churn,
+             "cycle": cycle, "edges": ctx.g.subgraph(comp).number_of_edges()},
+            locations, "class",
+        ))
+    return findings, member_of
+
+
+def _shortest_cycle(sub: nx.DiGraph, hub: str) -> list[str]:
+    best = None
+    for pred in sorted(sub.predecessors(hub)):
+        path = nx.shortest_path(sub, hub, pred)
+        if best is None or (len(path), path) < (len(best), best):
+            best = path
+    return best
+
+
+def _percentile(values: list[int], q: float) -> int:
+    values = sorted(values)
+    return values[int(q * (len(values) - 1))] if values else 0
+
+
+def _thresholds(ctx: Context) -> dict[str, dict]:
+    out = {}
+    for lang in sorted({n["lang"] for n in ctx.nodes.values()}):
+        ns = [n for n in ctx.nodes.values() if n["lang"] == lang and n["loc"] > 0]
+        out[lang] = {
+            "loc": _percentile([n["loc"] for n in ns], 0.95),
+            "loc_high": _percentile([n["loc"] for n in ns], 0.99),
+            "fan_in": _percentile([n["fan_in"] for n in ns], 0.97),
+            "fan_in_high": _percentile([n["fan_in"] for n in ns], 0.99),
+            "hotspot": 0.99,
+            "hotspot_high": 0.997,
+        }
+    return out
+
+
+def _god_classes(ctx: Context, member_of: dict[str, str]) -> list[dict]:
+    limits = _thresholds(ctx)
+    findings = []
+    for node in sorted(ctx.nodes.values(), key=lambda n: n["id"]):
+        t = limits[node["lang"]]
+        if node["loc"] < t["loc"] or node["fan_in"] < t["fan_in"]:
+            continue
+        dependent_modules = {ctx.nodes[p]["module"] for p in ctx.g.predecessors(node["id"])}
+        facts = [
+            f"{_count(node['fan_in'], 'class', 'classes')} depend on it, from {_count(len(dependent_modules), 'module', 'modules')}",
+            f"{node['loc']:,} lines of code, cyclomatic complexity {node['complexity']}",
+            f"depends on {node['fan_out']} classes itself (instability {node['instability']})",
+            f"changed in {node['churn']} commits in the last 12 months by {node['authors']} authors overall",
+        ]
+        if node["id"] in member_of:
+            facts.append(f"part of {member_of[node['id']]}")
+        if node["hotspot"] >= t["hotspot"]:
+            facts.append(f"also hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
+        _add_cochange(ctx, node["id"], facts)
+        high = node["loc"] >= t["loc_high"] and node["fan_in"] >= t["fan_in_high"]
+        findings.append(_finding(
+            "god-class", node["id"], "high" if high else "medium",
+            f"{node['label']}: {node['fan_in']} dependents, {node['loc']:,} LOC, "
+            f"changed {node['churn']}× in the last year",
+            [node["id"]], facts, _node_metrics(node, len(dependent_modules)),
+            [ctx.class_location(node["id"])], "class",
+        ))
+    return findings
+
+
+def _hotspots(ctx: Context, member_of: dict[str, str], skip: set[str]) -> list[dict]:
+    limits = _thresholds(ctx)
+    findings = []
+    for node in sorted(ctx.nodes.values(), key=lambda n: n["id"]):
+        t = limits[node["lang"]]
+        if node["id"] in skip or node["hotspot"] < t["hotspot"]:
+            continue
+        facts = [
+            f"changed in {node['churn']} commits in the last 12 months ({node['churn_lines']:,} lines touched)",
+            f"{node['loc']:,} lines of code, cyclomatic complexity {node['complexity']}",
+            f"{node['authors']} authors over its lifetime, {_count(node['fan_in'], 'class', 'classes')} depend on it",
+        ]
+        if node["id"] in member_of:
+            facts.append(f"part of {member_of[node['id']]}")
+        facts.append(f"hotspot #{ctx.hotspot_rank[node['id']]} of {len(ctx.nodes):,} files (changes × size)")
+        _add_cochange(ctx, node["id"], facts)
+        dependent_modules = {ctx.nodes[p]["module"] for p in ctx.g.predecessors(node["id"])}
+        findings.append(_finding(
+            "hotspot", node["id"], "high" if node["hotspot"] >= t["hotspot_high"] else "medium",
+            f"{node['label']}: {node['loc']:,} LOC changed {node['churn']}× in the last year",
+            [node["id"]], facts, _node_metrics(node, len(dependent_modules)),
+            [ctx.class_location(node["id"])], "class",
+        ))
+    return findings
+
+
+def _add_cochange(ctx: Context, file: str, facts: list[str]) -> None:
+    partners = sorted(ctx.partners.get(file, []), key=lambda p: (-p["count"], p["file"]))
+    partners = [p for p in partners if p["file"] in ctx.nodes][:3]
+    if partners:
+        facts.append("usually changes together with " + ", ".join(
+            f"{ctx.nodes[p['file']]['label']} ({p['count']}×)" for p in partners))
+
+
+def _count(n: int, one: str, many: str) -> str:
+    return f"{n:,} {one if n == 1 else many}"
+
+
+def _node_metrics(node: dict, dependent_modules: int) -> dict:
+    keys = ("loc", "complexity", "fan_in", "fan_out", "instability", "churn", "churn_lines", "commits",
+            "authors", "hotspot")
+    return {**{k: node[k] for k in keys}, "dependent_modules": dependent_modules, "module": node["module"]}
+
+
+def _score(f: dict) -> float:
+    m = f["evidence"]["metrics"]
+    size = 1 + math.log1p(m["loc"] / 1000)
+    churn = 1 + math.log1p(m["churn"] / 10)
+    return round(SEVERITY_WEIGHT[f["severity"]] * size * churn, 4)
+
+
+def _rank(findings: list[dict]) -> None:
+    for f in findings:
+        f["score"] = _score(f)
+    findings.sort(key=lambda f: (-f["score"], f["id"]))
+    taken: Counter = Counter()
+    headline = []
+    for f in findings:
+        if len(headline) < HEADLINE and taken[f["type"]] < HEADLINE_QUOTA.get(f["type"], 3):
+            taken[f["type"]] += 1
+            headline.append(f)
+    chosen = {f["id"] for f in headline}
+    findings[:] = headline + [f for f in findings if f["id"] not in chosen]
+    for i, f in enumerate(findings, start=1):
+        f["rank"] = i
+        f["headline"] = f["id"] in chosen
+
+
+def _summary(findings: list[dict]) -> dict:
+    return {
+        "findings": f"{len(findings)} " + str(dict(sorted(Counter(f["type"] for f in findings).items()))),
+        "severity": dict(sorted(Counter(f["severity"] for f in findings).items())),
+        "headline": [f"#{f['rank']:<2} {f['score']:>6.2f} {f['severity']:<6} {f['type']:<12} {f['title']}"
+                     for f in findings[:HEADLINE]],
+    }

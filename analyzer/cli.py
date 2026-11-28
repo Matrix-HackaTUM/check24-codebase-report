@@ -2,9 +2,9 @@ import argparse
 import time
 from pathlib import Path
 
-from analyzer import clone, graph, history, inventory, parse
+from analyzer import clone, findings, graph, history, inventory, parse
 
-STAGES = ("clone", "inventory", "parse", "history", "graph")
+STAGES = ("clone", "inventory", "parse", "history", "graph", "findings")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -25,6 +25,7 @@ def main(argv: list[str] | None = None) -> None:
         "parse": lambda: parse.run(out, args.jobs),
         "history": lambda: history.run(out),
         "graph": lambda: graph.run(out),
+        "findings": lambda: findings.run(out),
     }
 
     timings = {}

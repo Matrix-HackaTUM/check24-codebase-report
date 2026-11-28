@@ -19,7 +19,7 @@ make setup
 python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
 ```
 
-- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`); default is all.
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`); default is all.
   Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
 - `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
 
@@ -37,6 +37,7 @@ make rerun-check   # cold run vs warm run, outputs must be identical
 | `parse`     | `parse.json`     | tree-sitter (Java + TypeScript) in parallel, cached per git blob SHA in `cache/parse/` |
 | `history`   | `history.json`   | one streamed `git log --numstat` pass up to the analyzed SHA, renames followed |
 | `graph`     | `graph.json`     | file/class dependency graph plus module graph with size, churn, hotspot, fan-in/out |
+| `findings`  | `findings.json`  | deterministic findings, ranked; top 10 are the headline |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports
 with their resolved target. Import `kind` is `import`, `static`, `same_package` (Java types
@@ -58,6 +59,20 @@ and `ts/exercise` for `src/main/webapp/app/exercise`. Files outside the root gro
 first path segments. Hotspot = commits in the last 365 days × LOC, reported as a percentile
 (0–1) for coloring; `hotspot_raw` keeps the product.
 
+Findings (all thresholds are per-language percentiles, so they adapt to each repo):
+
+| Type           | Rule | Severity |
+|----------------|------|----------|
+| `module-cycle` | strongly connected component in the module graph; lists the cheapest cuts (two-way module pairs where one direction has very few imports) with the import lines | high if ≥ 3 modules |
+| `class-cycle`  | strongly connected component in the class graph with ≥ 3 classes or spanning ≥ 2 modules; shows the shortest cycle through the most used class with the import line of every edge | high if ≥ 20 classes or ≥ 3 modules, medium if ≥ 2 modules or ≥ 5 classes |
+| `god-class`    | LOC ≥ p95 and fan-in ≥ p97 | high if both ≥ p99 |
+| `hotspot`      | hotspot percentile ≥ 0.99 (god classes already carry their hotspot facts) | high if ≥ 0.997 |
+
+Ranking: `score = severity_weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + churn/10))` with
+severity weights high 3, medium 2, low 1, LOC and churn summed over the finding's classes.
+Ties break by `id`. The top 10 is filled in score order with at most 2 module cycles and 3 of
+each other type, so the headline covers different kinds of problems; the rest follow by score.
+
 TypeScript resolution order: relative path → `tsconfig.json` `paths` (nearest tsconfig,
 `extends` followed) → workspace package `exports` (e.g. `@tumaet/ui-angular`) → npm dependency.
 
@@ -73,8 +88,9 @@ graph.json     {nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                           fan_in, fan_out, instability}],
                 module_edges:[{source, target, weight, file_edges}],
                 roots:{java, ts}}
-findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts},
-                 locations[{file, start_line, end_line, permalink}], llm_assessment}]
+findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metrics},
+                 locations[{file, start_line, end_line, permalink}], llm_assessment,
+                 level, score, headline}]
 treemap.json   [{module, children:[{file, loc, hotspot}]}]
 ```
 
