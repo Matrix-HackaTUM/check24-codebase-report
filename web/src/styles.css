@@ -580,6 +580,23 @@ button {
   color: var(--muted);
 }
 
+.triage-summary p {
+  margin: 0;
+}
+
+.triage-summary p.clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.triage-summary .link-button {
+  margin-top: 4px;
+  font-size: 0.85rem;
+}
+
 .orientation .intro {
   font-size: 0.88rem;
   margin: 10px 0 4px;

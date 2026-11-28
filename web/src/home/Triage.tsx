@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Finding, FindingBrief, IndexEntry } from "../data";
 import { ExternalIcon, TypeIcon } from "../Icons";
 import { BrandBar } from "../Brand";
@@ -70,11 +71,7 @@ export function Triage({ repos }: { repos: IndexEntry[] }) {
                   </li>
                 ))}
               </ol>
-              {r.summary && (
-                <p className="triage-summary">
-                  <LlmTag /> {r.summary}
-                </p>
-              )}
+              {r.summary && <Summary id={`summary-${r.name}`} text={r.summary} />}
             </div>
 
             <div className="triage-strip">
@@ -124,4 +121,18 @@ function byType(list: FindingBrief[]): [string, FindingBrief[]][] {
 function plural(word: string, n: number): string {
   if (n === 1) return word;
   return word.endsWith("ss") ? `${word}es` : `${word}s`;
+}
+
+function Summary({ id, text }: { id: string; text: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="triage-summary">
+      <p id={id} className={open ? "" : "clamped"}>
+        <LlmTag /> {text}
+      </p>
+      <button type="button" className="link-button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        {open ? "Show less" : "Read the summary"}
+      </button>
+    </div>
+  );
 }
