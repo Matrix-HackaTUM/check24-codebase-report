@@ -272,8 +272,8 @@ def _orientation_section(orient: list[dict]) -> list[str]:
         "",
     ]
     for o in orient:
-        lines += [f"**{LANG_TEXT.get(o['lang'], o['lang'])}**: {o['modules']} modules, {o['files']:,} files, "
-                  f"{o['loc']:,} lines of code", ""]
+        lines += [f"**{o.get('name') or LANG_TEXT.get(o['lang'], o['lang'])}**: {o['modules']} modules, {o['files']:,} files, "
+                  f"{o['loc']:,} lines of code" + PRECISION_NOTE.get(o.get("precision", "precise"), ""), ""]
         if o["core"]:
             lines.append("- Core, used by the most other modules:")
             lines += [f"  - `{m['id']}`, used by {m['fan_in']} modules{_what(m)}" for m in o["core"]]
@@ -297,6 +297,10 @@ def _what(m: dict) -> str:
 
 
 LANG_TEXT = {"java": "Java", "ts": "TypeScript"}
+PRECISION_NOTE = {
+    "names": " (dependencies matched by unique class and function names, not by resolving imports)",
+    "files": " (no parser for this language: sizes and change history only, no dependencies)",
+}
 
 
 def _code_modules(text: str) -> str:

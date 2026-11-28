@@ -2,6 +2,8 @@ import re
 
 from tree_sitter import Language, Parser
 
+from analyzer import generic
+
 JAVA_TYPES = {
     "class_declaration": "class",
     "interface_declaration": "interface",
@@ -61,7 +63,11 @@ def parse_file(job: tuple[str, str, str]) -> tuple[str, dict]:
         src = f.read()
     if lang == "java":
         return rel, parse_java(src)
-    return rel, parse_ts(src, tsx=rel.endswith(".tsx"))
+    if lang == "ts":
+        return rel, parse_ts(src, tsx=rel.endswith(".tsx"))
+    if generic.precision(lang) == "names":
+        return rel, generic.parse(src, lang)
+    return rel, generic.files_only()
 
 
 def _text(src: bytes, node) -> str:

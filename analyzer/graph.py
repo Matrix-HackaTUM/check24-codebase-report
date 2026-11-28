@@ -3,6 +3,7 @@ from pathlib import Path
 
 import networkx as nx
 
+from analyzer import generic
 from analyzer.common import common_root, read_json, update_stats, write_json
 from analyzer.roles import role_of
 from analyzer.security import endpoints
@@ -18,7 +19,8 @@ def run(out: Path) -> dict:
     history = read_json(out / "history.json")["files"]
 
     module_of, roots = {}, {}
-    for lang, sep, outside_depth in (("java", ".", 3), ("ts", "/", 2)):
+    for lang in sorted({f["lang"] for f in parsed}):
+        sep, outside_depth = (".", 3) if lang == "java" else ("/", 2)
         files = {
             f["file"]: [s for s in (_package(f).split(".") if lang == "java" else f["file"].split("/")[:-1]) if s]
             for f in parsed if f["lang"] == lang
@@ -33,7 +35,7 @@ def run(out: Path) -> dict:
         path = f["file"]
         inv = inventory.get(path, {})
         hist = history.get(path, {})
-        primary = _primary_type(path, f["types"])
+        primary = _primary_type(path, f["types"], exact=f["lang"] not in ("java", "ts"))
         parts = f.get("companions", [])
         unit = hist.get("component")
         nodes[path] = {
@@ -52,7 +54,7 @@ def run(out: Path) -> dict:
             "start_line": primary["start_line"] if primary else 1,
             "end_line": primary["end_line"] if primary else inv.get("lines", 1),
             "kind": primary["kind"] if primary else "file",
-            "role": role_of(f["lang"], path, primary, f.get("package", "")),
+            "role": role_of(f["lang"], path, primary, f.get("package", ""), f.get("markers", []), f["types"]),
             "methods": sum(t.get("methods", 0) for t in f["types"]),
             "public_methods": sum(t.get("public_methods", 0) for t in f["types"]),
             "fields": sum(t.get("field_count", 0) for t in f["types"]),
@@ -96,6 +98,7 @@ def run(out: Path) -> dict:
     _percentile(nodes.values(), "hotspot_raw", "hotspot")
 
     documentation = _documentation(nodes)
+    languages = _languages(parsed, inventory, nodes)
     web, security = endpoints(parsed)
     for e in web:
         node = nodes[e["file"]]
@@ -112,6 +115,7 @@ def run(out: Path) -> dict:
         "module_edges": module_edges,
         "roots": roots,
         "documentation": documentation,
+        "languages": languages,
         "security": security,
         "schema_version": SCHEMA_VERSION,
     }, compact=True)
@@ -185,7 +189,7 @@ def _owner(rest: tuple, modules: dict) -> tuple:
     return ()
 
 
-def _primary_type(path: str, types: list[dict]) -> dict | None:
+def _primary_type(path: str, types: list[dict], exact: bool = False) -> dict | None:
     filename = path.rsplit("/", 1)[-1]
     stem = filename.rsplit(".", 1)[0].replace("-", "").replace(".", "").replace("_", "").lower()
     top = [t for t in types if "." not in t["name"]]
@@ -193,7 +197,7 @@ def _primary_type(path: str, types: list[dict]) -> dict | None:
         if t["name"].lower() == stem:
             return t
     classes = [t for t in top if t["kind"] == "class"]
-    if not classes:
+    if exact or not classes:
         return None
     return min(classes, key=lambda t: (t["start_line"] - t["end_line"], t["start_line"]))
 
@@ -226,6 +230,23 @@ def _percentile(items, key: str, target: str) -> None:
         n[target] = 0.0
     for i, n in enumerate(positive):
         n[target] = round((i + 1) / len(positive), 4)
+
+
+def _languages(parsed: list[dict], inventory: dict, nodes: dict) -> list[dict]:
+    names: dict[str, Counter] = defaultdict(Counter)
+    for f in parsed:
+        names[f["lang"]][inventory.get(f["file"], {}).get("language", f["lang"])] += 1
+    out = []
+    for lang, counts in names.items():
+        members = [n for n in nodes.values() if n["lang"] == lang]
+        out.append({
+            "lang": lang,
+            "name": "TypeScript" if lang == "ts" else counts.most_common(1)[0][0],
+            "precision": generic.precision(lang),
+            "files": len(members),
+            "loc": sum(n["loc"] for n in members),
+        })
+    return sorted(out, key=lambda l: (-l["loc"], l["lang"]))
 
 
 def _documentation(nodes: dict) -> dict:

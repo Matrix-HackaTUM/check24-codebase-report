@@ -106,76 +106,78 @@
       }
     ],
     "loc": 429727,
-    "modules": 96
+    "modules": 96,
+    "name": "Java",
+    "precision": "precise"
   },
   {
     "busiest": [
       {
         "churn": 147,
-        "description": "Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys.",
+        "description": "Provides admin UI components for managing clients, permissions, policies, scopes, authentication, and keys.",
         "id": "ts/apps/admin-ui/clients"
       },
       {
         "churn": 120,
-        "description": "Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles.",
+        "description": "Provides administration screens for realm and client settings, user profiles, attributes, themes, and key providers.",
         "id": "ts/apps/admin-ui/realm-settings"
       },
       {
         "churn": 101,
-        "description": "Provides admin UI for listing and configuring identity providers, their settings, and mappers.",
+        "description": "Provides administration screens for identity providers, their settings, credential options, and mapper configuration.",
         "id": "ts/apps/admin-ui/identity-providers"
       }
     ],
     "core": [
       {
-        "description": "Provides the admin user-interface application shell, routes, navigation, page components, and shared utilities.",
+        "description": "Provides the admin UI application shell, routes, shared navigation, page headers, environment configuration, and help URLs.",
         "fan_in": 20,
         "id": "ts/apps/admin-ui",
         "instability": 0.5
       },
       {
-        "description": "Provides shared admin UI context components for realm, access, server, group-resource, identity-provider, and recent-realm state.",
+        "description": "Provides admin UI context components and utilities for realms, access, server information, and identity providers.",
         "fan_in": 20,
         "id": "ts/apps/admin-ui/context",
         "instability": 0.13
       },
       {
-        "description": "Provides shared admin UI utilities and hooks for paths, parameters, localization, sorting, formatting, feature checks, and authorization headers.",
+        "description": "Provides shared admin UI utility functions and hooks for paths, parameters, localization, formatting, permissions, and resource sorting.",
         "fan_in": 20,
         "id": "ts/apps/admin-ui/utils",
         "instability": 0.13
       },
       {
-        "description": "Provides reusable admin UI components for forms, dialogs, navigation, role mapping, and input controls.",
+        "description": "Provides shared admin UI components for forms, dialogs, controls, navigation, role mapping, and inputs.",
         "fan_in": 18,
         "id": "ts/apps/admin-ui/components",
         "instability": 0.333
       }
     ],
     "endpoints": [],
-    "files": 846,
+    "files": 841,
     "lang": "ts",
     "largest": [
       {
-        "description": "Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys.",
+        "description": "Provides admin UI components for managing clients, permissions, policies, scopes, authentication, and keys.",
         "files": 128,
         "id": "ts/apps/admin-ui/clients",
         "loc": 19036
       },
       {
-        "description": "Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles.",
+        "description": "Provides administration screens for realm and client settings, user profiles, attributes, themes, and key providers.",
         "files": 94,
         "id": "ts/apps/admin-ui/realm-settings",
         "loc": 14037
       },
       {
-        "description": "Provides admin UI for listing and configuring identity providers, their settings, and mappers.",
+        "description": "Provides administration screens for identity providers, their settings, credential options, and mapper configuration.",
         "files": 62,
         "id": "ts/apps/admin-ui/identity-providers",
         "loc": 6191
       },
       {
-        "description": "Provides the Keycloak admin client and TypeScript representations for administrative resources, users, roles, policies, and identity providers.",
+        "description": "Provides the Keycloak admin client and representation types for users, roles, resources, policies, and identity providers.",
         "files": 113,
         "id": "ts/libs/keycloak-admin-client",
         "loc": 5980
@@ -201,7 +203,70 @@
         "target": "ts/apps/admin-ui/components"
       }
     ],
-    "loc": 92408,
-    "modules": 24
+    "loc": 92163,
+    "modules": 24,
+    "name": "TypeScript",
+    "precision": "precise"
+  },
+  {
+    "busiest": [
+      {
+        "churn": 10,
+        "description": "Provides theme scripts for user profiles, authentication, WebAuthn, passwords, and number formatting.",
+        "id": "javascript/themes"
+      },
+      {
+        "churn": 5,
+        "description": "Provides scripts for creating Keycloak themes and starting a server.",
+        "id": "javascript/js/apps"
+      },
+      {
+        "churn": 2,
+        "description": "Provides a web crypto shim and a script for rewriting imports.",
+        "id": "javascript/js/themes-vendor"
+      }
+    ],
+    "core": [],
+    "endpoints": [],
+    "files": 18,
+    "lang": "javascript",
+    "largest": [
+      {
+        "description": "Provides theme scripts for user profiles, authentication, WebAuthn, passwords, and number formatting.",
+        "files": 12,
+        "id": "javascript/themes",
+        "loc": 871
+      },
+      {
+        "description": "Provides a script for migrating login themes from PF5 to PF6.",
+        "files": 1,
+        "id": "javascript/misc",
+        "loc": 404
+      },
+      {
+        "description": "Provides scripts for creating Keycloak themes and starting a server.",
+        "files": 2,
+        "id": "javascript/js/apps",
+        "loc": 256
+      },
+      {
+        "description": "Provides a web crypto shim and a script for rewriting imports.",
+        "files": 2,
+        "id": "javascript/js/themes-vendor",
+        "loc": 55
+      }
+    ],
+    "links": [
+      {
+        "files": 1,
+        "imports": 1,
+        "source": "javascript/js/apps",
+        "target": "javascript/misc"
+      }
+    ],
+    "loc": 1597,
+    "modules": 5,
+    "name": "JavaScript",
+    "precision": "names"
   }
 ]

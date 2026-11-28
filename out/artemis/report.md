@@ -1,6 +1,6 @@
 # Code quality report: ls1intum/Artemis
 
-Commit [`d8fc451956`](https://github.com/ls1intum/Artemis/commit/d8fc4519563de28366e80edd77d2020a2c7a5157) from 2026-11-27 · 8,397 files · 681,049 lines of code · 74 modules · 41,050 dependencies · 0.7% duplicated code (221 clones) · 49% of public methods documented in the 577 most-used classes (56% overall) · 1,194 of 1,202 endpoints declare authorization
+Commit [`d8fc451956`](https://github.com/ls1intum/Artemis/commit/d8fc4519563de28366e80edd77d2020a2c7a5157) from 2026-11-27 · 8,376 files · 678,868 lines of code · 96 modules · 41,143 dependencies · 0.7% duplicated code (230 clones) · 49% of public methods documented in the 578 most-used classes (56% overall) · 1,194 of 1,202 endpoints declare authorization
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -28,15 +28,15 @@ Code: [`AgentToolArguments.java:18`](https://github.com/ls1intum/Artemis/blob/d8
 
 **HIGH** · Module cycle · score 147.3
 
-- 34 of 38 ts modules form one dependency cycle (332,537 LOC, 96.0% of ts code)
+- 34 of 36 ts modules form one dependency cycle (332,537 LOC, 96.0% of ts code)
 - 119 module pairs import each other in both directions
 - cheapest cut: `ts/foundation` → `ts/exam` has only 1 import, while `ts/exam` → `ts/foundation` has 441 (field dependency)
 - cheapest cut: `ts/foundation` → `ts/admin` has only 1 import, while `ts/admin` → `ts/foundation` has 345 (other use dependency)
 - cheapest cut: `ts/foundation` → `ts/communication` has only 1 import, while `ts/communication` → `ts/foundation` has 271 (field dependency)
 
-> **Assessment (gpt-6-luna):** The evidence points to a highly cyclic module structure in which the foundation layer depends on feature-level modules; for example, its sidebar types import and expose `StudentExam` from exam [`sidebar.ts:6-7`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/foundation/types/sidebar.ts#L6-L7), [`sidebar.ts:141`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/foundation/types/sidebar.ts#L141). This coupling makes changes harder to isolate because modifying a feature contract can affect foundation and participate in the wider dependency cycle. Start by tracing the single foundation → exam import and assess how to remove that boundary dependency, such as by relocating the shared contract to an appropriately neutral module.
+> **Assessment (gpt-6-luna):** The evidence points to a highly entangled module-level dependency cycle, with foundation depending on feature modules such as exam and communication (for example, `sidebar.ts` imports `StudentExam` and `ConversationDTO` at lines 6–7). This makes changes harder to isolate because dependencies cross module boundaries in both directions; the metrics show that 34 of 36 modules participate in the cycle. Start by inspecting and removing foundation’s single exam import—likely the `StudentExam` dependency in `sidebar.ts`—by replacing it with a contract in a dependency-neutral module; the excerpt does not confirm that this is the measured single import.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; all 3 named classes and members exist; all 2 numbers found in the facts or code.
 >
 > Cited: `sidebar.ts:6-7`, `sidebar.ts:141`
 
@@ -121,7 +121,7 @@ Code: [`ProgrammingExercise.java:53`](https://github.com/ls1intum/Artemis/blob/d
 - changed in 35 commits in the last 12 months (4,608 lines touched)
 - 2,359 lines of code, cyclomatic complexity 376
 - 17 authors over its lifetime, used by 5 classes
-- hotspot #1 of 6,728 files (changes × size)
+- hotspot #1 of 6,858 files (changes × size)
 - most complex of its 71 functions: constructor (complexity 60, lines 523–795); handleKey (complexity 13, lines 1275–1308); filterSessionsBetween (complexity 12, lines 1477–1503)
 - 3 of its 35 changes in the last year were bug fixes (9%, by commit message)
 - has no class doc comment; 11 of its 32 public methods are documented (34%, overrides and lifecycle hooks not counted)
@@ -130,11 +130,11 @@ Code: [`ProgrammingExercise.java:53`](https://github.com/ls1intum/Artemis/blob/d
 - methods fall into 7 groups that share no fields (LCOM4 16): 30 methods using aboutIrisModalVisible, acceptButton, accountService; 17 methods using anchoredMessageId, displayedLiveAssistantDraftText, draftSwapScrollRafId; 6 methods using clipboard, copiedMessageKey, copyResetTimeoutId
 - usually changes together with IrisChatService (21×), AbstractIrisChatSessionService (8×), ChatHistoryItemComponent (7×)
 
-> **Assessment (gpt-6-luna):** This is a high-churn, low-cohesion component combining distinct responsibilities, including live-draft animation and scrolling, alongside chat and session handling; its large constructor and high complexity add to the change risk. Because these concerns change independently, modifying one can require navigating unrelated logic and increase the chance of regressions; first extract the live-draft animation and anchoring behavior into a focused unit.
+> **Assessment (gpt-6-luna):** The evidence points to a high-churn, oversized component with weak cohesion: unrelated behaviors such as live-draft animation and session-history handling sit alongside a highly complex constructor. This makes changes harder to isolate and increases the risk of regressions; first extract the live-draft behavior and its state into a focused collaborator, then test it independently.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `iris-base-chatbot.component.ts:523-800`, `iris-base-chatbot.component.ts:1063-1190`
+> Cited: `iris-base-chatbot.component.ts:523`, `iris-base-chatbot.component.ts:1063-1150`, `iris-base-chatbot.component.ts:1407-1477`
 
 Code: [`iris-base-chatbot.component.ts:150-1557`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L150-L1557), [`iris-base-chatbot.component.ts:523-795`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L523-L795), [`iris-base-chatbot.component.ts:1275-1308`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1275-L1308) and 1 more
 
@@ -145,7 +145,7 @@ Code: [`iris-base-chatbot.component.ts:150-1557`](https://github.com/ls1intum/Ar
 - changed in 33 commits in the last 12 months (782 lines touched)
 - 1,566 lines of code, cyclomatic complexity 473
 - 67 authors over its lifetime, used by 1 class
-- hotspot #2 of 6,728 files (changes × size)
+- hotspot #2 of 6,858 files (changes × size)
 - most complex of its 93 functions: ngOnInit (complexity 27, lines 603–699); validateExercisePackageName (complexity 17, lines 1541–1598); persistExercise (complexity 15, lines 946–1001)
 - 4 of its 33 changes in the last year were bug fixes (12%, by commit message)
 - has no class doc comment; 15 of its 34 public methods are documented (44%, overrides and lifecycle hooks not counted)
@@ -153,11 +153,11 @@ Code: [`iris-base-chatbot.component.ts:150-1557`](https://github.com/ls1intum/Ar
 - 15 of its 21 injected dependencies serve at most 2 methods: calendarService only in onSaveSuccess; destroyRef only in revalidateGenerationContents; exerciseService only in loadCourseExerciseCategories
 - usually changes together with ProgrammingExercise (32×), ProgrammingExerciseService (28×), ModelingExerciseUpdateComponent (25×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, high-complexity component combining initialization, persistence, and validation responsibilities, with the validation methods forming a clear extraction candidate [`programming-exercise-update.component.ts:603`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L603); [`programming-exercise-update.component.ts:946`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L946); [`programming-exercise-update.component.ts:1337-1691`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L1337-L1691). Because this large, frequently changed component has complex behavior, changes risk interacting with unrelated responsibilities and introducing regressions; start by extracting the validation methods into a focused validator and test that boundary.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, oversized update component: it combines lifecycle setup, persistence, and many validation routines, while its methods share little state. Because this hotspot changes frequently and has high complexity, edits to one concern are harder to isolate and may make unrelated behavior riskier to change; first, extract the validation routines into a focused validator and test that boundary.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `programming-exercise-update.component.ts:603`, `programming-exercise-update.component.ts:946`, `programming-exercise-update.component.ts:1337-1691`
+> Cited: `programming-exercise-update.component.ts:603-946`, `programming-exercise-update.component.ts:1337-1691`
 
 Code: [`programming-exercise-update.component.ts:125-1815`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L125-L1815), [`programming-exercise-update.component.ts:603-699`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L603-L699), [`programming-exercise-update.component.ts:1541-1598`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts#L1541-L1598) and 1 more
 
@@ -186,7 +186,7 @@ Code: [`hyperion-activity.model.ts:1`](https://github.com/ls1intum/Artemis/blob/
 - changed in 25 commits in the last 12 months (2,542 lines touched)
 - 1,822 lines of code, cyclomatic complexity 139
 - 55 authors over its lifetime, used by 1 class
-- hotspot #3 of 6,728 files (changes × size)
+- hotspot #3 of 6,858 files (changes × size)
 - most complex of its 53 functions: ngOnInit (complexity 19, lines 306–490); save (complexity 17, lines 648–702)
 - 4 of its 25 changes in the last year were bug fixes (16%, by commit message)
 - has no class doc comment; 26 of its 38 public methods are documented (68%, overrides and lifecycle hooks not counted)
@@ -194,11 +194,11 @@ Code: [`hyperion-activity.model.ts:1`](https://github.com/ls1intum/Artemis/blob/
 - 14 of its 15 injected dependencies serve at most 2 methods: accountService only in ngOnInit; activatedRoute only in ngOnInit; competencyOrchestrationApiService only in ngOnInit
 - usually changes together with Course (25×), Course (22×), Constants (11×)
 
-> **Assessment (gpt-6-luna):** This points to a low-cohesion, oversized component: it combines form handling and validation with save orchestration and organization synchronization, while the measured method pairs share little state (lines 558–620 and 648–759). Because it is also large, complex, and frequently changed, edits are harder to isolate and more likely to interact; first extract the save and organization-synchronization flow into a dedicated service, leaving the component to coordinate the UI.
+> **Assessment (gpt-6-luna):** The evidence points to a large, low-cohesion component combining initialization, form handling, persistence, and other course-management behaviors; its many injected dependencies and complex save flow are consistent with that design problem [`course-update.component.ts:148-161`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L148-L161), [`course-update.component.ts:648`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L648). This matters because frequent changes to a complex component can make a focused change harder to isolate and increase the risk of regressions in unrelated behavior. Start by extracting the save orchestration, including completion and organization synchronization, behind a focused unit [`course-update.component.ts:719-737`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L719-L737).
 >
-> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `course-update.component.ts:558-620`, `course-update.component.ts:648-759`
+> Cited: `course-update.component.ts:148-161`, `course-update.component.ts:648`, `course-update.component.ts:719-737`
 
 Code: [`course-update.component.ts:148-1129`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L148-L1129), [`course-update.component.ts:306-490`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L306-L490), [`course-update.component.ts:648-702`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/course/manage/update/course-update.component.ts#L648-L702)
 
@@ -206,58 +206,88 @@ Code: [`course-update.component.ts:148-1129`](https://github.com/ls1intum/Artemi
 
 Where a newcomer should look first, per language. Core modules are used by the most other modules and depend on few themselves (instability ≤ 0.5).
 
-**TypeScript**: 38 modules, 2,422 files, 346,419 lines of code
+**TypeScript**: 36 modules, 2,417 files, 346,255 lines of code
 
 - Core, used by the most other modules:
-  - `ts/foundation`, used by 33 modules: Provides shared utilities, UI elements, services, and models.
-  - `ts/packages/tum-aet-ui`, used by 33 modules: Provides reusable buttons, tooltips, inputs, messages, tables, dialogs, and related UI components.
-  - `ts/core`, used by 31 modules: Provides account and profile services, shared application services, models, components, and routes.
-  - `ts/exercise`, used by 26 modules: Provides exercise, submission, result, and participation models, services, and components.
+  - `ts/foundation`, used by 33 modules: Provides shared utilities, UI elements, and services for application features.
+  - `ts/packages/tum-aet-ui`, used by 33 modules: Provides TUM AET UI components, directives, services, and related exports.
+  - `ts/core`, used by 31 modules: Provides shared account, profile, routing, error handling, theme, and search services and components.
+  - `ts/exercise`, used by 26 modules: Provides exercise, participation, submission, and result models, services, and components.
 - Largest feature modules:
-  - `ts/course`, 31,209 LOC: Provides course models, management services, course navigation, and course components.
-  - `ts/programming`, 29,705 LOC: Supports programming exercises and submissions, including code editing, tests, build configuration, and participation services.
-  - `ts/exam`, 24,895 LOC: Provides exam and participation models, management services, and exam components.
-  - `ts/communication`, 23,092 LOC: Provides conversation and post models, communication services, and chat components.
+  - `ts/course`, 31,209 LOC: Manages courses, course navigation, storage, participation, and related components and services.
+  - `ts/programming`, 29,705 LOC: Provides programming exercise, submission, participation, and code-editor models, services, and components.
+  - `ts/exam`, 24,895 LOC: Manages exams, exercise groups, student participation, submissions, and exam results.
+  - `ts/communication`, 23,092 LOC: Manages conversations, chats, posts, and related components and services.
 - Most changed in the last year: `ts/course` (500 file changes), `ts/exercise` (490 file changes), `ts/programming` (462 file changes)
 - Strongest connections: `ts/admin` → `ts/packages/tum-aet-ui` (510 imports), `ts/course` → `ts/foundation` (474 imports), `ts/exercise` → `ts/foundation` (471 imports)
 
 **Java**: 36 modules, 4,306 files, 305,934 lines of code
 
 - Core, used by the most other modules:
-  - `java/core`, used by 33 modules: Provides shared domain, repository, service, configuration, and DTO infrastructure, including authorization and feature-usage types.
-  - `java/course`, used by 28 modules: Manages course domain types, configuration, services, repositories, and course-related DTOs and web endpoints.
-  - `java/account`, used by 27 modules: Manages users, organizations, authorities, user preferences, account creation, login, and user activity.
-  - `java/exercise`, used by 27 modules: Provides exercise, participation, submission, and team types, with related repositories, services, DTOs, and web endpoints.
+  - `java/core`, used by 33 modules: Provides shared domain types, configuration, services, repositories, and exceptions.
+  - `java/course`, used by 28 modules: Manages courses, their configuration, repositories, services, and related data transfer objects.
+  - `java/account`, used by 27 modules: Manages user accounts, user-related services, repositories, preferences, and authentication data.
+  - `java/exercise`, used by 27 modules: Manages exercises, participation, submissions, teams, and their related services and data transfer objects.
 - Largest feature modules:
-  - `java/hyperion`, 41,906 LOC: Provides Hyperion generation, prompt, chat, verification, and job services with related configuration, domain types, and DTOs.
-  - `java/programming`, 24,740 LOC: Provides programming exercises, submissions, repositories, and related services, web endpoints, and data transfer objects.
-  - `java/assessment`, 15,987 LOC: Models and manages assessment results, feedback, grading criteria, grading scales, and complaints.
-  - `java/atlas`, 15,010 LOC: Models and manages course competencies, prerequisites, learning-object links, and competency progress.
+  - `java/hyperion`, 41,906 LOC: Provides services and data structures for generation jobs, prompts, and specification-fidelity and agent-verification reports.
+  - `java/programming`, 24,740 LOC: Manages programming exercises, submissions, participations, repositories, build configurations, and test cases.
+  - `java/assessment`, 15,987 LOC: Models and manages assessment results, feedback, grading criteria, scales, and complaints.
+  - `java/atlas`, 15,010 LOC: Manages course competencies, prerequisites, learning-object links, and competency progress through domain, service, and API types.
 - Web API: `java/programming` (153 endpoints), `java/admin` (100 endpoints), `java/exam` (93 endpoints)
 - Most changed in the last year: `java/core` (579 file changes), `java/programming` (549 file changes), `java/exercise` (447 file changes)
 - Strongest connections: `java/programming` → `java/core` (601 imports), `java/assessment` → `java/core` (396 imports), `java/exercise` → `java/core` (366 imports)
 
+**JavaScript**: 12 modules, 78 files, 11,176 lines of code (dependencies matched by unique class and function names, not by resolving imports)
+
+- Core, used by the most other modules:
+  - `javascript/config/eslint`, used by 3 modules: Provides custom ESLint rules.
+  - `javascript/supporting_scripts/code-coverage`, used by 2 modules: Provides code-coverage utilities, checks, and badge computation.
+- Largest feature modules:
+  - `javascript/supporting_scripts/course-scripts`, 2,676 LOC: Provides HTTP-client-based scripts for course setup and course-related resources and activities.
+  - `javascript/supporting_scripts/client`, 2,111 LOC: Provides client scripts for builds, affected tests, dependency checks, UI-import migration, and style comparisons.
+  - `javascript/supporting_scripts`, 727 LOC: Provides repository support scripts for client-version syncing, SBOM processing, UI reference pages, and change-detection analysis.
+  - `javascript/supporting_scripts/chunk-eager-loading`, 584 LOC: Discovers route entries and analyzes and compares eager-loading chunks.
+- Most changed in the last year: `javascript/supporting_scripts/code-coverage` (38 file changes), `javascript/config/eslint` (34 file changes), `javascript/supporting_scripts/client` (15 file changes)
+- Strongest connections: `javascript/supporting_scripts/client` → `javascript/config/eslint` (2 imports), `javascript/config/eslint` → `javascript/supporting_scripts/code-coverage` (1 imports), `javascript/packages` → `javascript/config/eslint` (1 imports)
+
+**Python**: 11 modules, 56 files, 10,451 lines of code (dependencies matched by unique class and function names, not by resolving imports)
+
+- Core, used by the most other modules:
+  - `python/supporting_scripts`, used by 4 modules: Provides scripts for repository checks, documentation and reference analysis, module selection, and architecture diagrams.
+- Largest feature modules:
+  - `python/liquibase`, 1,588 LOC: Provides scripts for database schema state, verification, and baseline handling.
+  - `python/hyperion`, 1,350 LOC: Provides scripts for benchmarking consistency checks across exercises, courses, and merge requests.
+  - `python/exercise_images`, 924 LOC: Provides scripts for exercise image assembly, offline use, phases, and synchronization checks.
+  - `python/course-scripts/quick-course-setup`, 526 LOC: Provides scripts for creating and managing courses, users, programming exercises, and results.
+- Most changed in the last year: `python/supporting_scripts` (26 file changes), `python/hyperion` (25 file changes), `python/exercise_images` (19 file changes)
+- Strongest connections: `python/supporting_scripts` → `python/exercise_images` (2 imports), `python/code-coverage` → `python/supporting_scripts` (1 imports), `python/database_approval_check` → `python/course-scripts/quick-course-setup` (1 imports)
+
+**Groovy**: 1 modules, 1 files, 3 lines of code (dependencies matched by unique class and function names, not by resolving imports)
+
+- Largest feature modules:
+  - `groovy/jenkins`, 3 LOC: Disables CSRF in Jenkins.
+
 ## Main modules
 
-The 15 largest of 74 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).
+The 15 largest of 96 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).
 
 | Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) | Documented |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `java/hyperion` | Provides Hyperion generation, prompt, chat, verification, and job services with related configuration, domain types, and DTOs. | 411 | 41,906 | 19 | 4 | 0.83 | 365 | 56% |
-| `ts/course` | Provides course models, management services, course navigation, and course components. | 158 | 31,209 | 30 | 26 | 0.54 | 500 | 39% |
-| `ts/exercise` | Provides exercise, submission, result, and participation models, services, and components. | 204 | 29,808 | 22 | 26 | 0.46 | 490 | 61% |
-| `ts/programming` | Supports programming exercises and submissions, including code editing, tests, build configuration, and participation services. | 195 | 29,705 | 20 | 17 | 0.54 | 462 | 56% |
-| `java/core` | Provides shared domain, repository, service, configuration, and DTO infrastructure, including authorization and feature-usage types. | 530 | 28,613 | 25 | 33 | 0.43 | 579 | 67% |
-| `ts/exam` | Provides exam and participation models, management services, and exam components. | 139 | 24,895 | 18 | 14 | 0.56 | 329 | 57% |
-| `java/programming` | Provides programming exercises, submissions, repositories, and related services, web endpoints, and data transfer objects. | 267 | 24,740 | 21 | 22 | 0.49 | 549 | 59% |
-| `ts/communication` | Provides conversation and post models, communication services, and chat components. | 119 | 23,092 | 15 | 9 | 0.62 | 280 | 47% |
-| `ts/quiz` | Supports quiz exercises, question and answer models, submissions, and quiz-related components. | 115 | 21,057 | 14 | 7 | 0.67 | 253 | 76% |
-| `java/exercise` | Provides exercise, participation, submission, and team types, with related repositories, services, DTOs, and web endpoints. | 248 | 19,985 | 24 | 27 | 0.47 | 447 | 60% |
-| `ts/admin` | Provides administration models, services, components, and routes. | 127 | 18,327 | 15 | 10 | 0.60 | 247 | 65% |
-| `ts/lecture` | Manages lectures, lecture units, attachments, and related UI. | 81 | 17,590 | 14 | 7 | 0.67 | 237 | 42% |
-| `java/assessment` | Models and manages assessment results, feedback, grading criteria, grading scales, and complaints. | 216 | 15,987 | 17 | 22 | 0.44 | 273 | 52% |
-| `java/atlas` | Models and manages course competencies, prerequisites, learning-object links, and competency progress. | 216 | 15,010 | 15 | 17 | 0.47 | 361 | 55% |
-| `ts/hyperion` | Provides services, models, and components for exercise and quiz question generation. | 64 | 14,844 | 14 | 8 | 0.64 | 82 | 55% |
+| `java/hyperion` | Provides services and data structures for generation jobs, prompts, and specification-fidelity and agent-verification reports. | 411 | 41,906 | 19 | 4 | 0.83 | 365 | 56% |
+| `ts/course` | Manages courses, course navigation, storage, participation, and related components and services. | 158 | 31,209 | 30 | 26 | 0.54 | 500 | 39% |
+| `ts/exercise` | Provides exercise, participation, submission, and result models, services, and components. | 204 | 29,808 | 22 | 26 | 0.46 | 490 | 61% |
+| `ts/programming` | Provides programming exercise, submission, participation, and code-editor models, services, and components. | 195 | 29,705 | 20 | 17 | 0.54 | 462 | 56% |
+| `java/core` | Provides shared domain types, configuration, services, repositories, and exceptions. | 530 | 28,613 | 25 | 33 | 0.43 | 579 | 67% |
+| `ts/exam` | Manages exams, exercise groups, student participation, submissions, and exam results. | 139 | 24,895 | 18 | 14 | 0.56 | 329 | 57% |
+| `java/programming` | Manages programming exercises, submissions, participations, repositories, build configurations, and test cases. | 267 | 24,740 | 21 | 22 | 0.49 | 549 | 59% |
+| `ts/communication` | Manages conversations, chats, posts, and related components and services. | 119 | 23,092 | 15 | 9 | 0.62 | 280 | 47% |
+| `ts/quiz` | Provides quiz exercises, question and answer models, services, routes, and components. | 115 | 21,057 | 14 | 7 | 0.67 | 253 | 76% |
+| `java/exercise` | Manages exercises, participation, submissions, teams, and their related services and data transfer objects. | 248 | 19,985 | 24 | 27 | 0.47 | 447 | 60% |
+| `ts/admin` | Provides administrative interfaces and services for organizations, metrics, feature usage, notifications, and legal documents. | 127 | 18,327 | 15 | 10 | 0.60 | 247 | 65% |
+| `ts/lecture` | Manages lectures, lecture units, attachments, and course lecture views. | 81 | 17,590 | 14 | 7 | 0.67 | 237 | 42% |
+| `java/assessment` | Models and manages assessment results, feedback, grading criteria, scales, and complaints. | 216 | 15,987 | 17 | 22 | 0.44 | 273 | 52% |
+| `java/atlas` | Manages course competencies, prerequisites, learning-object links, and competency progress through domain, service, and API types. | 216 | 15,010 | 15 | 17 | 0.47 | 361 | 55% |
+| `ts/hyperion` | Provides services and components for AI-assisted exercise and quiz generation. | 64 | 14,844 | 14 | 8 | 0.64 | 82 | 55% |
 
 Module descriptions are written by an LLM from class names, roles and dependencies only.
 
@@ -268,24 +298,24 @@ Monthly averages for the 24 months before 2025-03-01 and the 21 months since. De
 | | Before | Since |
 |---|---:|---:|
 | Commits per month | 120 | 152 |
-| Code lines added per month | 16,431 | 47,326 |
-| Test lines added per month | 10,712 | 45,954 |
-| Commit size, 90th percentile (lines) | 763 | 1,454 |
-| Commits over 1,000 lines per month | 5.9 | 16.4 |
+| Code lines added per month | 16,404 | 47,124 |
+| Test lines added per month | 10,712 | 46,034 |
+| Commit size, 90th percentile (lines) | 773 | 1,487 |
+| Commits over 1,000 lines per month | 5.8 | 16.4 |
 
 96 of 12,703 commits name an AI tool in their metadata (claude 84, copilot 7, coderabbit 4, jules 2, cursor 1). That is a lower bound: most AI-assisted commits carry no marker.
 Agent instruction files: 16, the first (`AGENTS.md`) added 2025-12-12.
 
 ## Before and after 2025-03-01
 
-Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 346,505 → 652,353 lines of code, 52 → 74 modules, 20,558 → 41,050 dependencies. Signals, not proof; code is described as changed since the cutoff, never as written by AI.
+Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 348,061 → 673,819 lines of code, 60 → 96 modules, 20,573 → 41,143 dependencies. Signals, not proof; code is described as changed since the cutoff, never as written by AI.
 
 | Change | Measured | Against the pull requests' goals |
 |---|---|---|
 | New module `java/hyperion`: 41,906 LOC since the cutoff | Neutral | **Unclear**: A new 41,906-LOC module used by four modules but depending on 19 could represent useful consolidation or a tightly coupled component. The stated goals of PRs #14726 and #14656 concern LLM configuration and cost tracking, and PR #14417 adds agent access, but the evidence does not show how Hyperion relates to those goals or whether its dependencies are appropriate. ([#14726](https://github.com/ls1intum/Artemis/pull/14726), [#14656](https://github.com/ls1intum/Artemis/pull/14656), [#14417](https://github.com/ls1intum/Artemis/pull/14417)) |
 | `java/core` grew from 11,464 to 28,613 LOC (+150%) | Neutral | **Unclear**: Core now serves 8 more modules, and the cited work adds agent and VCS capabilities plus library-maintenance changes that could reasonably account for some growth (#14810, #14809, #14785). But 150% LOC growth alongside only modest increases in module use and dependencies does not reveal whether the expanded functionality is well-factored or whether core has accumulated excess responsibility. ([#14810](https://github.com/ls1intum/Artemis/pull/14810), [#14809](https://github.com/ls1intum/Artemis/pull/14809), [#14785](https://github.com/ls1intum/Artemis/pull/14785)) |
 | `ts/hyperion` grew from 105 to 14,844 LOC | Neutral |  |
-| New module `ts/packages/tum-aet-ui`: 13,679 LOC since the cutoff | Neutral |  |
+| New module `ts/packages/tum-aet-ui`: 13,613 LOC since the cutoff | Neutral |  |
 | `ts/course` grew from 17,636 to 31,209 LOC (+77%) | Neutral |  |
 | `ts/exercise` grew from 17,364 to 29,808 LOC (+72%) | Neutral |  |
 | New dependency `ts/admin` → `ts/packages/tum-aet-ui` (510 imports) | Neutral | **Improvement**: The new imports align with the goal of replacing duplicated controls with shared TUM AET UI components, and per-component entry points address the package’s earlier bundle-size cost (PR #14294, PR #14808). The 510 imports are a substantial dependency shift, but the stated goals make it a sensible step rather than evidence of harm (PR #14569). ([#14808](https://github.com/ls1intum/Artemis/pull/14808), [#14569](https://github.com/ls1intum/Artemis/pull/14569), [#14294](https://github.com/ls1intum/Artemis/pull/14294)) |
@@ -303,50 +333,50 @@ Same analysis on `93eba08` (2025-02-28) and `d8fc451` (2026-11-27): 346,505 → 
 | CourseManagementContainerComponent: new file, now hotspot #30 | Degradation | **Degradation**: A new 761-line component becoming a hotspot is a warning sign for maintainability. The listed goals include background deletion workflows (#14535), runtime feature toggles (#14698), and a CSS migration (#14776), but the evidence does not show that concentrating these changes in this component is a sensible architectural step. ([#14776](https://github.com/ls1intum/Artemis/pull/14776), [#14698](https://github.com/ls1intum/Artemis/pull/14698), [#14535](https://github.com/ls1intum/Artemis/pull/14535)) |
 | PostingReactionsBarComponent: new file, now hotspot #36 | Degradation |  |
 | PdfViewerComponent: new file, now hotspot #41 | Degradation |  |
-| AttachmentVideoUnitComponent: hotspot rank 598 → 20 | Degradation |  |
+| local-pr-coverage/local-pr-coverage.mjs: new file, now hotspot #43 | Degradation |  |
+| AttachmentVideoUnitComponent: hotspot rank 600 → 20 | Degradation |  |
 | ExamStudentsComponent: hotspot rank 286 → 34 | Degradation |  |
 | IrisChatService: hotspot rank 221 → 10 | Degradation |  |
-| CodeEditorInstructorAndEditorContainerComponent: hotspot rank 171 → 11 | Degradation |  |
 | Commits per month: 120 → 152 | Neutral |  |
-| Code lines added per month: 16,431 → 47,326 | Neutral |  |
-| Commit size, 90th percentile (lines): 763 → 1,454 | Degradation |  |
-| Commits over 1,000 lines per month: 5.9 → 16.4 | Degradation |  |
-| Test lines added per code line: 0.65 → 0.97 | Improvement |  |
+| Code lines added per month: 16,404 → 47,124 | Neutral |  |
+| Commit size, 90th percentile (lines): 773 → 1,487 | Degradation |  |
+| Commits over 1,000 lines per month: 5.8 → 16.4 | Degradation |  |
+| Test lines added per code line: 0.65 → 0.98 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 3.0% | Neutral |  |
 | Commits that fix bugs (by message): 26.0% → 23.7% | Neutral |  |
-| 137 of the 339 largest files (≥ 381 LOC) were created after 2025-03-01 | Neutral |  |
-| Duplicated code: 2.6% → 0.7% | Improvement |  |
-| Documented public methods in the most-used classes: 44.6% → 49.1% | Improvement |  |
+| 146 of the 344 largest files (≥ 386 LOC) were created after 2025-03-01 | Neutral |  |
+| Duplicated code: 2.5% → 0.7% | Improvement |  |
+| Documented public methods in the most-used classes: 44.6% → 49.0% | Improvement |  |
 | Endpoints with no declared authorization: 0.0% → 0.2% | Neutral |  |
 
 ## More findings
 
-35 × Class cycle, 5 × Duplication, 2 × Endpoint authorization, 21 × God class, 37 × Hotspot, 4 × Layer violation.
+35 × Class cycle, 6 × Duplication, 2 × Endpoint authorization, 21 × God class, 37 × Hotspot, 4 × Layer violation, 1 × Module cycle.
 
 | # | Severity | Type | Finding | Where |
 |---|---|---|---|---|
 | 11 | LOW | Layer violation | Most web classes (70%) use repositories directly, bypassing services | [`ProgrammingExerciseRetrievalResource.java:24`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseRetrievalResource.java#L24) |
-| 12 | HIGH | Hotspot | QuizExerciseUpdateComponent: 1,662 LOC changed 25× in the last year | [`quiz-exercise-update.component.ts:125-1039`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts#L125-L1039) |
-| 13 | HIGH | Hotspot | NavbarComponent: 1,411 LOC changed 28× in the last year | [`navbar.component.ts:100-1092`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/navbar.component.ts#L100-L1092) |
-| 14 | HIGH | God class | StudentParticipationRepository: 61 dependents, 1,676 LOC, changed 23× in the last year | [`StudentParticipationRepository.java:61-2382`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java#L61-L2382) |
-| 15 | HIGH | God class | UserRepository: 284 dependents, 1,144 LOC, changed 33× in the last year | [`UserRepository.java:73-1891`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java#L73-L1891) |
-| 16 | HIGH | Class cycle | 35 classes in one dependency cycle; shortest loop CourseNotification → AllActivityUserCourseNotificationSettingPreset → AddedToChannelNotification → CourseNotification | [`CourseNotification.java:10`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/notification/domain/course_notifications/CourseNotification.java#L10) |
-| 17 | HIGH | Hotspot | ExamParticipationComponent: 1,367 LOC changed 25× in the last year | [`exam-participation.component.ts:105-1466`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts#L105-L1466) |
-| 18 | HIGH | Hotspot | QuizParticipationComponent: 1,404 LOC changed 24× in the last year | [`quiz-participation.component.ts:90-1266`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts#L90-L1266) |
-| 19 | HIGH | Class cycle | 4 classes in one dependency cycle; shortest loop AdminUserService → UserManagementComponent → AdminUserService | [`admin-user.service.ts:9`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/account/user/shared/admin-user.service.ts#L9) |
-| 20 | HIGH | Hotspot | IrisChatService: 1,038 LOC changed 28× in the last year | [`iris-chat.service.ts:55-1446`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/services/iris-chat.service.ts#L55-L1446) |
-| 21 | HIGH | Hotspot | CodeEditorInstructorAndEditorContainerComponent: 1,260 LOC changed 23× in the last year | [`code-editor-instructor-and-editor-container.component.ts:124-1129`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts#L124-L1129) |
-| 22 | MEDIUM | Class cycle | 6 classes in one dependency cycle; shortest loop CourseLectureDetailsComponent → LectureUnitService → CourseLectureDetailsComponent | [`course-lecture-details.component.ts:20`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/overview/course-lectures/details/course-lecture-details.component.ts#L20) |
-| 23 | HIGH | Hotspot | ExamService: 1,258 LOC changed 22× in the last year | [`ExamService.java:140-1910`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java#L140-L1910) |
-| 24 | HIGH | Hotspot | DragAndDropQuestionEditComponent: 1,916 LOC changed 14× in the last year | [`drag-and-drop-question-edit.component.ts:107-1135`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts#L107-L1135) |
-| 25 | MEDIUM | Class cycle | 6 classes in one dependency cycle; shortest loop AtlasAgentService → AtlasAgentToolsService → AtlasAgentService | [`AtlasAgentService.java:122`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/atlas/service/AtlasAgentService.java#L122) |
-| 26 | HIGH | God class | ProgrammingExerciseRepository: 107 dependents, 789 LOC, changed 20× in the last year | [`ProgrammingExerciseRepository.java:55-1415`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java#L55-L1415) |
-| 27 | MEDIUM | Layer violation | 6 service classes depend on the web layer | [`AccountService.java:21`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java#L21) |
-| 28 | MEDIUM | Class cycle | 19 classes in one dependency cycle; shortest loop GenerationWorkspace → ExerciseIntegrityGate → GenerationWorkspace | [`GenerationWorkspace.java:31`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/GenerationWorkspace.java#L31) |
-| 29 | HIGH | God class | ExerciseRepository: 90 dependents, 630 LOC, changed 14× in the last year | [`ExerciseRepository.java:41-996`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java#L41-L996) |
-| 30 | HIGH | God class | Exercise: 293 dependents, 620 LOC, changed 14× in the last year | [`Exercise.java:75-960`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java#L75-L960) |
+| 12 | MEDIUM | Module cycle | 2 Python modules in one dependency cycle; cheapest cut: exercise_images → supporting_scripts (1 import) | [`offline.py:47`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/exercise_images/offline.py#L47) |
+| 13 | HIGH | Hotspot | QuizExerciseUpdateComponent: 1,662 LOC changed 25× in the last year | [`quiz-exercise-update.component.ts:125-1039`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts#L125-L1039) |
+| 14 | HIGH | Hotspot | NavbarComponent: 1,411 LOC changed 28× in the last year | [`navbar.component.ts:100-1092`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/core/navbar/navbar.component.ts#L100-L1092) |
+| 15 | HIGH | God class | StudentParticipationRepository: 61 dependents, 1,676 LOC, changed 23× in the last year | [`StudentParticipationRepository.java:61-2382`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java#L61-L2382) |
+| 16 | HIGH | God class | UserRepository: 284 dependents, 1,144 LOC, changed 33× in the last year | [`UserRepository.java:73-1891`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java#L73-L1891) |
+| 17 | HIGH | Class cycle | 35 classes in one dependency cycle; shortest loop CourseNotification → AllActivityUserCourseNotificationSettingPreset → AddedToChannelNotification → CourseNotification | [`CourseNotification.java:10`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/notification/domain/course_notifications/CourseNotification.java#L10) |
+| 18 | HIGH | Hotspot | ExamParticipationComponent: 1,367 LOC changed 25× in the last year | [`exam-participation.component.ts:105-1466`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts#L105-L1466) |
+| 19 | HIGH | Hotspot | QuizParticipationComponent: 1,404 LOC changed 24× in the last year | [`quiz-participation.component.ts:90-1266`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts#L90-L1266) |
+| 20 | HIGH | Class cycle | 4 classes in one dependency cycle; shortest loop AdminUserService → UserManagementComponent → AdminUserService | [`admin-user.service.ts:9`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/account/user/shared/admin-user.service.ts#L9) |
+| 21 | HIGH | Hotspot | IrisChatService: 1,038 LOC changed 28× in the last year | [`iris-chat.service.ts:55-1446`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/services/iris-chat.service.ts#L55-L1446) |
+| 22 | HIGH | Hotspot | CodeEditorInstructorAndEditorContainerComponent: 1,260 LOC changed 23× in the last year | [`code-editor-instructor-and-editor-container.component.ts:124-1129`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts#L124-L1129) |
+| 23 | MEDIUM | Class cycle | 6 classes in one dependency cycle; shortest loop CourseLectureDetailsComponent → LectureUnitService → CourseLectureDetailsComponent | [`course-lecture-details.component.ts:20`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/lecture/overview/course-lectures/details/course-lecture-details.component.ts#L20) |
+| 24 | HIGH | Hotspot | ExamService: 1,258 LOC changed 22× in the last year | [`ExamService.java:140-1910`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java#L140-L1910) |
+| 25 | HIGH | Hotspot | DragAndDropQuestionEditComponent: 1,916 LOC changed 14× in the last year | [`drag-and-drop-question-edit.component.ts:107-1135`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts#L107-L1135) |
+| 26 | HIGH | Hotspot | ModelingSubmissionComponent: 1,139 LOC changed 22× in the last year | [`modeling-submission.component.ts:78-843`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts#L78-L843) |
+| 27 | MEDIUM | Class cycle | 6 classes in one dependency cycle; shortest loop AtlasAgentService → AtlasAgentToolsService → AtlasAgentService | [`AtlasAgentService.java:122`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/atlas/service/AtlasAgentService.java#L122) |
+| 28 | HIGH | God class | ProgrammingExerciseRepository: 107 dependents, 789 LOC, changed 20× in the last year | [`ProgrammingExerciseRepository.java:55-1415`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java#L55-L1415) |
+| 29 | MEDIUM | Layer violation | 6 service classes depend on the web layer | [`AccountService.java:21`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java#L21) |
+| 30 | MEDIUM | Class cycle | 19 classes in one dependency cycle; shortest loop GenerationWorkspace → ExerciseIntegrityGate → GenerationWorkspace | [`GenerationWorkspace.java:31`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/GenerationWorkspace.java#L31) |
 
-84 more in `findings.json`.
+86 more in `findings.json`.
 
 ## LLM usage for this analysis
 
@@ -354,10 +384,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 13,392 | 4,680 (2,740) | $0.0047 |
-| Module descriptions | 8 | 10,873 | 4,106 (2,164) | $0.0041 |
+| Headline assessments | 10 | 13,392 | 5,074 (3,117) | $0.0049 |
+| Module descriptions | 10 | 13,093 | 4,994 (2,549) | $0.0049 |
 | Before/after verdicts | 8 | 5,475 | 2,974 (2,259) | $0.0024 |
-| Total | 26 | 29,740 | 11,760 (7,163) | $0.0112 |
+| Total | 28 | 31,960 | 13,042 (7,925) | $0.0123 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

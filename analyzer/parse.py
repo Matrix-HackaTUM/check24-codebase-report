@@ -4,21 +4,22 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from analyzer import generic
 from analyzer.common import git, load_meta, read_json, write_json
 from analyzer.parsers import parse_file
 from analyzer.resolve import JavaResolver, TsResolver
 from analyzer.templates import TemplateIndex, companions, template_edges
 
-PARSER_VERSION = 11
+PARSER_VERSION = 15
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 
-def language_of(path: str) -> str | None:
+def language_of(path: str, scc_language: str) -> str | None:
     if path.endswith(".java"):
         return "java"
-    if path.endswith((".ts", ".tsx")) and not path.endswith(".d.ts"):
-        return "ts"
-    return None
+    if path.endswith((".ts", ".tsx")):
+        return None if path.endswith(".d.ts") else "ts"
+    return generic.language_key(scc_language)
 
 
 def run(out: Path, jobs: int | None = None) -> dict:
@@ -26,20 +27,24 @@ def run(out: Path, jobs: int | None = None) -> dict:
     root = Path(meta["checkout"])
     blobs = _blob_map(root, meta["sha"])
     inventory = read_json(out / "inventory.json")
-    files = sorted(f["file"] for f in inventory["files"] if language_of(f["file"]) and f["file"] in blobs)
+    lang_of = {f["file"]: language_of(f["file"], f["language"]) for f in inventory["files"] if f["file"] in blobs}
+    lang_of = {f: lang for f, lang in lang_of.items() if lang}
+    files = sorted(lang_of)
 
-    parsed, hits = _load_cached(files, blobs)
+    parsed, hits = _load_cached(files, blobs, lang_of)
     misses = [f for f in files if f not in parsed]
     if misses:
-        work = [(f, str(root / f), language_of(f)) for f in misses]
+        work = [(f, str(root / f), lang_of[f]) for f in misses]
         with ProcessPoolExecutor(max_workers=jobs or os.cpu_count()) as pool:
             for rel, result in pool.map(parse_file, work, chunksize=32):
                 parsed[rel] = result
-                _store_cache(blobs[rel], language_of(rel), result)
+                _store_cache(blobs[rel], lang_of[rel], result)
 
     repo_paths = set(blobs)
-    java = {f: parsed[f] for f in files if language_of(f) == "java"}
-    ts = {f: parsed[f] for f in files if language_of(f) == "ts"}
+    java = {f: parsed[f] for f in files if lang_of[f] == "java"}
+    ts = {f: parsed[f] for f in files if lang_of[f] == "ts"}
+    other = {f: parsed[f] for f in files if lang_of[f] not in ("java", "ts")}
+    references = generic.reference_edges(other, lang_of)
     java_resolver = JavaResolver(java, repo_paths)
     ts_resolver = TsResolver(root, set(ts), repo_paths)
 
@@ -48,17 +53,21 @@ def run(out: Path, jobs: int | None = None) -> dict:
     records = []
     for f in files:
         info = parsed[f]
-        lang = language_of(f)
+        lang = lang_of[f]
         if lang == "java":
             edges = java_resolver.resolve(f, info)
-        else:
+        elif lang == "ts":
             edges = ts_resolver.resolve(f, info) + template_edges(f, info["types"], template_index, root, repo_paths)
+        else:
+            edges = references[f]
         record = {"file": f, "lang": lang, "types": info["types"], "imports": edges,
                   "functions": info.get("functions", []),
                   "relations": _relations(f, info["types"], edges, type_names)}
         if lang == "java":
             record["package"] = info["package"]
-        else:
+        elif info.get("markers"):
+            record["markers"] = info["markers"]
+        if lang == "ts":
             parts = companions(f, info["types"], repo_paths)
             if parts:
                 record["companions"] = parts
@@ -120,10 +129,10 @@ def _cache_path(blob: str, lang: str) -> Path:
     return CACHE_DIR / blob[:2] / f"{blob}.{lang}.json"
 
 
-def _load_cached(files: list[str], blobs: dict[str, str]) -> tuple[dict, int]:
+def _load_cached(files: list[str], blobs: dict[str, str], lang_of: dict[str, str]) -> tuple[dict, int]:
     parsed = {}
     for f in files:
-        path = _cache_path(blobs[f], language_of(f))
+        path = _cache_path(blobs[f], lang_of[f])
         if path.is_file():
             parsed[f] = json.loads(path.read_text())
     return parsed, len(parsed)
@@ -150,7 +159,7 @@ def _summary(records: list[dict], hits: int, misses: int) -> dict:
                 example.setdefault(i["spec"], f"{r['file']}:{i['line']}")
     top = sorted(unresolved_ts.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
     return {
-        "files": dict(sorted(by_lang.items())),
+        "files": {lang: f"{n} ({generic.precision(lang)})" for lang, n in sorted(by_lang.items())},
         "cache": {"hits": hits, "parsed": misses},
         "types": sum(len(r["types"]) for r in records),
         "imports": sum(len(r["imports"]) for r in records),

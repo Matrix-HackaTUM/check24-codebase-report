@@ -157,7 +157,7 @@
   {
     "evidence": {
       "facts": [
-        "34 of 38 ts modules form one dependency cycle (332,537 LOC, 96.0% of ts code)",
+        "34 of 36 ts modules form one dependency cycle (332,537 LOC, 96.0% of ts code)",
         "119 module pairs import each other in both directions",
         "cheapest cut: ts/foundation → ts/exam has only 1 import, while ts/exam → ts/foundation has 441 (field dependency)",
         "cheapest cut: ts/foundation → ts/admin has only 1 import, while ts/admin → ts/foundation has 345 (other use dependency)",
@@ -221,7 +221,7 @@
     "headline": true,
     "id": "module-cycle:ts/account",
     "level": "module",
-    "llm_assessment": "The evidence points to a highly cyclic module structure in which the foundation layer depends on feature-level modules; for example, its sidebar types import and expose `StudentExam` from exam (src/main/webapp/app/foundation/types/sidebar.ts:6-7, src/main/webapp/app/foundation/types/sidebar.ts:141). This coupling makes changes harder to isolate because modifying a feature contract can affect foundation and participate in the wider dependency cycle. Start by tracing the single foundation → exam import and assess how to remove that boundary dependency, such as by relocating the shared contract to an appropriately neutral module.",
+    "llm_assessment": "The evidence points to a highly entangled module-level dependency cycle, with foundation depending on feature modules such as exam and communication (for example, `sidebar.ts` imports `StudentExam` and `ConversationDTO` at lines 6–7). This makes changes harder to isolate because dependencies cross module boundaries in both directions; the metrics show that 34 of 36 modules participate in the cycle. Start by inspecting and removing foundation’s single exam import—likely the `StudentExam` dependency in `sidebar.ts`—by replacing it with a contract in a dependency-neutral module; the excerpt does not confirm that this is the measured single import.",
     "llm_citations": [
       {
         "end_line": 7,
@@ -237,8 +237,8 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 0,
-    "llm_symbols_checked": 1,
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 3,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
     "locations": [
@@ -2015,7 +2015,7 @@
         "changed in 35 commits in the last 12 months (4,608 lines touched)",
         "2,359 lines of code, cyclomatic complexity 376",
         "17 authors over its lifetime, used by 5 classes",
-        "hotspot #1 of 6,728 files (changes × size)",
+        "hotspot #1 of 6,858 files (changes × size)",
         "most complex of its 71 functions: constructor (complexity 60, lines 523–795); handleKey (complexity 13, lines 1275–1308); filterSessionsBetween (complexity 12, lines 1477–1503)",
         "3 of its 35 changes in the last year were bug fixes (9%, by commit message)",
         "has no class doc comment; 11 of its 32 public methods are documented (34%, overrides and lifecycle hooks not counted)",
@@ -2043,17 +2043,22 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
     "level": "class",
-    "llm_assessment": "This is a high-churn, low-cohesion component combining distinct responsibilities, including live-draft animation and scrolling, alongside chat and session handling; its large constructor and high complexity add to the change risk. Because these concerns change independently, modifying one can require navigating unrelated logic and increase the chance of regressions; first extract the live-draft animation and anchoring behavior into a focused unit.",
+    "llm_assessment": "The evidence points to a high-churn, oversized component with weak cohesion: unrelated behaviors such as live-draft animation and session-history handling sit alongside a highly complex constructor. This makes changes harder to isolate and increases the risk of regressions; first extract the live-draft behavior and its state into a focused collaborator, then test it independently.",
     "llm_citations": [
       {
-        "end_line": 800,
+        "end_line": 523,
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
         "start_line": 523
       },
       {
-        "end_line": 1190,
+        "end_line": 1150,
         "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
         "start_line": 1063
+      },
+      {
+        "end_line": 1477,
+        "file": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
+        "start_line": 1407
       }
     ],
     "llm_confidence": "high",
@@ -2104,7 +2109,7 @@
         "changed in 33 commits in the last 12 months (782 lines touched)",
         "1,566 lines of code, cyclomatic complexity 473",
         "67 authors over its lifetime, used by 1 class",
-        "hotspot #2 of 6,728 files (changes × size)",
+        "hotspot #2 of 6,858 files (changes × size)",
         "most complex of its 93 functions: ngOnInit (complexity 27, lines 603–699); validateExercisePackageName (complexity 17, lines 1541–1598); persistExercise (complexity 15, lines 946–1001)",
         "4 of its 33 changes in the last year were bug fixes (12%, by commit message)",
         "has no class doc comment; 15 of its 34 public methods are documented (44%, overrides and lifecycle hooks not counted)",
@@ -2131,17 +2136,12 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
     "level": "class",
-    "llm_assessment": "The evidence points to a low-cohesion, high-complexity component combining initialization, persistence, and validation responsibilities, with the validation methods forming a clear extraction candidate (src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:603-603; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:946-946; src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts:1337-1691). Because this large, frequently changed component has complex behavior, changes risk interacting with unrelated responsibilities and introducing regressions; start by extracting the validation methods into a focused validator and test that boundary.",
+    "llm_assessment": "The evidence points to a low-cohesion, oversized update component: it combines lifecycle setup, persistence, and many validation routines, while its methods share little state. Because this hotspot changes frequently and has high complexity, edits to one concern are harder to isolate and may make unrelated behavior riskier to change; first, extract the validation routines into a focused validator and test that boundary.",
     "llm_citations": [
-      {
-        "end_line": 603,
-        "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
-        "start_line": 603
-      },
       {
         "end_line": 946,
         "file": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
-        "start_line": 946
+        "start_line": 603
       },
       {
         "end_line": 1691,
@@ -2475,7 +2475,7 @@
         "changed in 25 commits in the last 12 months (2,542 lines touched)",
         "1,822 lines of code, cyclomatic complexity 139",
         "55 authors over its lifetime, used by 1 class",
-        "hotspot #3 of 6,728 files (changes × size)",
+        "hotspot #3 of 6,858 files (changes × size)",
         "most complex of its 53 functions: ngOnInit (complexity 19, lines 306–490); save (complexity 17, lines 648–702)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
         "has no class doc comment; 26 of its 38 public methods are documented (68%, overrides and lifecycle hooks not counted)",
@@ -2502,23 +2502,28 @@
     "headline": true,
     "id": "hotspot:src/main/webapp/app/course/manage/update/course-update.component.ts",
     "level": "class",
-    "llm_assessment": "This points to a low-cohesion, oversized component: it combines form handling and validation with save orchestration and organization synchronization, while the measured method pairs share little state (lines 558–620 and 648–759). Because it is also large, complex, and frequently changed, edits are harder to isolate and more likely to interact; first extract the save and organization-synchronization flow into a dedicated service, leaving the component to coordinate the UI.",
+    "llm_assessment": "The evidence points to a large, low-cohesion component combining initialization, form handling, persistence, and other course-management behaviors; its many injected dependencies and complex save flow are consistent with that design problem (src/main/webapp/app/course/manage/update/course-update.component.ts:148-161, src/main/webapp/app/course/manage/update/course-update.component.ts:648-648). This matters because frequent changes to a complex component can make a focused change harder to isolate and increase the risk of regressions in unrelated behavior. Start by extracting the save orchestration, including completion and organization synchronization, behind a focused unit (src/main/webapp/app/course/manage/update/course-update.component.ts:719-737).",
     "llm_citations": [
       {
-        "end_line": 620,
+        "end_line": 161,
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
-        "start_line": 558
+        "start_line": 148
       },
       {
-        "end_line": 759,
+        "end_line": 648,
         "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
         "start_line": 648
+      },
+      {
+        "end_line": 737,
+        "file": "src/main/webapp/app/course/manage/update/course-update.component.ts",
+        "start_line": 719
       }
     ],
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
-    "llm_numbers_checked": 2,
+    "llm_numbers_checked": 0,
     "llm_symbols_checked": 0,
     "llm_unverified_numbers": [],
     "llm_unverified_symbols": [],
@@ -4927,10 +4932,58 @@
   {
     "evidence": {
       "facts": [
+        "2 of 11 python modules form one dependency cycle (5,547 LOC, 53.1% of python code)",
+        "1 module pairs import each other in both directions",
+        "cheapest cut: python/exercise_images → python/supporting_scripts has only 1 import, while python/supporting_scripts → python/exercise_images has 2 (other use dependency)"
+      ],
+      "metrics": {
+        "bidirectional_pairs": 1,
+        "churn": 45,
+        "cuts": [
+          {
+            "from": "python/exercise_images",
+            "imports": 1,
+            "kinds": [
+              "uses"
+            ],
+            "reverse_imports": 2,
+            "to": "python/supporting_scripts"
+          }
+        ],
+        "loc": 5547,
+        "module_edges": 2,
+        "modules": 2
+      }
+    },
+    "headline": false,
+    "id": "module-cycle:python/exercise_images",
+    "level": "module",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 47,
+        "file": "supporting_scripts/exercise_images/offline.py",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/exercise_images/offline.py#L47",
+        "start_line": 47
+      }
+    ],
+    "nodes": [
+      "python/exercise_images",
+      "python/supporting_scripts"
+    ],
+    "rank": 12,
+    "score": 15.574,
+    "severity": "medium",
+    "title": "2 Python modules in one dependency cycle; cheapest cut: exercise_images → supporting_scripts (1 import)",
+    "type": "module-cycle"
+  },
+  {
+    "evidence": {
+      "facts": [
         "changed in 25 commits in the last 12 months (2,169 lines touched)",
         "1,662 lines of code, cyclomatic complexity 215",
         "17 authors over its lifetime, used by 1 class",
-        "hotspot #4 of 6,728 files (changes × size)",
+        "hotspot #4 of 6,858 files (changes × size)",
         "most complex of its 45 functions: reconcileMappingReferences (complexity 21, lines 813–833); init (complexity 17, lines 383–434); ngOnInit (complexity 16, lines 283–361)",
         "5 of its 25 changes in the last year were bug fixes (20%, by commit message)",
         "has no class doc comment; 19 of its 35 public methods are documented (54%, overrides and lifecycle hooks not counted)",
@@ -4987,7 +5040,7 @@
     "nodes": [
       "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts"
     ],
-    "rank": 12,
+    "rank": 13,
     "score": 13.3752,
     "severity": "high",
     "title": "QuizExerciseUpdateComponent: 1,662 LOC changed 25× in the last year",
@@ -4999,7 +5052,7 @@
         "changed in 28 commits in the last 12 months (1,151 lines touched)",
         "1,411 lines of code, cyclomatic complexity 172",
         "63 authors over its lifetime, used by 1 class",
-        "hotspot #5 of 6,728 files (changes × size)",
+        "hotspot #5 of 6,858 files (changes × size)",
         "most complex of its 34 functions: addBreadcrumbForUrlSegment (complexity 34, lines 565–642); addBreadcrumbForNumberSegment (complexity 32, lines 481–557); checkExamActive (complexity 14, lines 975–1008)",
         "3 of its 28 changes in the last year were bug fixes (11%, by commit message)",
         "has no class doc comment; 5 of its 13 public methods are documented (38%, overrides and lifecycle hooks not counted)",
@@ -5017,7 +5070,7 @@
         "fan_in": 1,
         "fan_out": 43,
         "fixes": 3,
-        "hotspot": 0.999,
+        "hotspot": 0.9991,
         "instability": 0.977,
         "loc": 1411,
         "module": "ts/core"
@@ -5056,7 +5109,7 @@
     "nodes": [
       "src/main/webapp/app/core/navbar/navbar.component.ts"
     ],
-    "rank": 13,
+    "rank": 14,
     "score": 13.1697,
     "severity": "high",
     "title": "NavbarComponent: 1,411 LOC changed 28× in the last year",
@@ -5070,7 +5123,7 @@
         "depends on 24 classes itself (instability 0.282)",
         "changed in 23 commits in the last 12 months by 48 authors overall",
         "part of the 1,052-class dependency cycle through User",
-        "also hotspot #6 of 6,728 files (changes × size)",
+        "also hotspot #6 of 6,858 files (changes × size)",
         "3 of its 23 changes in the last year were bug fixes (13%, by commit message)",
         "has a class doc comment; 55 of its 117 public methods are documented (47%, overrides and lifecycle hooks not counted)",
         "usually changes together with ParticipationService (43×), ParticipationResource (30×), ExamService (22×)"
@@ -5106,7 +5159,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
     ],
-    "rank": 14,
+    "rank": 15,
     "score": 13.0604,
     "severity": "high",
     "title": "StudentParticipationRepository: 61 dependents, 1,676 LOC, changed 23× in the last year",
@@ -5120,7 +5173,7 @@
         "depends on 20 classes itself (instability 0.066)",
         "changed in 33 commits in the last 12 months by 46 authors overall",
         "part of the 1,052-class dependency cycle through User",
-        "also hotspot #7 of 6,728 files (changes × size)",
+        "also hotspot #7 of 6,858 files (changes × size)",
         "3 of its 33 changes in the last year were bug fixes (9%, by commit message)",
         "has a class doc comment; 68 of its 145 public methods are documented (47%, overrides and lifecycle hooks not counted)",
         "usually changes together with UserService (38×), User (22×), UserResource (22×)"
@@ -5156,7 +5209,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java"
     ],
-    "rank": 15,
+    "rank": 16,
     "score": 13.0012,
     "severity": "high",
     "title": "UserRepository: 284 dependents, 1,144 LOC, changed 33× in the last year",
@@ -5244,7 +5297,7 @@
       "src/main/java/de/tum/cit/aet/artemis/notification/domain/setting_presets/IgnoreUserCourseNotificationSettingPreset.java",
       "src/main/java/de/tum/cit/aet/artemis/notification/domain/setting_presets/UserCourseNotificationSettingPreset.java"
     ],
-    "rank": 16,
+    "rank": 17,
     "score": 12.8578,
     "severity": "high",
     "title": "35 classes in one dependency cycle; shortest loop CourseNotification → AllActivityUserCourseNotificationSettingPreset → AddedToChannelNotification → CourseNotification",
@@ -5256,7 +5309,7 @@
         "changed in 25 commits in the last 12 months (1,058 lines touched)",
         "1,367 lines of code, cyclomatic complexity 229",
         "40 authors over its lifetime, used by 4 classes",
-        "hotspot #8 of 6,728 files (changes × size)",
+        "hotspot #8 of 6,858 files (changes × size)",
         "most complex of its 58 functions: examStarted (complexity 20, lines 518–594); triggerSave (complexity 16, lines 1204–1278); studentFailedToSubmit (complexity 11, lines 794–811)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
         "has no class doc comment; 20 of its 29 public methods are documented (69%, overrides and lifecycle hooks not counted)",
@@ -5275,7 +5328,7 @@
         "fan_in": 4,
         "fan_out": 57,
         "fixes": 4,
-        "hotspot": 0.9983,
+        "hotspot": 0.9984,
         "instability": 0.934,
         "loc": 1367,
         "module": "ts/exam"
@@ -5314,7 +5367,7 @@
     "nodes": [
       "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts"
     ],
-    "rank": 17,
+    "rank": 18,
     "score": 12.5814,
     "severity": "high",
     "title": "ExamParticipationComponent: 1,367 LOC changed 25× in the last year",
@@ -5326,7 +5379,7 @@
         "changed in 24 commits in the last 12 months (1,326 lines touched)",
         "1,404 lines of code, cyclomatic complexity 253",
         "35 authors over its lifetime, used by 3 classes",
-        "hotspot #9 of 6,728 files (changes × size)",
+        "hotspot #9 of 6,858 files (changes × size)",
         "most complex of its 44 functions: updateLiveHeaderInfo (complexity 16, lines 1229–1253); ngOnInit (complexity 15, lines 250–289); subscribeToWebsocketChannels (complexity 12, lines 470–509)",
         "5 of its 24 changes in the last year were bug fixes (21%, by commit message)",
         "has no class doc comment; 26 of its 33 public methods are documented (79%, overrides and lifecycle hooks not counted)",
@@ -5383,7 +5436,7 @@
     "nodes": [
       "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts"
     ],
-    "rank": 18,
+    "rank": 19,
     "score": 12.523,
     "severity": "high",
     "title": "QuizParticipationComponent: 1,404 LOC changed 24× in the last year",
@@ -5434,7 +5487,7 @@
       "src/main/webapp/app/admin/user-management/user-management.component.ts",
       "src/main/webapp/app/shared-ui/user-import/dialog/users-import-dialog.component.ts"
     ],
-    "rank": 19,
+    "rank": 20,
     "score": 12.5141,
     "severity": "high",
     "title": "4 classes in one dependency cycle; shortest loop AdminUserService → UserManagementComponent → AdminUserService",
@@ -5447,7 +5500,7 @@
         "1,038 lines of code, cyclomatic complexity 318",
         "18 authors over its lifetime, used by 19 classes",
         "part of the 3-class dependency cycle through IrisChatService",
-        "hotspot #10 of 6,728 files (changes × size)",
+        "hotspot #10 of 6,858 files (changes × size)",
         "most complex of its 76 functions: navigateToVersionedPointOut (complexity 21, lines 1292–1344); handleMessageWebsocketPayload (complexity 13, lines 784–815); handleWebsocketMessage (complexity 12, lines 696–731)",
         "2 of its 28 changes in the last year were bug fixes (7%, by commit message)",
         "has a class doc comment; 12 of its 29 public methods are documented (41%, overrides and lifecycle hooks not counted)",
@@ -5465,7 +5518,7 @@
         "fan_in": 19,
         "fan_out": 29,
         "fixes": 2,
-        "hotspot": 0.9978,
+        "hotspot": 0.9979,
         "instability": 0.604,
         "loc": 1038,
         "module": "ts/iris"
@@ -5504,7 +5557,7 @@
     "nodes": [
       "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
     ],
-    "rank": 20,
+    "rank": 21,
     "score": 11.9923,
     "severity": "high",
     "title": "IrisChatService: 1,038 LOC changed 28× in the last year",
@@ -5516,7 +5569,7 @@
         "changed in 23 commits in the last 12 months (4,100 lines touched)",
         "1,260 lines of code, cyclomatic complexity 305",
         "19 authors over its lifetime, used by 1 class",
-        "hotspot #11 of 6,728 files (changes × size)",
+        "hotspot #11 of 6,858 files (changes × size)",
         "most complex of its 47 functions: navigateToLocation (complexity 21, lines 978–1053); startAdaptation (complexity 16, lines 659–714); canRefreshAfterHyperionRepositoryChange (complexity 11, lines 460–468)",
         "1 of its 23 changes in the last year were bug fixes (4%, by commit message)",
         "has no class doc comment; 13 of its 17 public methods are documented (76%, overrides and lifecycle hooks not counted)",
@@ -5534,7 +5587,7 @@
         "fan_in": 1,
         "fan_out": 55,
         "fixes": 1,
-        "hotspot": 0.9976,
+        "hotspot": 0.9977,
         "instability": 0.982,
         "loc": 1260,
         "module": "ts/programming"
@@ -5573,7 +5626,7 @@
     "nodes": [
       "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts"
     ],
-    "rank": 21,
+    "rank": 22,
     "score": 11.9483,
     "severity": "high",
     "title": "CodeEditorInstructorAndEditorContainerComponent: 1,260 LOC changed 23× in the last year",
@@ -5625,7 +5678,7 @@
       "src/main/webapp/app/lecture/overview/course-lectures/online-unit/online-unit.component.ts",
       "src/main/webapp/app/lecture/overview/course-lectures/text-unit/text-unit.component.ts"
     ],
-    "rank": 22,
+    "rank": 23,
     "score": 11.8326,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop CourseLectureDetailsComponent → LectureUnitService → CourseLectureDetailsComponent",
@@ -5638,7 +5691,7 @@
         "1,258 lines of code, cyclomatic complexity 303",
         "58 authors over its lifetime, used by 7 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #12 of 6,728 files (changes × size)",
+        "hotspot #12 of 6,858 files (changes × size)",
         "most complex of its 66 functions: getStatsForChecklist (complexity 25, lines 1405–1528); validateForStudentExamGeneration (complexity 19, lines 1306–1386); selectExamResultInputs (complexity 17, lines 605–639)",
         "6 of its 22 changes in the last year were bug fixes (27%, by commit message)",
         "has a class doc comment; 26 of its 27 public methods are documented (96%, overrides and lifecycle hooks not counted)",
@@ -5695,7 +5748,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java"
     ],
-    "rank": 23,
+    "rank": 24,
     "score": 11.775,
     "severity": "high",
     "title": "ExamService: 1,258 LOC changed 22× in the last year",
@@ -5707,7 +5760,7 @@
         "changed in 14 commits in the last 12 months (589 lines touched)",
         "1,916 lines of code, cyclomatic complexity 118",
         "32 authors over its lifetime, used by 2 classes",
-        "hotspot #13 of 6,728 files (changes × size)",
+        "hotspot #13 of 6,858 files (changes × size)",
         "most complex of its 53 functions: ngAfterViewInit (complexity 12, lines 269–301)",
         "4 of its 14 changes in the last year were bug fixes (29%, by commit message)",
         "has no class doc comment; 41 of its 44 public methods are documented (93%, overrides and lifecycle hooks not counted)",
@@ -5726,7 +5779,7 @@
         "fan_in": 2,
         "fan_out": 39,
         "fixes": 4,
-        "hotspot": 0.9971,
+        "hotspot": 0.9972,
         "instability": 0.951,
         "loc": 1916,
         "module": "ts/quiz"
@@ -5753,10 +5806,67 @@
     "nodes": [
       "src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts"
     ],
-    "rank": 24,
+    "rank": 25,
     "score": 11.6479,
     "severity": "high",
     "title": "DragAndDropQuestionEditComponent: 1,916 LOC changed 14× in the last year",
+    "type": "hotspot"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "changed in 22 commits in the last 12 months (767 lines touched)",
+        "1,139 lines of code, cyclomatic complexity 177",
+        "47 authors over its lifetime, used by 2 classes",
+        "hotspot #14 of 6,858 files (changes × size)",
+        "most complex of its 55 functions: updateModelingSubmission (complexity 30, lines 398–479)",
+        "3 of its 22 changes in the last year were bug fixes (14%, by commit message)",
+        "has no class doc comment; 0 of its 19 public methods are documented (0%, overrides and lifecycle hooks not counted)",
+        "methods share little state: 15% of method pairs use a common field (TCC); 25 of 69 fields are used by at most 2 of 55 methods",
+        "3 of its 8 injected dependencies serve at most 2 methods: localeConversionService only in feedbackPoints; route only in ngOnInit; translateService only in feedbackPoints, unloadNotification",
+        "usually changes together with TextEditorComponent (29×), FileUploadSubmissionComponent (15×), ModelingAssessmentEditorComponent (13×)"
+      ],
+      "metrics": {
+        "authors": 47,
+        "churn": 22,
+        "churn_lines": 767,
+        "commits": 128,
+        "complexity": 177,
+        "dependent_modules": 2,
+        "fan_in": 2,
+        "fan_out": 40,
+        "fixes": 3,
+        "hotspot": 0.997,
+        "instability": 0.952,
+        "loc": 1139,
+        "module": "ts/modeling"
+      }
+    },
+    "headline": false,
+    "id": "hotspot:src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 843,
+        "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts#L78-L843",
+        "start_line": 78
+      },
+      {
+        "end_line": 479,
+        "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts#L398-L479",
+        "start_line": 398
+      }
+    ],
+    "nodes": [
+      "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts"
+    ],
+    "rank": 26,
+    "score": 11.4236,
+    "severity": "high",
+    "title": "ModelingSubmissionComponent: 1,139 LOC changed 22× in the last year",
     "type": "hotspot"
   },
   {
@@ -5805,7 +5915,7 @@
       "src/main/java/de/tum/cit/aet/artemis/atlas/service/CompetencyMappingToolsService.java",
       "src/main/java/de/tum/cit/aet/artemis/atlas/service/ExerciseMappingToolsService.java"
     ],
-    "rank": 25,
+    "rank": 27,
     "score": 9.9929,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop AtlasAgentService → AtlasAgentToolsService → AtlasAgentService",
@@ -5819,7 +5929,7 @@
         "depends on 21 classes itself (instability 0.164)",
         "changed in 20 commits in the last 12 months by 48 authors overall",
         "part of the 1,052-class dependency cycle through User",
-        "also hotspot #31 of 6,728 files (changes × size)",
+        "also hotspot #31 of 6,858 files (changes × size)",
         "2 of its 20 changes in the last year were bug fixes (10%, by commit message)",
         "has a class doc comment; 58 of its 107 public methods are documented (54%, overrides and lifecycle hooks not counted)",
         "usually changes together with ProgrammingExerciseService (34×), ParticipationService (20×), ResultRepository (17×)"
@@ -5834,7 +5944,7 @@
         "fan_in": 107,
         "fan_out": 21,
         "fixes": 2,
-        "hotspot": 0.9928,
+        "hotspot": 0.993,
         "instability": 0.164,
         "loc": 789,
         "module": "java/programming"
@@ -5855,7 +5965,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java"
     ],
-    "rank": 26,
+    "rank": 28,
     "score": 9.9579,
     "severity": "high",
     "title": "ProgrammingExerciseRepository: 107 dependents, 789 LOC, changed 20× in the last year",
@@ -6010,7 +6120,7 @@
       "src/main/java/de/tum/cit/aet/artemis/programming/service/SubmissionPolicyService.java",
       "src/main/java/de/tum/cit/aet/artemis/programming/web/SubmissionPolicyResource.java"
     ],
-    "rank": 27,
+    "rank": 29,
     "score": 9.4417,
     "severity": "medium",
     "title": "6 service classes depend on the web layer",
@@ -6075,7 +6185,7 @@
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/GenerationWorkspace.java",
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/SandboxBuildCommands.java"
     ],
-    "rank": 28,
+    "rank": 30,
     "score": 9.0319,
     "severity": "medium",
     "title": "19 classes in one dependency cycle; shortest loop GenerationWorkspace → ExerciseIntegrityGate → GenerationWorkspace",
@@ -6104,7 +6214,7 @@
         "fan_in": 90,
         "fan_out": 18,
         "fixes": 3,
-        "hotspot": 0.984,
+        "hotspot": 0.9841,
         "instability": 0.167,
         "loc": 630,
         "module": "java/exercise"
@@ -6125,7 +6235,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java"
     ],
-    "rank": 29,
+    "rank": 31,
     "score": 8.3754,
     "severity": "high",
     "title": "ExerciseRepository: 90 dependents, 630 LOC, changed 14× in the last year",
@@ -6155,7 +6265,7 @@
         "fan_in": 293,
         "fan_out": 31,
         "fixes": 5,
-        "hotspot": 0.9835,
+        "hotspot": 0.9836,
         "instability": 0.096,
         "loc": 620,
         "module": "java/exercise"
@@ -6176,7 +6286,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java"
     ],
-    "rank": 30,
+    "rank": 32,
     "score": 8.3407,
     "severity": "high",
     "title": "Exercise: 293 dependents, 620 LOC, changed 14× in the last year",
@@ -6205,7 +6315,7 @@
         "fan_in": 373,
         "fan_out": 19,
         "fixes": 0,
-        "hotspot": 0.9816,
+        "hotspot": 0.9817,
         "instability": 0.048,
         "loc": 587,
         "module": "java/course"
@@ -6226,7 +6336,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java"
     ],
-    "rank": 31,
+    "rank": 33,
     "score": 8.2249,
     "severity": "high",
     "title": "Course: 373 dependents, 587 LOC, changed 14× in the last year",
@@ -6427,7 +6537,7 @@
       "src/main/java/de/tum/cit/aet/artemis/videosource/service/GocastBindingConflictException.java",
       "src/main/java/de/tum/cit/aet/artemis/videosource/service/GocastConnectorService.java"
     ],
-    "rank": 32,
+    "rank": 34,
     "score": 8.1592,
     "severity": "medium",
     "title": "8 repository classes depend on services or the web layer",
@@ -6440,7 +6550,7 @@
         "999 lines of code, cyclomatic complexity 143",
         "56 authors over its lifetime, used by 1 class",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #15 of 6,728 files (changes × size)",
+        "hotspot #15 of 6,858 files (changes × size)",
         "crosses the layering (8 dependencies): uses repositories directly, bypassing services",
         "most complex of its 58 functions: updateExam (complexity 22, lines 302–406); updateExamWorkingTime (complexity 13, lines 416–491); checkExamForDatesConflictsElseThrow (complexity 12, lines 687–709)",
         "4 of its 25 changes in the last year were bug fixes (16%, by commit message)",
@@ -6498,7 +6608,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java"
     ],
-    "rank": 33,
+    "rank": 35,
     "score": 7.6263,
     "severity": "medium",
     "title": "ExamResource: 999 LOC changed 25× in the last year",
@@ -6507,67 +6617,10 @@
   {
     "evidence": {
       "facts": [
-        "changed in 22 commits in the last 12 months (767 lines touched)",
-        "1,139 lines of code, cyclomatic complexity 177",
-        "47 authors over its lifetime, used by 2 classes",
-        "hotspot #14 of 6,728 files (changes × size)",
-        "most complex of its 55 functions: updateModelingSubmission (complexity 30, lines 398–479)",
-        "3 of its 22 changes in the last year were bug fixes (14%, by commit message)",
-        "has no class doc comment; 0 of its 19 public methods are documented (0%, overrides and lifecycle hooks not counted)",
-        "methods share little state: 15% of method pairs use a common field (TCC); 25 of 69 fields are used by at most 2 of 55 methods",
-        "3 of its 8 injected dependencies serve at most 2 methods: localeConversionService only in feedbackPoints; route only in ngOnInit; translateService only in feedbackPoints, unloadNotification",
-        "usually changes together with TextEditorComponent (29×), FileUploadSubmissionComponent (15×), ModelingAssessmentEditorComponent (13×)"
-      ],
-      "metrics": {
-        "authors": 47,
-        "churn": 22,
-        "churn_lines": 767,
-        "commits": 128,
-        "complexity": 177,
-        "dependent_modules": 2,
-        "fan_in": 2,
-        "fan_out": 40,
-        "fixes": 3,
-        "hotspot": 0.9969,
-        "instability": 0.952,
-        "loc": 1139,
-        "module": "ts/modeling"
-      }
-    },
-    "headline": false,
-    "id": "hotspot:src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
-    "level": "class",
-    "llm_assessment": null,
-    "locations": [
-      {
-        "end_line": 843,
-        "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
-        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts#L78-L843",
-        "start_line": 78
-      },
-      {
-        "end_line": 479,
-        "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
-        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts#L398-L479",
-        "start_line": 398
-      }
-    ],
-    "nodes": [
-      "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts"
-    ],
-    "rank": 34,
-    "score": 7.6158,
-    "severity": "medium",
-    "title": "ModelingSubmissionComponent: 1,139 LOC changed 22× in the last year",
-    "type": "hotspot"
-  },
-  {
-    "evidence": {
-      "facts": [
         "changed in 24 commits in the last 12 months (2,547 lines touched)",
         "1,019 lines of code, cyclomatic complexity 129",
         "16 authors over its lifetime, used by 25 classes",
-        "hotspot #16 of 6,728 files (changes × size)",
+        "hotspot #16 of 6,858 files (changes × size)",
         "most complex of its 51 functions: ngAfterViewInit (complexity 15, lines 502–580); onTabChange (complexity 10, lines 776–812)",
         "6 of its 24 changes in the last year were bug fixes (25%, by commit message)",
         "has no class doc comment; 22 of its 30 public methods are documented (73%, overrides and lifecycle hooks not counted)",
@@ -6585,7 +6638,7 @@
         "fan_in": 25,
         "fan_out": 48,
         "fixes": 6,
-        "hotspot": 0.9964,
+        "hotspot": 0.9965,
         "instability": 0.658,
         "loc": 1019,
         "module": "ts/editor"
@@ -6618,7 +6671,7 @@
     "nodes": [
       "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts"
     ],
-    "rank": 35,
+    "rank": 36,
     "score": 7.5724,
     "severity": "medium",
     "title": "MarkdownEditorMonacoComponent: 1,019 LOC changed 24× in the last year",
@@ -6630,7 +6683,7 @@
         "changed in 22 commits in the last 12 months (710 lines touched)",
         "1,081 lines of code, cyclomatic complexity 128",
         "57 authors over its lifetime, used by 1 class",
-        "hotspot #18 of 6,728 files (changes × size)",
+        "hotspot #18 of 6,858 files (changes × size)",
         "most complex of its 29 functions: handleRouteData (complexity 15, lines 285–370); getExerciseDetailsLanguageSection (complexity 13, lines 543–622)",
         "3 of its 22 changes in the last year were bug fixes (14%, by commit message)",
         "has no class doc comment; 6 of its 19 public methods are documented (32%, overrides and lifecycle hooks not counted)",
@@ -6648,7 +6701,7 @@
         "fan_in": 1,
         "fan_out": 58,
         "fixes": 3,
-        "hotspot": 0.9959,
+        "hotspot": 0.996,
         "instability": 0.983,
         "loc": 1081,
         "module": "ts/programming"
@@ -6681,7 +6734,7 @@
     "nodes": [
       "src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts"
     ],
-    "rank": 36,
+    "rank": 37,
     "score": 7.4968,
     "severity": "medium",
     "title": "ProgrammingExerciseDetailComponent: 1,081 LOC changed 22× in the last year",
@@ -6693,7 +6746,7 @@
         "changed in 14 commits in the last 12 months (501 lines touched)",
         "1,700 lines of code, cyclomatic complexity 142",
         "50 authors over its lifetime, used by 2 classes",
-        "hotspot #17 of 6,728 files (changes × size)",
+        "hotspot #17 of 6,858 files (changes × size)",
         "most complex of its 34 functions: loadAll (complexity 28, lines 438–611); getSubmissionWithoutAssessmentForCorrectionRound (complexity 10, lines 778–827)",
         "3 of its 14 changes in the last year were bug fixes (21%, by commit message)",
         "has no class doc comment; 13 of its 22 public methods are documented (59%, overrides and lifecycle hooks not counted)",
@@ -6744,7 +6797,7 @@
     "nodes": [
       "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts"
     ],
-    "rank": 37,
+    "rank": 38,
     "score": 7.4766,
     "severity": "medium",
     "title": "ExerciseAssessmentDashboardComponent: 1,700 LOC changed 14× in the last year",
@@ -6801,7 +6854,7 @@
       "src/main/webapp/app/shared-ui/detail-overview-list/detail.model.ts",
       "src/main/webapp/app/shared-ui/detail-overview-list/exercise-detail.directive.ts"
     ],
-    "rank": 38,
+    "rank": 39,
     "score": 7.4402,
     "severity": "medium",
     "title": "10 classes in one dependency cycle; shortest loop detail-overview-list/detail.model.ts → DetailOverviewListComponent → detail-overview-list/detail.model.ts",
@@ -6813,7 +6866,7 @@
         "changed in 20 commits in the last 12 months (715 lines touched)",
         "1,127 lines of code, cyclomatic complexity 170",
         "25 authors over its lifetime, used by 2 classes",
-        "hotspot #19 of 6,728 files (changes × size)",
+        "hotspot #19 of 6,858 files (changes × size)",
         "most complex of its 50 functions: subscribeToQueryParameter (complexity 13, lines 411–469); subscribeToActiveConversation (complexity 11, lines 510–538)",
         "5 of its 20 changes in the last year were bug fixes (25%, by commit message)",
         "has no class doc comment; 3 of its 32 public methods are documented (9%, overrides and lifecycle hooks not counted)",
@@ -6832,7 +6885,7 @@
         "fan_in": 2,
         "fan_out": 45,
         "fixes": 5,
-        "hotspot": 0.9957,
+        "hotspot": 0.9958,
         "instability": 0.957,
         "loc": 1127,
         "module": "ts/communication"
@@ -6865,7 +6918,7 @@
     "nodes": [
       "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts"
     ],
-    "rank": 39,
+    "rank": 40,
     "score": 7.3649,
     "severity": "medium",
     "title": "CourseConversationsComponent: 1,127 LOC changed 20× in the last year",
@@ -6878,7 +6931,7 @@
         "1,197 lines of code, cyclomatic complexity 314",
         "12 authors over its lifetime, used by 3 classes",
         "part of the 6-class dependency cycle through CourseLectureDetailsComponent",
-        "hotspot #20 of 6,728 files (changes × size)",
+        "hotspot #20 of 6,858 files (changes × size)",
         "most complex of its 47 functions: getAttachmentIcon (complexity 35, lines 1171–1226); constructor (complexity 23, lines 305–411); isPointOutUnreachable (complexity 14, lines 585–602)",
         "2 of its 17 changes in the last year were bug fixes (12%, by commit message)",
         "has no class doc comment; 5 of its 9 public methods are documented (56%, overrides and lifecycle hooks not counted)",
@@ -6935,7 +6988,7 @@
     "nodes": [
       "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts"
     ],
-    "rank": 40,
+    "rank": 41,
     "score": 7.1243,
     "severity": "medium",
     "title": "AttachmentVideoUnitComponent: 1,197 LOC changed 17× in the last year",
@@ -6947,7 +7000,7 @@
         "changed in 24 commits in the last 12 months (496 lines touched)",
         "819 lines of code, cyclomatic complexity 240",
         "56 authors over its lifetime, used by 2 classes",
-        "hotspot #21 of 6,728 files (changes × size)",
+        "hotspot #21 of 6,858 files (changes × size)",
         "most complex of its 50 functions: subscribeForNewResults (complexity 18, lines 512–577); handleNewExercise (complexity 14, lines 404–444)",
         "6 of its 24 changes in the last year were bug fixes (25%, by commit message)",
         "has no class doc comment; 5 of its 32 public methods are documented (16%, overrides and lifecycle hooks not counted)",
@@ -6966,7 +7019,7 @@
         "fan_in": 2,
         "fan_out": 41,
         "fixes": 6,
-        "hotspot": 0.9952,
+        "hotspot": 0.9953,
         "instability": 0.953,
         "loc": 819,
         "module": "ts/course"
@@ -6999,7 +7052,7 @@
     "nodes": [
       "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts"
     ],
-    "rank": 41,
+    "rank": 42,
     "score": 7.1085,
     "severity": "medium",
     "title": "CourseExerciseDetailsComponent: 819 LOC changed 24× in the last year",
@@ -7012,7 +7065,7 @@
         "526 lines of code, cyclomatic complexity 104",
         "16 authors over its lifetime, used by 8 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #23 of 6,728 files (changes × size)",
+        "hotspot #23 of 6,858 files (changes × size)",
         "most complex of its 29 functions: authenticateAndAuthorizeGitRequest (complexity 14, lines 175–272); authenticateUser (complexity 12, lines 314–396); checkAccessToStaffRepository (complexity 11, lines 802–838)",
         "4 of its 33 changes in the last year were bug fixes (12%, by commit message)",
         "has a class doc comment; 12 of its 12 public methods are documented (100%, overrides and lifecycle hooks not counted)",
@@ -7030,7 +7083,7 @@
         "fan_in": 8,
         "fan_out": 46,
         "fixes": 4,
-        "hotspot": 0.9947,
+        "hotspot": 0.9948,
         "instability": 0.852,
         "loc": 526,
         "module": "java/localvc"
@@ -7069,7 +7122,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java"
     ],
-    "rank": 42,
+    "rank": 43,
     "score": 6.9955,
     "severity": "medium",
     "title": "LocalVCServletService: 526 LOC changed 33× in the last year",
@@ -7119,7 +7172,7 @@
       "src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java",
       "src/main/java/de/tum/cit/aet/artemis/core/web/open/PublicAccountResource.java"
     ],
-    "rank": 43,
+    "rank": 44,
     "score": 6.9601,
     "severity": "medium",
     "title": "3 classes in one dependency cycle; shortest loop AccountService → AccountResource → AccountService",
@@ -7132,7 +7185,7 @@
         "815 lines of code, cyclomatic complexity 207",
         "60 authors over its lifetime, used by 21 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #24 of 6,728 files (changes × size)",
+        "hotspot #24 of 6,858 files (changes × size)",
         "most complex of its 40 functions: mapToManagementDTO (complexity 28, lines 1282–1352); startExercise (complexity 21, lines 193–297); startPracticeMode (complexity 11, lines 543–600)",
         "4 of its 21 changes in the last year were bug fixes (19%, by commit message)",
         "has a class doc comment; 22 of its 22 public methods are documented (100%, overrides and lifecycle hooks not counted)",
@@ -7150,7 +7203,7 @@
         "fan_in": 21,
         "fan_out": 54,
         "fixes": 4,
-        "hotspot": 0.9945,
+        "hotspot": 0.9946,
         "instability": 0.72,
         "loc": 815,
         "module": "java/exercise"
@@ -7189,7 +7242,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java"
     ],
-    "rank": 44,
+    "rank": 45,
     "score": 6.8038,
     "severity": "medium",
     "title": "ParticipationService: 815 LOC changed 21× in the last year",
@@ -7201,7 +7254,7 @@
         "changed in 15 commits in the last 12 months (2,228 lines touched)",
         "1,158 lines of code, cyclomatic complexity 133",
         "29 authors over its lifetime, used by 2 classes",
-        "hotspot #22 of 6,728 files (changes × size)",
+        "hotspot #22 of 6,858 files (changes × size)",
         "most complex of its 40 functions: loadPage (complexity 11, lines 496–530)",
         "has no class doc comment; 11 of its 29 public methods are documented (38%, overrides and lifecycle hooks not counted)",
         "methods share little state: 18% of method pairs use a common field (TCC); 32 of 77 fields are used by at most 2 of 39 methods",
@@ -7218,7 +7271,7 @@
         "fan_in": 2,
         "fan_out": 72,
         "fixes": 0,
-        "hotspot": 0.995,
+        "hotspot": 0.9951,
         "instability": 0.973,
         "loc": 1158,
         "module": "ts/exercise"
@@ -7245,7 +7298,7 @@
     "nodes": [
       "src/main/webapp/app/exercise/participation/participation.component.ts"
     ],
-    "rank": 45,
+    "rank": 46,
     "score": 6.7805,
     "severity": "medium",
     "title": "ParticipationComponent: 1,158 LOC changed 15× in the last year",
@@ -7257,7 +7310,7 @@
         "changed in 18 commits in the last 12 months (947 lines touched)",
         "946 lines of code, cyclomatic complexity 138",
         "37 authors over its lifetime, used by 1 class",
-        "hotspot #25 of 6,728 files (changes × size)",
+        "hotspot #25 of 6,858 files (changes × size)",
         "most complex of its 49 functions: isValidConfiguration (complexity 14, lines 423–448); ngOnInit (complexity 12, lines 138–176); validateWorkingTime (complexity 11, lines 544–566)",
         "4 of its 18 changes in the last year were bug fixes (22%, by commit message)",
         "has no class doc comment; 28 of its 43 public methods are documented (65%, overrides and lifecycle hooks not counted)",
@@ -7275,7 +7328,7 @@
         "fan_in": 1,
         "fan_out": 45,
         "fixes": 4,
-        "hotspot": 0.9943,
+        "hotspot": 0.9944,
         "instability": 0.978,
         "loc": 946,
         "module": "ts/exam"
@@ -7314,7 +7367,7 @@
     "nodes": [
       "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts"
     ],
-    "rank": 46,
+    "rank": 47,
     "score": 6.7618,
     "severity": "medium",
     "title": "ExamUpdateComponent: 946 LOC changed 18× in the last year",
@@ -7326,7 +7379,7 @@
         "changed in 19 commits in the last 12 months (603 lines touched)",
         "857 lines of code, cyclomatic complexity 125",
         "37 authors over its lifetime, used by 2 classes",
-        "hotspot #26 of 6,728 files (changes × size)",
+        "hotspot #26 of 6,858 files (changes × size)",
         "most complex of its 38 functions: loadFeedbackSuggestions (complexity 14, lines 477–522)",
         "4 of its 19 changes in the last year were bug fixes (21%, by commit message)",
         "has no class doc comment; 14 of its 16 public methods are documented (88%, overrides and lifecycle hooks not counted)",
@@ -7344,7 +7397,7 @@
         "fan_in": 2,
         "fan_out": 45,
         "fixes": 4,
-        "hotspot": 0.994,
+        "hotspot": 0.9941,
         "instability": 0.957,
         "loc": 857,
         "module": "ts/programming"
@@ -7371,7 +7424,7 @@
     "nodes": [
       "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts"
     ],
-    "rank": 47,
+    "rank": 48,
     "score": 6.6854,
     "severity": "medium",
     "title": "CodeEditorTutorAssessmentContainerComponent: 857 LOC changed 19× in the last year",
@@ -7383,7 +7436,7 @@
         "changed in 21 commits in the last 12 months (557 lines touched)",
         "761 lines of code, cyclomatic complexity 88",
         "14 authors over its lifetime, used by 1 class",
-        "hotspot #30 of 6,728 files (changes × size)",
+        "hotspot #30 of 6,858 files (changes × size)",
         "most complex of its 29 functions: getSidebarItems (complexity 24, lines 380–446)",
         "2 of its 21 changes in the last year were bug fixes (10%, by commit message)",
         "has no class doc comment; 2 of its 8 public methods are documented (25%, overrides and lifecycle hooks not counted)",
@@ -7402,7 +7455,7 @@
         "fan_in": 1,
         "fan_out": 25,
         "fixes": 2,
-        "hotspot": 0.9931,
+        "hotspot": 0.9932,
         "instability": 0.962,
         "loc": 761,
         "module": "ts/course"
@@ -7429,7 +7482,7 @@
     "nodes": [
       "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts"
     ],
-    "rank": 48,
+    "rank": 49,
     "score": 6.675,
     "severity": "medium",
     "title": "CourseManagementContainerComponent: 761 LOC changed 21× in the last year",
@@ -7459,7 +7512,7 @@
         "fan_in": 169,
         "fan_out": 20,
         "fixes": 0,
-        "hotspot": 0.9545,
+        "hotspot": 0.955,
         "instability": 0.106,
         "loc": 574,
         "module": "java/core"
@@ -7492,7 +7545,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java"
     ],
-    "rank": 49,
+    "rank": 50,
     "score": 6.6749,
     "severity": "high",
     "title": "AuthorizationCheckService: 169 dependents, 574 LOC, changed 7× in the last year",
@@ -7504,7 +7557,7 @@
         "changed in 20 commits in the last 12 months (2,244 lines touched)",
         "803 lines of code, cyclomatic complexity 203",
         "4 authors over its lifetime, used by 1 class",
-        "hotspot #29 of 6,728 files (changes × size)",
+        "hotspot #29 of 6,858 files (changes × size)",
         "most complex of its 39 functions: constructor (complexity 34, lines 234–434); handleKeyboardEvent (complexity 34, lines 750–853); onSearchInput (complexity 10, lines 523–554)",
         "2 of its 20 changes in the last year were bug fixes (10%, by commit message)",
         "has no class doc comment; 1 of its 2 public methods are documented (50%, overrides and lifecycle hooks not counted)",
@@ -7522,7 +7575,7 @@
         "fan_in": 1,
         "fan_out": 22,
         "fixes": 2,
-        "hotspot": 0.9933,
+        "hotspot": 0.9934,
         "instability": 0.957,
         "loc": 803,
         "module": "ts/core"
@@ -7561,7 +7614,7 @@
     "nodes": [
       "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts"
     ],
-    "rank": 50,
+    "rank": 51,
     "score": 6.6713,
     "severity": "medium",
     "title": "GlobalSearchModalComponent: 803 LOC changed 20× in the last year",
@@ -7574,7 +7627,7 @@
         "901 lines of code, cyclomatic complexity 250",
         "12 authors over its lifetime, used by 5 classes",
         "part of the 7-class dependency cycle through CodeEditorRepositoryService",
-        "hotspot #27 of 6,728 files (changes × size)",
+        "hotspot #27 of 6,858 files (changes × size)",
         "most complex of its 50 functions: selectFileInEditor (complexity 16, lines 342–392); handleInputChangeCascade (complexity 14, lines 281–329); loadImagePreview (complexity 11, lines 394–424)",
         "4 of its 18 changes in the last year were bug fixes (22%, by commit message)",
         "has no class doc comment; 10 of its 23 public methods are documented (43%, overrides and lifecycle hooks not counted)",
@@ -7592,7 +7645,7 @@
         "fan_in": 5,
         "fan_out": 22,
         "fixes": 4,
-        "hotspot": 0.9938,
+        "hotspot": 0.9939,
         "instability": 0.815,
         "loc": 901,
         "module": "ts/programming"
@@ -7631,7 +7684,7 @@
     "nodes": [
       "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts"
     ],
-    "rank": 51,
+    "rank": 52,
     "score": 6.6668,
     "severity": "medium",
     "title": "CodeEditorMonacoComponent: 901 LOC changed 18× in the last year",
@@ -7643,7 +7696,7 @@
         "changed in 11 commits in the last 12 months (464 lines touched)",
         "1,462 lines of code, cyclomatic complexity 62",
         "28 authors over its lifetime, used by 2 classes",
-        "hotspot #28 of 6,728 files (changes × size)",
+        "hotspot #28 of 6,858 files (changes × size)",
         "1 of its 11 changes in the last year were bug fixes (9%, by commit message)",
         "has no class doc comment; 29 of its 33 public methods are documented (88%, overrides and lifecycle hooks not counted)",
         "methods share little state: 40% of method pairs use a common field (TCC); 11 of 37 fields are used by at most 2 of 40 methods",
@@ -7660,7 +7713,7 @@
         "fan_in": 2,
         "fan_out": 43,
         "fixes": 1,
-        "hotspot": 0.9935,
+        "hotspot": 0.9937,
         "instability": 0.956,
         "loc": 1462,
         "module": "ts/quiz"
@@ -7681,7 +7734,7 @@
     "nodes": [
       "src/main/webapp/app/quiz/manage/short-answer-question/short-answer-question-edit.component.ts"
     ],
-    "rank": 52,
+    "rank": 53,
     "score": 6.6228,
     "severity": "medium",
     "title": "ShortAnswerQuestionEditComponent: 1,462 LOC changed 11× in the last year",
@@ -7693,7 +7746,7 @@
         "changed in 15 commits in the last 12 months (705 lines touched)",
         "1,047 lines of code, cyclomatic complexity 257",
         "16 authors over its lifetime, used by 1 class",
-        "hotspot #32 of 6,728 files (changes × size)",
+        "hotspot #32 of 6,858 files (changes × size)",
         "most complex of its 55 functions: constructor (complexity 18, lines 183–250); groupPosts (complexity 14, lines 494–560); scrollToStoredId (complexity 12, lines 380–408)",
         "6 of its 15 changes in the last year were bug fixes (40%, by commit message)",
         "has no class doc comment; 5 of its 13 public methods are documented (38%, overrides and lifecycle hooks not counted)",
@@ -7711,7 +7764,7 @@
         "fan_in": 1,
         "fan_out": 26,
         "fixes": 6,
-        "hotspot": 0.9926,
+        "hotspot": 0.9927,
         "instability": 0.963,
         "loc": 1047,
         "module": "ts/communication"
@@ -7750,7 +7803,7 @@
     "nodes": [
       "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts"
     ],
-    "rank": 53,
+    "rank": 54,
     "score": 6.5781,
     "severity": "medium",
     "title": "ConversationMessagesComponent: 1,047 LOC changed 15× in the last year",
@@ -7763,7 +7816,7 @@
         "1,039 lines of code, cyclomatic complexity 259",
         "31 authors over its lifetime, used by 12 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #33 of 6,728 files (changes × size)",
+        "hotspot #33 of 6,858 files (changes × size)",
         "most complex of its 54 functions: applyShortAnswerSolutionsFromDTOs (complexity 19, lines 364–436); addNewShortAnswerMappingFromDTO (complexity 12, lines 462–503); deriveCalendarEventDTOsForIndividualAndBatchedQuizExercises (complexity 10, lines 1386–1408)",
         "2 of its 15 changes in the last year were bug fixes (13%, by commit message)",
         "has no class doc comment; 23 of its 23 public methods are documented (100%, overrides and lifecycle hooks not counted)",
@@ -7781,7 +7834,7 @@
         "fan_in": 12,
         "fan_out": 74,
         "fixes": 2,
-        "hotspot": 0.9923,
+        "hotspot": 0.9925,
         "instability": 0.86,
         "loc": 1039,
         "module": "java/quiz"
@@ -7820,7 +7873,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java"
     ],
-    "rank": 54,
+    "rank": 55,
     "score": 6.5631,
     "severity": "medium",
     "title": "QuizExerciseService: 1,039 LOC changed 15× in the last year",
@@ -8165,7 +8218,7 @@
       "src/main/java/de/tum/cit/aet/artemis/tutorialgroup/dto/TutorialGroupExportDataDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/tutorialgroup/service/TutorialGroupService.java"
     ],
-    "rank": 55,
+    "rank": 56,
     "score": 6.5511,
     "severity": "high",
     "title": "17 DTO classes depend on services, repositories or the web layer",
@@ -8177,7 +8230,7 @@
         "changed in 13 commits in the last 12 months (3,173 lines touched)",
         "1,159 lines of code, cyclomatic complexity 135",
         "18 authors over its lifetime, used by 1 class",
-        "hotspot #34 of 6,728 files (changes × size)",
+        "hotspot #34 of 6,858 files (changes × size)",
         "most complex of its 38 functions: setExercisePreparationStatus (complexity 19, lines 861–900)",
         "3 of its 13 changes in the last year were bug fixes (23%, by commit message)",
         "has no class doc comment; 11 of its 24 public methods are documented (46%, overrides and lifecycle hooks not counted)",
@@ -8195,7 +8248,7 @@
         "fan_in": 1,
         "fan_out": 56,
         "fixes": 3,
-        "hotspot": 0.9921,
+        "hotspot": 0.9923,
         "instability": 0.982,
         "loc": 1159,
         "module": "ts/exam"
@@ -8222,7 +8275,7 @@
     "nodes": [
       "src/main/webapp/app/exam/manage/students/exam-students.component.ts"
     ],
-    "rank": 56,
+    "rank": 57,
     "score": 6.4872,
     "severity": "medium",
     "title": "ExamStudentsComponent: 1,159 LOC changed 13× in the last year",
@@ -8271,7 +8324,7 @@
       "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
       "src/main/webapp/app/foundation/pipes/grade-step-bounds.pipe.ts"
     ],
-    "rank": 57,
+    "rank": 58,
     "score": 6.4633,
     "severity": "medium",
     "title": "GradingComponent and GradeStepBoundsPipe depend on each other",
@@ -8283,7 +8336,7 @@
         "changed in 16 commits in the last 12 months (215 lines touched)",
         "896 lines of code, cyclomatic complexity 148",
         "7 authors over its lifetime, used by 3 classes",
-        "hotspot #36 of 6,728 files (changes × size)",
+        "hotspot #36 of 6,858 files (changes × size)",
         "most complex of its 36 functions: openForwardMessageView (complexity 17, lines 605–688); addOrRemoveReaction (complexity 12, lines 389–446); setMayDelete (complexity 12, lines 705–718)",
         "7 of its 16 changes in the last year were bug fixes (44%, by commit message)",
         "has no class doc comment; 22 of its 28 public methods are documented (79%, overrides and lifecycle hooks not counted)",
@@ -8301,7 +8354,7 @@
         "fan_in": 3,
         "fan_out": 33,
         "fixes": 7,
-        "hotspot": 0.9916,
+        "hotspot": 0.9918,
         "instability": 0.917,
         "loc": 896,
         "module": "ts/communication"
@@ -8340,7 +8393,7 @@
     "nodes": [
       "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts"
     ],
-    "rank": 58,
+    "rank": 59,
     "score": 6.4131,
     "severity": "medium",
     "title": "PostingReactionsBarComponent: 896 LOC changed 16× in the last year",
@@ -8353,7 +8406,7 @@
         "1,439 lines of code, cyclomatic complexity 249",
         "15 authors over its lifetime, used by 6 classes",
         "part of the 2-class dependency cycle through GradingComponent",
-        "hotspot #35 of 6,728 files (changes × size)",
+        "hotspot #35 of 6,858 files (changes × size)",
         "most complex of its 53 functions: validPresentationsConfig (complexity 24, lines 633–675); gradeStepStructureErrors (complexity 22, lines 536–592); presentationsConfigErrorMessage (complexity 18, lines 599–628)",
         "2 of its 10 changes in the last year were bug fixes (20%, by commit message)",
         "has no class doc comment; 14 of its 38 public methods are documented (37%, overrides and lifecycle hooks not counted)",
@@ -8370,7 +8423,7 @@
         "fan_in": 6,
         "fan_out": 39,
         "fixes": 2,
-        "hotspot": 0.9919,
+        "hotspot": 0.992,
         "instability": 0.867,
         "loc": 1439,
         "module": "ts/assessment"
@@ -8409,7 +8462,7 @@
     "nodes": [
       "src/main/webapp/app/assessment/manage/grading/grading.component.ts"
     ],
-    "rank": 59,
+    "rank": 60,
     "score": 6.4055,
     "severity": "medium",
     "title": "GradingComponent: 1,439 LOC changed 10× in the last year",
@@ -8422,7 +8475,7 @@
         "800 lines of code, cyclomatic complexity 141",
         "11 authors over its lifetime, used by 7 classes",
         "part of the 7-class dependency cycle through CodeEditorRepositoryService",
-        "hotspot #37 of 6,728 files (changes × size)",
+        "hotspot #37 of 6,858 files (changes × size)",
         "4 of its 17 changes in the last year were bug fixes (24%, by commit message)",
         "has no class doc comment; 18 of its 52 public methods are documented (35%, overrides and lifecycle hooks not counted)",
         "methods share little state: 8% of method pairs use a common field (TCC); 22 of 43 fields are used by at most 2 of 77 methods",
@@ -8439,7 +8492,7 @@
         "fan_in": 7,
         "fan_out": 14,
         "fixes": 4,
-        "hotspot": 0.9914,
+        "hotspot": 0.9916,
         "instability": 0.667,
         "loc": 800,
         "module": "ts/editor"
@@ -8460,7 +8513,7 @@
     "nodes": [
       "src/main/webapp/app/editor/monaco-editor/monaco-editor.component.ts"
     ],
-    "rank": 60,
+    "rank": 61,
     "score": 6.3297,
     "severity": "medium",
     "title": "MonacoEditorComponent: 800 LOC changed 17× in the last year",
@@ -8472,7 +8525,7 @@
         "changed in 17 commits in the last 12 months (724 lines touched)",
         "758 lines of code, cyclomatic complexity 130",
         "22 authors over its lifetime, used by 3 classes",
-        "hotspot #38 of 6,728 files (changes × size)",
+        "hotspot #38 of 6,858 files (changes × size)",
         "most complex of its 36 functions: persistRevalidatedProblemStatement (complexity 10, lines 320–350); initializeProblemStatementSync (complexity 10, lines 670–719)",
         "6 of its 17 changes in the last year were bug fixes (35%, by commit message)",
         "has no class doc comment; 13 of its 19 public methods are documented (68%, overrides and lifecycle hooks not counted)",
@@ -8490,7 +8543,7 @@
         "fan_in": 3,
         "fan_out": 40,
         "fixes": 6,
-        "hotspot": 0.9911,
+        "hotspot": 0.9913,
         "instability": 0.93,
         "loc": 758,
         "module": "ts/programming"
@@ -8523,7 +8576,7 @@
     "nodes": [
       "src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts"
     ],
-    "rank": 61,
+    "rank": 62,
     "score": 6.2356,
     "severity": "medium",
     "title": "ProgrammingExerciseEditableInstructionComponent: 758 LOC changed 17× in the last year",
@@ -8535,7 +8588,7 @@
         "changed in 16 commits in the last 12 months (396 lines touched)",
         "794 lines of code, cyclomatic complexity 140",
         "40 authors over its lifetime, used by 2 classes",
-        "hotspot #40 of 6,728 files (changes × size)",
+        "hotspot #40 of 6,858 files (changes × size)",
         "most complex of its 34 functions: handleReceivedSubmission (complexity 17, lines 282–348); fetchAndApplyFeedbackSuggestions (complexity 10, lines 350–385)",
         "2 of its 16 changes in the last year were bug fixes (12%, by commit message)",
         "has no class doc comment; 0 of its 16 public methods are documented (0%, overrides and lifecycle hooks not counted)",
@@ -8553,7 +8606,7 @@
         "fan_in": 2,
         "fan_out": 45,
         "fixes": 2,
-        "hotspot": 0.9907,
+        "hotspot": 0.9909,
         "instability": 0.957,
         "loc": 794,
         "module": "ts/modeling"
@@ -8586,7 +8639,7 @@
     "nodes": [
       "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts"
     ],
-    "rank": 62,
+    "rank": 63,
     "score": 6.1968,
     "severity": "medium",
     "title": "ModelingAssessmentEditorComponent: 794 LOC changed 16× in the last year",
@@ -8598,7 +8651,7 @@
         "changed in 15 commits in the last 12 months (380 lines touched)",
         "853 lines of code, cyclomatic complexity 158",
         "29 authors over its lifetime, used by 9 classes",
-        "hotspot #39 of 6,728 files (changes × size)",
+        "hotspot #39 of 6,858 files (changes × size)",
         "most complex of its 29 functions: mountEditorRegions (complexity 24, lines 381–425); constructor (complexity 22, lines 139–232); initializeApollonEditor (complexity 13, lines 252–308)",
         "2 of its 15 changes in the last year were bug fixes (13%, by commit message)",
         "has no class doc comment; 0 of its 6 public methods are documented (0%, overrides and lifecycle hooks not counted)",
@@ -8616,7 +8669,7 @@
         "fan_in": 9,
         "fan_out": 14,
         "fixes": 2,
-        "hotspot": 0.9909,
+        "hotspot": 0.9911,
         "instability": 0.609,
         "loc": 853,
         "module": "ts/modeling"
@@ -8655,7 +8708,7 @@
     "nodes": [
       "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts"
     ],
-    "rank": 63,
+    "rank": 64,
     "score": 6.1965,
     "severity": "medium",
     "title": "ModelingEditorComponent: 853 LOC changed 15× in the last year",
@@ -8667,7 +8720,7 @@
         "changed in 10 commits in the last 12 months (2,364 lines touched)",
         "1,253 lines of code, cyclomatic complexity 149",
         "2 authors over its lifetime, used by 1 class",
-        "hotspot #41 of 6,728 files (changes × size)",
+        "hotspot #41 of 6,858 files (changes × size)",
         "most complex of its 43 functions: renderPage (complexity 11, lines 342–373)",
         "1 of its 10 changes in the last year were bug fixes (10%, by commit message)",
         "has a class doc comment; 3 of its 7 public methods are documented (43%, overrides and lifecycle hooks not counted)",
@@ -8685,7 +8738,7 @@
         "fan_in": 1,
         "fan_out": 11,
         "fixes": 1,
-        "hotspot": 0.9904,
+        "hotspot": 0.9906,
         "instability": 0.917,
         "loc": 1253,
         "module": "ts/lecture"
@@ -8712,7 +8765,7 @@
     "nodes": [
       "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts"
     ],
-    "rank": 64,
+    "rank": 65,
     "score": 6.1369,
     "severity": "medium",
     "title": "PdfViewerComponent: 1,253 LOC changed 10× in the last year",
@@ -8725,7 +8778,7 @@
         "586 lines of code, cyclomatic complexity 14",
         "35 authors over its lifetime, used by 20 classes",
         "part of the 1,052-class dependency cycle through User",
-        "hotspot #42 of 6,728 files (changes × size)",
+        "hotspot #42 of 6,858 files (changes × size)",
         "5 of its 20 changes in the last year were bug fixes (25%, by commit message)",
         "has a class doc comment; 29 of its 61 public methods are documented (48%, overrides and lifecycle hooks not counted)",
         "usually changes together with StudentExamService (23×), ExamService (22×), StudentExamResource (21×)"
@@ -8740,7 +8793,7 @@
         "fan_in": 20,
         "fan_out": 15,
         "fixes": 5,
-        "hotspot": 0.9902,
+        "hotspot": 0.9904,
         "instability": 0.429,
         "loc": 586,
         "module": "java/exam"
@@ -8761,7 +8814,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exam/repository/StudentExamRepository.java"
     ],
-    "rank": 65,
+    "rank": 66,
     "score": 6.133,
     "severity": "medium",
     "title": "StudentExamRepository: 586 LOC changed 20× in the last year",
@@ -8770,69 +8823,67 @@
   {
     "evidence": {
       "facts": [
-        "changed in 6 commits in the last 12 months (78 lines touched)",
-        "1,940 lines of code, cyclomatic complexity 252",
-        "22 authors over its lifetime, used by 1 class",
-        "hotspot #43 of 6,728 files (changes × size)",
-        "most complex of its 61 functions: calculateFilterDependentStatistics (complexity 22, lines 329–414); convertToExportRow (complexity 17, lines 838–886); ngOnInit (complexity 16, lines 183–268)",
-        "has no class doc comment; 7 of its 12 public methods are documented (58%, overrides and lifecycle hooks not counted)",
-        "methods share little state: 30% of method pairs use a common field (TCC); 21 of 51 fields are used by at most 2 of 61 methods",
-        "7 of its 9 injected dependencies serve at most 2 methods: alertService only in ngOnInit; courseManagementService only in ngOnInit; examService only in ngOnInit",
-        "usually changes together with CourseScoresComponent (15×), AggregatedExamResult (9×), ExamService (8×)"
+        "changed in 13 commits in the last 12 months (1,909 lines touched)",
+        "896 lines of code, cyclomatic complexity 200",
+        "4 authors over its lifetime, used by 2 classes",
+        "hotspot #43 of 6,858 files (changes × size)",
+        "most complex of its 32 functions: main (complexity 24, lines 1122–1226); runClientTests (complexity 23, lines 407–506); parseArgs (complexity 17, lines 104–201)",
+        "5 of its 13 changes in the last year were bug fixes (38%, by commit message)",
+        "usually changes together with module-coverage-client/check-client-module-coverage.mjs (5×)"
       ],
       "metrics": {
-        "authors": 22,
-        "churn": 6,
-        "churn_lines": 78,
-        "commits": 58,
-        "complexity": 252,
-        "dependent_modules": 1,
-        "fan_in": 1,
-        "fan_out": 43,
-        "fixes": 0,
-        "hotspot": 0.99,
-        "instability": 0.977,
-        "loc": 1940,
-        "module": "ts/exam"
+        "authors": 4,
+        "churn": 13,
+        "churn_lines": 1909,
+        "commits": 13,
+        "complexity": 200,
+        "dependent_modules": 2,
+        "fan_in": 2,
+        "fan_out": 1,
+        "fixes": 5,
+        "hotspot": 0.9902,
+        "instability": 0.333,
+        "loc": 896,
+        "module": "javascript/supporting_scripts/code-coverage"
       }
     },
     "headline": false,
-    "id": "hotspot:src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
+    "id": "hotspot:supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
     "level": "class",
     "llm_assessment": null,
     "locations": [
       {
-        "end_line": 1672,
-        "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
-        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L113-L1672",
-        "start_line": 113
+        "end_line": 1233,
+        "file": "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs#L1-L1233",
+        "start_line": 1
       },
       {
-        "end_line": 414,
-        "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
-        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L329-L414",
-        "start_line": 329
+        "end_line": 1226,
+        "file": "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs#L1122-L1226",
+        "start_line": 1122
       },
       {
-        "end_line": 886,
-        "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
-        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L838-L886",
-        "start_line": 838
+        "end_line": 506,
+        "file": "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs#L407-L506",
+        "start_line": 407
       },
       {
-        "end_line": 268,
-        "file": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
-        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts#L183-L268",
-        "start_line": 183
+        "end_line": 201,
+        "file": "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs#L104-L201",
+        "start_line": 104
       }
     ],
     "nodes": [
-      "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts"
+      "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs"
     ],
-    "rank": 66,
-    "score": 6.1105,
+    "rank": 67,
+    "score": 6.011,
     "severity": "medium",
-    "title": "ExamScoresComponent: 1,940 LOC changed 6× in the last year",
+    "title": "local-pr-coverage/local-pr-coverage.mjs: 896 LOC changed 13× in the last year",
     "type": "hotspot"
   },
   {
@@ -8892,7 +8943,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java"
     ],
-    "rank": 67,
+    "rank": 68,
     "score": 5.899,
     "severity": "medium",
     "title": "GitService: 32 dependents, 535 LOC, changed 19× in the last year",
@@ -8940,7 +8991,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java"
     ],
-    "rank": 68,
+    "rank": 69,
     "score": 5.7855,
     "severity": "medium",
     "title": "CourseRepository: 128 dependents, 530 LOC, changed 18× in the last year",
@@ -8968,7 +9019,7 @@
         "fan_in": 51,
         "fan_out": 14,
         "fixes": 2,
-        "hotspot": 0.9861,
+        "hotspot": 0.9862,
         "instability": 0.215,
         "loc": 614,
         "module": "java/assessment"
@@ -8989,7 +9040,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/assessment/repository/ResultRepository.java"
     ],
-    "rank": 69,
+    "rank": 70,
     "score": 5.7833,
     "severity": "medium",
     "title": "ResultRepository: 51 dependents, 614 LOC, changed 16× in the last year",
@@ -9041,7 +9092,7 @@
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecFidelityCritic.java",
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecificationReviewCritic.java"
     ],
-    "rank": 70,
+    "rank": 71,
     "score": 5.549,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop SpecFidelityCritic → ConceptSelectionCritic → SpecFidelityCritic",
@@ -9071,7 +9122,7 @@
         "fan_in": 493,
         "fan_out": 18,
         "fixes": 2,
-        "hotspot": 0.9761,
+        "hotspot": 0.9763,
         "instability": 0.035,
         "loc": 352,
         "module": "java/account"
@@ -9092,7 +9143,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/account/domain/User.java"
     ],
-    "rank": 71,
+    "rank": 72,
     "score": 5.3748,
     "severity": "medium",
     "title": "User: 493 dependents, 352 LOC, changed 19× in the last year",
@@ -9167,7 +9218,7 @@
       "src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/TutorialGroupDeletedPayloadDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/TutorialGroupUnassignedPayloadDTO.java"
     ],
-    "rank": 72,
+    "rank": 73,
     "score": 5.2892,
     "severity": "high",
     "title": "29 classes in one dependency cycle; shortest loop CourseNotificationPayloadDTO → AddedToChannelPayloadDTO → CourseNotificationPayloadDTO",
@@ -9216,7 +9267,7 @@
       "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentService.java",
       "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingAssessmentService.java"
     ],
-    "rank": 73,
+    "rank": 74,
     "score": 5.2274,
     "severity": "medium",
     "title": "AssessmentService and ProgrammingAssessmentService depend on each other",
@@ -9248,7 +9299,7 @@
         "fan_in": 129,
         "fan_out": 22,
         "fixes": 4,
-        "hotspot": 0.9751,
+        "hotspot": 0.9754,
         "instability": 0.146,
         "loc": 553,
         "module": "java/assessment"
@@ -9275,7 +9326,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java"
     ],
-    "rank": 74,
+    "rank": 75,
     "score": 5.1514,
     "severity": "medium",
     "title": "Result: 129 dependents, 553 LOC, changed 12× in the last year",
@@ -9307,7 +9358,7 @@
         "fan_in": 246,
         "fan_out": 26,
         "fixes": 4,
-        "hotspot": 0.9749,
+        "hotspot": 0.9751,
         "instability": 0.096,
         "loc": 551,
         "module": "java/programming"
@@ -9334,7 +9385,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java"
     ],
-    "rank": 75,
+    "rank": 76,
     "score": 5.1468,
     "severity": "medium",
     "title": "ProgrammingExercise: 246 dependents, 551 LOC, changed 12× in the last year",
@@ -9383,7 +9434,7 @@
       "src/main/java/de/tum/cit/aet/artemis/core/config/ConfigurationValidator.java",
       "src/main/java/de/tum/cit/aet/artemis/globalsearch/config/WeaviateConfigurationProperties.java"
     ],
-    "rank": 76,
+    "rank": 77,
     "score": 5.0978,
     "severity": "medium",
     "title": "WeaviateConfigurationProperties and ConfigurationValidator depend on each other",
@@ -9413,7 +9464,7 @@
         "fan_in": 28,
         "fan_out": 29,
         "fixes": 1,
-        "hotspot": 0.9624,
+        "hotspot": 0.9627,
         "instability": 0.509,
         "loc": 419,
         "module": "java/exercise"
@@ -9452,7 +9503,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java"
     ],
-    "rank": 77,
+    "rank": 78,
     "score": 4.7031,
     "severity": "medium",
     "title": "ExerciseVersionService: 28 dependents, 419 LOC, changed 11× in the last year",
@@ -9480,7 +9531,7 @@
         "fan_in": 37,
         "fan_out": 7,
         "fixes": 2,
-        "hotspot": 0.9636,
+        "hotspot": 0.9639,
         "instability": 0.159,
         "loc": 600,
         "module": "ts/packages/tum-aet-ui"
@@ -9501,7 +9552,7 @@
     "nodes": [
       "packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.ts"
     ],
-    "rank": 78,
+    "rank": 79,
     "score": 4.6681,
     "severity": "medium",
     "title": "TumAetUiDatePickerComponent: 37 dependents, 600 LOC, changed 8× in the last year",
@@ -9551,7 +9602,7 @@
       "src/main/webapp/app/exercise/result/result.utils.ts",
       "src/main/webapp/app/programming/shared/utils/programming-exercise.utils.ts"
     ],
-    "rank": 79,
+    "rank": 80,
     "score": 4.6173,
     "severity": "medium",
     "title": "3 classes in one dependency cycle; shortest loop AthenaResultNotificationTracker → participation/participation.utils.ts → AthenaResultNotificationTracker",
@@ -9593,7 +9644,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
     ],
-    "rank": 80,
+    "rank": 81,
     "score": 4.6061,
     "severity": "medium",
     "title": "51 duplicated lines in StudentParticipationRepository",
@@ -9642,7 +9693,7 @@
       "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
       "src/main/webapp/app/iris/overview/services/iris-status.service.ts"
     ],
-    "rank": 81,
+    "rank": 82,
     "score": 4.602,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop IrisChatService → IrisChatHttpService → IrisChatService",
@@ -9669,7 +9720,7 @@
         "fan_in": 37,
         "fan_out": 9,
         "fixes": 3,
-        "hotspot": 0.9586,
+        "hotspot": 0.959,
         "instability": 0.196,
         "loc": 544,
         "module": "java/core"
@@ -9702,7 +9753,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java"
     ],
-    "rank": 82,
+    "rank": 83,
     "score": 4.555,
     "severity": "medium",
     "title": "FileUtil: 37 dependents, 544 LOC, changed 8× in the last year",
@@ -9754,7 +9805,7 @@
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationRecoverySlots.java",
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/HyperionGenerationBudgetService.java"
     ],
-    "rank": 83,
+    "rank": 84,
     "score": 4.5381,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop GenerationJobService → GenerationJobCleanup → GenerationJobService",
@@ -9784,7 +9835,7 @@
         "fan_in": 27,
         "fan_out": 28,
         "fixes": 1,
-        "hotspot": 0.9452,
+        "hotspot": 0.9456,
         "instability": 0.509,
         "loc": 534,
         "module": "java/globalsearch"
@@ -9811,7 +9862,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java"
     ],
-    "rank": 84,
+    "rank": 85,
     "score": 4.198,
     "severity": "medium",
     "title": "SearchableEntityWeaviateService: 27 dependents, 534 LOC, changed 6× in the last year",
@@ -9872,7 +9923,7 @@
       "src/main/webapp/app/quiz/shared/entities/short-answer-spot.model.ts",
       "src/main/webapp/app/quiz/shared/entities/submitted-answer.model.ts"
     ],
-    "rank": 85,
+    "rank": 86,
     "score": 4.159,
     "severity": "medium",
     "title": "15 classes in one dependency cycle; shortest loop QuizQuestion → DragAndDropQuestion → QuizQuestion",
@@ -9902,7 +9953,7 @@
         "fan_in": 30,
         "fan_out": 21,
         "fixes": 1,
-        "hotspot": 0.9349,
+        "hotspot": 0.9358,
         "instability": 0.412,
         "loc": 381,
         "module": "java/communication"
@@ -9923,7 +9974,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java"
     ],
-    "rank": 86,
+    "rank": 87,
     "score": 4.0495,
     "severity": "medium",
     "title": "ChannelService: 30 dependents, 381 LOC, changed 7× in the last year",
@@ -9974,7 +10025,7 @@
       "src/main/java/de/tum/cit/aet/artemis/lecture/dto/OnlineUnitDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/lecture/dto/TextUnitDTO.java"
     ],
-    "rank": 87,
+    "rank": 88,
     "score": 3.9919,
     "severity": "medium",
     "title": "5 classes in one dependency cycle; shortest loop LectureUnitDTO → AttachmentVideoUnitDTO → LectureUnitDTO",
@@ -10023,7 +10074,7 @@
       "src/main/webapp/app/lecture/manage/pdf-preview/pdf-preview-thumbnail-grid/pdf-preview-thumbnail-grid.component.ts",
       "src/main/webapp/app/lecture/manage/pdf-preview/pdf-preview.component.ts"
     ],
-    "rank": 88,
+    "rank": 89,
     "score": 3.9528,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop PdfPreviewComponent → PdfPreviewDateBoxComponent → PdfPreviewComponent",
@@ -10053,7 +10104,7 @@
         "fan_in": 61,
         "fan_out": 10,
         "fixes": 1,
-        "hotspot": 0.9237,
+        "hotspot": 0.9247,
         "instability": 0.141,
         "loc": 309,
         "module": "java/assessment"
@@ -10074,7 +10125,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java"
     ],
-    "rank": 89,
+    "rank": 90,
     "score": 3.8855,
     "severity": "medium",
     "title": "Feedback: 61 dependents, 309 LOC, changed 7× in the last year",
@@ -10124,7 +10175,7 @@
       "src/main/webapp/app/exercise/submission/submission.service.ts",
       "src/main/webapp/app/exercise/util/exercise.utils.ts"
     ],
-    "rank": 90,
+    "rank": 91,
     "score": 3.8175,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop ExerciseService → ParticipationService → ExerciseService",
@@ -10153,7 +10204,7 @@
         "fan_in": 103,
         "fan_out": 10,
         "fixes": 0,
-        "hotspot": 0.9203,
+        "hotspot": 0.9215,
         "instability": 0.088,
         "loc": 405,
         "module": "java/exam"
@@ -10174,7 +10225,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exam/domain/Exam.java"
     ],
-    "rank": 91,
+    "rank": 92,
     "score": 3.7668,
     "severity": "medium",
     "title": "Exam: 103 dependents, 405 LOC, changed 5× in the last year",
@@ -10201,7 +10252,7 @@
         "fan_in": 51,
         "fan_out": 21,
         "fixes": 0,
-        "hotspot": 0.9091,
+        "hotspot": 0.9095,
         "instability": 0.292,
         "loc": 348,
         "module": "java/exercise"
@@ -10222,7 +10273,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java"
     ],
-    "rank": 92,
+    "rank": 93,
     "score": 3.6503,
     "severity": "medium",
     "title": "SubmissionRepository: 51 dependents, 348 LOC, changed 5× in the last year",
@@ -10271,7 +10322,7 @@
       "src/main/webapp/app/communication/post/post.component.ts",
       "src/main/webapp/app/communication/posting-thread/posting-thread.component.ts"
     ],
-    "rank": 93,
+    "rank": 94,
     "score": 3.6067,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop PostingThreadComponent → CourseWideSearchComponent → PostingThreadComponent",
@@ -10323,7 +10374,7 @@
       "src/main/java/de/tum/cit/aet/artemis/exam/dto/submit/SubmitExamSubmissionDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/exam/dto/submit/TextExamSubmissionDTO.java"
     ],
-    "rank": 94,
+    "rank": 95,
     "score": 3.1002,
     "severity": "medium",
     "title": "6 classes in one dependency cycle; shortest loop SubmitExamSubmissionDTO → FileUploadExamSubmissionDTO → SubmitExamSubmissionDTO",
@@ -10373,7 +10424,7 @@
       "src/main/webapp/app/iris/overview/iris-onboarding-modal/iris-onboarding-tour-host.service.ts",
       "src/main/webapp/app/iris/overview/iris-onboarding-modal/iris-onboarding.service.ts"
     ],
-    "rank": 95,
+    "rank": 96,
     "score": 2.7163,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop IrisOnboardingRef → IrisOnboardingService → IrisOnboardingRef",
@@ -10423,7 +10474,7 @@
       "src/main/webapp/app/atlas/manage/services/competency.service.ts",
       "src/main/webapp/app/atlas/shared/services/course-competency.service.ts"
     ],
-    "rank": 96,
+    "rank": 97,
     "score": 2.6616,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop CourseCompetencyService → GenerateCompetenciesComponent → CourseCompetencyService",
@@ -10479,7 +10530,7 @@
       "src/main/java/de/tum/cit/aet/artemis/tutorialgroup/service/TutorialGroupScheduleService.java",
       "src/main/java/de/tum/cit/aet/artemis/tutorialgroup/web/TutorialGroupResource.java"
     ],
-    "rank": 97,
+    "rank": 98,
     "score": 2.4829,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop TutorialGroupScheduleService → SessionOverlapsWithSessionException → TutorialGroupResource → TutorialGroupScheduleService",
@@ -10521,7 +10572,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
     ],
-    "rank": 98,
+    "rank": 99,
     "score": 2.2524,
     "severity": "low",
     "title": "27 duplicated lines in StudentParticipationRepository",
@@ -10570,7 +10621,7 @@
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/GenerationAttemptLoop.java",
       "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/GenerationOrchestrator.java"
     ],
-    "rank": 99,
+    "rank": 100,
     "score": 2.0529,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop GenerationOrchestrator → AuthoringStageCapture → GenerationOrchestrator",
@@ -10620,7 +10671,7 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/QuizQuestionContent.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/ShortAnswerQuestionContent.java"
     ],
-    "rank": 100,
+    "rank": 101,
     "score": 1.8852,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop QuizQuestionContent → DragAndDropQuestionContent → QuizQuestionContent",
@@ -10676,7 +10727,7 @@
       "src/main/java/de/tum/cit/aet/artemis/assessment/service/ComplaintResponseService.java",
       "src/main/java/de/tum/cit/aet/artemis/assessment/web/ComplaintResponseResource.java"
     ],
-    "rank": 101,
+    "rank": 102,
     "score": 1.7455,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop ComplaintResponseService → ComplaintResponseLockedException → ComplaintResponseResource → ComplaintResponseService",
@@ -10726,7 +10777,7 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/submittedanswer/ShortAnswerSubmittedAnswerFromLiveClientDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/submittedanswer/SubmittedAnswerFromLiveClientDTO.java"
     ],
-    "rank": 102,
+    "rank": 103,
     "score": 1.6743,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop SubmittedAnswerFromLiveClientDTO → DragAndDropSubmittedAnswerFromLiveClientDTO → SubmittedAnswerFromLiveClientDTO",
@@ -10776,7 +10827,7 @@
       "src/main/java/de/tum/cit/aet/artemis/iris/dto/IrisSlidesContextDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/iris/dto/IrisVideoContextDTO.java"
     ],
-    "rank": 103,
+    "rank": 104,
     "score": 1.4874,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop IrisMessageContextDTO → IrisCombinedViewContextDTO → IrisMessageContextDTO",
@@ -10826,7 +10877,7 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/question/create/QuizQuestionCreateDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/dto/question/create/ShortAnswerQuestionCreateDTO.java"
     ],
-    "rank": 104,
+    "rank": 105,
     "score": 1.4261,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop QuizQuestionCreateDTO → DragAndDropQuestionCreateDTO → QuizQuestionCreateDTO",
@@ -10876,7 +10927,7 @@
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/ShortAnswerSubmittedAnswerSelection.java",
       "src/main/java/de/tum/cit/aet/artemis/quiz/domain/SubmittedAnswerSelection.java"
     ],
-    "rank": 105,
+    "rank": 106,
     "score": 1.4093,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop SubmittedAnswerSelection → DragAndDropSubmittedAnswerSelection → SubmittedAnswerSelection",
@@ -10915,11 +10966,54 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java"
     ],
-    "rank": 106,
+    "rank": 107,
     "score": 1.384,
     "severity": "low",
     "title": "ExerciseSharingResource: 1 endpoint declares no authorization",
     "type": "endpoint-auth"
+  },
+  {
+    "evidence": {
+      "facts": [
+        "24 normalized lines are identical across modules python/course-scripts/exam-automation and python/course-scripts/quick-course-setup (strings masked, blank lines, comments and imports ignored)",
+        "exam-automation/utils.py lines 47–75 and quick-course-setup/utils.py lines 73–101",
+        "changes in the last year: exam-automation/utils.py 1, quick-course-setup/utils.py 3",
+        "the newer copy's file was first committed on 2025-10-04"
+      ],
+      "metrics": {
+        "churn": 4,
+        "lines": 24,
+        "loc": 24,
+        "same_file": false
+      }
+    },
+    "headline": false,
+    "id": "duplication:supporting_scripts/course-scripts/exam-automation/utils.py:47:supporting_scripts/course-scripts/quick-course-setup/utils.py:73",
+    "level": "class",
+    "llm_assessment": null,
+    "locations": [
+      {
+        "end_line": 75,
+        "file": "supporting_scripts/course-scripts/exam-automation/utils.py",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/course-scripts/exam-automation/utils.py#L47-L75",
+        "start_line": 47
+      },
+      {
+        "end_line": 101,
+        "file": "supporting_scripts/course-scripts/quick-course-setup/utils.py",
+        "permalink": "https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/supporting_scripts/course-scripts/quick-course-setup/utils.py#L73-L101",
+        "start_line": 73
+      }
+    ],
+    "nodes": [
+      "supporting_scripts/course-scripts/exam-automation/utils.py",
+      "supporting_scripts/course-scripts/quick-course-setup/utils.py"
+    ],
+    "rank": 108,
+    "score": 1.3682,
+    "severity": "low",
+    "title": "24 duplicated lines in exam-automation/utils.py and quick-course-setup/utils.py",
+    "type": "duplication"
   },
   {
     "evidence": {
@@ -10958,7 +11052,7 @@
       "src/main/webapp/app/core/landing/landing-community.component.ts",
       "src/main/webapp/app/core/landing/landing-trust.component.ts"
     ],
-    "rank": 107,
+    "rank": 109,
     "score": 1.3642,
     "severity": "low",
     "title": "21 duplicated lines in LandingCommunityComponent and LandingTrustComponent",
@@ -11007,7 +11101,7 @@
       "src/main/java/de/tum/cit/aet/artemis/exercise/dto/review/ConsistencyIssueCommentContentDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/exercise/dto/review/UserCommentContentDTO.java"
     ],
-    "rank": 108,
+    "rank": 110,
     "score": 1.3058,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop CommentContentDTO → ConsistencyIssueCommentContentDTO → CommentContentDTO",
@@ -11057,7 +11151,7 @@
       "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadScheduleService.java",
       "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadService.java"
     ],
-    "rank": 109,
+    "rank": 111,
     "score": 1.3032,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop FileUpload → FileUploadScheduleService → FileUpload",
@@ -11099,7 +11193,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/plagiarism/repository/PlagiarismCaseRepository.java"
     ],
-    "rank": 110,
+    "rank": 112,
     "score": 1.2948,
     "severity": "low",
     "title": "26 duplicated lines in PlagiarismCaseRepository",
@@ -11141,7 +11235,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/notification/repository/MaintenanceEmailRecipientRepository.java"
     ],
-    "rank": 111,
+    "rank": 113,
     "score": 1.2898,
     "severity": "low",
     "title": "22 duplicated lines in MaintenanceEmailRecipientRepository",
@@ -11191,7 +11285,7 @@
       "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisMessageContentBaseDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/data/PyrisTextMessageContentDTO.java"
     ],
-    "rank": 112,
+    "rank": 114,
     "score": 1.1256,
     "severity": "low",
     "title": "4 classes in one dependency cycle; shortest loop PyrisMessageContentBaseDTO → PyrisImageMessageContentDTO → PyrisMessageContentBaseDTO",
@@ -11240,7 +11334,7 @@
       "src/main/java/de/tum/cit/aet/artemis/core/dto/pageablesearch/PageableSearchDTO.java",
       "src/main/java/de/tum/cit/aet/artemis/core/dto/pageablesearch/SearchTermPageableSearchDTO.java"
     ],
-    "rank": 113,
+    "rank": 115,
     "score": 1.077,
     "severity": "low",
     "title": "3 classes in one dependency cycle; shortest loop SearchResultPageDTO → SearchTermPageableSearchDTO → SearchResultPageDTO",
@@ -11285,7 +11379,7 @@
     "nodes": [
       "src/main/java/de/tum/cit/aet/artemis/core/web/SharingSupportResource.java"
     ],
-    "rank": 114,
+    "rank": 116,
     "score": 1.0751,
     "severity": "low",
     "title": "SharingSupportResource: 2 endpoints declare no authorization",

@@ -1,3 +1,5 @@
+import re
+
 JAVA_ANNOTATION_ROLES = (
     ({"RestController", "Controller", "ControllerAdvice", "RestControllerAdvice", "Path"}, "web"),
     ({"Repository"}, "repository"),
@@ -40,11 +42,73 @@ TS_SUFFIX_ROLES = (
 ROLES = ("web", "api", "service", "repository", "domain", "dto", "config", "component", "ui", "model", "routes", "module", "other")
 
 
-def role_of(lang: str, path: str, primary: dict | None, package: str) -> str:
+GENERIC_MARKERS = (
+    ({"route", "get", "post", "put", "delete", "patch", "api_view", "action", "websocket", "apicontroller",
+      "controller", "restcontroller", "httpget", "httppost", "httpput", "httpdelete", "requestmapping",
+      "getmapping", "postmapping", "putmapping", "deletemapping", "path", "endpoint"}, "web"),
+    ({"service", "injectable", "component"}, "service"),
+    ({"repository"}, "repository"),
+    ({"entity", "table", "document", "embeddable"}, "domain"),
+    ({"configuration", "configurationproperties"}, "config"),
+)
+GENERIC_BASES = (
+    ({"controller", "controllerbase", "apiview", "view", "viewset", "modelviewset", "genericapiview", "resource",
+      "methodview", "basecontroller", "apicontroller"}, "web"),
+    ({"dbcontext", "repository", "crudrepository", "jparepository", "baserepository"}, "repository"),
+    ({"model", "declarativebase", "document", "entity", "aggregateroot"}, "domain"),
+    ({"basemodel", "schema", "serializer", "modelserializer", "dataclass"}, "dto"),
+    ({"basesettings", "appconfig"}, "config"),
+)
+GENERIC_NAMES = (
+    (("controller", "controllers", "handler", "handlers", "view", "views", "router", "routes", "routers", "endpoint",
+      "endpoints", "resource", "resources"), "web"),
+    (("service", "services", "usecase", "usecases", "interactor"), "service"),
+    (("repository", "repositories", "repo", "repos", "dao", "store", "stores"), "repository"),
+    (("model", "models", "entity", "entities", "domain"), "domain"),
+    (("dto", "dtos", "schema", "schemas", "serializer", "serializers"), "dto"),
+    (("config", "configs", "settings", "configuration"), "config"),
+)
+GENERIC_FOLDERS = (
+    ({"controllers", "handlers", "views", "routes", "routers", "endpoints", "delivery", "http", "rest", "web"}, "web"),
+    ({"services", "service", "usecase", "usecases", "application"}, "service"),
+    ({"repositories", "repository", "repo", "dao", "persistence", "store", "storage"}, "repository"),
+    ({"models", "model", "entities", "entity", "domain"}, "domain"),
+    ({"dto", "dtos", "schemas", "serializers"}, "dto"),
+    ({"config", "configs", "settings", "configuration"}, "config"),
+)
+FOLDER_DEPTH = 2
+WORD = re.compile(r"[A-Z]?[a-z0-9]+|[A-Z]+(?![a-z])")
+
+
+def role_of(lang: str, path: str, primary: dict | None, package: str, markers: list[str] = (),
+            types: list[dict] = ()) -> str:
     annotations = set(primary.get("annotations", [])) if primary else set()
     if lang == "java":
         return _java_role(path, primary, annotations, package)
-    return _ts_role(path, primary, annotations)
+    if lang == "ts":
+        return _ts_role(path, primary, annotations)
+    return _generic_role(path, markers, types)
+
+
+def _generic_role(path: str, markers, types) -> str:
+    marks = {m.rsplit(".", 1)[-1].lower() for m in markers}
+    for names, role in GENERIC_MARKERS:
+        if marks & names:
+            return role
+    bases = {b.rsplit(".", 1)[-1].lower() for t in types for b in t.get("extends", [])}
+    for names, role in GENERIC_BASES:
+        if bases & names:
+            return role
+    stem = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    words = [w.lower() for w in WORD.findall(stem)] or [stem.lower()]
+    for suffixes, role in GENERIC_NAMES:
+        if words[-1] in suffixes:
+            return role
+    for segment in reversed(path.lower().split("/")[:-1][-FOLDER_DEPTH:]):
+        for names, role in GENERIC_FOLDERS:
+            if segment in names:
+                return role
+    return "other"
 
 
 def _java_role(path: str, primary: dict | None, annotations: set, package: str) -> str:

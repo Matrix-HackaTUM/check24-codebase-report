@@ -5,6 +5,7 @@ LISTED = 4
 
 
 def build(graph: dict, endpoints: list[dict]) -> list[dict]:
+    info = {lang["lang"]: lang for lang in graph.get("languages", [])}
     module_of = {n["id"]: n["module"] for n in graph["nodes"]}
     web = Counter(module_of[e["file"]] for e in endpoints if e["file"] in module_of)
     langs = Counter()
@@ -28,6 +29,8 @@ def build(graph: dict, endpoints: list[dict]) -> list[dict]:
         entry = [{"id": m, "endpoints": c} for m, c in sorted(web.items(), key=lambda kv: (-kv[1], kv[0])) if m in names][:3]
         out.append({
             "lang": lang,
+            "name": info.get(lang, {}).get("name", lang),
+            "precision": info.get(lang, {}).get("precision", "precise"),
             "modules": len(modules),
             "files": sum(m["files"] for m in modules),
             "loc": sum(m["loc"] for m in modules),

@@ -7,13 +7,13 @@
   "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
   "stats": {
     "core_doc_coverage": 0.255,
-    "edges": 37909,
+    "edges": 37915,
     "endpoint_auth_share": 0.0,
     "endpoints": 1162,
-    "files": 6516,
-    "functions": 49335,
-    "loc": 530207,
-    "modules": 120
+    "files": 6506,
+    "functions": 49408,
+    "loc": 529764,
+    "modules": 125
   },
   "url": "https://github.com/keycloak/keycloak"
 }

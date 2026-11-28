@@ -85,11 +85,32 @@ export type Edge = {
   kinds?: string[];
 };
 
+export type Precision = "precise" | "names" | "files";
+
+export type Language = { lang: string; name: string; precision: Precision; files: number; loc: number };
+
 export type Graph = {
   nodes: ClassNode[];
   edges: Edge[];
   modules: ModuleNode[];
   module_edges: Edge[];
+  languages?: Language[];
+};
+
+const KNOWN_NAMES: Record<string, string> = { java: "Java", ts: "TypeScript" };
+
+export function langName(graph: Graph, lang: string): string {
+  return graph.languages?.find((l) => l.lang === lang)?.name ?? KNOWN_NAMES[lang] ?? lang;
+}
+
+export function langPrecision(graph: Graph, lang: string): Precision {
+  return graph.languages?.find((l) => l.lang === lang)?.precision ?? "precise";
+}
+
+export const PRECISION_NOTE: Record<Precision, string> = {
+  precise: "",
+  names: "Dependencies are matched by unique class and function names, not by resolving imports.",
+  files: "No parser for this language: sizes and change history only, no dependencies.",
 };
 
 export type Meta = {
@@ -154,6 +175,8 @@ export type OrientationModule = {
 
 export type OrientationLang = {
   lang: string;
+  name?: string;
+  precision?: Precision;
   modules: number;
   files: number;
   loc: number;

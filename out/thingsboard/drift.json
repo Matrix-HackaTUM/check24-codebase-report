@@ -1,10 +1,10 @@
 {
   "after": {
     "date": "2026-11-27",
-    "edges": 53843,
-    "files": 7768,
-    "loc": 871819,
-    "modules": 177,
+    "edges": 53844,
+    "files": 7787,
+    "loc": 875379,
+    "modules": 186,
     "sha": "43adee4989940b39fe78d45081d0e75c5be79371"
   },
   "architecture": [
@@ -510,10 +510,10 @@
   ],
   "before": {
     "date": "2025-02-28",
-    "edges": 30525,
-    "files": 4654,
-    "loc": 502879,
-    "modules": 136,
+    "edges": 30526,
+    "files": 4666,
+    "loc": 504442,
+    "modules": 140,
     "sha": "441940c4973d32f6e69f299ea9fe41b6e4fd0a07"
   },
   "cutoff": "2025-03-01",
@@ -697,6 +697,24 @@
     },
     {
       "facts": [
+        "did not exist before; 1,499 LOC changed in 30 commits in the last year"
+      ],
+      "id": "emerging-hotspot:tools/src/main/python/license-headers/check_license_headers.py",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 30,
+        "loc": 1499,
+        "rank_after": 11,
+        "rank_before": null
+      },
+      "nodes": [
+        "tools/src/main/python/license-headers/check_license_headers.py"
+      ],
+      "title": "license-headers/check_license_headers.py: new file, now hotspot #11",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
         "did not exist before; 681 LOC changed in 44 commits in the last year"
       ],
       "id": "emerging-hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
@@ -704,31 +722,13 @@
       "metrics": {
         "churn": 44,
         "loc": 681,
-        "rank_after": 13,
+        "rank_after": 14,
         "rank_before": null
       },
       "nodes": [
         "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts"
       ],
-      "title": "TbIotHubInstallDialogComponent: new file, now hotspot #13",
-      "verdict": "degradation"
-    },
-    {
-      "facts": [
-        "did not exist before; 664 LOC changed in 37 commits in the last year"
-      ],
-      "id": "emerging-hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
-      "kind": "emerging-hotspot",
-      "metrics": {
-        "churn": 37,
-        "loc": 664,
-        "rank_after": 14,
-        "rank_before": null
-      },
-      "nodes": [
-        "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts"
-      ],
-      "title": "TbIotHubInstalledItemsTableComponent: new file, now hotspot #14",
+      "title": "TbIotHubInstallDialogComponent: new file, now hotspot #14",
       "verdict": "degradation"
     }
   ],
@@ -750,62 +750,62 @@
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 24,214; 21 months since: 30,582"
+        "24 months before 2025-03-01: 24,202; 21 months since: 30,424"
       ],
       "id": "signal:code-added-per-month",
       "kind": "signal",
       "metrics": {
-        "after": 30582.1429,
-        "before": 24213.5833,
-        "change": 0.263
+        "after": 30424.1905,
+        "before": 24201.6667,
+        "change": 0.2571
       },
       "nodes": [],
-      "title": "Code lines added per month: 24,214 → 30,582",
+      "title": "Code lines added per month: 24,202 → 30,424",
       "verdict": "neutral"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 330; 21 months since: 265"
+        "24 months before 2025-03-01: 330; 21 months since: 264"
       ],
       "id": "signal:commit-size-p90",
       "kind": "signal",
       "metrics": {
-        "after": 265.1429,
+        "after": 264.2857,
         "before": 330.0,
-        "change": -0.1965
+        "change": -0.1991
       },
       "nodes": [],
-      "title": "Commit size, 90th percentile (lines): 330 → 265",
+      "title": "Commit size, 90th percentile (lines): 330 → 264",
       "verdict": "improvement"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 5.8; 21 months since: 3.1"
+        "24 months before 2025-03-01: 5.8; 21 months since: 3.0"
       ],
       "id": "signal:large-commits",
       "kind": "signal",
       "metrics": {
-        "after": 3.0952,
+        "after": 2.9524,
         "before": 5.75,
-        "change": -0.4617
+        "change": -0.4865
       },
       "nodes": [],
-      "title": "Commits over 1,000 lines per month: 5.8 → 3.1",
+      "title": "Commits over 1,000 lines per month: 5.8 → 3.0",
       "verdict": "improvement"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 0.24; 21 months since: 0.37"
+        "24 months before 2025-03-01: 0.24; 21 months since: 0.38"
       ],
       "id": "signal:test-ratio",
       "kind": "signal",
       "metrics": {
-        "after": 0.3724,
-        "before": 0.2367,
-        "change": 0.5734
+        "after": 0.3794,
+        "before": 0.2368,
+        "change": 0.6025
       },
       "nodes": [],
-      "title": "Test lines added per code line: 0.24 → 0.37",
+      "title": "Test lines added per code line: 0.24 → 0.38",
       "verdict": "improvement"
     },
     {
@@ -845,8 +845,8 @@
       "id": "signal:large-new-files",
       "kind": "signal",
       "metrics": {
-        "new": 103,
-        "older": 287,
+        "new": 104,
+        "older": 288,
         "threshold": 434
       },
       "nodes": [
@@ -855,6 +855,7 @@
         "ui-ngx/src/app/modules/home/components/scheduler/scheduler-events.component.ts",
         "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts",
         "ui-ngx/src/app/modules/setup/pages/setup/activate-platform.component.ts",
+        "tools/src/main/python/license-headers/check_license_headers.py",
         "application/src/main/java/org/thingsboard/server/controller/EntityGroupController.java",
         "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
         "ui-ngx/src/app/modules/home/pages/admin/license-management.component.ts",
@@ -868,26 +869,25 @@
         "ui-ngx/src/app/modules/home/pages/custom-translation/translation-map-table.component.ts",
         "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
         "ui-ngx/src/app/shared/models/report-component.models.ts",
-        "ui-ngx/src/app/modules/home/pages/agent/agent-profile-merged-profiles.component.ts",
-        "ui-ngx/src/app/modules/home/components/converter/converter.component.ts"
+        "ui-ngx/src/app/modules/home/pages/agent/agent-profile-merged-profiles.component.ts"
       ],
-      "title": "103 of the 390 largest files (≥ 434 LOC) were created after 2025-03-01",
+      "title": "104 of the 392 largest files (≥ 434 LOC) were created after 2025-03-01",
       "verdict": "neutral"
     },
     {
       "facts": [
-        "14,246 of 248,975 lines before, 22,625 of 431,258 now",
-        "293 of 1026 current clones involve a file created after 2025-03-01"
+        "14,453 of 250,383 lines before, 22,759 of 434,460 now",
+        "293 of 1030 current clones involve a file created after 2025-03-01"
       ],
       "id": "signal:duplication",
       "kind": "signal",
       "metrics": {
-        "after": 0.0525,
-        "before": 0.0572,
+        "after": 0.0524,
+        "before": 0.0577,
         "new_clones": 293
       },
       "nodes": [],
-      "title": "Duplicated code: 5.7% → 5.2%",
+      "title": "Duplicated code: 5.8% → 5.2%",
       "verdict": "neutral"
     },
     {

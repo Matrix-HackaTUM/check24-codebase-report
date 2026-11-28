@@ -1,10 +1,10 @@
 {
   "after": {
     "date": "2026-11-27",
-    "edges": 37909,
-    "files": 6303,
-    "loc": 522135,
-    "modules": 120,
+    "edges": 37915,
+    "files": 6316,
+    "loc": 523487,
+    "modules": 125,
     "sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717"
   },
   "architecture": [
@@ -609,10 +609,10 @@
   ],
   "before": {
     "date": "2025-02-28",
-    "edges": 29912,
-    "files": 5172,
-    "loc": 406308,
-    "modules": 107,
+    "edges": 29914,
+    "files": 5187,
+    "loc": 407397,
+    "modules": 111,
     "sha": "cc4a413db0fc3bf090e381ea4585bbed4561be8e"
   },
   "cutoff": "2025-03-01",
@@ -800,12 +800,12 @@
         "churn": 25,
         "loc": 651,
         "rank_after": 22,
-        "rank_before": 366
+        "rank_before": 368
       },
       "nodes": [
         "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java"
       ],
-      "title": "DatabasePropertyMappers: hotspot rank 366 → 22",
+      "title": "DatabasePropertyMappers: hotspot rank 368 → 22",
       "verdict": "degradation"
     },
     {
@@ -819,12 +819,12 @@
         "churn": 25,
         "loc": 936,
         "rank_after": 10,
-        "rank_before": 303
+        "rank_before": 304
       },
       "nodes": [
         "js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx"
       ],
-      "title": "details/ScopeForm.tsx: hotspot rank 303 → 10",
+      "title": "details/ScopeForm.tsx: hotspot rank 304 → 10",
       "verdict": "degradation"
     }
   ],
@@ -846,32 +846,32 @@
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 9,817; 21 months since: 13,817"
+        "24 months before 2025-03-01: 9,790; 21 months since: 13,809"
       ],
       "id": "signal:code-added-per-month",
       "kind": "signal",
       "metrics": {
-        "after": 13816.9048,
-        "before": 9816.75,
-        "change": 0.4075
+        "after": 13808.619,
+        "before": 9789.5833,
+        "change": 0.4105
       },
       "nodes": [],
-      "title": "Code lines added per month: 9,817 → 13,817",
+      "title": "Code lines added per month: 9,790 → 13,809",
       "verdict": "neutral"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 309; 21 months since: 276"
+        "24 months before 2025-03-01: 310; 21 months since: 278"
       ],
       "id": "signal:commit-size-p90",
       "kind": "signal",
       "metrics": {
-        "after": 276.381,
-        "before": 309.0833,
-        "change": -0.1058
+        "after": 278.1429,
+        "before": 309.6667,
+        "change": -0.1018
       },
       "nodes": [],
-      "title": "Commit size, 90th percentile (lines): 309 → 276",
+      "title": "Commit size, 90th percentile (lines): 310 → 278",
       "verdict": "improvement"
     },
     {
@@ -896,9 +896,9 @@
       "id": "signal:test-ratio",
       "kind": "signal",
       "metrics": {
-        "after": 1.5583,
-        "before": 0.6264,
-        "change": 1.4879
+        "after": 1.5593,
+        "before": 0.6281,
+        "change": 1.4825
       },
       "nodes": [],
       "title": "Test lines added per code line: 0.63 → 1.56",
@@ -941,7 +941,7 @@
       "id": "signal:large-new-files",
       "kind": "signal",
       "metrics": {
-        "new": 44,
+        "new": 45,
         "older": 274,
         "threshold": 282
       },
@@ -965,21 +965,21 @@
         "model/jpa/src/main/java/org/keycloak/models/workflow/DefaultWorkflowProvider.java",
         "core/src/main/java/org/keycloak/sdjwt/ClaimVerifier.java",
         "js/apps/admin-ui/src/clients/ssf/tabs/EmitEventsTab.tsx",
-        "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/admin/cli/v2/KcAdmV2DescriptorBuilder.java"
+        "misc/scripts/migrate-login-theme-pf5-to-pf6.mjs"
       ],
-      "title": "44 of the 318 largest files (≥ 282 LOC) were created after 2025-03-01",
+      "title": "45 of the 319 largest files (≥ 282 LOC) were created after 2025-03-01",
       "verdict": "neutral"
     },
     {
       "facts": [
-        "22,038 of 255,353 lines before, 24,402 of 328,522 now",
+        "22,156 of 256,157 lines before, 24,402 of 329,514 now",
         "144 of 1108 current clones involve a file created after 2025-03-01"
       ],
       "id": "signal:duplication",
       "kind": "signal",
       "metrics": {
-        "after": 0.0743,
-        "before": 0.0863,
+        "after": 0.0741,
+        "before": 0.0865,
         "new_clones": 144
       },
       "nodes": [],

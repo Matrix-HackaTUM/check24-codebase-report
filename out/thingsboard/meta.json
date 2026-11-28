@@ -7,13 +7,13 @@
   "sha": "43adee4989940b39fe78d45081d0e75c5be79371",
   "stats": {
     "core_doc_coverage": 0.0383,
-    "edges": 53843,
+    "edges": 53844,
     "endpoint_auth_share": 0.9202,
     "endpoints": 927,
-    "files": 9883,
-    "functions": 49792,
-    "loc": 882860,
-    "modules": 177
+    "files": 9879,
+    "functions": 50034,
+    "loc": 867627,
+    "modules": 186
   },
   "url": "https://github.com/thingsboard/thingsboard"
 }

@@ -1,6 +1,6 @@
-import { OrientationLang, OrientationModule } from "./data";
+import { OrientationLang, OrientationModule, PRECISION_NOTE } from "./data";
 
-const LANG_NAME: Record<string, string> = { java: "Java", ts: "TypeScript" };
+const KNOWN_NAMES: Record<string, string> = { java: "Java", ts: "TypeScript" };
 const fmt = new Intl.NumberFormat("en");
 
 type Props = { orientation: OrientationLang[]; onOpen: (id: string) => void; onClose: () => void };
@@ -21,8 +21,9 @@ export function Orientation({ orientation, onOpen, onClose }: Props) {
       {orientation.map((o) => (
         <section key={o.lang}>
           <h3>
-            {LANG_NAME[o.lang] ?? o.lang}: {o.modules} modules, {fmt.format(o.loc)} lines
+            {o.name ?? KNOWN_NAMES[o.lang] ?? o.lang}: {o.modules} modules, {fmt.format(o.loc)} lines
           </h3>
+          {o.precision && o.precision !== "precise" && <p className="muted intro">{PRECISION_NOTE[o.precision]}</p>}
           {o.core.length > 0 && (
             <ModuleList title="Core" items={o.core} onOpen={onOpen} note={(m) => `used by ${m.fan_in} modules`} />
           )}

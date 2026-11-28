@@ -1,7 +1,7 @@
 import cytoscape, { Core, ElementDefinition } from "cytoscape";
 import fcose from "cytoscape-fcose";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ClassNode, Finding, ModuleNode, RepoData, codeLink } from "./data";
+import { ClassNode, Finding, ModuleNode, RepoData, codeLink, PRECISION_NOTE, langName, langPrecision } from "./data";
 import { CYCLE, HEAT_LEGEND, INK, heat } from "./heat";
 import { ExternalIcon } from "./Icons";
 import { FunctionList } from "./FunctionList";
@@ -13,7 +13,6 @@ export type GraphMode = { kind: "modules" } | { kind: "module"; id: string } | {
 
 const MAX_CLASSES = 140;
 const STRONG_EDGES = 3;
-const LANG_NAME: Record<string, string> = { java: "Java", ts: "TypeScript" };
 const MAX_MODULE_FILES = 220;
 const BANDS = 6;
 const PER_ROW = 10;
@@ -220,7 +219,7 @@ export function GraphView({ repo, data, finding, mode, onMode, onSelectFinding }
             langs.length > 1 &&
             langs.map((l) => (
               <button key={l} className="lang" aria-pressed={l === lang} onClick={() => setChosenLang(l)}>
-                {LANG_NAME[l] ?? l}
+                {langName(data.graph, l)}
               </button>
             ))}
           {moduleName && <span aria-current="true">{moduleName}</span>}
@@ -462,7 +461,7 @@ function buildElements(
   return {
     ...layers,
     hint:
-      `${modules} ${LANG_NAME[lang] ?? lang} modules in layers by instability: leaves on top, the core they rely on at the bottom. ` +
+      `${modules} ${langName(data.graph, lang)} modules in layers by instability: leaves on top, the core they rely on at the bottom. ` +
       layers.hint,
   };
 }
@@ -643,10 +642,11 @@ function moduleMap(data: RepoData, index: Index, finding: Finding | null, lang: 
       classes: classes.join(" ").trim(),
     });
   }
-  const name = LANG_NAME[lang] ?? lang;
+  const name = langName(data.graph, lang);
+  const note = PRECISION_NOTE[langPrecision(data.graph, lang)];
   const hint = finding?.level === "module"
     ? `Violet: the ${highlighted.size} modules in this cycle; thick violet arrows are the cheapest imports to remove.`
-    : `${modules.length} ${name} modules, sized by lines of code, with each module's ${STRONG_EDGES} strongest dependencies. Hover for all of them, double-click to open a module.`;
+    : `${modules.length} ${name} modules, sized by lines of code, with each module's ${STRONG_EDGES} strongest dependencies. Hover for all of them, double-click to open a module.${note ? ` ${note}` : ""}`;
   return { items, dense: false, hint };
 }
 

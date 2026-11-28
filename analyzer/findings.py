@@ -30,6 +30,9 @@ ROLE_NAME = {"web": "web", "service": "service", "repository": "repository", "do
 SEVERITY_WEIGHT = {"high": 3, "medium": 2, "low": 1}
 MAX_CUTS = 5
 MAX_LOCATIONS = 12
+GOD_MIN_LOC = 200
+GOD_MIN_FAN_IN = 5
+HOTSPOT_MIN_CHURN = 5
 
 
 def run(out: Path) -> dict:
@@ -39,6 +42,7 @@ def run(out: Path) -> dict:
     parsed = read_json(out / "parse.json")["files"]
     cochange = read_json(out / "history.json")["cochange"]
     ctx = Context(meta["permalink_base"], graph, parsed, cochange)
+    LANG_NAME.update({lang["lang"]: lang["name"] for lang in graph.get("languages", []) if lang["lang"] != "ts"})
     ctx.functions = functions
 
     findings = []
@@ -220,10 +224,11 @@ def _class_cycles(ctx: Context) -> tuple[list[dict], dict[str, str]]:
             title = f"{labels[0]} and {labels[1]} depend on each other"
         else:
             loop = labels + [labels[0]]
+            unit = "classes" if ctx.nodes[hub]["lang"] in ("java", "ts") else "files"
             if len(cycle) <= 3:
-                title = f"{len(members):,} classes in one dependency cycle; shortest loop {' → '.join(loop)}"
+                title = f"{len(members):,} {unit} in one dependency cycle; shortest loop {' → '.join(loop)}"
             else:
-                title = f"{len(members):,} classes in one dependency cycle through {ctx.nodes[hub]['label']}"
+                title = f"{len(members):,} {unit} in one dependency cycle through {ctx.nodes[hub]['label']}"
         findings.append(_finding(
             "class-cycle", hub, severity, title, members, facts,
             {"classes": len(members), "modules": len(modules), "loc": loc, "churn": churn,
@@ -252,10 +257,10 @@ def _thresholds(ctx: Context) -> dict[str, dict]:
     for lang in sorted({n["lang"] for n in ctx.nodes.values()}):
         ns = [n for n in ctx.nodes.values() if n["lang"] == lang and n["loc"] > 0]
         out[lang] = {
-            "loc": _percentile([n["loc"] for n in ns], 0.95),
-            "loc_high": _percentile([n["loc"] for n in ns], 0.99),
-            "fan_in": _percentile([n["fan_in"] for n in ns], 0.97),
-            "fan_in_high": _percentile([n["fan_in"] for n in ns], 0.99),
+            "loc": max(GOD_MIN_LOC, _percentile([n["loc"] for n in ns], 0.95)),
+            "loc_high": max(GOD_MIN_LOC, _percentile([n["loc"] for n in ns], 0.99)),
+            "fan_in": max(GOD_MIN_FAN_IN, _percentile([n["fan_in"] for n in ns], 0.97)),
+            "fan_in_high": max(GOD_MIN_FAN_IN, _percentile([n["fan_in"] for n in ns], 0.99)),
             "hotspot": 0.99,
             "hotspot_high": 0.997,
         }
@@ -301,7 +306,10 @@ def _god_classes(ctx: Context, member_of: dict[str, str], crossing: dict[str, li
 def _layer_violations(ctx: Context) -> tuple[list[dict], dict[str, list[str]]]:
     findings = []
     crossing: dict[str, list[str]] = defaultdict(list)
-    for lang, role, targets, rule, verb in LAYER_RULES:
+    present = sorted({n["lang"] for n in ctx.nodes.values()})
+    rules = [(lang, *rule[1:]) for rule in LAYER_RULES for lang in present
+             if lang == rule[0] or (rule[0] == "java" and lang not in ("java", "ts"))]
+    for lang, role, targets, rule, verb in rules:
         layer = [n for n in ctx.nodes.values() if n["lang"] == lang and n["role"] == role]
         edges = sorted(
             (a, b) for a, b in ctx.g.edges
@@ -459,7 +467,7 @@ def _hotspots(ctx: Context, member_of: dict[str, str], crossing: dict[str, list[
     findings = []
     for node in sorted(ctx.nodes.values(), key=lambda n: n["id"]):
         t = limits[node["lang"]]
-        if node["id"] in skip or node["hotspot"] < t["hotspot"]:
+        if node["id"] in skip or node["hotspot"] < t["hotspot"] or node["churn"] < HOTSPOT_MIN_CHURN:
             continue
         facts = [
             f"changed in {node['churn']} commits in the last 12 months ({node['churn_lines']:,} lines touched)",

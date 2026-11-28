@@ -7,6 +7,7 @@ from analyzer.common import git, load_meta, update_stats, write_json
 from analyzer.filters import exclusion_reason, scc_exclude_dirs
 
 GENERATOR_MARKERS = (".openapi-generator", ".openapi-generator-ignore")
+BUNDLED_LINE = 20_000
 
 
 def run(out: Path) -> dict:
@@ -24,6 +25,8 @@ def run(out: Path) -> dict:
         reason = exclusion_reason(path, entry["Language"])
         if reason is None and any(path.startswith(d) for d in generated_dirs):
             reason = "generated"
+        if reason is None and _bundled(root / path):
+            reason = "bundled"
         if reason:
             excluded[reason] += 1
             continue
@@ -54,6 +57,14 @@ def run(out: Path) -> dict:
         "top_languages": dict(by_language.most_common(6)),
         "excluded": dict(sorted(excluded.items())),
     }
+
+
+def _bundled(path: Path) -> bool:
+    try:
+        with open(path, "rb") as f:
+            return any(len(line) > BUNDLED_LINE for line in f)
+    except OSError:
+        return False
 
 
 def _scc(root: Path) -> list[dict]:

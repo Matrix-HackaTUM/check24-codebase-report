@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ModuleNode, RepoData } from "./data";
+import { ModuleNode, RepoData, langName } from "./data";
 import { heat } from "./heat";
 
 type Key = "id" | "files" | "loc" | "fan_out" | "fan_in" | "instability" | "churn" | "hotspot" | "doc_coverage" | "findings";
@@ -18,7 +18,6 @@ const COLUMNS: { key: Key; label: string; numeric: boolean; title?: string }[] =
   { key: "findings", label: "Findings", numeric: true, title: "Findings that involve this module" },
 ];
 
-const LANG_NAME: Record<string, string> = { java: "Java", ts: "TypeScript" };
 
 export function ModulesTable({ data, onOpen }: { data: RepoData; onOpen: (id: string) => void }) {
   const [sort, setSort] = useState<{ key: Key; desc: boolean }>({ key: "loc", desc: true });
@@ -68,7 +67,7 @@ export function ModulesTable({ data, onOpen }: { data: RepoData; onOpen: (id: st
         <div className="chips" role="group" aria-label="Language">
           {["all", ...langs].map((l) => (
             <button key={l} className="chip" aria-pressed={lang === l} onClick={() => setLang(l)}>
-              {l === "all" ? "All" : LANG_NAME[l] ?? l}
+              {l === "all" ? "All" : langName(data.graph, l)}
             </button>
           ))}
         </div>

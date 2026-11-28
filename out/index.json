@@ -1,14 +1,14 @@
 [
   {
     "commit_date": "2026-11-27T14:07:06+01:00",
-    "findings": 114,
-    "high": 29,
+    "findings": 116,
+    "high": 30,
     "llm_usage": {
-      "completion_tokens": 11760,
-      "cost_usd": 0.011227,
-      "prompt_tokens": 29740,
-      "reasoning_tokens": 7163,
-      "requests": 26
+      "completion_tokens": 13042,
+      "cost_usd": 0.012264,
+      "prompt_tokens": 31960,
+      "reasoning_tokens": 7925,
+      "requests": 28
     },
     "name": "artemis",
     "repo": "ls1intum/Artemis",
@@ -17,10 +17,10 @@
       "ai_commits": 96,
       "class_cycles": 38,
       "commits": 12703,
-      "core_classes": 577,
-      "core_doc_coverage": 0.4906,
-      "duplicated_lines": 2279,
-      "duplication_share": 0.0068,
+      "core_classes": 578,
+      "core_doc_coverage": 0.49,
+      "duplicated_lines": 2540,
+      "duplication_share": 0.0072,
       "endpoint_security": {
         "annotated": 1194,
         "annotated_share": 0.9933,
@@ -64,14 +64,14 @@
       "largest_module_cycle": "34 TypeScript modules in one dependency cycle; cheapest cut: foundation → exam (1 import)"
     },
     "stats": {
-      "core_doc_coverage": 0.4906,
-      "edges": 41050,
+      "core_doc_coverage": 0.49,
+      "edges": 41143,
       "endpoint_auth_share": 0.9933,
       "endpoints": 1202,
-      "files": 8397,
-      "functions": 38107,
-      "loc": 681049,
-      "modules": 74
+      "files": 8376,
+      "functions": 39141,
+      "loc": 678868,
+      "modules": 96
     },
     "top": [
       {
@@ -96,11 +96,11 @@
     "findings": 145,
     "high": 25,
     "llm_usage": {
-      "completion_tokens": 15907,
-      "cost_usd": 0.014181,
-      "prompt_tokens": 34708,
-      "reasoning_tokens": 9942,
-      "requests": 31
+      "completion_tokens": 15170,
+      "cost_usd": 0.013754,
+      "prompt_tokens": 35117,
+      "reasoning_tokens": 9222,
+      "requests": 32
     },
     "name": "keycloak",
     "repo": "keycloak/keycloak",
@@ -112,7 +112,7 @@
       "core_classes": 491,
       "core_doc_coverage": 0.255,
       "duplicated_lines": 24402,
-      "duplication_share": 0.0743,
+      "duplication_share": 0.0741,
       "endpoint_security": {
         "annotated": 0,
         "annotated_share": 0.0,
@@ -132,13 +132,13 @@
     },
     "stats": {
       "core_doc_coverage": 0.255,
-      "edges": 37909,
+      "edges": 37915,
       "endpoint_auth_share": 0.0,
       "endpoints": 1162,
-      "files": 6516,
-      "functions": 49335,
-      "loc": 530207,
-      "modules": 120
+      "files": 6506,
+      "functions": 49408,
+      "loc": 529764,
+      "modules": 125
     },
     "top": [
       {
@@ -163,11 +163,11 @@
     "findings": 189,
     "high": 26,
     "llm_usage": {
-      "completion_tokens": 16601,
-      "cost_usd": 0.016101,
-      "prompt_tokens": 42400,
-      "reasoning_tokens": 9042,
-      "requests": 36
+      "completion_tokens": 17158,
+      "cost_usd": 0.016491,
+      "prompt_tokens": 42910,
+      "reasoning_tokens": 9498,
+      "requests": 37
     },
     "name": "thingsboard",
     "repo": "thingsboard/thingsboard",
@@ -178,8 +178,8 @@
       "commits": 20490,
       "core_classes": 619,
       "core_doc_coverage": 0.0383,
-      "duplicated_lines": 22625,
-      "duplication_share": 0.0525,
+      "duplicated_lines": 22759,
+      "duplication_share": 0.0524,
       "endpoint_security": {
         "annotated": 853,
         "annotated_share": 0.9202,
@@ -204,13 +204,13 @@
     },
     "stats": {
       "core_doc_coverage": 0.0383,
-      "edges": 53843,
+      "edges": 53844,
       "endpoint_auth_share": 0.9202,
       "endpoints": 927,
-      "files": 9883,
-      "functions": 49792,
-      "loc": 882860,
-      "modules": 177
+      "files": 9879,
+      "functions": 50034,
+      "loc": 867627,
+      "modules": 186
     },
     "top": [
       {

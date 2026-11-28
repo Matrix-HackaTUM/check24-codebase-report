@@ -32,7 +32,7 @@ code cannot know, and every answer is checked against the input it was given.
 |---|---|---|
 | Clone | pin the commit SHA; every link points to that exact commit | `d8fc451` |
 | Inventory | `scc` per file; drop tests, generated code, vendored and build output, assets, docs, CI, exercise templates | 681k LOC in 8,399 files |
-| Parse | tree-sitter for Java and TypeScript in parallel, cached per git blob: types with line ranges, imports, annotations, injected types, fields, methods, Angular selectors and templates | 6,730 files |
+| Parse | tree-sitter in parallel, cached per git blob. Java and TypeScript precisely: types with line ranges, imports, annotations, injected types, fields, methods, Angular selectors and templates. Any other language with a grammar: classes, functions, complexity and docs, with dependencies matched by name | 6,730 files |
 | Resolve | imports through Java packages, `tsconfig` paths and workspace packages; Angular templates through selectors; each dependency gets a kind: `extends`, `implements`, `injects`, `field`, `template`, `uses`, `type` | 41k typed dependencies, 1 unresolved TS import |
 | History | one streamed `git log --numstat`, split into parallel chunks, renames followed; bulk commits (more than 100 files) left out of churn | 12,703 commits |
 | Graph | class graph plus modules (split when a module holds more than 20% of a language); roles (web, service, repository, domain, …), cohesion (TCC, LCOM4), components sized with their template and styles | 76 modules |
@@ -67,7 +67,7 @@ Details of each step follow below.
 
 | Decision | Why | What we gave up |
 |---|---|---|
-| Analyze Java and TypeScript deeply (plus Angular templates), not every language | correct, typed dependencies need per-language import resolution; Java + TS + templates are about 92% of the application code in our repos | CSS, build scripts and tooling code (Python, plain JS) are counted for size but not modeled |
+| Three levels of precision per language, chosen automatically | correct, typed dependencies need per-language import resolution; that is built for Java and TypeScript (with Angular templates), which are 96–98% of our three repos. Every other language still gets classes, functions and name-matched dependencies, or at least size and history | name-matched dependencies miss ambiguous names and can be wrong where a name is reused as a local variable; layer and authorization rules exist only for Java and TypeScript |
 | Files are the class-level nodes; Angular components include their template and styles | one class per file in Java; components are one unit of change | no separate node for nested classes |
 | Modules come from the code's own folders and packages, split automatically when one holds more than 20% of a language | works on any repo without configuration; newcomers recognise the names | module boundaries are folders, not declared architecture |
 | Few finding types with full evidence: cycles, god classes, hotspots, layer violations, duplication, endpoint authorization | "two judge dimensions with real evidence beat nine with vague LLM text" | security is limited to one structural check (does every endpoint declare authorization the way the rest of the repo does); finding vulnerabilities needs data-flow analysis, and a shallow scan would mostly produce false alarms. Documentation is a measured fact (coverage per class, module and repo), not a finding type |
@@ -219,7 +219,7 @@ clears the parse and history caches for its first run, so it compares a cold run
 |-------------|------------------|--------------|
 | `clone`     | `meta.json`      | clones into `repos/<name>`, pins the commit SHA, builds the permalink base |
 | `inventory` | `inventory.json` | `scc --by-file` LOC/complexity; drops tests, generated, vendor, build output, assets, docs, CI, exercise templates |
-| `parse`     | `parse.json`     | tree-sitter (Java + TypeScript) in parallel, cached per git blob SHA in `cache/parse/` |
+| `parse`     | `parse.json`     | tree-sitter in parallel (precise for Java and TypeScript, name-based for ~30 other languages), cached per git blob SHA in `cache/parse/` |
 | `history`   | `history.json`   | one streamed `git log --numstat` pass up to the analyzed SHA, renames followed |
 | `graph`     | `graph.json`     | file/class dependency graph plus module graph with size, churn, hotspot, fan-in/out |
 | `findings`  | `findings.json`  | deterministic findings, ranked; top 10 are the headline |
@@ -250,6 +250,29 @@ Bug fixes stand in for the issue tracker: a commit counts as a fix when its subj
 keeps its bug-fix commits of the last year, so god-class and hotspot findings can say "12 of its
 40 changes in the last year were bug fixes". It reads the repo's own history, needs no tracker
 access and stays deterministic; it misses fixes whose message does not say so.
+
+Languages: each file's language comes from scc, and the parse stage picks the best analysis it has:
+
+| Precision | Languages | What you get |
+|---|---|---|
+| precise | Java, TypeScript | imports resolved to files (packages, `tsconfig` paths, Angular templates), typed edges, roles, layer and authorization rules |
+| names | any language with a grammar in `tree-sitter-language-pack` that we map from scc: Python, Go, Kotlin, Rust, C#, PHP, Ruby, JavaScript, Scala, Swift, C, C++, Dart and more | classes and functions with line ranges, complexity, docs, decorators and base classes; a file depends on another when it mentions a class or public function name (6+ characters) that is defined in exactly one file of the same language. Names being declared (properties, variables, parameters), the member part of `obj.member`, and package or namespace declarations do not count as mentions |
+| files | other code languages | size, complexity and change history only: hotspots, treemap, duplication, co-change |
+
+Roles for other languages come from what the code declares, strongest signal first: a framework marker
+(`@router.get`, `@app.route`, `[ApiController]`, Kotlin `@Service`), a base class (`models.Model`, `APIView`,
+`ControllerBase`, `DbContext`, `BaseModel`), the file or class name suffix (`OrderController`, `user_service.py`,
+`ArticleRepository`), then the two nearest folders (`handlers/`, `repository/`, `domain/`). The Java layer rules
+then apply to every language that has these roles, with the same convention-relative severity. God classes
+need at least 5 dependents and 300 lines, and hotspots at least 5 changes in the last year, so a language with
+a handful of files cannot produce percentile-only findings.
+
+Markup, styles and build scripts (HTML, CSS, Shell, Dockerfile, Gradle, SQL, …) are not nodes. The report and the
+Start here panel say which precision each language got. Files with a line longer than 20,000 characters are treated as bundled or minified output, and tool configs
+(`eslint.config.*`, `webpack.config.*`, `jest.config.*`, …) as build configuration; neither is a node. Tests are recognised by folder and by the usual file
+patterns per language (`*_test.go`, `test_*.py`, `*.spec.ts`, `*Test.java`, …), and `examples/` or `demo/`
+folders are not counted as production code. Checked on Flask (Python) and Cobra (Go): both get module maps,
+cycles, hotspots and duplication from the same pipeline.
 
 Documentation coverage: a class or public method counts as documented when a `/** … */` comment
 sits directly above it (decorators skipped). Overrides (`@Override`, `override`), Angular

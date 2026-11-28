@@ -1,6 +1,6 @@
 # Code quality report: keycloak/keycloak
 
-Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59aa79f5a2dbd5d55621c9436717) from 2026-11-27 · 6,516 files · 530,207 lines of code · 120 modules · 37,909 dependencies · 7.4% duplicated code (1108 clones) · 26% of public methods documented in the 491 most-used classes (23% overall) · 1,162 endpoints, authorization checked in code (no annotation convention)
+Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59aa79f5a2dbd5d55621c9436717) from 2026-11-27 · 6,506 files · 529,764 lines of code · 125 modules · 37,915 dependencies · 7.4% duplicated code (1108 clones) · 26% of public methods documented in the 491 most-used classes (23% overall) · 1,162 endpoints, authorization checked in code (no annotation convention)
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
@@ -44,19 +44,19 @@ Code: [`OIDCLoginProtocol.java:522`](https://github.com/keycloak/keycloak/blob/9
 
 ### 3. 21 TypeScript modules in one dependency cycle; cheapest cut: apps/admin-ui/components → apps/admin-ui/clients (1 import)
 
-**HIGH** · Module cycle · score 86.3
+**HIGH** · Module cycle · score 86.2
 
-- 21 of 24 ts modules form one dependency cycle (77,043 LOC, 83.4% of ts code)
+- 21 of 24 ts modules form one dependency cycle (76,917 LOC, 83.5% of ts code)
 - 45 module pairs import each other in both directions
 - cheapest cut: `ts/apps/admin-ui/components` → `ts/apps/admin-ui/clients` has only 1 import, while `ts/apps/admin-ui/clients` → `ts/apps/admin-ui/components` has 142 (other use dependency)
 - cheapest cut: `ts/apps/admin-ui/components` → `ts/apps/admin-ui/groups` has only 1 import, while `ts/apps/admin-ui/groups` → `ts/apps/admin-ui/components` has 9 (other use dependency)
 - cheapest cut: `ts/apps/admin-ui` → `ts/apps/admin-ui/workflows` has only 1 import, while `ts/apps/admin-ui/workflows` → `ts/apps/admin-ui` has 6 (other use dependency)
 
-> **Assessment (gpt-6-luna):** The evidence points to a highly entangled module-level cycle: 21 of 24 TypeScript modules are in one cycle, with 45 bidirectional module pairs. This makes dependencies harder to reason about when changing code across these modules; the excerpt shows a component importing a client route module, but does not establish the specific downstream effects of that dependency. First, inspect and remove or invert the components-to-clients import by identifying what `PermissionTab` needs from `PermissionDetails` and separating that dependency at an acyclic boundary.
+> **Assessment (gpt-6-luna):** The evidence points to a tightly coupled module cycle across admin UI feature areas: 21 modules participate, and the excerpt shows components importing from both groups and clients. This makes changes harder to isolate and increases the risk of ripple effects; first, remove the narrow components-to-clients dependency by examining the `PermissionDetails` import and moving the shared responsibility to a neutral module if appropriate.
 >
-> Checked: 1 cited line range exists in the code it was shown; all 2 named classes and members exist; all 3 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; the named class exists; 1 number, found in the facts or code.
 >
-> Cited: `PermissionTab.tsx:29`
+> Cited: `PermissionTab.tsx:29`, `GroupBreadCrumbs.tsx:7`
 
 Code: [`PermissionTab.tsx:29`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/components/permission-tab/PermissionTab.tsx#L29), [`GroupBreadCrumbs.tsx:7`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/components/bread-crumb/GroupBreadCrumbs.tsx#L7), [`routes.tsx:22`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/js/apps/admin-ui/src/routes.tsx#L22) and 2 more
 
@@ -139,7 +139,7 @@ Code: [`UserCoreModelSchema.java:23`](https://github.com/keycloak/keycloak/blob/
 - 1,451 lines of code, cyclomatic complexity 334
 - 26 authors over its lifetime, used by 6 classes
 - part of the 352-class dependency cycle through OIDCLoginProtocol
-- hotspot #1 of 6,303 files (changes × size)
+- hotspot #1 of 6,316 files (changes × size)
 - most complex of its 53 functions: requestCredential (complexity 45, lines 781–1112); createCredentialOffer (complexity 23, lines 463–626); validateRequestEncryption (complexity 20, lines 1120–1207)
 - 13 of its 72 changes in the last year were bug fixes (18%, by commit message)
 - has a class doc comment; 9 of its 9 public methods are documented (100%, overrides and lifecycle hooks not counted)
@@ -147,11 +147,11 @@ Code: [`UserCoreModelSchema.java:23`](https://github.com/keycloak/keycloak/blob/
 - 1 of its 1 injected dependencies serve at most 2 methods: timeProvider only in createCredentialOffer, getVCToSign
 - usually changes together with PreAuthorizedCodeGrantType (24×), OID4VCAuthorizationDetailsProcessor (18×), OID4VCIssuerWellKnownProvider (12×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion hotspot: a frequently changed, highly complex endpoint contains distinct offer-creation and credential-request/encryption responsibilities, with requestCredential and validateRequestEncryption forming visible method boundaries [`OID4VCIssuerEndpoint.java:785`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L785); [`OID4VCIssuerEndpoint.java:1120`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L1120). Changes are risky because the endpoint combines high complexity with frequent churn and participates in a large dependency cycle; the first step is to extract the credential-request validation/encryption flow behind a focused collaborator, starting at those method boundaries.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion endpoint class combining offer creation, credential-request processing, encryption, proof validation, and signing; the large request flow and separate encryption helpers illustrate that breadth [`OID4VCIssuerEndpoint.java:466-626`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L466-L626); [`OID4VCIssuerEndpoint.java:785-1207`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L785-L1207). With high change frequency and complexity, modifying one flow risks unintended effects on others and makes behavior harder to isolate. First, extract request validation and encryption into a focused component, keeping the endpoint responsible for HTTP orchestration.
 >
 > Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `OID4VCIssuerEndpoint.java:785`, `OID4VCIssuerEndpoint.java:1120`
+> Cited: `OID4VCIssuerEndpoint.java:466-626`, `OID4VCIssuerEndpoint.java:785-1207`
 
 Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L161-L2048), [`OID4VCIssuerEndpoint.java:781-1112`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L781-L1112), [`OID4VCIssuerEndpoint.java:463-626`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java#L463-L626) and 1 more
 
@@ -164,18 +164,18 @@ Code: [`OID4VCIssuerEndpoint.java:161-2048`](https://github.com/keycloak/keycloa
 - depends on 92 classes itself (instability 0.538)
 - changed in 28 commits in the last 12 months by 67 authors overall
 - part of the 352-class dependency cycle through OIDCLoginProtocol
-- also hotspot #4 of 6,303 files (changes × size)
+- also hotspot #4 of 6,316 files (changes × size)
 - crosses the layering (1 dependency): depends on the web layer
 - most complex of its 74 functions: createOrJoinLogoutSession (complexity 21, lines 414–482); verifyIdentityToken (complexity 16, lines 1639–1737); executeAction (complexity 11, lines 1428–1495)
 - 6 of its 28 changes in the last year were bug fixes (21%, by commit message)
 - has a class doc comment; 14 of its 52 public methods are documented (27%, overrides and lifecycle hooks not counted)
 - usually changes together with TokenManager (87×), LoginActionsService (83×), OIDCLoginProtocolService (63×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a god class combining logout/session handling, cookie and identity-token operations, and required-action processing within one class [`AuthenticationManager.java:306-516`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L516); [`AuthenticationManager.java:1007-1125`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1007-L1125); [`AuthenticationManager.java:1413-1497`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1413-L1497). With 79 dependents and frequent changes, edits to these mixed responsibilities can create broad regression risk and make changes harder to isolate. First, extract logout orchestration into a focused collaborator, beginning with the logout-session and backchannel logout flow.
+> **Assessment (gpt-6-luna):** The evidence points to a highly coupled god class combining logout orchestration, required-action processing, and identity-token verification rather than a narrowly focused authentication manager [`AuthenticationManager.java:306-612`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L306-L612); [`AuthenticationManager.java:1233-1639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1233-L1639). With 79 dependents across 10 modules and participation in a large dependency cycle, changes here have a broad regression surface; the first concrete step is to extract the logout orchestration into a focused collaborator, starting with the backchannel logout flow.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
 >
-> Cited: `AuthenticationManager.java:306-516`, `AuthenticationManager.java:1007-1125`, `AuthenticationManager.java:1413-1497`
+> Cited: `AuthenticationManager.java:306-612`, `AuthenticationManager.java:1233-1639`
 
 Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L143-L1924), [`AuthenticationManager.java:414-482`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L414-L482), [`AuthenticationManager.java:1639-1737`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java#L1639-L1737) and 1 more
 
@@ -186,16 +186,16 @@ Code: [`AuthenticationManager.java:143-1924`](https://github.com/keycloak/keyclo
 - changed in 31 commits in the last 12 months (791 lines touched)
 - 1,046 lines of code, cyclomatic complexity 198
 - 30 authors over its lifetime, used by 1 class
-- hotspot #7 of 6,303 files (changes × size)
+- hotspot #7 of 6,316 files (changes × size)
 - most complex of its 64 functions: produceUserDefinedPersistenceUnits (complexity 24, lines 516–587); enlistMappingFileEntities (complexity 17, lines 589–639); loadDeployedScriptProviders (complexity 10, lines 1126–1160)
 - 9 of its 31 changes in the last year were bug fixes (29%, by commit message)
 - usually changes together with KeycloakRecorder (54×), PropertyMappers (35×), Picocli (22×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a high-churn, complex processor combining persistence-unit handling, health-check configuration, and script-provider loading [`KeycloakProcessor.java:589-641`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L641); [`KeycloakProcessor.java:948-981`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L948-L981); [`KeycloakProcessor.java:1126-1162`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L1126-L1162). Because unrelated concerns change in this large, complex class, modifications are harder to review and carry greater regression risk. Start by extracting persistence-unit processing into a focused component, beginning with the mapping-file entity handling.
+> **Assessment (gpt-6-luna):** The evidence points to a high-churn, overburdened processor that combines distinct concerns, including datasource configuration and persistence-unit mapping [`KeycloakProcessor.java:378-477`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L378-L477); [`KeycloakProcessor.java:589-641`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L641). With high complexity and repeated changes, edits across these responsibilities are harder to reason about and may increase regression risk. First, extract persistence-unit handling into a focused component, starting with mapping-file entity enlistment.
 >
-> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
-> Cited: `KeycloakProcessor.java:589-641`, `KeycloakProcessor.java:948-981`, `KeycloakProcessor.java:1126-1162`
+> Cited: `KeycloakProcessor.java:378-477`, `KeycloakProcessor.java:589-641`
 
 Code: [`KeycloakProcessor.java:200-1315`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L200-L1315), [`KeycloakProcessor.java:516-587`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L516-L587), [`KeycloakProcessor.java:589-639`](https://github.com/keycloak/keycloak/blob/94ec569eb1fb59aa79f5a2dbd5d55621c9436717/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java#L589-L639) and 1 more
 
@@ -219,24 +219,34 @@ Where a newcomer should look first, per language. Core modules are used by the m
 - Most changed in the last year: `java/protocol` (1,186 file changes), `java/models` (974 file changes), `java/services` (828 file changes)
 - Strongest connections: `java/services` → `java/models` (1,350 imports), `java/protocol` → `java/models` (1,265 imports), `java/authentication` → `java/models` (708 imports)
 
-**TypeScript**: 24 modules, 846 files, 92,408 lines of code
+**TypeScript**: 24 modules, 841 files, 92,163 lines of code
 
 - Core, used by the most other modules:
-  - `ts/apps/admin-ui`, used by 20 modules: Provides the admin user-interface application shell, routes, navigation, page components, and shared utilities.
-  - `ts/apps/admin-ui/context`, used by 20 modules: Provides shared admin UI context components for realm, access, server, group-resource, identity-provider, and recent-realm state.
-  - `ts/apps/admin-ui/utils`, used by 20 modules: Provides shared admin UI utilities and hooks for paths, parameters, localization, sorting, formatting, feature checks, and authorization headers.
-  - `ts/apps/admin-ui/components`, used by 18 modules: Provides reusable admin UI components for forms, dialogs, navigation, role mapping, and input controls.
+  - `ts/apps/admin-ui`, used by 20 modules: Provides the admin UI application shell, routes, shared navigation, page headers, environment configuration, and help URLs.
+  - `ts/apps/admin-ui/context`, used by 20 modules: Provides admin UI context components and utilities for realms, access, server information, and identity providers.
+  - `ts/apps/admin-ui/utils`, used by 20 modules: Provides shared admin UI utility functions and hooks for paths, parameters, localization, formatting, permissions, and resource sorting.
+  - `ts/apps/admin-ui/components`, used by 18 modules: Provides shared admin UI components for forms, dialogs, controls, navigation, role mapping, and inputs.
 - Largest feature modules:
-  - `ts/apps/admin-ui/clients`, 19,036 LOC: Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys.
-  - `ts/apps/admin-ui/realm-settings`, 14,037 LOC: Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles.
-  - `ts/apps/admin-ui/identity-providers`, 6,191 LOC: Provides admin UI for listing and configuring identity providers, their settings, and mappers.
-  - `ts/libs/keycloak-admin-client`, 5,980 LOC: Provides the Keycloak admin client and TypeScript representations for administrative resources, users, roles, policies, and identity providers.
+  - `ts/apps/admin-ui/clients`, 19,036 LOC: Provides admin UI components for managing clients, permissions, policies, scopes, authentication, and keys.
+  - `ts/apps/admin-ui/realm-settings`, 14,037 LOC: Provides administration screens for realm and client settings, user profiles, attributes, themes, and key providers.
+  - `ts/apps/admin-ui/identity-providers`, 6,191 LOC: Provides administration screens for identity providers, their settings, credential options, and mapper configuration.
+  - `ts/libs/keycloak-admin-client`, 5,980 LOC: Provides the Keycloak admin client and representation types for users, roles, resources, policies, and identity providers.
 - Most changed in the last year: `ts/apps/admin-ui/clients` (147 file changes), `ts/apps/admin-ui/realm-settings` (120 file changes), `ts/apps/admin-ui/identity-providers` (101 file changes)
 - Strongest connections: `ts/apps/admin-ui/clients` → `ts/apps/admin-ui/components` (142 imports), `ts/apps/admin-ui/clients` → `ts/apps/admin-ui` (108 imports), `ts/apps/admin-ui/realm-settings` → `ts/apps/admin-ui/components` (86 imports)
 
+**JavaScript**: 5 modules, 18 files, 1,597 lines of code (dependencies matched by unique class and function names, not by resolving imports)
+
+- Largest feature modules:
+  - `javascript/themes`, 871 LOC: Provides theme scripts for user profiles, authentication, WebAuthn, passwords, and number formatting.
+  - `javascript/misc`, 404 LOC: Provides a script for migrating login themes from PF5 to PF6.
+  - `javascript/js/apps`, 256 LOC: Provides scripts for creating Keycloak themes and starting a server.
+  - `javascript/js/themes-vendor`, 55 LOC: Provides a web crypto shim and a script for rewriting imports.
+- Most changed in the last year: `javascript/themes` (10 file changes), `javascript/js/apps` (5 file changes), `javascript/js/themes-vendor` (2 file changes)
+- Strongest connections: `javascript/js/apps` → `javascript/misc` (1 imports)
+
 ## Main modules
 
-The 15 largest of 120 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).
+The 15 largest of 125 modules. Depends on / used by count other modules; instability is depends-on / (depends-on + used-by), 0 = stable core, 1 = leaf. Documented is the share of public methods with a doc comment (overrides and lifecycle hooks not counted).
 
 | Module | What it does | Files | LOC | Depends on | Used by | Instability | Commits (12 mo) | Documented |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -245,12 +255,12 @@ The 15 largest of 120 modules. Depends on / used by count other modules; instabi
 | `java/protocol` | Implements login protocols, token management, and protocol mappers for OIDC and SAML. | 532 | 46,150 | 42 | 18 | 0.70 | 1,186 | 13% |
 | `java/authentication` | This module provides authentication flows, authenticators, and required-action components. | 221 | 21,318 | 39 | 16 | 0.71 | 280 | 26% |
 | `java/storage` | Provides user-storage and LDAP providers, models, queries, and related classes. | 195 | 20,304 | 32 | 21 | 0.60 | 167 | 21% |
-| `ts/apps/admin-ui/clients` | Provides admin UI for managing clients, client scopes, permissions, policies, authentication settings, and keys. | 128 | 19,036 | 10 | 11 | 0.48 | 147 |  |
+| `ts/apps/admin-ui/clients` | Provides admin UI components for managing clients, permissions, policies, scopes, authentication, and keys. | 128 | 19,036 | 10 | 11 | 0.48 | 147 |  |
 | `java/authorization` | This module provides authorization components for resources, scopes, policies, and permissions. | 180 | 16,414 | 21 | 12 | 0.64 | 172 | 35% |
 | `java/saml` | Provides SAML parsing, processing utilities, constants, and supporting components. | 180 | 15,602 | 3 | 10 | 0.23 | 41 | 54% |
 | `java/quarkus` | Provides configuration mapping, environment and command support, persisted configuration, and a Quarkus session factory. | 159 | 14,800 | 32 | 0 | 1.00 | 316 | 12% |
 | `java/representations` | Provides representations for tokens and client, realm, policy, resource, protocol-mapper, and role data. | 224 | 14,550 | 11 | 39 | 0.22 | 156 | 2% |
-| `ts/apps/admin-ui/realm-settings` | Provides admin UI components for configuring realm settings, client policies and profiles, attributes, themes, keys, and user profiles. | 94 | 14,037 | 10 | 4 | 0.71 | 120 |  |
+| `ts/apps/admin-ui/realm-settings` | Provides administration screens for realm and client settings, user profiles, attributes, themes, and key providers. | 94 | 14,037 | 10 | 4 | 0.71 | 120 |  |
 | `java/broker` | This module provides identity-provider components and configuration for brokered identities, including OAuth2 and social providers. | 118 | 12,322 | 28 | 11 | 0.72 | 225 | 13% |
 | `java/ssf` | Provides SSF stream configuration, event, security-token, and transmitter classes and components. | 154 | 12,264 | 25 | 0 | 1.00 | 148 | 29% |
 | `java/client` | This module provides command-line client utilities, configuration, and client-type handling. | 109 | 9,769 | 7 | 2 | 0.78 | 74 | 2% |
@@ -265,9 +275,9 @@ Monthly averages for the 24 months before 2025-03-01 and the 21 months since. De
 | | Before | Since |
 |---|---:|---:|
 | Commits per month | 257 | 255 |
-| Code lines added per month | 9,817 | 13,817 |
+| Code lines added per month | 9,790 | 13,809 |
 | Test lines added per month | 6,149 | 21,531 |
-| Commit size, 90th percentile (lines) | 309 | 276 |
+| Commit size, 90th percentile (lines) | 310 | 278 |
 | Commits over 1,000 lines per month | 3.3 | 2.3 |
 
 185 of 28,090 commits name an AI tool in their metadata (copilot 162, claude 22, cursor 3). That is a lower bound: most AI-assisted commits carry no marker.
@@ -275,7 +285,7 @@ Agent instruction files: 6, the first (`.github/copilot-instructions.md`) added 
 
 ## Before and after 2025-03-01
 
-Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 406,308 → 522,135 lines of code, 107 → 120 modules, 29,912 → 37,909 dependencies. Signals, not proof; code is described as changed since the cutoff, never as written by AI.
+Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 407,397 → 523,487 lines of code, 111 → 125 modules, 29,914 → 37,915 dependencies. Signals, not proof; code is described as changed since the cutoff, never as written by AI.
 
 | Change | Measured | Against the pull requests' goals |
 |---|---|---|
@@ -303,16 +313,16 @@ Same analysis on `cc4a413` (2025-02-28) and `94ec569` (2026-11-27): 406,308 → 
 | SsfAdminResource: new file, now hotspot #48 | Degradation |  |
 | Attribute: new file, now hotspot #49 | Degradation |  |
 | OID4VCLoginProtocolFactory: hotspot rank 585 → 44 | Degradation |  |
-| DatabasePropertyMappers: hotspot rank 366 → 22 | Degradation |  |
-| details/ScopeForm.tsx: hotspot rank 303 → 10 | Degradation |  |
+| DatabasePropertyMappers: hotspot rank 368 → 22 | Degradation |  |
+| details/ScopeForm.tsx: hotspot rank 304 → 10 | Degradation |  |
 | Commits per month: 257 → 255 | Neutral |  |
-| Code lines added per month: 9,817 → 13,817 | Neutral |  |
-| Commit size, 90th percentile (lines): 309 → 276 | Improvement |  |
+| Code lines added per month: 9,790 → 13,809 | Neutral |  |
+| Commit size, 90th percentile (lines): 310 → 278 | Improvement |  |
 | Commits over 1,000 lines per month: 3.3 → 2.3 | Improvement |  |
 | Test lines added per code line: 0.63 → 1.56 | Improvement |  |
 | Commits naming an AI tool: 0.0% → 3.5% | Neutral |  |
 | Commits that fix bugs (by message): 12.6% → 17.3% | Degradation |  |
-| 44 of the 318 largest files (≥ 282 LOC) were created after 2025-03-01 | Neutral |  |
+| 45 of the 319 largest files (≥ 282 LOC) were created after 2025-03-01 | Neutral |  |
 | Duplicated code: 8.6% → 7.4% | Improvement |  |
 | Documented public methods in the most-used classes: 25.0% → 25.5% | Neutral |  |
 | Endpoints: 979 → 1,162, authorization checked in code | Neutral |  |
@@ -352,10 +362,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,696 | 6,358 (4,300) | $0.0056 |
-| Module descriptions | 12 | 15,735 | 7,050 (3,918) | $0.0066 |
+| Headline assessments | 10 | 14,696 | 5,753 (3,808) | $0.0052 |
+| Module descriptions | 13 | 16,144 | 6,918 (3,690) | $0.0065 |
 | Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
-| Total | 31 | 34,708 | 15,907 (9,942) | $0.0142 |
+| Total | 32 | 35,117 | 15,170 (9,222) | $0.0138 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

@@ -9,13 +9,22 @@ TEST_DIRS = {
 }
 ASSET_DIRS = {"assets", "fonts", "images", "img"}
 DOC_DIRS = {"docs", "documentation"}
+EXAMPLE_DIRS = {"examples", "example", "samples", "sample", "demo", "demos"}
 GENERATED_DIRS = {"generated", "__generated__"}
 CI_DIRS = {".github", ".gitlab", ".circleci"}
 TEMPLATE_PATHS = ("src/main/resources/templates/",)
 PRODUCTION_ROOT = "src/main/"
 
-TEST_FILE = re.compile(r"(\.(spec|test)\.[cm]?[jt]sx?$)|((Test|Tests|IT|TestCase)\.(java|kt)$)")
+TEST_FILE = re.compile(
+    r"(\.(spec|test)\.[cm]?[jt]sx?$)|((Test|Tests|IT|TestCase)\.(java|kt|cs|scala|swift|php)$)"
+    r"|(_test\.(go|py|rb|c|cc|cpp|exs?)$)|(^test_.+\.py$)|(_spec\.rb$)|(^conftest\.py$)"
+)
 GENERATED_FILE = re.compile(r"(\.min\.(js|css)$)|(\.generated\.\w+$)|(_pb2\.py$)|(\.pb\.go$)")
+TOOL_CONFIG = re.compile(
+    r"^(eslint|prettier|webpack|vite|vitest|rollup|jest|karma|babel|postcss|tailwind|stylelint|commitlint|"
+    r"playwright|cypress|esbuild|tsup|lint-staged|metro|gulpfile|gruntfile)([.-][\w.-]*)?\.[cm]?[jt]s$",
+    re.IGNORECASE,
+)
 
 NON_CODE_LANGUAGES = {
     "JSON", "JSONL", "YAML", "XML", "XML Schema", "SVG", "Markdown", "Plain Text", "Text", "CSV",
@@ -30,6 +39,7 @@ DIR_RULES = (
     ("test", TEST_DIRS),
     ("asset", ASSET_DIRS),
     ("docs", DOC_DIRS),
+    ("example", EXAMPLE_DIRS),
     ("ci", CI_DIRS),
 )
 
@@ -41,7 +51,7 @@ def exclusion_reason(path: str, language: str) -> str | None:
     parts = [p.lower() for p in path.split("/")[:-1]]
     module_parts = parts[:_source_root(parts)] if production else parts
     for reason, dirs in DIR_RULES:
-        scope = module_parts if reason in ("build", "test") else parts
+        scope = module_parts if reason in ("build", "test", "example") else parts
         if any(p in dirs for p in scope):
             return reason
     filename = path.rsplit("/", 1)[-1]
@@ -51,6 +61,8 @@ def exclusion_reason(path: str, language: str) -> str | None:
         return "test"
     if GENERATED_FILE.search(filename):
         return "generated"
+    if TOOL_CONFIG.match(filename):
+        return "build"
     if language in NON_CODE_LANGUAGES:
         return "non-code"
     return None

@@ -3,70 +3,70 @@
     "busiest": [
       {
         "churn": 500,
-        "description": "Provides course models, management services, course navigation, and course components.",
+        "description": "Manages courses, course navigation, storage, participation, and related components and services.",
         "id": "ts/course"
       },
       {
         "churn": 490,
-        "description": "Provides exercise, submission, result, and participation models, services, and components.",
+        "description": "Provides exercise, participation, submission, and result models, services, and components.",
         "id": "ts/exercise"
       },
       {
         "churn": 462,
-        "description": "Supports programming exercises and submissions, including code editing, tests, build configuration, and participation services.",
+        "description": "Provides programming exercise, submission, participation, and code-editor models, services, and components.",
         "id": "ts/programming"
       }
     ],
     "core": [
       {
-        "description": "Provides shared utilities, UI elements, services, and models.",
+        "description": "Provides shared utilities, UI elements, and services for application features.",
         "fan_in": 33,
         "id": "ts/foundation",
         "instability": 0.283
       },
       {
-        "description": "Provides reusable buttons, tooltips, inputs, messages, tables, dialogs, and related UI components.",
+        "description": "Provides TUM AET UI components, directives, services, and related exports.",
         "fan_in": 33,
         "id": "ts/packages/tum-aet-ui",
         "instability": 0.0
       },
       {
-        "description": "Provides account and profile services, shared application services, models, components, and routes.",
+        "description": "Provides shared account, profile, routing, error handling, theme, and search services and components.",
         "fan_in": 31,
         "id": "ts/core",
         "instability": 0.326
       },
       {
-        "description": "Provides exercise, submission, result, and participation models, services, and components.",
+        "description": "Provides exercise, participation, submission, and result models, services, and components.",
         "fan_in": 26,
         "id": "ts/exercise",
         "instability": 0.458
       }
     ],
     "endpoints": [],
-    "files": 2422,
+    "files": 2417,
     "lang": "ts",
     "largest": [
       {
-        "description": "Provides course models, management services, course navigation, and course components.",
+        "description": "Manages courses, course navigation, storage, participation, and related components and services.",
         "files": 158,
         "id": "ts/course",
         "loc": 31209
       },
       {
-        "description": "Supports programming exercises and submissions, including code editing, tests, build configuration, and participation services.",
+        "description": "Provides programming exercise, submission, participation, and code-editor models, services, and components.",
         "files": 195,
         "id": "ts/programming",
         "loc": 29705
       },
       {
-        "description": "Provides exam and participation models, management services, and exam components.",
+        "description": "Manages exams, exercise groups, student participation, submissions, and exam results.",
         "files": 139,
         "id": "ts/exam",
         "loc": 24895
       },
       {
-        "description": "Provides conversation and post models, communication services, and chat components.",
+        "description": "Manages conversations, chats, posts, and related components and services.",
         "files": 119,
         "id": "ts/communication",
         "loc": 23092
@@ -92,48 +92,50 @@
         "target": "ts/foundation"
       }
     ],
-    "loc": 346419,
-    "modules": 38
+    "loc": 346255,
+    "modules": 36,
+    "name": "TypeScript",
+    "precision": "precise"
   },
   {
     "busiest": [
       {
         "churn": 579,
-        "description": "Provides shared domain, repository, service, configuration, and DTO infrastructure, including authorization and feature-usage types.",
+        "description": "Provides shared domain types, configuration, services, repositories, and exceptions.",
         "id": "java/core"
       },
       {
         "churn": 549,
-        "description": "Provides programming exercises, submissions, repositories, and related services, web endpoints, and data transfer objects.",
+        "description": "Manages programming exercises, submissions, participations, repositories, build configurations, and test cases.",
         "id": "java/programming"
       },
       {
         "churn": 447,
-        "description": "Provides exercise, participation, submission, and team types, with related repositories, services, DTOs, and web endpoints.",
+        "description": "Manages exercises, participation, submissions, teams, and their related services and data transfer objects.",
         "id": "java/exercise"
       }
     ],
     "core": [
       {
-        "description": "Provides shared domain, repository, service, configuration, and DTO infrastructure, including authorization and feature-usage types.",
+        "description": "Provides shared domain types, configuration, services, repositories, and exceptions.",
         "fan_in": 33,
         "id": "java/core",
         "instability": 0.431
       },
       {
-        "description": "Manages course domain types, configuration, services, repositories, and course-related DTOs and web endpoints.",
+        "description": "Manages courses, their configuration, repositories, services, and related data transfer objects.",
         "fan_in": 28,
         "id": "java/course",
         "instability": 0.451
       },
       {
-        "description": "Manages users, organizations, authorities, user preferences, account creation, login, and user activity.",
+        "description": "Manages user accounts, user-related services, repositories, preferences, and authentication data.",
         "fan_in": 27,
         "id": "java/account",
         "instability": 0.372
       },
       {
-        "description": "Provides exercise, participation, submission, and team types, with related repositories, services, DTOs, and web endpoints.",
+        "description": "Manages exercises, participation, submissions, teams, and their related services and data transfer objects.",
         "fan_in": 27,
         "id": "java/exercise",
         "instability": 0.471
@@ -157,25 +159,25 @@
     "lang": "java",
     "largest": [
       {
-        "description": "Provides Hyperion generation, prompt, chat, verification, and job services with related configuration, domain types, and DTOs.",
+        "description": "Provides services and data structures for generation jobs, prompts, and specification-fidelity and agent-verification reports.",
         "files": 411,
         "id": "java/hyperion",
         "loc": 41906
       },
       {
-        "description": "Provides programming exercises, submissions, repositories, and related services, web endpoints, and data transfer objects.",
+        "description": "Manages programming exercises, submissions, participations, repositories, build configurations, and test cases.",
         "files": 267,
         "id": "java/programming",
         "loc": 24740
       },
       {
-        "description": "Models and manages assessment results, feedback, grading criteria, grading scales, and complaints.",
+        "description": "Models and manages assessment results, feedback, grading criteria, scales, and complaints.",
         "files": 216,
         "id": "java/assessment",
         "loc": 15987
       },
       {
-        "description": "Models and manages course competencies, prerequisites, learning-object links, and competency progress.",
+        "description": "Manages course competencies, prerequisites, learning-object links, and competency progress through domain, service, and API types.",
         "files": 216,
         "id": "java/atlas",
         "loc": 15010
@@ -202,6 +204,194 @@
       }
     ],
     "loc": 305934,
-    "modules": 36
+    "modules": 36,
+    "name": "Java",
+    "precision": "precise"
+  },
+  {
+    "busiest": [
+      {
+        "churn": 38,
+        "description": "Provides code-coverage utilities, checks, and badge computation.",
+        "id": "javascript/supporting_scripts/code-coverage"
+      },
+      {
+        "churn": 34,
+        "description": "Provides custom ESLint rules.",
+        "id": "javascript/config/eslint"
+      },
+      {
+        "churn": 15,
+        "description": "Provides client scripts for builds, affected tests, dependency checks, UI-import migration, and style comparisons.",
+        "id": "javascript/supporting_scripts/client"
+      }
+    ],
+    "core": [
+      {
+        "description": "Provides custom ESLint rules.",
+        "fan_in": 3,
+        "id": "javascript/config/eslint",
+        "instability": 0.25
+      },
+      {
+        "description": "Provides code-coverage utilities, checks, and badge computation.",
+        "fan_in": 2,
+        "id": "javascript/supporting_scripts/code-coverage",
+        "instability": 0.0
+      }
+    ],
+    "endpoints": [],
+    "files": 78,
+    "lang": "javascript",
+    "largest": [
+      {
+        "description": "Provides HTTP-client-based scripts for course setup and course-related resources and activities.",
+        "files": 14,
+        "id": "javascript/supporting_scripts/course-scripts",
+        "loc": 2676
+      },
+      {
+        "description": "Provides client scripts for builds, affected tests, dependency checks, UI-import migration, and style comparisons.",
+        "files": 16,
+        "id": "javascript/supporting_scripts/client",
+        "loc": 2111
+      },
+      {
+        "description": "Provides repository support scripts for client-version syncing, SBOM processing, UI reference pages, and change-detection analysis.",
+        "files": 6,
+        "id": "javascript/supporting_scripts",
+        "loc": 727
+      },
+      {
+        "description": "Discovers route entries and analyzes and compares eager-loading chunks.",
+        "files": 3,
+        "id": "javascript/supporting_scripts/chunk-eager-loading",
+        "loc": 584
+      }
+    ],
+    "links": [
+      {
+        "files": 2,
+        "imports": 2,
+        "source": "javascript/supporting_scripts/client",
+        "target": "javascript/config/eslint"
+      },
+      {
+        "files": 1,
+        "imports": 1,
+        "source": "javascript/config/eslint",
+        "target": "javascript/supporting_scripts/code-coverage"
+      },
+      {
+        "files": 1,
+        "imports": 1,
+        "source": "javascript/packages",
+        "target": "javascript/config/eslint"
+      }
+    ],
+    "loc": 11176,
+    "modules": 12,
+    "name": "JavaScript",
+    "precision": "names"
+  },
+  {
+    "busiest": [
+      {
+        "churn": 26,
+        "description": "Provides scripts for repository checks, documentation and reference analysis, module selection, and architecture diagrams.",
+        "id": "python/supporting_scripts"
+      },
+      {
+        "churn": 25,
+        "description": "Provides scripts for benchmarking consistency checks across exercises, courses, and merge requests.",
+        "id": "python/hyperion"
+      },
+      {
+        "churn": 19,
+        "description": "Provides scripts for exercise image assembly, offline use, phases, and synchronization checks.",
+        "id": "python/exercise_images"
+      }
+    ],
+    "core": [
+      {
+        "description": "Provides scripts for repository checks, documentation and reference analysis, module selection, and architecture diagrams.",
+        "fan_in": 4,
+        "id": "python/supporting_scripts",
+        "instability": 0.2
+      }
+    ],
+    "endpoints": [],
+    "files": 56,
+    "lang": "python",
+    "largest": [
+      {
+        "description": "Provides scripts for database schema state, verification, and baseline handling.",
+        "files": 4,
+        "id": "python/liquibase",
+        "loc": 1588
+      },
+      {
+        "description": "Provides scripts for benchmarking consistency checks across exercises, courses, and merge requests.",
+        "files": 10,
+        "id": "python/hyperion",
+        "loc": 1350
+      },
+      {
+        "description": "Provides scripts for exercise image assembly, offline use, phases, and synchronization checks.",
+        "files": 6,
+        "id": "python/exercise_images",
+        "loc": 924
+      },
+      {
+        "description": "Provides scripts for creating and managing courses, users, programming exercises, and results.",
+        "files": 11,
+        "id": "python/course-scripts/quick-course-setup",
+        "loc": 526
+      }
+    ],
+    "links": [
+      {
+        "files": 2,
+        "imports": 2,
+        "source": "python/supporting_scripts",
+        "target": "python/exercise_images"
+      },
+      {
+        "files": 1,
+        "imports": 1,
+        "source": "python/code-coverage",
+        "target": "python/supporting_scripts"
+      },
+      {
+        "files": 1,
+        "imports": 1,
+        "source": "python/database_approval_check",
+        "target": "python/course-scripts/quick-course-setup"
+      }
+    ],
+    "loc": 10451,
+    "modules": 11,
+    "name": "Python",
+    "precision": "names"
+  },
+  {
+    "busiest": [],
+    "core": [],
+    "endpoints": [],
+    "files": 1,
+    "lang": "groovy",
+    "largest": [
+      {
+        "description": "Disables CSRF in Jenkins.",
+        "files": 1,
+        "id": "groovy/jenkins",
+        "loc": 3
+      }
+    ],
+    "links": [],
+    "loc": 3,
+    "modules": 1,
+    "name": "Groovy",
+    "precision": "names"
   }
 ]

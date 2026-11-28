@@ -3,41 +3,41 @@
     "busiest": [
       {
         "churn": 541,
-        "description": "Provides components and services for browsing, searching, viewing, and installing IoT Hub items.",
+        "description": "Provides IoT Hub browsing, search, item details, installation dialogs, and related actions.",
         "id": "ts/modules/home/components/iot-hub"
       },
       {
         "churn": 361,
-        "description": "Provides shared widget-library components and models for settings, keys, charts, maps, and tables.",
+        "description": "Provides reusable widget components and models for styling, data keys, charts, maps, and tables.",
         "id": "ts/modules/home/components/widget/lib"
       },
       {
         "churn": 206,
-        "description": "Provides shared models for entities, security, pagination, telemetry, and widget settings.",
+        "description": "Provides shared models for entities, data, security, widgets, and related concepts.",
         "id": "ts/shared/models"
       }
     ],
     "core": [
       {
-        "description": "Provides shared core services, state, utilities, authentication selectors, notification actions, and widget and entity support.",
+        "description": "Provides core application state, utilities, services, models, and actions.",
         "fan_in": 62,
         "id": "ts/core",
         "instability": 0.162
       },
       {
-        "description": "Provides shared models for entities, security, pagination, telemetry, and widget settings.",
+        "description": "Provides shared models for entities, data, security, widgets, and related concepts.",
         "fan_in": 61,
         "id": "ts/shared/models",
         "instability": 0.153
       },
       {
-        "description": "Provides reusable UI components, dialogs, and related services for shared interfaces.",
+        "description": "Provides reusable shared UI components and services.",
         "fan_in": 59,
         "id": "ts/shared/components",
         "instability": 0.192
       },
       {
-        "description": "Provides pipes for displaying, formatting, translating, and checking values.",
+        "description": "Provides shared UI pipes for formatting, transforming, and displaying values.",
         "fan_in": 49,
         "id": "ts/shared/pipe",
         "instability": 0.058
@@ -48,25 +48,25 @@
     "lang": "ts",
     "largest": [
       {
-        "description": "Provides shared widget-library components and models for settings, keys, charts, maps, and tables.",
+        "description": "Provides reusable widget components and models for styling, data keys, charts, maps, and tables.",
         "files": 440,
         "id": "ts/modules/home/components/widget/lib",
         "loc": 125506
       },
       {
-        "description": "Provides components for configuring widget datasources, time windows, data keys, and actions.",
+        "description": "Provides widget configuration interfaces for datasources, data keys, time windows, and widget-specific settings.",
         "files": 60,
         "id": "ts/modules/home/components/widget/config",
         "loc": 21007
       },
       {
-        "description": "Provides agent pages, profile and application wizards, event-progress components, metrics components, and related utilities and services.",
+        "description": "Provides agent-related components, services, and utilities, including profile and app wizards, metrics, and event progress.",
         "files": 77,
         "id": "ts/modules/home/pages/agent",
         "loc": 16047
       },
       {
-        "description": "Provides rule-node configuration components and models for mappings, relations, credentials, alarms, and timeseries.",
+        "description": "Provides configuration interfaces and models for rule nodes, including actions, mappings, relations, and message metadata.",
         "files": 117,
         "id": "ts/modules/home/components/rule-node",
         "loc": 15706
@@ -93,7 +93,9 @@
       }
     ],
     "loc": 488363,
-    "modules": 75
+    "modules": 75,
+    "name": "TypeScript",
+    "precision": "precise"
   },
   {
     "busiest": [
@@ -169,7 +171,7 @@
         "loc": 25837
       },
       {
-        "description": "Provides transport components and services for LwM2M and MQTT device communication.",
+        "description": "Provides transport-related clients, contexts, handlers, configuration, and services, including LwM2M and MQTT components.",
         "files": 265,
         "id": "java/transport",
         "loc": 23118
@@ -202,6 +204,94 @@
       }
     ],
     "loc": 383456,
-    "modules": 102
+    "modules": 102,
+    "name": "Java",
+    "precision": "precise"
+  },
+  {
+    "busiest": [
+      {
+        "churn": 7,
+        "description": "Contains installation, SBOM-checking, and Chromium scripts for the web report.",
+        "id": "javascript/msa/web-report"
+      },
+      {
+        "churn": 2,
+        "description": "Contains a tool for generating a Yarn software bill of materials.",
+        "id": "javascript/tools"
+      },
+      {
+        "churn": 1,
+        "description": "Provides scripts for UI build compression, TBEL mode, icon metadata, type generation, and proxy configuration.",
+        "id": "javascript/ui-ngx"
+      }
+    ],
+    "core": [],
+    "endpoints": [],
+    "files": 13,
+    "lang": "javascript",
+    "largest": [
+      {
+        "description": "Provides scripts for UI build compression, TBEL mode, icon metadata, type generation, and proxy configuration.",
+        "files": 5,
+        "id": "javascript/ui-ngx",
+        "loc": 958
+      },
+      {
+        "description": "Provides the JavaScript AI summary module.",
+        "files": 1,
+        "id": "javascript/application",
+        "loc": 382
+      },
+      {
+        "description": "Contains a tool for generating a Yarn software bill of materials.",
+        "files": 1,
+        "id": "javascript/tools",
+        "loc": 258
+      },
+      {
+        "description": "Contains installation, SBOM-checking, and Chromium scripts for the web report.",
+        "files": 3,
+        "id": "javascript/msa/web-report",
+        "loc": 212
+      }
+    ],
+    "links": [],
+    "loc": 1888,
+    "modules": 7,
+    "name": "JavaScript",
+    "precision": "names"
+  },
+  {
+    "busiest": [
+      {
+        "churn": 30,
+        "description": "Checks Python files for license headers.",
+        "id": "python/license-headers"
+      }
+    ],
+    "core": [],
+    "endpoints": [],
+    "files": 6,
+    "lang": "python",
+    "largest": [
+      {
+        "description": "Checks Python files for license headers.",
+        "files": 1,
+        "id": "python/license-headers",
+        "loc": 1499
+      },
+      {
+        "description": "Contains YAML checking and MQTT client and telemetry-sending scripts.",
+        "files": 5,
+        "id": "python/python",
+        "loc": 173
+      }
+    ],
+    "links": [],
+    "loc": 1672,
+    "modules": 2,
+    "name": "Python",
+    "precision": "names"
   }
 ]

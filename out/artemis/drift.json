@@ -1,10 +1,10 @@
 {
   "after": {
     "date": "2026-11-27",
-    "edges": 41050,
-    "files": 6728,
-    "loc": 652353,
-    "modules": 74,
+    "edges": 41143,
+    "files": 6858,
+    "loc": 673819,
+    "modules": 96,
     "sha": "d8fc4519563de28366e80edd77d2020a2c7a5157"
   },
   "architecture": [
@@ -138,20 +138,20 @@
     },
     {
       "facts": [
-        "ts/packages/tum-aet-ui did not exist before; it now has 191 files and 13,679 LOC",
+        "ts/packages/tum-aet-ui did not exist before; it now has 188 files and 13,613 LOC",
         "used by 33 modules, depends on 0"
       ],
       "id": "module-growth:ts/packages/tum-aet-ui",
       "kind": "module-growth",
       "metrics": {
-        "delta": 13679,
-        "loc_after": 13679,
+        "delta": 13613,
+        "loc_after": 13613,
         "loc_before": 0
       },
       "nodes": [
         "ts/packages/tum-aet-ui"
       ],
-      "title": "New module ts/packages/tum-aet-ui: 13,679 LOC since the cutoff",
+      "title": "New module ts/packages/tum-aet-ui: 13,613 LOC since the cutoff",
       "verdict": "neutral"
     },
     {
@@ -524,10 +524,10 @@
   ],
   "before": {
     "date": "2025-02-28",
-    "edges": 20558,
-    "files": 3503,
-    "loc": 346505,
-    "modules": 52,
+    "edges": 20573,
+    "files": 3527,
+    "loc": 348061,
+    "modules": 60,
     "sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52"
   },
   "cutoff": "2025-03-01",
@@ -676,6 +676,24 @@
     },
     {
       "facts": [
+        "did not exist before; 896 LOC changed in 13 commits in the last year"
+      ],
+      "id": "emerging-hotspot:supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+      "kind": "emerging-hotspot",
+      "metrics": {
+        "churn": 13,
+        "loc": 896,
+        "rank_after": 43,
+        "rank_before": null
+      },
+      "nodes": [
+        "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs"
+      ],
+      "title": "local-pr-coverage/local-pr-coverage.mjs: new file, now hotspot #43",
+      "verdict": "degradation"
+    },
+    {
+      "facts": [
         "changes in the year before each snapshot: 3 → 17 commits",
         "size: 135 → 1,197 LOC",
         "moved from src/main/webapp/app/overview/course-lectures/attachment-unit/attachment-unit.component.ts"
@@ -686,12 +704,12 @@
         "churn": 17,
         "loc": 1197,
         "rank_after": 20,
-        "rank_before": 598
+        "rank_before": 600
       },
       "nodes": [
         "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts"
       ],
-      "title": "AttachmentVideoUnitComponent: hotspot rank 598 → 20",
+      "title": "AttachmentVideoUnitComponent: hotspot rank 600 → 20",
       "verdict": "degradation"
     },
     {
@@ -732,26 +750,6 @@
       ],
       "title": "IrisChatService: hotspot rank 221 → 10",
       "verdict": "degradation"
-    },
-    {
-      "facts": [
-        "changes in the year before each snapshot: 11 → 23 commits",
-        "size: 202 → 1,260 LOC",
-        "moved from src/main/webapp/app/exercises/programming/manage/code-editor/code-editor-instructor-and-editor-container.component.ts"
-      ],
-      "id": "emerging-hotspot:src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
-      "kind": "emerging-hotspot",
-      "metrics": {
-        "churn": 23,
-        "loc": 1260,
-        "rank_after": 11,
-        "rank_before": 171
-      },
-      "nodes": [
-        "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts"
-      ],
-      "title": "CodeEditorInstructorAndEditorContainerComponent: hotspot rank 171 → 11",
-      "verdict": "degradation"
     }
   ],
   "signals": [
@@ -772,62 +770,62 @@
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 16,431; 21 months since: 47,326"
+        "24 months before 2025-03-01: 16,404; 21 months since: 47,124"
       ],
       "id": "signal:code-added-per-month",
       "kind": "signal",
       "metrics": {
-        "after": 47325.6667,
-        "before": 16430.6667,
-        "change": 1.8803
+        "after": 47124.4286,
+        "before": 16403.5833,
+        "change": 1.8728
       },
       "nodes": [],
-      "title": "Code lines added per month: 16,431 → 47,326",
+      "title": "Code lines added per month: 16,404 → 47,124",
       "verdict": "neutral"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 763; 21 months since: 1,454"
+        "24 months before 2025-03-01: 773; 21 months since: 1,487"
       ],
       "id": "signal:commit-size-p90",
       "kind": "signal",
       "metrics": {
-        "after": 1454.2857,
-        "before": 763.1667,
-        "change": 0.9056
+        "after": 1486.7143,
+        "before": 773.0833,
+        "change": 0.9231
       },
       "nodes": [],
-      "title": "Commit size, 90th percentile (lines): 763 → 1,454",
+      "title": "Commit size, 90th percentile (lines): 773 → 1,487",
       "verdict": "degradation"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 5.9; 21 months since: 16.4"
+        "24 months before 2025-03-01: 5.8; 21 months since: 16.4"
       ],
       "id": "signal:large-commits",
       "kind": "signal",
       "metrics": {
         "after": 16.4286,
-        "before": 5.875,
-        "change": 1.7964
+        "before": 5.8333,
+        "change": 1.8163
       },
       "nodes": [],
-      "title": "Commits over 1,000 lines per month: 5.9 → 16.4",
+      "title": "Commits over 1,000 lines per month: 5.8 → 16.4",
       "verdict": "degradation"
     },
     {
       "facts": [
-        "24 months before 2025-03-01: 0.65; 21 months since: 0.97"
+        "24 months before 2025-03-01: 0.65; 21 months since: 0.98"
       ],
       "id": "signal:test-ratio",
       "kind": "signal",
       "metrics": {
-        "after": 0.971,
-        "before": 0.6519,
-        "change": 0.4894
+        "after": 0.9769,
+        "before": 0.653,
+        "change": 0.496
       },
       "nodes": [],
-      "title": "Test lines added per code line: 0.65 → 0.97",
+      "title": "Test lines added per code line: 0.65 → 0.98",
       "verdict": "improvement"
     },
     {
@@ -867,9 +865,9 @@
       "id": "signal:large-new-files",
       "kind": "signal",
       "metrics": {
-        "new": 137,
-        "older": 202,
-        "threshold": 381
+        "new": 146,
+        "older": 198,
+        "threshold": 386
       },
       "nodes": [
         "src/main/webapp/app/hyperion/variants/exercise-variant-ai-modal-wizard.component.ts",
@@ -882,50 +880,50 @@
         "src/main/webapp/app/tutorialgroup/shared/tutorial-group-detail/tutorial-group-detail.component.ts",
         "src/main/webapp/app/exercise/review/review-comment-thread-widget/review-comment-thread-widget.component.ts",
         "src/main/java/de/tum/cit/aet/artemis/admin/service/export/CourseStudentDataExportService.java",
+        "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
         "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/persistence/GenerationPersistenceService.java",
+        "supporting_scripts/select_server_test_modules.py",
         "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
         "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/GenerationAttemptLoop.java",
         "src/main/java/de/tum/cit/aet/artemis/hyperion/runtime/agent/AgentLoopRunner.java",
         "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/orchestration/StagedGenerationRunner.java",
         "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/verification/StageChecks.java",
         "src/main/webapp/app/communication/message-editor/message-editor-dom.ts",
-        "src/main/webapp/app/hyperion/exercise-generation/hyperion-generation-activity.facade.ts",
-        "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
-        "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecificationReviewCritic.java"
+        "src/main/webapp/app/hyperion/exercise-generation/hyperion-generation-activity.facade.ts"
       ],
-      "title": "137 of the 339 largest files (≥ 381 LOC) were created after 2025-03-01",
+      "title": "146 of the 344 largest files (≥ 386 LOC) were created after 2025-03-01",
       "verdict": "neutral"
     },
     {
       "facts": [
-        "4,154 of 162,457 lines before, 2,279 of 332,886 now",
-        "115 of 221 current clones involve a file created after 2025-03-01"
+        "4,154 of 163,993 lines before, 2,540 of 352,477 now",
+        "124 of 230 current clones involve a file created after 2025-03-01"
       ],
       "id": "signal:duplication",
       "kind": "signal",
       "metrics": {
-        "after": 0.0068,
-        "before": 0.0256,
-        "new_clones": 115
+        "after": 0.0072,
+        "before": 0.0253,
+        "new_clones": 124
       },
       "nodes": [],
-      "title": "Duplicated code: 2.6% → 0.7%",
+      "title": "Duplicated code: 2.5% → 0.7%",
       "verdict": "improvement"
     },
     {
       "facts": [
         "before: 1,663 of 3,727 methods in 321 classes",
-        "now: 2,633 of 5,367 methods in 577 classes",
+        "now: 2,633 of 5,374 methods in 578 classes",
         "most-used = fan-in at or above the 90% percentile of its language"
       ],
       "id": "signal:core-doc-coverage",
       "kind": "signal",
       "metrics": {
-        "after": 0.4906,
+        "after": 0.49,
         "before": 0.4462
       },
       "nodes": [],
-      "title": "Documented public methods in the most-used classes: 44.6% → 49.1%",
+      "title": "Documented public methods in the most-used classes: 44.6% → 49.0%",
       "verdict": "improvement"
     },
     {
