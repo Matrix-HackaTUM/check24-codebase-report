@@ -14,20 +14,12 @@ PARSER_VERSION = 15
 CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
 
 
-def language_of(path: str, scc_language: str) -> str | None:
-    if path.endswith(".java"):
-        return "java"
-    if path.endswith((".ts", ".tsx")):
-        return None if path.endswith(".d.ts") else "ts"
-    return generic.language_key(scc_language)
-
-
 def run(out: Path, jobs: int | None = None) -> dict:
     meta = load_meta(out)
     root = Path(meta["checkout"])
     blobs = _blob_map(root, meta["sha"])
     inventory = read_json(out / "inventory.json")
-    lang_of = {f["file"]: language_of(f["file"], f["language"]) for f in inventory["files"] if f["file"] in blobs}
+    lang_of = {f["file"]: generic.language_key(f["language"]) for f in inventory["files"] if f["file"] in blobs}
     lang_of = {f: lang for f, lang in lang_of.items() if lang}
     files = sorted(lang_of)
 

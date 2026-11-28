@@ -1,6 +1,7 @@
 import re
 from functools import lru_cache
 
+PRECISE = {"Java": "java", "TypeScript": "ts"}
 GRAMMARS = {
     "Python": "python", "Go": "go", "Kotlin": "kotlin", "Rust": "rust", "C#": "csharp", "PHP": "php",
     "Ruby": "ruby", "JavaScript": "javascript", "JSX": "javascript", "Scala": "scala", "Swift": "swift",
@@ -61,6 +62,8 @@ def grammar_for(scc_language: str) -> str | None:
 def language_key(scc_language: str) -> str | None:
     if scc_language in NOT_CODE:
         return None
+    if scc_language in PRECISE:
+        return PRECISE[scc_language]
     return grammar_for(scc_language) or re.sub(r"[^a-z0-9]+", "_", scc_language.lower()).strip("_") or None
 
 
@@ -282,7 +285,7 @@ MIN_FUNCTION_NAME = 6
 
 
 def precision(lang: str) -> str:
-    if lang in ("java", "ts"):
+    if lang in PRECISE.values():
         return "precise"
     return "names" if _loads(lang) else "files"
 
