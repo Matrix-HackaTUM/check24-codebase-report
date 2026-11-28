@@ -125,7 +125,9 @@ Committed outputs per repository live in `out/<repo>/`: `report.md` (the quality
 | [keycloak/keycloak](out/keycloak/report.md) | `94ec569` | 529,764 | 145 (25 high) | 134 | 200,244 | 64,452 | $0.067 |
 | [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 867,627 | 189 (26 high) | 165 | 213,921 | 77,479 | $0.077 |
 
-Token usage counts every request behind the analysis (assessments for every medium and high
+All requests use `gpt-6-luna` through the CHECK24 hackathon gateway, which also prices them; the
+reports and the web app only say "LLM", and the model of every answer is kept in `findings.json`
+(`llm_model`) and `usage.json`. Token usage counts every request behind the analysis (assessments for every medium and high
 finding, the module descriptions, the before/after verdicts and the summary), whether it was answered fresh or from the cache, so it
 is the same on every rerun.
 

@@ -27,7 +27,7 @@ export function Orientation({ orientation, summary, onOpen, onClose }: Props) {
             <RichText text={summary.text} options={{ permalinkBase: null, files: [], numbers: true }} />
           </p>
           <p className="muted check-note">
-            Written by {summary.model} from the measured facts;{" "}
+            Written by an LLM from the measured facts;{" "}
             {summary.unverified_numbers.length + summary.unverified_symbols.length
               ? `not found in the facts: ${[...summary.unverified_numbers, ...summary.unverified_symbols].join(", ")}`
               : `${summary.numbers_checked} numbers and ${summary.symbols_checked} names checked`}

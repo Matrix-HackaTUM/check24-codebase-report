@@ -50,7 +50,7 @@ export function Evidence({ repo, finding: f, data, onClose }: Props) {
               <RichText text={f.llm_assessment} options={{ permalinkBase: base, files }} />
             </p>
             <footer>
-              Written by {f.llm_model ?? "an LLM"} at temperature 0 from the facts above and the code it was shown.
+              Written by an LLM at temperature 0 from the facts above and the code it was shown.
               <span
                 className={
                   f.llm_unverified_numbers?.length || f.llm_unverified_symbols?.length || f.llm_dropped_citations

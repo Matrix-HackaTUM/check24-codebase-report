@@ -138,7 +138,7 @@ function Section({ title, items, onOpenModule }: { title: string; items: Item[];
                   <Badge verdict={item.assessment.verdict} prefix="Against the PR goals" /> {item.assessment.reason}
                 </p>
                 <footer>
-                  Written by {item.assessment.model} at temperature 0 from the facts above and the pull requests below.
+                  Written by an LLM at temperature 0 from the facts above and the pull requests below.
                   {item.assessment.unverified_numbers.length > 0 && (
                     <span className="check warn">
                       Numbers not found in that input: {item.assessment.unverified_numbers.join(", ")}

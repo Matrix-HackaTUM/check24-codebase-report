@@ -173,7 +173,7 @@ def _summary_section(brief: dict | None) -> list[str]:
         "",
         _code_modules(_escape(brief["text"])),
         "",
-        f"Written by {brief['model']} from the measured facts in this report; {note}.",
+        f"Written by an LLM from the measured facts in this report; {note}.",
         "",
     ]
 
@@ -203,7 +203,7 @@ def _finding_section(f: dict, base: str | None) -> list[str]:
     lines.append("")
     if f.get("llm_assessment"):
         text = _link_code_refs(_escape(f["llm_assessment"]), base)
-        lines.append(f"> **Assessment ({f.get('llm_model') or 'LLM'}):** {text}")
+        lines.append(f"> **Assessment (LLM):** {text}")
         lines += [">", f"> {check_summary(f)}"]
         if f.get("llm_citations"):
             lines += [">", "> Cited: " + ", ".join(_link(c) for c in f["llm_citations"])]
@@ -410,7 +410,6 @@ def _usage_section(usage: dict | None) -> list[str]:
         "",
         "## LLM usage for this analysis",
         "",
-        f"Model `{usage.get('model')}` through the CHECK24 hackathon LLM gateway, which also prices the requests. "
         "Everything else above is computed without an LLM.",
         "",
         "| Step | Requests | Input tokens | Output tokens (reasoning) | Cost |",
