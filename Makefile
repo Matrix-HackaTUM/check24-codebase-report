@@ -31,7 +31,7 @@ run-thingsboard:
 run-all: run-artemis run-keycloak run-thingsboard
 
 rerun-check:
-	rm -rf cache/parse
+	rm -rf cache/parse cache/history
 	$(PY) -m analyzer $(URL_$(REPO)) --out out/$(REPO)/
 	rm -rf cache/rerun-check && mkdir -p cache && cp -R out/$(REPO) cache/rerun-check
 	$(PY) -m analyzer $(URL_$(REPO)) --out out/$(REPO)/

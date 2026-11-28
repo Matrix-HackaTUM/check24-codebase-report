@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -47,15 +48,17 @@ class Client:
         self.model = os.environ.get("LLM_MODEL", DEFAULT_MODEL).strip()
         self.dry_run = dry_run
         self.usage = Usage()
+        self._lock = threading.Lock()
         if not self.key and not dry_run:
             raise LLMError("LLM_API_KEY is not set (put it in .env)")
 
-    def complete(self, messages: list[dict], max_tokens: int = 1000) -> str | None:
+    def complete(self, messages: list[dict], max_tokens: int = 2000) -> str | None:
         body = {"model": self.model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
         key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
         path = CACHE_DIR / key[:2] / f"{key}.json"
         if path.is_file():
-            self.usage.cached += 1
+            with self._lock:
+                self.usage.cached += 1
             return json.loads(path.read_text())["content"]
         if self.dry_run:
             return None
@@ -64,17 +67,18 @@ class Client:
         choice = data["choices"][0]
         content = choice["message"].get("content") or ""
         usage = data.get("usage") or {}
-        self.usage.calls += 1
-        self.usage.prompt_tokens += usage.get("prompt_tokens", 0)
-        self.usage.completion_tokens += usage.get("completion_tokens", 0)
-        self.usage.cost += float(usage.get("cost") or 0)
-        self.usage.models.add(data.get("model", "?"))
+        with self._lock:
+            self.usage.calls += 1
+            self.usage.prompt_tokens += usage.get("prompt_tokens", 0)
+            self.usage.completion_tokens += usage.get("completion_tokens", 0)
+            self.usage.cost += float(usage.get("cost") or 0)
+            self.usage.models.add(data.get("model", "?"))
         if choice.get("finish_reason") != "stop" or not content.strip():
             raise LLMError(f"incomplete response (finish_reason={choice.get('finish_reason')}), not cached")
 
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"request": body, "content": content, "model": data.get("model"), "usage": usage}))
-        with USAGE_LOG.open("a") as log:
+        with self._lock, USAGE_LOG.open("a") as log:
             log.write(json.dumps({"ts": int(time.time()), "key": key, "model": data.get("model"), "usage": usage}) + "\n")
         return content
 

@@ -49,6 +49,20 @@ make rerun-check REPO=thingsboard     # cold run vs warm run, outputs must be id
 | [keycloak/keycloak](https://github.com/keycloak/keycloak) | Java + React TS, since 2013, has CLAUDE.md/AGENTS.md/Copilot instructions | `94ec569` (2026-11-27) | 530k |
 | [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | Spring + Angular like Artemis, since 2016, one agent instruction file (since 2026-03) | `43adee4` (2026-11-27) | 883k (Java 383k, TS 331k) |
 
+### Run time (Intel i9, 8 cores; per repo, after the one-time clone)
+
+| | Parse | History | Graph + findings + export | LLM judge | Total |
+|---|---:|---:|---:|---:|---:|
+| First run | ~18–22 s | ~17 s | ~4 s | ~10–15 s | **~50 s** |
+| Rerun, same commit | ~3 s | <1 s | ~4 s | <1 s | **~7 s** |
+
+Parsing runs in a process pool and is cached per git blob SHA (`cache/parse/`). The history pass
+splits the commit list (`git rev-list`) into 6 chunks that `git log --no-walk` diffs in parallel,
+then folds them newest to oldest exactly as a single pass would; the result is cached per commit
+SHA and inventory (`cache/history/`, bump `HISTORY_VERSION` when the history logic changes). The
+10 judge calls run in parallel and are cached per request (`cache/llm/`). `make rerun-check`
+clears the parse and history caches for its first run, so it compares a cold run with a warm one.
+
 ## Stages
 
 | Stage       | Output           | What it does |

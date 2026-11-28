@@ -1,5 +1,8 @@
+import hashlib
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -13,6 +16,9 @@ AI_ERA_CUTOFF = "2025-03-01"
 RECENT_DAYS = 365
 MAX_COCHANGE_FILES = 30
 BULK_COMMIT_FILES = 100
+HISTORY_JOBS = 6
+HISTORY_VERSION = "1"
+HISTORY_CACHE = Path("cache/history")
 MIN_COCHANGE = 5
 LARGE_COMMIT_LINES = 1000
 
@@ -68,7 +74,24 @@ def run(out: Path) -> dict:
     meta = load_meta(out)
     root = Path(meta["checkout"])
     tracked = {f["file"] for f in read_json(out / "inventory.json")["files"]}
-    head_ts = int(git(root, "show", "-s", "--format=%at", meta["sha"]))
+    cache = _cache_path(meta["sha"], tracked)
+    if cache.is_file():
+        cached = read_json(cache)
+        write_json(out / "history.json", cached["history"], compact=True)
+        return {**cached["summary"], "cache": "hit"}
+    history, summary = _analyze(root, meta["sha"], tracked)
+    write_json(out / "history.json", history, compact=True)
+    write_json(cache, {"history": history, "summary": summary}, compact=True)
+    return {**summary, "cache": "miss"}
+
+
+def _cache_path(sha: str, tracked: set[str]) -> Path:
+    key = hashlib.sha256("\n".join([HISTORY_VERSION, sha, *sorted(tracked)]).encode()).hexdigest()
+    return HISTORY_CACHE / f"{key}.json"
+
+
+def _analyze(root: Path, sha: str, tracked: set[str]) -> tuple[dict, dict]:
+    head_ts = int(git(root, "show", "-s", "--format=%at", sha))
     recent_since = head_ts - RECENT_DAYS * 86400
     cutoff_ts = int(datetime.fromisoformat(AI_ERA_CUTOFF).replace(tzinfo=timezone.utc).timestamp())
 
@@ -83,7 +106,7 @@ def run(out: Path) -> dict:
     tools = Counter()
     total = 0
 
-    for commit in _commits(root, meta["sha"]):
+    for commit in _commits(root, sha):
         total += 1
         date = _date(commit.ts)
         commit_tools = _ai_tools(commit)
@@ -145,7 +168,7 @@ def run(out: Path) -> dict:
     ai_commits.sort(key=lambda c: (c["date"], c["sha"]))
     bulk_commits.sort(key=lambda c: (c["date"], c["sha"]))
 
-    write_json(out / "history.json", {
+    history = {
         "window": {"until": _date(head_ts), "recent_since": _date(recent_since), "ai_era_cutoff": AI_ERA_CUTOFF},
         "commits": total,
         "files": file_out,
@@ -157,10 +180,10 @@ def run(out: Path) -> dict:
             "by_tool": dict(sorted(tools.items())),
             "instruction_files": sorted(instruction_files.values(), key=lambda f: (f["first_date"], f["path"])),
         },
-    }, compact=True)
+    }
     summary = _summary(total, file_out, cochange, monthly, ai_commits, tools, instruction_files)
     summary["bulk_commits"] = f"{len(bulk_commits)} commits touching > {BULK_COMMIT_FILES} files left out of file churn"
-    return summary
+    return history, summary
 
 
 @dataclass
@@ -174,22 +197,24 @@ class Commit:
 
 
 def _commits(root: Path, sha: str):
+    shas = git(root, "rev-list", "--no-merges", sha).split()
+    if not shas:
+        return
+    size = -(-len(shas) // HISTORY_JOBS)
+    chunks = [shas[i:i + size] for i in range(0, len(shas), size)]
+    with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
+        for commits in pool.map(partial(_log_chunk, root), chunks):
+            yield from commits
+
+
+def _log_chunk(root: Path, shas: list[str]) -> list[Commit]:
     cmd = [
-        "git", "-C", str(root), "log", "--no-merges", "-M", "--numstat", "-z",
-        "--format=%x1e%H%x1f%at%x1f%aN%x1f%aE%x1f%B%x1f", sha,
+        "git", "-C", str(root), "log", "--no-walk=unsorted", "--stdin", "-M", "--numstat", "-z",
+        "--format=%x1e%H%x1f%at%x1f%aN%x1f%aE%x1f%B%x1f",
     ]
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    buffer = b""
-    for chunk in iter(lambda: proc.stdout.read(1 << 20), b""):
-        buffer += chunk
-        *records, buffer = buffer.split(b"\x1e")
-        for record in records:
-            if record:
-                yield _parse_commit(record.decode("utf-8", errors="replace"))
-    if buffer:
-        yield _parse_commit(buffer.decode("utf-8", errors="replace"))
-    if proc.wait() != 0:
-        raise RuntimeError("git log failed")
+    result = subprocess.run(cmd, input="\n".join(shas).encode(), capture_output=True, check=True)
+    records = result.stdout.split(b"\x1e")
+    return [_parse_commit(r.decode("utf-8", errors="replace")) for r in records if r]
 
 
 def _parse_commit(record: str) -> Commit:

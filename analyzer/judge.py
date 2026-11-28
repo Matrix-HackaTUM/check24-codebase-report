@@ -1,5 +1,6 @@
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from tree_sitter import Node
@@ -9,6 +10,7 @@ from analyzer.llm import Client, LLMError
 from analyzer.parsers import parser_for
 
 MAX_EXCERPT_LINES = 60
+PARALLEL_CALLS = 10
 HEADER_LINES = 15
 METHOD_NODES = {"method_declaration", "constructor_declaration", "method_definition"}
 DRY_RUN_DIR = Path("cache/judge-prompts")
@@ -32,7 +34,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
     graph = {n["id"]: n for n in read_json(out / "graph.json")["nodes"]}
     client = Client(dry_run=dry_run)
 
-    prompts, judged, failed = [], 0, []
+    jobs, prompts = [], []
     for f in findings:
         if not f["headline"]:
             f["llm_assessment"] = None
@@ -43,17 +45,24 @@ def run(out: Path, dry_run: bool = False) -> dict:
             {"role": "user", "content": _user_prompt(f, excerpt)},
         ]
         prompts.append({"id": f["id"], "messages": messages})
+        jobs.append((f, shown, messages))
+
+    def ask(messages: list[dict]) -> str | LLMError | None:
         try:
-            content = client.complete(messages)
+            return client.complete(messages)
         except LLMError as e:
-            failed.append(f"{f['id']}: {e}")
-            if "API key" in str(e):
-                break
-            continue
-        if content is None:
-            continue
-        f.update(_verdict(content, shown, client.model))
-        judged += 1
+            return e
+
+    with ThreadPoolExecutor(max_workers=PARALLEL_CALLS) as pool:
+        answers = list(pool.map(ask, [messages for _, _, messages in jobs]))
+
+    judged, failed = 0, []
+    for (f, shown, _), answer in zip(jobs, answers):
+        if isinstance(answer, LLMError):
+            failed.append(f"{f['id']}: {answer}")
+        elif answer is not None:
+            f.update(_verdict(answer, shown, client.model))
+            judged += 1
 
     write_json(out / "findings.json", findings)
     if dry_run:
