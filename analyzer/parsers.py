@@ -20,7 +20,7 @@ TS_TYPES = {
 _parsers: dict[str, Parser] = {}
 
 
-def _parser(lang: str) -> Parser:
+def parser_for(lang: str) -> Parser:
     if lang not in _parsers:
         if lang == "java":
             import tree_sitter_java as grammar
@@ -56,7 +56,7 @@ def _span(node) -> tuple[int, int]:
 
 
 def parse_java(src: bytes) -> dict:
-    root = _parser("java").parse(src).root_node
+    root = parser_for("java").parse(src).root_node
     package = ""
     imports = []
     for node in root.children:
@@ -110,7 +110,7 @@ def _java_refs(src: bytes, root) -> dict[str, int]:
 
 
 def parse_ts(src: bytes, tsx: bool = False) -> dict:
-    root = _parser("tsx" if tsx else "ts").parse(src).root_node
+    root = parser_for("tsx" if tsx else "ts").parse(src).root_node
     imports = []
     types = []
     stack = [root]

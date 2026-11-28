@@ -1,0 +1,99 @@
+import hashlib
+import json
+import os
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import httpx
+from dotenv import load_dotenv
+
+URL = "https://llm.hackatum.check24.de/api/v1/proxy/openai/auto/v1/chat/completions"
+CACHE_DIR = Path("cache/llm")
+USAGE_LOG = CACHE_DIR / "usage.jsonl"
+DEFAULT_MODEL = "gpt-6-luna"
+TIMEOUT = 120
+RETRIES = 3
+
+
+class LLMError(RuntimeError):
+    pass
+
+
+@dataclass
+class Usage:
+    calls: int = 0
+    cached: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cost: float = 0.0
+    models: set = field(default_factory=set)
+
+    def as_dict(self) -> dict:
+        return {
+            "calls": self.calls,
+            "cached": self.cached,
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "cost_reported": round(self.cost, 4),
+            "models": sorted(self.models),
+        }
+
+
+class Client:
+    def __init__(self, dry_run: bool = False):
+        load_dotenv(Path(".env"))
+        self.key = os.environ.get("LLM_API_KEY", "").strip()
+        self.model = os.environ.get("LLM_MODEL", DEFAULT_MODEL).strip()
+        self.dry_run = dry_run
+        self.usage = Usage()
+        if not self.key and not dry_run:
+            raise LLMError("LLM_API_KEY is not set (put it in .env)")
+
+    def complete(self, messages: list[dict], max_tokens: int = 1000) -> str | None:
+        body = {"model": self.model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
+        key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+        path = CACHE_DIR / key[:2] / f"{key}.json"
+        if path.is_file():
+            self.usage.cached += 1
+            return json.loads(path.read_text())["content"]
+        if self.dry_run:
+            return None
+
+        data = self._post(body)
+        choice = data["choices"][0]
+        content = choice["message"].get("content") or ""
+        usage = data.get("usage") or {}
+        self.usage.calls += 1
+        self.usage.prompt_tokens += usage.get("prompt_tokens", 0)
+        self.usage.completion_tokens += usage.get("completion_tokens", 0)
+        self.usage.cost += float(usage.get("cost") or 0)
+        self.usage.models.add(data.get("model", "?"))
+        if choice.get("finish_reason") != "stop" or not content.strip():
+            raise LLMError(f"incomplete response (finish_reason={choice.get('finish_reason')}), not cached")
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"request": body, "content": content, "model": data.get("model"), "usage": usage}))
+        with USAGE_LOG.open("a") as log:
+            log.write(json.dumps({"ts": int(time.time()), "key": key, "model": data.get("model"), "usage": usage}) + "\n")
+        return content
+
+    def _post(self, body: dict) -> dict:
+        headers = {"Authorization": f"Bearer {self.key}"}
+        for attempt in range(RETRIES):
+            try:
+                r = httpx.post(URL, headers=headers, json=body, timeout=TIMEOUT)
+            except httpx.HTTPError as e:
+                if attempt == RETRIES - 1:
+                    raise LLMError(f"gateway unreachable: {e}") from e
+                time.sleep(2 ** attempt)
+                continue
+            if r.status_code in (401, 403):
+                raise LLMError(f"gateway rejected the API key ({r.status_code}): {r.text[:200]}")
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < RETRIES - 1:
+                time.sleep(2 ** attempt * 2)
+                continue
+            if r.status_code >= 400:
+                raise LLMError(f"gateway error {r.status_code}: {r.text[:200]}")
+            return r.json()
+        raise LLMError("gateway retries exhausted")

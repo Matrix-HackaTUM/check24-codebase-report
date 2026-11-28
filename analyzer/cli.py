@@ -2,9 +2,10 @@ import argparse
 import time
 from pathlib import Path
 
-from analyzer import clone, findings, graph, history, inventory, parse
+from analyzer import clone, findings, graph, history, inventory, judge, parse
+from analyzer.llm import LLMError
 
-STAGES = ("clone", "inventory", "parse", "history", "graph", "findings")
+STAGES = ("clone", "inventory", "parse", "history", "graph", "findings", "judge")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -14,6 +15,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--stage", choices=(*STAGES, "all"), default="all")
     ap.add_argument("--rev", default="HEAD", help="commit to analyze (default: HEAD)")
     ap.add_argument("--jobs", type=int, default=None, help="parser processes (default: CPU count)")
+    ap.add_argument("--dry-run", action="store_true", help="judge: build prompts but call no LLM")
     args = ap.parse_args(argv)
 
     out = args.out
@@ -26,12 +28,16 @@ def main(argv: list[str] | None = None) -> None:
         "history": lambda: history.run(out),
         "graph": lambda: graph.run(out),
         "findings": lambda: findings.run(out),
+        "judge": lambda: judge.run(out, args.dry_run),
     }
 
     timings = {}
     for name in stages:
         start = time.perf_counter()
-        result = runners[name]()
+        try:
+            result = runners[name]()
+        except LLMError as e:
+            result = {"skipped": str(e)}
         timings[name] = time.perf_counter() - start
         _print_stage(name, result, timings[name])
 

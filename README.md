@@ -5,6 +5,19 @@ ranked architecture findings with GitHub permalinks, a module graph and a treema
 Facts come from static analysis and git history; the LLM only writes the assessment
 on top of the top findings.
 
+## LLM judge
+
+Only the 10 headline findings go to the LLM, each as its facts plus at most 60 numbered code
+lines: for a class, its declaration header and an evenly sampled outline of method signatures;
+for a cycle, the import line of every edge and the first line that uses it. Never whole files.
+The model must cite `path:start-end` from those lines; citations outside them are dropped and
+counted in `llm_dropped_citations`. Calls use temperature 0 and are cached on disk by a hash of
+the request (`cache/llm/`), so reruns cost nothing and return the same text. Token usage is
+printed per run and appended to `cache/llm/usage.jsonl`.
+
+Configure in `.env` (see `.env.example`): `LLM_API_KEY`, optional `LLM_MODEL` (default
+`gpt-6-luna`), served through the CHECK24 OpenAI-compatible gateway.
+
 ## Setup
 
 Requires Python 3.11+, `git` and [`scc`](https://github.com/boyter/scc).
@@ -19,9 +32,10 @@ make setup
 python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
 ```
 
-- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`); default is all.
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`, `history`, `graph`, `findings`, `judge`); default is all.
   Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
 - `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
+- `--dry-run` makes `judge` build its prompts (written to `cache/judge-prompts/`) without calling the LLM.
 
 ```bash
 make run-artemis   # full pipeline on ls1intum/Artemis
@@ -38,6 +52,7 @@ make rerun-check   # cold run vs warm run, outputs must be identical
 | `history`   | `history.json`   | one streamed `git log --numstat` pass up to the analyzed SHA, renames followed |
 | `graph`     | `graph.json`     | file/class dependency graph plus module graph with size, churn, hotspot, fan-in/out |
 | `findings`  | `findings.json`  | deterministic findings, ranked; top 10 are the headline |
+| `judge`     | `findings.json`  | LLM assessment for the 10 headline findings only |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports
 with their resolved target. Import `kind` is `import`, `static`, `same_package` (Java types
@@ -90,7 +105,8 @@ graph.json     {nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out,
                 roots:{java, ts}}
 findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts, metrics},
                  locations[{file, start_line, end_line, permalink}], llm_assessment,
-                 level, score, headline}]
+                 level, score, headline, llm_citations, llm_confidence, llm_model,
+                 llm_dropped_citations}]
 treemap.json   [{module, children:[{file, loc, hotspot}]}]
 ```
 
