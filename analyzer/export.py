@@ -127,9 +127,7 @@ def _finding_section(f: dict) -> list[str]:
     lines.append("")
     if f.get("llm_assessment"):
         lines.append(f"> **Assessment ({f.get('llm_model') or 'LLM'}):** {_escape(f['llm_assessment'])}")
-        if f.get("llm_unverified_numbers"):
-            lines += [">", "> Note: this assessment contains numbers not found in the measured facts or the code "
-                      "shown to the model: " + ", ".join(f["llm_unverified_numbers"])]
+        lines += [">", f"> {check_summary(f)}"]
         if f.get("llm_citations"):
             lines += [">", "> Cited: " + ", ".join(_link(c) for c in f["llm_citations"])]
         lines.append("")
@@ -205,6 +203,24 @@ def _history_section(history: dict) -> list[str]:
         )
     lines.append("")
     return lines
+
+
+def check_summary(f: dict) -> str:
+    cited = len(f.get("llm_citations") or [])
+    dropped = f.get("llm_dropped_citations") or 0
+    checked = f.get("llm_numbers_checked", 0)
+    unverified = f.get("llm_unverified_numbers") or []
+    parts = [f"{cited} cited {'line range exists' if cited == 1 else 'line ranges exist'} in the code it was shown"]
+    if dropped:
+        parts.append(f"{dropped} citation{'s' if dropped != 1 else ''} outside that code removed")
+    if not checked:
+        parts.append("no numbers to check")
+    elif unverified:
+        parts.append(f"{len(unverified)} of {checked} numbers not found in the facts: {', '.join(unverified)}")
+    else:
+        parts.append(f"all {checked} numbers found in the facts or code" if checked > 1 else
+                     "1 number, found in the facts or code")
+    return "Checked: " + "; ".join(parts) + "."
 
 
 def _usage_section(usage: dict | None) -> list[str]:

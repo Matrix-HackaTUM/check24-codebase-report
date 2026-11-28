@@ -18,6 +18,8 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 > **Assessment (gpt-6-luna):** The evidence points to a highly coupled module architecture: 65 of 75 TypeScript modules are in one dependency cycle, including imports from shared models into home widget configuration. This makes changes harder to isolate and increases the risk of cascading breakage; start by examining the single shared/components → shared edge through EntityConflictDialog’s SharedModule import and replace it with narrower dependencies if feasible.
 >
+> Checked: 2 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
+>
 > Cited: `entity-conflict-dialog.component.ts:5-22`, `widget.models.ts:37`
 
 Code: [`entity-conflict-dialog.component.ts:5`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/components/dialog/entity-conflict-dialog/entity-conflict-dialog.component.ts#L5), [`widget.models.ts:37`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/shared/models/widget.models.ts#L37), [`widget.service.ts:29`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/http/widget.service.ts#L29) and 2 more
@@ -33,6 +35,8 @@ Code: [`entity-conflict-dialog.component.ts:5`](https://github.com/thingsboard/t
 - cheapest cut: java/config → java/controller has only 1 import, while java/controller → java/config has 91 (other use dependency)
 
 > **Assessment (gpt-6-luna):** This is a broad module-boundary problem: 56 modules participate in one dependency cycle, and the excerpt shows dependencies crossing layers, including `dao.model` importing `dao.sql` and `service.security` importing `controller` (dao/src/main/java/org/thingsboard/server/dao/model/BaseSqlEntity.java:17; application/src/main/java/org/thingsboard/server/service/security/AccessValidator.java:74). Changes can therefore propagate across otherwise distinct modules and make their dependencies harder to evolve independently. Start by removing the single `dao.model` → `dao.sql` edge, beginning with the `GeneratedId` import in `BaseSqlEntity`, and verify the dependency direction afterward (dao/src/main/java/org/thingsboard/server/dao/model/BaseSqlEntity.java:17).
+>
+> Checked: 2 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
 >
 > Cited: `BaseSqlEntity.java:17`, `AccessValidator.java:74`
 
@@ -50,6 +54,8 @@ Code: [`BaseSqlEntity.java:17`](https://github.com/thingsboard/thingsboard/blob/
 
 > **Assessment (gpt-6-luna):** The evidence points to a large, tightly coupled dependency cycle, with a direct reciprocal dependency between `core.state.ts` and `AuthEffects`. This makes changes harder to isolate because modifications can propagate through many dependent classes; the excerpt does not establish how much of the wider cycle this pair accounts for. First, move the `AppState` contract out of `core.state.ts` into a dependency-light module and update the imports, then verify whether this breaks the direct cycle.
 >
+> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+>
 > Cited: `auth.effects.ts:6-16`, `core.state.ts:20-37`
 
 Code: [`core.state.ts:20`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/core.state.ts#L20), [`auth.effects.ts:6`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/core/auth/auth.effects.ts#L6)
@@ -65,6 +71,8 @@ Code: [`core.state.ts:20`](https://github.com/thingsboard/thingsboard/blob/43ade
 - modules: ts/modules/home/components/widget/lib (23), ts/shared/models (22), ts/modules/home/models (11), ts/core (2), ts/modules/home/components/scheduler (2)
 
 > **Assessment (gpt-6-luna):** The evidence points to a model-to-UI layer violation: model code directly references services and UI components, for example `UnitService` in a widget model and `GenerateDashboardReportComponent` in scheduler configuration (ui-ngx/src/app/modules/home/components/widget/lib/analogue-gauge.models.ts:11-136; ui-ngx/src/app/modules/home/components/scheduler/scheduler-event-config.models.ts:7-57). This coupling means changing UI components or service APIs can force changes in model code, making those changes harder to isolate. Start by extracting service and component references from the most-affected `services.map.ts` into a UI-layer adapter or registry, leaving models dependent on narrower abstractions.
+>
+> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
 > Cited: `analogue-gauge.models.ts:11-136`, `scheduler-event-config.models.ts:7-57`, `services.map.ts:33-97`
 
@@ -82,6 +90,8 @@ Code: [`services.map.ts:33`](https://github.com/thingsboard/thingsboard/blob/43a
 
 > **Assessment (gpt-6-luna):** The evidence points to a cross-module dependency cycle, with the shortest loop explicitly linking actor infrastructure to calculated-field state through an exception (ActorSystemContext → CalculatedFieldException → CalculatedFieldCtx → ActorSystemContext) (application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java:39-39; application/src/main/java/org/thingsboard/server/actors/calculatedField/CalculatedFieldException.java:9-17; application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java:15-15). Changes to these heavily used classes can therefore ripple across modules and make independent changes harder to isolate. First, decouple CalculatedFieldCtx from the concrete ActorSystemContext by introducing a narrower interface for the context operations it needs.
 >
+> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+>
 > Cited: `ActorSystemContext.java:39`, `CalculatedFieldException.java:9-17`, `CalculatedFieldCtx.java:15`
 
 Code: [`ActorSystemContext.java:39`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java#L39), [`CalculatedFieldException.java:9`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/actors/calculatedField/CalculatedFieldException.java#L9), [`CalculatedFieldCtx.java:15`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java#L15)
@@ -98,6 +108,8 @@ Code: [`ActorSystemContext.java:39`](https://github.com/thingsboard/thingsboard/
 
 > **Assessment (gpt-6-luna):** This indicates a service-to-web layering violation: 45 service classes have 60 dependencies across the boundary, including a service calling `BaseController.toException` directly (application/src/main/java/org/thingsboard/server/service/sync/ie/importing/csv/AbstractBulkImportService.java:226). Such coupling means web-layer changes can force service changes and makes service behavior harder to evolve independently; first, replace this call with an exception-conversion utility owned by a layer-neutral package.
 >
+> Checked: 1 cited line range exists in the code it was shown; all 2 numbers found in the facts or code.
+>
 > Cited: `AbstractBulkImportService.java:226`
 
 Code: [`TbWebSocketHandler.java:378`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/controller/plugin/TbWebSocketHandler.java#L378), [`DefaultTbImageService.java:17`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/application/src/main/java/org/thingsboard/server/service/resource/DefaultTbImageService.java#L17), [`CoapTransportService.java:47`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/CoapTransportService.java#L47) and 9 more
@@ -112,6 +124,8 @@ Code: [`TbWebSocketHandler.java:378`](https://github.com/thingsboard/thingsboard
 - 64 dependencies inside the cycle: 37 inheritance, 27 injection
 
 > **Assessment (gpt-6-luna):** The evidence points to a tightly coupled class-level dependency cycle: `BaseEdgeProcessor` holds `EdgeContextComponent`, which injects `ConverterEdgeProcessor`, which inherits from `BaseEdgeProcessor` (lines 95, 357, and 22). This makes changes to processor behavior or context dependencies more likely to require coordinated edits across the cycle; a concrete first step is to replace the context’s dependency on the concrete converter with a narrow interface in a stable package.
+>
+> Checked: 3 cited line ranges exist in the code it was shown; all 2 numbers found in the facts or code.
 >
 > Cited: `BaseEdgeProcessor.java:95`, `EdgeContextComponent.java:357`, `ConverterEdgeProcessor.java:22`
 
@@ -132,6 +146,8 @@ Code: [`BaseEdgeProcessor.java:71`](https://github.com/thingsboard/thingsboard/b
 
 > **Assessment (gpt-6-luna):** The evidence points to a low-cohesion, high-complexity dialog combining wizard navigation, template resolution, and package planning in one class (ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:623-674, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:941-1016, ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts:2358-2481). With frequent changes and little shared state between methods, edits to one concern can increase regression risk in others; a concrete first step is to extract package/entity planning, starting with planPackage and its related helpers, into a service and leave the component to coordinate the UI.
 >
+> Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
+>
 > Cited: `device-install-dialog.component.ts:623-674`, `device-install-dialog.component.ts:941-1016`, `device-install-dialog.component.ts:2358-2481`
 
 Code: [`device-install-dialog.component.ts:368-2616`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/device-install-dialog/device-install-dialog.component.ts#L368-L2616)
@@ -151,6 +167,8 @@ Code: [`device-install-dialog.component.ts:368-2616`](https://github.com/thingsb
 
 > **Assessment (gpt-6-luna):** The evidence points to a low-cohesion component that combines browsing, filtering and pagination with installed-item actions and navigation (ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:255-479; ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts:533-596). Its size, complexity and frequent changes make modifications harder to isolate and validate; a concrete first step is to extract filter state and operations into a focused unit, then test that boundary before splitting further.
 >
+> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
+>
 > Cited: `iot-hub-browse.component.ts:255-479`, `iot-hub-browse.component.ts:533-596`
 
 Code: [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thingsboard/blob/43adee4989940b39fe78d45081d0e75c5be79371/ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-browse.component.ts#L38-L724)
@@ -168,6 +186,8 @@ Code: [`iot-hub-browse.component.ts:38-724`](https://github.com/thingsboard/thin
 - usually changes together with TbDeviceInstallDialogComponent (21×), IotHubService (20×), IotHubApiService (17×)
 
 > **Assessment (gpt-6-luna):** The evidence points to a low-cohesion service combining item installation and updates, device-package/entity management, deletion, and install-plan orchestration, alongside high complexity and frequent churn; changing one workflow therefore risks regressions in other behaviors that share the class. Start by extracting the install-plan and rollback workflow into a dedicated collaborator, then test it independently of the item lifecycle operations.
+>
+> Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
 > Cited: `DefaultIotHubService.java:162-407`, `DefaultIotHubService.java:1089-1345`
 

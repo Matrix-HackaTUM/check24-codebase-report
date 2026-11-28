@@ -27,16 +27,11 @@ export function Evidence({ finding: f, onClose }: Props) {
           <h3>Assessment</h3>
           <blockquote className="assessment">
             <p>{f.llm_assessment}</p>
-            {f.llm_unverified_numbers && f.llm_unverified_numbers.length > 0 && (
-              <p className="unverified">
-                Contains numbers not found in the measured facts or the code shown to the model:{" "}
-                {f.llm_unverified_numbers.join(", ")}
-              </p>
-            )}
             <footer>
-              Written by {f.llm_model ?? "an LLM"} from the facts above and the cited lines. Numbers and cited
-              lines are checked against that input.
-              {f.llm_dropped_citations ? ` ${f.llm_dropped_citations} citation(s) outside the shown code were removed.` : ""}
+              Written by {f.llm_model ?? "an LLM"} at temperature 0 from the facts above and the code it was shown.
+              <span className={f.llm_unverified_numbers?.length || f.llm_dropped_citations ? "check warn" : "check"}>
+                {checkSummary(f)}
+              </span>
             </footer>
           </blockquote>
           {f.llm_citations && f.llm_citations.length > 0 && <Links title="Cited" items={f.llm_citations} />}
@@ -46,6 +41,20 @@ export function Evidence({ finding: f, onClose }: Props) {
       {f.locations.length > 0 && <Links title="Code" items={f.locations} />}
     </aside>
   );
+}
+
+function checkSummary(f: Finding): string {
+  const cited = f.llm_citations?.length ?? 0;
+  const dropped = f.llm_dropped_citations ?? 0;
+  const checked = f.llm_numbers_checked ?? 0;
+  const unverified = f.llm_unverified_numbers ?? [];
+  const parts = [`${cited} cited ${cited === 1 ? "line range exists" : "line ranges exist"} in that code`];
+  if (dropped) parts.push(`${dropped} citation${dropped === 1 ? "" : "s"} outside it removed`);
+  if (!checked) parts.push("no numbers to check");
+  else if (unverified.length)
+    parts.push(`${unverified.length} of ${checked} numbers not found in the facts: ${unverified.join(", ")}`);
+  else parts.push(checked === 1 ? "1 number, found in the facts or code" : `all ${checked} numbers found in the facts or code`);
+  return `Checked: ${parts.join("; ")}.`;
 }
 
 function Links({ title, items }: { title: string; items: Location[] }) {

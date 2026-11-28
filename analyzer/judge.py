@@ -189,8 +189,12 @@ def _numbers(text: str) -> set[str]:
     return found
 
 
+def checked_numbers(assessment: str) -> set[str]:
+    return _numbers(CODE_REFERENCE.sub(" ", assessment))
+
+
 def unverified_numbers(assessment: str, source: str) -> list[str]:
-    return sorted(_numbers(CODE_REFERENCE.sub(" ", assessment)) - _numbers(source), key=lambda x: (len(x), x))
+    return sorted(checked_numbers(assessment) - _numbers(source), key=lambda x: (len(x), x))
 
 
 def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str) -> dict:
@@ -199,7 +203,8 @@ def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str)
         text = content.strip()[:1000]
         return {"llm_assessment": text, "llm_citations": [], "llm_confidence": None,
                 "llm_model": model, "llm_dropped_citations": 0,
-                "llm_unverified_numbers": unverified_numbers(text, source)}
+                "llm_unverified_numbers": unverified_numbers(text, source),
+                "llm_numbers_checked": len(checked_numbers(text))}
     valid, dropped = [], 0
     shown_files = {f for f, _ in shown}
     for c in data.get("citations") or []:
@@ -221,6 +226,7 @@ def _verdict(content: str, shown: set[tuple[str, int]], model: str, source: str)
         "llm_model": model,
         "llm_dropped_citations": dropped,
         "llm_unverified_numbers": unverified_numbers(assessment, source),
+        "llm_numbers_checked": len(checked_numbers(assessment)),
     }
 
 

@@ -82,6 +82,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -272,6 +273,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -409,6 +411,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -3216,6 +3219,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -3496,6 +3500,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -4175,6 +4180,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -4364,6 +4370,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -4483,6 +4490,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -4547,6 +4555,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
     "llm_unverified_numbers": [],
     "locations": [
       {
@@ -4610,6 +4619,7 @@
     "llm_confidence": "high",
     "llm_dropped_citations": 0,
     "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
     "llm_unverified_numbers": [],
     "locations": [
       {

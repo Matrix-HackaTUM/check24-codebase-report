@@ -20,6 +20,7 @@ export type Finding = {
   llm_model?: string;
   llm_dropped_citations?: number;
   llm_unverified_numbers?: string[];
+  llm_numbers_checked?: number;
   score: number;
   headline: boolean;
 };

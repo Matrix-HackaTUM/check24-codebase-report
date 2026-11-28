@@ -5,12 +5,13 @@ import { FindingList } from "./FindingList";
 import { GraphMode, GraphView } from "./GraphView";
 import { RepoData, loadRepo } from "./data";
 import { ModulesTable } from "./ModulesTable";
+import { ReportView } from "./ReportView";
 
 const Treemap = lazy(() => import("./Treemap").then((m) => ({ default: m.Treemap })));
 
 type RepoRoute = Extract<Route, { page: "repo" }>;
 
-const VIEW_LABEL = { graph: "Dependency graph", treemap: "Treemap", modules: "Modules" };
+const VIEW_LABEL = { graph: "Dependency graph", treemap: "Treemap", modules: "Modules", report: "Report" };
 
 export function RepoPage({ route }: { route: RepoRoute }) {
   const [data, setData] = useState<RepoData | null>(null);
@@ -88,8 +89,8 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           <a aria-current={route.view === "modules"} href={href({ ...route, view: "modules", module: null })}>
             Modules
           </a>
-          <a href={`data/${route.repo}/report.md`} download={`${route.repo}-report.md`}>
-            Download report
+          <a aria-current={route.view === "report"} href={href({ ...route, view: "report", module: null })}>
+            Report
           </a>
         </nav>
       </header>
@@ -109,6 +110,7 @@ export function RepoPage({ route }: { route: RepoRoute }) {
                 <Treemap data={data} finding={finding} />
               </Suspense>
             )}
+            {route.view === "report" && <ReportView repo={route.repo} />}
             {route.view === "modules" && (
               <ModulesTable
                 data={data}
