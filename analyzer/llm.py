@@ -120,7 +120,7 @@ class Client:
         raise LLMError("gateway retries exhausted")
 
 
-USAGE_STAGES = ("judge", "describe", "drift")
+USAGE_STAGES = ("judge", "describe", "drift", "summary")
 
 
 def save_usage(out: Path, stage: str, client: Client) -> dict:

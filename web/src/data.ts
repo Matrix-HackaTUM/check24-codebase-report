@@ -144,6 +144,7 @@ export type IndexEntry = {
   headline?: FindingBrief[];
   modules?: { id: string; lang: string; loc: number; hotspot: number }[];
   drift?: { cutoff: string; improvement: number; degradation: number; neutral: number; unclear: number } | null;
+  summary?: string | null;
   signals: {
     largest_module_cycle: string | null;
     largest_class_cycle: number;
@@ -193,12 +194,22 @@ export type OrientationLang = {
   endpoints: { id: string; endpoints: number }[];
 };
 
+export type Summary = {
+  text: string;
+  model: string;
+  numbers_checked: number;
+  unverified_numbers: string[];
+  symbols_checked: number;
+  unverified_symbols: string[];
+};
+
 export type RepoData = {
   meta: Meta;
   findings: Finding[];
   graph: Graph;
   treemap: TreemapModule[];
   orientation: OrientationLang[];
+  summary: Summary | null;
 };
 
 async function load<T>(path: string): Promise<T> {
@@ -221,7 +232,10 @@ export function loadRepo(name: string): Promise<RepoData> {
         load<Graph>(`${name}/graph.json`),
         load<TreemapModule[]>(`${name}/treemap.json`),
         load<OrientationLang[]>(`${name}/orientation.json`).catch(() => []),
-      ]).then(([meta, findings, graph, treemap, orientation]) => ({ meta, findings, graph, treemap, orientation })),
+        load<Summary>(`${name}/summary.json`).catch(() => null),
+      ]).then(([meta, findings, graph, treemap, orientation, summary]) => ({
+        meta, findings, graph, treemap, orientation, summary,
+      })),
     );
   }
   return cache.get(name)!;

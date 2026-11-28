@@ -1,0 +1,8 @@
+{
+  "model": "gpt-6-luna",
+  "numbers_checked": 11,
+  "symbols_checked": 0,
+  "text": "Keycloak is a 529,764-line codebase across 6,506 files and 125 modules, primarily Java with a substantial TypeScript codebase. Its main structural risk is extensive dependency cycles: they make changes harder to isolate and can cause changes in one area to affect many others. Start with finding #1: a cycle involving 71 Java modules, where the cheapest identified cut is one import from representations to services. Since 2025-03-01, the measurements are a signal of deterioration rather than proof: the largest module cycle grew from 60 to 71 modules, with 12 changes judged degradations versus 8 improvements.",
+  "unverified_numbers": [],
+  "unverified_symbols": []
+}

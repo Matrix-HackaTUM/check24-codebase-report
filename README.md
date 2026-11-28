@@ -18,8 +18,9 @@ flowchart LR
   F --> G[Findings<br/>cycles, god classes,<br/>hotspots, layers]
   G --> H[Rank<br/>top 10]
   H --> I[LLM judge<br/>1 finding per request]
+  I --> S[LLM summary<br/>3-4 sentences per repo]
   F --> J[LLM describe<br/>module purpose]
-  I --> K[report.md + JSON<br/>+ web app]
+  S --> K[report.md + JSON<br/>+ web app]
   J --> K
 ```
 
@@ -41,7 +42,7 @@ code cannot know, and every answer is checked against the input it was given.
 
 **2. What we prepare before the LLM**
 
-- For each headline finding: its title, type, severity, the measured facts and metrics, and at
+- For each medium or high finding: its title, type, severity, the measured facts and metrics, and at
   most 60 numbered code lines chosen by code (a class's header and sampled method signatures, or
   the import line of each cycle edge and its first use).
 - For each module: its most used class names with their roles and the modules it depends on and
@@ -80,7 +81,7 @@ Details of each step follow below.
 
 ## LLM judge
 
-Only the 10 headline findings go to the LLM, each as its facts plus at most 60 numbered code
+Every medium and high finding goes to the LLM (the 10 headline ones first in the report and UI), each as its facts plus at most 60 numbered code
 lines: for a class, its declaration header and an evenly sampled outline of method signatures;
 for a cycle, the import line of every edge and the first line that uses it. Never whole files.
 The model must cite `path:start-end` from those lines; citations outside them are dropped and
@@ -90,6 +91,14 @@ values, are listed in `llm_unverified_numbers` and shown under the assessment in
 the UI rather than silently removed. Calls use temperature 0 and are cached on disk by a hash of
 the request (`cache/llm/`), so reruns cost nothing and return the same text. Token usage is
 printed per run and appended to `cache/llm/usage.jsonl`.
+
+An executive summary per repository (`summary` stage, `summary.json`) is written from measured facts
+only: size and languages, the headline findings with their first two facts, duplication,
+documentation coverage, endpoint authorization and the before/after tally with its main changes.
+It is 3-4 sentences on what the codebase is, its main structural risk, where to start (naming #1)
+and whether it changed for the better since March 2025. Numbers and class names are checked
+against those facts like the assessments, and the result is shown under the summary in the
+report ("In short"), the Start here panel and the home page.
 
 Configure in `.env` (see `.env.example`): `LLM_API_KEY`, optional `LLM_MODEL` (default
 `gpt-6-luna`), served through the CHECK24 OpenAI-compatible gateway.
@@ -112,12 +121,12 @@ Committed outputs per repository live in `out/<repo>/`: `report.md` (the quality
 
 | Repository | Commit | LOC | Findings | LLM requests | Input tokens | Output tokens | Cost |
 |---|---|---:|---:|---:|---:|---:|---:|
-| [ls1intum/Artemis](out/artemis/report.md) | `d8fc451` | 681,086 | 107 (29 high) | 26 | 29,479 | 12,227 | $0.011 |
-| [keycloak/keycloak](out/keycloak/report.md) | `94ec569` | 530,207 | 130 (24 high) | 31 | 34,377 | 15,602 | $0.013 |
-| [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 882,860 | 165 (24 high) | 36 | 42,123 | 16,697 | $0.016 |
+| [ls1intum/Artemis](out/artemis/report.md) | `d8fc451` | 678,868 | 116 (30 high) | 109 | 198,896 | 55,237 | $0.062 |
+| [keycloak/keycloak](out/keycloak/report.md) | `94ec569` | 529,764 | 145 (25 high) | 134 | 200,244 | 64,452 | $0.067 |
+| [thingsboard/thingsboard](out/thingsboard/report.md) | `43adee4` | 867,627 | 189 (26 high) | 165 | 213,921 | 77,479 | $0.077 |
 
-Token usage counts every request behind the analysis (10 headline assessments, the module
-descriptions and the before/after verdicts), whether it was answered fresh or from the cache, so it
+Token usage counts every request behind the analysis (assessments for every medium and high
+finding, the module descriptions, the before/after verdicts and the summary), whether it was answered fresh or from the cache, so it
 is the same on every rerun.
 
 ## Bonus: before and after March 2025
@@ -223,9 +232,10 @@ clears the parse and history caches for its first run, so it compares a cold run
 | `history`   | `history.json`   | one streamed `git log --numstat` pass up to the analyzed SHA, renames followed |
 | `graph`     | `graph.json`     | file/class dependency graph plus module graph with size, churn, hotspot, fan-in/out |
 | `findings`  | `findings.json`  | deterministic findings, ranked; top 10 are the headline |
-| `judge`     | `findings.json`  | LLM assessment for the 10 headline findings only |
+| `judge`     | `findings.json`  | LLM assessment for every medium and high finding |
 | `describe`  | `graph.json`     | one-sentence LLM description per module, from class names, roles and dependencies |
 | `drift`     | `drift.json`     | before/after March 2025 comparison with PR context (needs `make bonus`) |
+| `summary`   | `summary.json`   | 3-4 sentence LLM executive summary from the measured facts, checked like the assessments |
 | `export`    | `treemap.json`, `report.md`, `../index.json` | treemap data, the per-repo quality report, and an index of all analyzed repos |
 
 `parse.json` holds per file: package (Java), declared types with line ranges, and imports

@@ -3604,7 +3604,26 @@
     "headline": false,
     "id": "class-cycle:server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to bidirectional coupling: AuthorizationProvider calls AdminPermissionsSchema, while AdminPermissionsSchema also obtains AuthorizationProvider, within a larger cycle of 30 classes across two modules (AuthorizationProvider.java:174; AdminPermissionsSchema.java:290). This makes changes harder to isolate and raises regression risk across the cycle; first, break the shortest loop by moving the schema-specific evaluator lookup behind an abstraction that does not depend directly on AuthorizationProvider.",
+    "llm_citations": [
+      {
+        "end_line": 174,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
+        "start_line": 174
+      },
+      {
+        "end_line": 290,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+        "start_line": 290
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 29,
@@ -3680,7 +3699,26 @@
     "headline": false,
     "id": "class-cycle:model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmCacheManager.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to tight cyclic coupling between the cache manager and cache session: the manager calls key-building methods on the session, while the session stores and accepts the manager (model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmCacheManager.java:59-69; model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmCacheSession.java:155-177). This makes changes harder to isolate because edits to either side can require coordinated changes to the other. First, move cache-key construction into a separate helper so the manager no longer depends on the session for keys.",
+    "llm_citations": [
+      {
+        "end_line": 69,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmCacheManager.java",
+        "start_line": 59
+      },
+      {
+        "end_line": 177,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/RealmCacheSession.java",
+        "start_line": 155
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 59,
@@ -3767,7 +3805,26 @@
     "headline": false,
     "id": "class-cycle:server-spi/src/main/java/org/keycloak/models/KeycloakSession.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to broad, cross-module coupling, including a direct `KeycloakSession`–`KeycloakSessionFactory` cycle: the session API accepts the factory type, while the factory creates sessions (server-spi/src/main/java/org/keycloak/models/KeycloakSession.java:94; server-spi/src/main/java/org/keycloak/models/KeycloakSessionFactory.java:37). This matters because changes to highly depended-on contracts can ripple through the 70-class cycle; a concrete first step is to replace the session method’s factory parameter with a narrower component-model lookup abstraction.",
+    "llm_citations": [
+      {
+        "end_line": 94,
+        "file": "server-spi/src/main/java/org/keycloak/models/KeycloakSession.java",
+        "start_line": 94
+      },
+      {
+        "end_line": 37,
+        "file": "server-spi/src/main/java/org/keycloak/models/KeycloakSessionFactory.java",
+        "start_line": 37
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 94,
@@ -3883,7 +3940,26 @@
     "headline": false,
     "id": "class-cycle:federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled 36-class dependency cycle, with a direct `LDAPStorageProvider`–`LDAPStorageProviderFactory` loop: the provider holds and accepts the concrete factory, while the factory is parameterized by the provider type ([federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java:129-146](federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java), [federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProviderFactory.java:95-95](federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProviderFactory.java)). Changes in this cycle can therefore be harder to isolate and may require coordinated updates across dependent classes; the excerpt does not show which factory responsibilities the provider uses. First, identify those uses and replace the provider’s concrete factory dependency with the narrowest suitable abstraction.",
+    "llm_citations": [
+      {
+        "end_line": 146,
+        "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
+        "start_line": 129
+      },
+      {
+        "end_line": 95,
+        "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProviderFactory.java",
+        "start_line": 95
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 129,
@@ -3967,7 +4043,26 @@
     "headline": false,
     "id": "class-cycle:model/storage-private/src/main/java/org/keycloak/storage/UserStoragePrivateUtil.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled dependency cycle, including a direct loop from `UserStorageManager` through `UserStoragePrivateUtil` to `DefaultDatastoreProvider` and back to the manager (the utility calls the provider at `model/storage-private/src/main/java/org/keycloak/storage/UserStoragePrivateUtil.java:32-35`, while the provider constructs the manager at `model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultDatastoreProvider.java:109`). This makes changes harder because modifying one part of the loop can require coordinated changes elsewhere; a first concrete step is to extract the local-storage access contract used by the utility so it no longer depends directly on the concrete provider.",
+    "llm_citations": [
+      {
+        "end_line": 35,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStoragePrivateUtil.java",
+        "start_line": 32
+      },
+      {
+        "end_line": 109,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultDatastoreProvider.java",
+        "start_line": 109
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 26,
@@ -4028,7 +4123,26 @@
     "headline": false,
     "id": "class-cycle:js/libs/keycloak-admin-client/src/client.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows a bidirectional type-level dependency between `KeycloakAdminClient` and `Agent`, consistent with the reported class cycle (client.ts:1-34; agent.ts:2-2). This coupling makes changes to either side more likely to affect the other, while the wider 23-class cycle may create additional change impact; the first concrete step is to move `RequestArgs` into a dependency-neutral module and have both classes import it from there. The excerpt does not show whether that step would break any other cycles.",
+    "llm_citations": [
+      {
+        "end_line": 34,
+        "file": "js/libs/keycloak-admin-client/src/client.ts",
+        "start_line": 1
+      },
+      {
+        "end_line": 2,
+        "file": "js/libs/keycloak-admin-client/src/resources/agent.ts",
+        "start_line": 2
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1,
@@ -4103,7 +4217,21 @@
     "headline": false,
     "id": "module-cycle:java/dom",
     "level": "module",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a two-module dependency cycle, with a comparatively small reverse edge from dom to saml (4 imports versus 386 in the other direction); the excerpt shows a DOM XML-signature class importing SAML types, but does not establish what all four imports are used for. Changes across this boundary can require coordinated work in both modules, so first inventory the four dom-to-saml imports and identify whether their contracts can be moved to a dependency-neutral module.",
+    "llm_citations": [
+      {
+        "end_line": 29,
+        "file": "saml-core-api/src/main/java/org/keycloak/dom/xmlsec/w3/xmldsig/DSAKeyValueType.java",
+        "start_line": 28
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 28,
@@ -4156,7 +4284,26 @@
     "headline": false,
     "id": "class-cycle:model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/InfinispanChangelogBasedTransaction.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cross-module dependency cycle, including a backwards dependency from `CacheConfigurator` into the user-session provider factory. This makes changes harder to isolate because edits to cache configuration can affect session-provider code and vice versa; the cycle spans 12 classes across three modules. First, remove the factory’s static expiration lookup from `CacheConfigurator` and supply that policy through a lower-level configuration input instead.",
+    "llm_citations": [
+      {
+        "end_line": 34,
+        "file": "model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/embedded/CacheConfigurator.java",
+        "start_line": 34
+      },
+      {
+        "end_line": 413,
+        "file": "model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/embedded/CacheConfigurator.java",
+        "start_line": 413
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 178,
@@ -4241,7 +4388,31 @@
     "headline": false,
     "id": "class-cycle:server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cross-module dependency cycle centered on widely used utility and event classes, with broker types participating in the loop. Changes can therefore propagate across module boundaries; a concrete first step is to remove the broker-specific `BrokeredIdentityContext` dependency from `KeycloakModelUtils` by extracting that operation behind a broker-owned collaborator or abstraction.",
+    "llm_citations": [
+      {
+        "end_line": 53,
+        "file": "server-spi-private/src/main/java/org/keycloak/broker/provider/BrokeredIdentityContext.java",
+        "start_line": 53
+      },
+      {
+        "end_line": 96,
+        "file": "server-spi-private/src/main/java/org/keycloak/broker/provider/UserAuthenticationIdentityProvider.java",
+        "start_line": 96
+      },
+      {
+        "end_line": 1113,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+        "start_line": 1113
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 53,
@@ -4330,7 +4501,31 @@
     "headline": false,
     "id": "class-cycle:integration/client-cli/admin-cli/src/main/java/org/keycloak/client/admin/cli/KcAdmMain.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled CLI design: the entrypoint constructs `KcAdmCmd`, while that command depends back on `KcAdmMain` for a configuration default, matching the reported shortest cycle within a 27-class cycle. Changes to startup or command configuration may therefore ripple through related classes; the first step is to move the shared default into a neutral configuration class, removing the command’s dependency on the entrypoint, then reassess the remaining cycle.",
+    "llm_citations": [
+      {
+        "end_line": 23,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/admin/cli/KcAdmMain.java",
+        "start_line": 23
+      },
+      {
+        "end_line": 67,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/admin/cli/KcAdmMain.java",
+        "start_line": 67
+      },
+      {
+        "end_line": 90,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/admin/cli/commands/KcAdmCmd.java",
+        "start_line": 90
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 23,
@@ -4413,7 +4608,31 @@
     "headline": false,
     "id": "hotspot:model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, overly complex manager: it combines broad import and update responsibilities, with especially complex `importRealm` and `updateRealm` methods and little shared state across methods. This makes changes harder to isolate and raises the risk of regressions, particularly given the frequent co-changes with representation and model-conversion classes. First, map the phases of `importRealm` and extract one cohesive phase into a focused collaborator, preserving behavior with tests.",
+    "llm_citations": [
+      {
+        "end_line": 169,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+        "start_line": 169
+      },
+      {
+        "end_line": 216,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+        "start_line": 204
+      },
+      {
+        "end_line": 830,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultExportImportManager.java",
+        "start_line": 830
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1919,
@@ -4483,7 +4702,31 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an oversized, high-churn broker service with weak cohesion: it combines HTTP-facing operations with token retrieval and account-linking workflows, while the reported complexity and low shared-state metric make its responsibilities harder to reason about. Changes therefore risk entangling distinct flows; first extract token retrieval into a focused collaborator and keep the existing resource methods as delegating entry points.",
+    "llm_citations": [
+      {
+        "end_line": 167,
+        "file": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+        "start_line": 146
+      },
+      {
+        "end_line": 509,
+        "file": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+        "start_line": 498
+      },
+      {
+        "end_line": 1196,
+        "file": "services/src/main/java/org/keycloak/services/resources/IdentityBrokerService.java",
+        "start_line": 1196
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1646,
@@ -4550,7 +4793,26 @@
     "headline": false,
     "id": "hotspot:model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, low-cohesion provider combining user lookup/search, consent, credential, and verifiable-credential responsibilities, consistent with its low method-pair state sharing and high complexity (model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java:257-395; model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java:982-1146). Because this hotspot changes frequently and spans distinct behaviors, a change can be harder to isolate and review, increasing the chance that a local modification affects unrelated user-provider behavior. Start by extracting the credential-facing operations into a focused collaborator, using the credential methods as the first boundary (model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java:1083-1146).",
+    "llm_citations": [
+      {
+        "end_line": 395,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java",
+        "start_line": 257
+      },
+      {
+        "end_line": 1146,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/JpaUserProvider.java",
+        "start_line": 982
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1418,
@@ -4607,7 +4869,31 @@
     "headline": false,
     "id": "god-class:server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god-class utility that mixes unrelated concerns, including client creation, group-path handling, and authentication-flow operations, while serving 214 classes across 26 modules (server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java:112-130; server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java:283-341; server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java:823-930). Because it is widely depended on, participates in a dependency cycle, and often changes alongside representation and realm-adapter code, edits risk broad regressions and make responsibilities harder to change independently. First, extract one cohesive concern—such as group-path operations—into a focused utility and migrate its callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 130,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+        "start_line": 112
+      },
+      {
+        "end_line": 341,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+        "start_line": 283
+      },
+      {
+        "end_line": 930,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java",
+        "start_line": 823
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1501,
@@ -4670,7 +4956,31 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "TokenManager is a god class combining token validation, scope checks, and logout-token validation, consistent with its high coupling and complexity (services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java:180-181; services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java:730-730; services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java:1672-1672). With 61 dependents and frequent changes, edits risk affecting unrelated behavior and propagating across callers; a concrete first step is to add characterization tests for scope validation and extract that responsibility into a focused collaborator.",
+    "llm_citations": [
+      {
+        "end_line": 181,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "start_line": 180
+      },
+      {
+        "end_line": 730,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "start_line": 730
+      },
+      {
+        "end_line": 1672,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "start_line": 1672
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1798,
@@ -4729,7 +5039,26 @@
     "headline": false,
     "id": "class-cycle:ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/SsfTransmitterProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a tightly coupled class-level dependency cycle: the measured cycle includes 13 classes, and the excerpt shows a direct relationship between `SsfTransmitterProvider` and `StreamService` (ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/SsfTransmitterProvider.java:137; ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/StreamService.java:78). Changes to either class may therefore ripple through other cycle members and make independent changes harder; the excerpt does not show which provider capabilities `StreamService` actually uses. First, identify those usages and replace the provider reference with the narrowest suitable collaborator or interface to break the direct dependency.",
+    "llm_citations": [
+      {
+        "end_line": 137,
+        "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/SsfTransmitterProvider.java",
+        "start_line": 137
+      },
+      {
+        "end_line": 78,
+        "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/StreamService.java",
+        "start_line": 78
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 21,
@@ -4789,7 +5118,31 @@
     "headline": false,
     "id": "class-cycle:operator/src/main/java/org/keycloak/operator/ContextUtils.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle: `ContextUtils` imports `UpdateType`, while `UpdateType` imports `KeycloakDeploymentDependentResource`, which in turn uses `ContextUtils` (ContextUtils.java:26-26; UpdateType.java:20-20; KeycloakDeploymentDependentResource.java:124-124). This coupling makes changes harder to isolate; a first step is to break the direct dependency from `UpdateType` to the controller by moving their shared contract into a neutral type or package, though the excerpt does not show the exact usage to extract.",
+    "llm_citations": [
+      {
+        "end_line": 26,
+        "file": "operator/src/main/java/org/keycloak/operator/ContextUtils.java",
+        "start_line": 26
+      },
+      {
+        "end_line": 20,
+        "file": "operator/src/main/java/org/keycloak/operator/update/UpdateType.java",
+        "start_line": 20
+      },
+      {
+        "end_line": 124,
+        "file": "operator/src/main/java/org/keycloak/operator/controllers/KeycloakDeploymentDependentResource.java",
+        "start_line": 124
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 26,
@@ -4853,7 +5206,26 @@
     "headline": false,
     "id": "class-cycle:model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/authorization/StoreFactoryCacheManager.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class-level dependency cycle: the manager calls cache-key methods on the session, while the session holds and receives the manager (StoreFactoryCacheManager.java:59-70; StoreFactoryCacheSession.java:91-112). Changes to either class may therefore propagate through the broader 24-class cycle; the first step is to move the cache-key methods used by the manager into an independent helper to break this direct dependency.",
+    "llm_citations": [
+      {
+        "end_line": 70,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/authorization/StoreFactoryCacheManager.java",
+        "start_line": 59
+      },
+      {
+        "end_line": 112,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/authorization/StoreFactoryCacheSession.java",
+        "start_line": 91
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 59,
@@ -4934,7 +5306,31 @@
     "headline": false,
     "id": "god-class:server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god class combining representation-to-model conversion across unrelated domains, including clients, authorization policies, and organization identity providers (server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java:363-455; server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java:1266-1423; server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java:1935-2006). With 45 dependents, high complexity, and frequent changes, edits to one conversion area risk affecting other callers and make behavior harder to isolate; the first step is to extract client conversion into a focused class, starting with createClient and updateClient while keeping their current behavior intact.",
+    "llm_citations": [
+      {
+        "end_line": 455,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+        "start_line": 363
+      },
+      {
+        "end_line": 1423,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+        "start_line": 1266
+      },
+      {
+        "end_line": 2006,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java",
+        "start_line": 1935
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2021,
@@ -5035,7 +5431,31 @@
     "headline": false,
     "id": "layer-violation:java:dto-upward",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an upward layer dependency: representation code uses the `Resource` model type, and a SCIM representation imports a `Scim` utility (server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java:42-42; services/src/main/java/org/keycloak/authorization/protection/resource/UmaResourceRepresentation.java:49-49; scim/core/src/main/java/org/keycloak/scim/resource/ResourceTypeRepresentation.java:19-19). This coupling can make changes to model or service APIs ripple into representation code; the excerpt does not show whether every dependency is essential or how the other measured dependencies are used. First, inventory the four boundary dependencies and move any model/service lookups or conversions into a mapper so representations remain focused on transport data.",
+    "llm_citations": [
+      {
+        "end_line": 42,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+        "start_line": 42
+      },
+      {
+        "end_line": 49,
+        "file": "services/src/main/java/org/keycloak/authorization/protection/resource/UmaResourceRepresentation.java",
+        "start_line": 49
+      },
+      {
+        "end_line": 19,
+        "file": "scim/core/src/main/java/org/keycloak/scim/resource/ResourceTypeRepresentation.java",
+        "start_line": 19
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 19,
@@ -5104,7 +5524,31 @@
     "headline": false,
     "id": "god-class:server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a god class combining conversions for many model domains, with 76 dependents across 11 modules and particularly complex realm, user, and authorization conversion paths; its 27 recent changes and frequent co-changes with related classes mean edits can require broad coordination and increase regression risk. First, extract the realm and user conversion responsibilities into focused converters, preserving existing behavior and callers as the boundary is established.",
+    "llm_citations": [
+      {
+        "end_line": 158,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+        "start_line": 158
+      },
+      {
+        "end_line": 494,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+        "start_line": 310
+      },
+      {
+        "end_line": 1329,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java",
+        "start_line": 1247
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1598,
@@ -5163,7 +5607,26 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/protocol/oauth2/cimd/provider/ClientIdMetadataDocumentProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional class dependency: the executor holds a `ClientIdMetadataDocumentProvider`, while the provider’s generic bound refers to the executor’s `Configuration` type (services/src/main/java/org/keycloak/protocol/oauth2/cimd/clientpolicy/executor/AbstractClientIdMetadataDocumentExecutor.java:122; services/src/main/java/org/keycloak/protocol/oauth2/cimd/provider/ClientIdMetadataDocumentProvider.java:23). This couples changes to the two contracts and makes them harder to evolve independently; a concrete first step is to move the shared configuration contract to a neutral type that both can depend on.",
+    "llm_citations": [
+      {
+        "end_line": 122,
+        "file": "services/src/main/java/org/keycloak/protocol/oauth2/cimd/clientpolicy/executor/AbstractClientIdMetadataDocumentExecutor.java",
+        "start_line": 122
+      },
+      {
+        "end_line": 23,
+        "file": "services/src/main/java/org/keycloak/protocol/oauth2/cimd/provider/ClientIdMetadataDocumentProvider.java",
+        "start_line": 23
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 4,
@@ -5220,7 +5683,26 @@
     "headline": false,
     "id": "class-cycle:js/apps/account-ui/src/index.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a circular dependency through the `src/index.ts` barrel: it re-exports `DeviceActivity`, which imports `AccountEnvironment` from the barrel (DeviceActivity.tsx:32-32; src/index.ts:6-6). With 11 classes and 27 dependencies in the cycle, changes to shared exports can have broader effects and make dependency boundaries harder to reason about. First, trace where `AccountEnvironment` is defined and break the cycle by having `DeviceActivity` import it directly from its defining module; the excerpt does not show that definition.",
+    "llm_citations": [
+      {
+        "end_line": 32,
+        "file": "js/apps/account-ui/src/account-security/DeviceActivity.tsx",
+        "start_line": 32
+      },
+      {
+        "end_line": 6,
+        "file": "js/apps/account-ui/src/index.ts",
+        "start_line": 6
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 4,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 6,
@@ -5287,7 +5769,26 @@
     "headline": false,
     "id": "god-class:common/src/main/java/org/keycloak/common/Profile.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `Profile` combines feature definitions with configuration and profile operations, while its methods share little state. With 271 dependents and a complex, frequently changed `configure` method, changes are likely to have a broad impact and be difficult to isolate. Start by extracting configuration resolution from `configure` into a focused collaborator while preserving the public API.",
+    "llm_citations": [
+      {
+        "end_line": 59,
+        "file": "common/src/main/java/org/keycloak/common/Profile.java",
+        "start_line": 47
+      },
+      {
+        "end_line": 447,
+        "file": "common/src/main/java/org/keycloak/common/Profile.java",
+        "start_line": 380
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 650,
@@ -5334,7 +5835,26 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/broker/oid4vp/OID4VPIdentityProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a cyclic dependency among the six classes; the excerpt shows direct two-way coupling because the provider creates the endpoint and the endpoint stores the concrete provider type. That coupling means changes to either side can require coordinated changes and makes them harder to isolate. First, replace the endpoint’s concrete provider dependency with a narrow interface exposing only the operations it needs, then use the cycle report to identify remaining edges to break.",
+    "llm_citations": [
+      {
+        "end_line": 145,
+        "file": "services/src/main/java/org/keycloak/broker/oid4vp/OID4VPIdentityProvider.java",
+        "start_line": 145
+      },
+      {
+        "end_line": 125,
+        "file": "services/src/main/java/org/keycloak/broker/oid4vp/OID4VPIdentityProviderEndpoint.java",
+        "start_line": 118
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 145,
@@ -5394,7 +5914,21 @@
     "headline": false,
     "id": "hotspot:js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The metrics point to a change-prone concentration of responsibility: ScopeForm is large and highly complex, and it often changes alongside related client-scope code; its imports span form state, translation, UI components, and client-scope representations (the excerpt shows only imports, so the form’s exact responsibility boundaries are uncertain). This makes changes harder to isolate and increases regression risk; first map the form’s state and behaviors, then extract one cohesive section into a separate component with focused tests.",
+    "llm_citations": [
+      {
+        "end_line": 15,
+        "file": "js/apps/admin-ui/src/client-scopes/details/ScopeForm.tsx",
+        "start_line": 1
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1006,
@@ -5450,7 +5984,31 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an oversized, high-churn class concentrating identity extraction, token verification/decryption, token validation, logout, and exchange responsibilities (services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java:451-568; services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java:621-728; services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java:926-982). With frequent changes and high complexity, changes to one behavior are harder to isolate and may make regressions or coordination impacts more likely; first, extract token verification and validation into a focused collaborator, preserving existing behavior as the boundary is established.",
+    "llm_citations": [
+      {
+        "end_line": 568,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
+        "start_line": 451
+      },
+      {
+        "end_line": 728,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
+        "start_line": 621
+      },
+      {
+        "end_line": 982,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java",
+        "start_line": 926
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1204,
@@ -5520,7 +6078,31 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "Evidence points to a low-cohesion service combining SAML request handling with web endpoint responsibilities: the class handles SAML requests and exposes a redirect-binding entry point with HTTP parameters (services/src/main/java/org/keycloak/protocol/saml/SamlService.java:315-315; services/src/main/java/org/keycloak/protocol/saml/SamlService.java:1023-1023). Because this large, frequently changed class also contains complex login and logout flows, changes risk regressions across responsibilities that are difficult to isolate (services/src/main/java/org/keycloak/protocol/saml/SamlService.java:637-637). First, extract the HTTP binding and request-adaptation work into a thin resource adapter, keeping protocol decisions in the service.",
+    "llm_citations": [
+      {
+        "end_line": 315,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
+        "start_line": 315
+      },
+      {
+        "end_line": 1023,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
+        "start_line": 1023
+      },
+      {
+        "end_line": 637,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlService.java",
+        "start_line": 637
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1644,
@@ -5589,7 +6171,26 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, high-complexity resource class: it handles many distinct user operations, changes frequently, and its most complex methods concern user updates (lines 206 and 319). That makes changes harder to isolate and increases the risk of regressions; first, extract the profile-update flow into a focused component and preserve its behavior with tests.",
+    "llm_citations": [
+      {
+        "end_line": 206,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+        "start_line": 206
+      },
+      {
+        "end_line": 319,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/UserResource.java",
+        "start_line": 319
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1541,
@@ -5658,7 +6259,31 @@
     "headline": false,
     "id": "hotspot:model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a low-cohesion cache-session class: it combines cache/session responsibilities with user-provider operations and consent and credential APIs, consistent with the low shared-state metric and high complexity. Because it is also frequently changed, changes spanning these responsibilities are harder to localize and may affect unrelated behavior. First, extract the consent and verifiable-credential operations into a focused collaborator, beginning with the methods shown here.",
+    "llm_citations": [
+      {
+        "end_line": 120,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+        "start_line": 100
+      },
+      {
+        "end_line": 824,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+        "start_line": 799
+      },
+      {
+        "end_line": 1015,
+        "file": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/UserCacheSession.java",
+        "start_line": 874
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1265,
@@ -5727,7 +6352,26 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a change-prone, complex resource with a broad API surface, though the shared-field metric leaves uncertainty about whether its responsibilities are poorly cohesive; the excerpt shows both session endpoints and client-update logic within the same class (services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:594-643; services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:858-858). Because changes are frequent and the class participates in a large dependency cycle, modifying one behavior may carry regression risk across neighboring operations. First, isolate and test the client-representation update logic as a focused collaborator before making further changes to it.",
+    "llm_citations": [
+      {
+        "end_line": 643,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java",
+        "start_line": 594
+      },
+      {
+        "end_line": 858,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java",
+        "start_line": 858
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 982,
@@ -5783,7 +6427,31 @@
     "headline": false,
     "id": "hotspot:model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a responsibility-heavy hotspot: `UserStorageManager` combines user-provider behavior, complex query handling, and lifecycle callbacks in one class (and the measured dependency cycle adds coupling). Changes here therefore risk affecting multiple behaviors at once and are harder to validate, especially given the high complexity and frequent churn. First, extract query handling into a focused collaborator, beginning with the query and graceful-degradation paths, while preserving existing behavior with tests.",
+    "llm_citations": [
+      {
+        "end_line": 97,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+        "start_line": 96
+      },
+      {
+        "end_line": 451,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+        "start_line": 318
+      },
+      {
+        "end_line": 1210,
+        "file": "model/storage-private/src/main/java/org/keycloak/storage/UserStorageManager.java",
+        "start_line": 1191
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1355,
@@ -5851,7 +6519,31 @@
     "headline": false,
     "id": "hotspot:model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion persistence provider combining several responsibilities: it implements multiple provider interfaces and contains distinct role, group, client, and client-scope operations (model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java:99-99; model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java:267-356; model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java:1245-1312). With high complexity and repeated changes, modifying one area can make it harder to understand and verify effects on others. First, extract role persistence operations into a dedicated provider, keeping behavior unchanged and establishing a pattern for further separation.",
+    "llm_citations": [
+      {
+        "end_line": 99,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java",
+        "start_line": 99
+      },
+      {
+        "end_line": 356,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java",
+        "start_line": 267
+      },
+      {
+        "end_line": 1312,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java",
+        "start_line": 1245
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1636,
@@ -5899,7 +6591,26 @@
     "headline": false,
     "id": "hotspot:model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, high-complexity provider combining organization lifecycle, membership, search, group, and identity-provider operations, consistent with its low shared-state measure and frequent changes; the excerpt shows several distinct operation areas in one class (model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java:354-500; model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java:700-879). Because it changes often and commonly changes alongside related providers and interfaces, edits can span responsibilities and make regression scope harder to reason about. First, extract the search/query methods into a focused collaborator while preserving the provider API, then validate the behavior with tests (model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java:354-500).",
+    "llm_citations": [
+      {
+        "end_line": 500,
+        "file": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+        "start_line": 354
+      },
+      {
+        "end_line": 879,
+        "file": "model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java",
+        "start_line": 700
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1175,
@@ -5950,7 +6661,31 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion endpoint combining login-response and logout handling with binding and signature concerns, including a particularly complex `handleLoginResponse` path (services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java:361-361; services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java:551-551; services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java:961-966). Its high complexity and frequent changes make modifications harder to reason about and increase the risk of unintended effects; the first step is to extract `handleLoginResponse` into a focused component and test that behavior independently.",
+    "llm_citations": [
+      {
+        "end_line": 361,
+        "file": "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+        "start_line": 361
+      },
+      {
+        "end_line": 551,
+        "file": "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+        "start_line": 551
+      },
+      {
+        "end_line": 966,
+        "file": "services/src/main/java/org/keycloak/broker/saml/SAMLEndpoint.java",
+        "start_line": 961
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1234,
@@ -6018,7 +6753,31 @@
     "headline": false,
     "id": "hotspot:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a responsibility-concentrated configuration mapper: it combines mapper registration, validation, vendor-specific timeout handling, datasource transformation, and TLS property logic, alongside high churn and complexity. That makes changes harder to isolate and increases the risk of regressions across database configuration behaviors; a concrete first step is to extract the vendor-specific timeout and TLS transformations into a focused component while keeping mapper registration here.",
+    "llm_citations": [
+      {
+        "end_line": 352,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
+        "start_line": 352
+      },
+      {
+        "end_line": 524,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
+        "start_line": 446
+      },
+      {
+        "end_line": 747,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/DatabasePropertyMappers.java",
+        "start_line": 693
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 809,
@@ -6075,7 +6834,31 @@
     "headline": false,
     "id": "hotspot:model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, oversized realm adapter: its methods span configuration, clients, roles, authentication flows, groups, and components, while only 26% of method pairs share a field. This makes changes harder to isolate and raises the chance that edits for one concern affect others; a concrete first step is to extract the complex WebAuthn policy logic into a focused collaborator, starting with `getWebAuthnPolicy`.",
+    "llm_citations": [
+      {
+        "end_line": 837,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
+        "start_line": 837
+      },
+      {
+        "end_line": 1013,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
+        "start_line": 1013
+      },
+      {
+        "end_line": 2029,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/RealmAdapter.java",
+        "start_line": 2029
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2420,
@@ -6132,7 +6915,31 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a broad, low-cohesion admin resource that combines subresource accessors with realm configuration, event handling, SMTP, and other operations; its size, complexity, and change history make unrelated edits harder to isolate and increase regression risk. Start by extracting event configuration and query operations into a focused resource while preserving the existing API behavior, then validate the dependency impact given the reported cycle.",
+    "llm_citations": [
+      {
+        "end_line": 160,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
+        "start_line": 142
+      },
+      {
+        "end_line": 922,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
+        "start_line": 883
+      },
+      {
+        "end_line": 1143,
+        "file": "services/src/main/java/org/keycloak/services/resources/admin/RealmAdminResource.java",
+        "start_line": 1024
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1485,
@@ -6193,7 +7000,31 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/authentication/requiredactions/WebAuthnRegister.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cross-module class dependency cycle: the credential provider imports and uses the required-action factory, while registration code also depends on the credential provider (WebAuthnCredentialProvider.java:31-31; WebAuthnCredentialProvider.java:336-336; WebAuthnRegister.java:48-48). This coupling makes changes to credential and registration behavior harder to isolate and increases the chance that a change in one area requires coordinated changes in the other. First, remove the credential provider’s direct dependency on the factory by moving the provider ID it uses into a neutral shared contract.",
+    "llm_citations": [
+      {
+        "end_line": 31,
+        "file": "services/src/main/java/org/keycloak/credential/WebAuthnCredentialProvider.java",
+        "start_line": 31
+      },
+      {
+        "end_line": 336,
+        "file": "services/src/main/java/org/keycloak/credential/WebAuthnCredentialProvider.java",
+        "start_line": 336
+      },
+      {
+        "end_line": 48,
+        "file": "services/src/main/java/org/keycloak/authentication/requiredactions/WebAuthnRegister.java",
+        "start_line": 48
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 48,
@@ -6258,7 +7089,26 @@
     "headline": false,
     "id": "hotspot:ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion mapper combining event conversion with subject construction, consistent with the low shared-state metric and the distinct method groups visible in the excerpt (ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java:659-762; ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java:889-1043). Because this large, complex class changes frequently, modifying one responsibility risks unintended effects in another; first extract the subject-building methods into a focused collaborator and test that behavior independently.",
+    "llm_citations": [
+      {
+        "end_line": 762,
+        "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
+        "start_line": 659
+      },
+      {
+        "end_line": 1043,
+        "file": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java",
+        "start_line": 889
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1425,
@@ -6326,7 +7176,31 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a responsibility-heavy, highly coupled base class: it combines token refresh, token exchange, and callback handling, alongside high complexity and frequent changes. That makes changes risky because behavior spans several workflows and can affect dependent providers in a large dependency cycle. First, extract token-refresh handling into a focused collaborator, starting with the refresh flow at `doTokenRefresh` and `refreshToken`.",
+    "llm_citations": [
+      {
+        "end_line": 419,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
+        "start_line": 344
+      },
+      {
+        "end_line": 644,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
+        "start_line": 501
+      },
+      {
+        "end_line": 1084,
+        "file": "services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java",
+        "start_line": 1010
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1372,
@@ -6396,7 +7270,21 @@
     "headline": false,
     "id": "hotspot:services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, change-prone resource combining endpoint handling with distinct authentication flows, while the low shared-state measure suggests some responsibilities may be separable; action-token handling is a clear candidate for extraction (services/src/main/java/org/keycloak/services/resources/LoginActionsService.java:571-756). This matters because high complexity and broad coupling make changes harder to isolate and validate, especially in a class that changes frequently. First, extract action-token processing into a focused component and keep the resource responsible for routing and HTTP responses.",
+    "llm_citations": [
+      {
+        "end_line": 756,
+        "file": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+        "start_line": 571
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1311,
@@ -6464,7 +7352,26 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/organization/utils/Organizations.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "Organizations is a broad utility class combining group and identity-provider operations with domain validation and resolution, pointing to weak responsibility boundaries (services/src/main/java/org/keycloak/organization/utils/Organizations.java:99-158; services/src/main/java/org/keycloak/organization/utils/Organizations.java:319-393). With 42 dependents across 8 modules and frequent changes, modifying one concern can create coordination and regression risk across callers, compounded by the reported dependency cycle. First, extract domain validation and matching into a cohesive component while keeping the existing static methods as delegating entry points to limit disruption.",
+    "llm_citations": [
+      {
+        "end_line": 158,
+        "file": "services/src/main/java/org/keycloak/organization/utils/Organizations.java",
+        "start_line": 99
+      },
+      {
+        "end_line": 393,
+        "file": "services/src/main/java/org/keycloak/organization/utils/Organizations.java",
+        "start_line": 319
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 603,
@@ -6525,7 +7432,21 @@
     "headline": false,
     "id": "hotspot:js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to change-prone complexity concentrated in `DetailSettings`: it is 917 lines, its main function has complexity 56, and it has changed repeatedly alongside related identity-provider files. That concentration makes changes harder to reason about and raises regression risk; the excerpt shows identity-provider types and shared UI dependencies, but not enough implementation detail to identify safe extraction boundaries. First, map the main function’s branches and form sections, then extract one cohesive section behind a focused component and tests.",
+    "llm_citations": [
+      {
+        "end_line": 15,
+        "file": "js/apps/admin-ui/src/identity-providers/add/DetailSettings.tsx",
+        "start_line": 1
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 971,
@@ -6589,7 +7510,26 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: authentication orchestration includes distinct client-authentication and session-attachment operations, while the measured methods share little state (services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java:918-966; services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java:1155-1264). With 39 dependent classes and high complexity, changes can be difficult to isolate and may have broad regression impact; first, extract the client-authentication path behind a focused collaborator while keeping the existing processor interface stable.",
+    "llm_citations": [
+      {
+        "end_line": 966,
+        "file": "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+        "start_line": 918
+      },
+      {
+        "end_line": 1264,
+        "file": "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+        "start_line": 1155
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1355,
@@ -6642,7 +7582,26 @@
     "headline": false,
     "id": "class-cycle:model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupEntity.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The measured cycle points to coupling among JPA entity classes, with the excerpt confirming a bidirectional GroupEntity–GroupAttributeEntity association (GroupAttributeEntity.java:56 and GroupEntity.java:101); the excerpt does not show the other three classes or their links, so the full cycle’s structure is uncertain. This coupling can make entity changes ripple across the cycle; first map all eight dependencies and identify which back-references are necessary before choosing a boundary to untangle.",
+    "llm_citations": [
+      {
+        "end_line": 56,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupAttributeEntity.java",
+        "start_line": 56
+      },
+      {
+        "end_line": 101,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupEntity.java",
+        "start_line": 101
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 101,
@@ -6704,7 +7663,26 @@
     "headline": false,
     "id": "god-class:server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `AdminPermissionsSchema` combines schema, resource-lifecycle, and evaluation responsibilities, with the partial-evaluation methods forming a distinct concern from the policy-evaluator methods (server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java:537-549). With 80 dependents and frequent changes, edits to these mixed responsibilities can create broad change impact and make it harder to isolate regressions. First, extract the partial-evaluation operations into a focused collaborator, then migrate their callers incrementally (server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java:541-545).",
+    "llm_citations": [
+      {
+        "end_line": 549,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+        "start_line": 537
+      },
+      {
+        "end_line": 545,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+        "start_line": 541
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 706,
@@ -6752,7 +7730,31 @@
     "headline": false,
     "id": "class-cycle:operator/src/main/java/org/keycloak/operator/crds/v2beta1/deployment/Keycloak.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle: `Keycloak` is parameterized by `KeycloakSpec`, which contains `HttpManagementSpec`, whose API accepts `Keycloak` (Keycloak.java:39-40; KeycloakSpec.java:124; HttpManagementSpec.java:21-43). This coupling means changes across the resource and its spec types can require coordinated edits around the cycle, making them harder to change independently. First, refactor `managementPort` to accept only the specific input it needs rather than the whole `Keycloak`; its body is not shown, so the exact input is uncertain.",
+    "llm_citations": [
+      {
+        "end_line": 40,
+        "file": "operator/src/main/java/org/keycloak/operator/crds/v2beta1/deployment/Keycloak.java",
+        "start_line": 39
+      },
+      {
+        "end_line": 124,
+        "file": "operator/src/main/java/org/keycloak/operator/crds/v2beta1/deployment/KeycloakSpec.java",
+        "start_line": 124
+      },
+      {
+        "end_line": 43,
+        "file": "operator/src/main/java/org/keycloak/operator/crds/v2beta1/deployment/spec/HttpManagementSpec.java",
+        "start_line": 21
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 4,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 39,
@@ -6812,7 +7814,26 @@
     "headline": false,
     "id": "class-cycle:scim/client/src/main/java/org/keycloak/scim/client/ScimClient.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a direct circular dependency: ScimClient creates ScimConfigClient with itself, and ScimConfigClient retains a ScimClient reference (scim/client/src/main/java/org/keycloak/scim/client/ScimClient.java:64-65; scim/client/src/main/java/org/keycloak/scim/client/ScimConfigClient.java:6-10). This coupling makes changes harder to isolate; the excerpt does not show how the other five classes participate in the larger cycle. First, extract a narrow interface for the config operations and have ScimConfigClient depend on it rather than the concrete ScimClient.",
+    "llm_citations": [
+      {
+        "end_line": 65,
+        "file": "scim/client/src/main/java/org/keycloak/scim/client/ScimClient.java",
+        "start_line": 64
+      },
+      {
+        "end_line": 10,
+        "file": "scim/client/src/main/java/org/keycloak/scim/client/ScimConfigClient.java",
+        "start_line": 6
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 64,
@@ -6877,7 +7898,26 @@
     "headline": false,
     "id": "god-class:federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `LDAPStorageProvider` implements many provider interfaces and combines user, search, and credential responsibilities, while its methods largely fall into groups that share no fields (lines 116–124; 885–952). With 40 dependents and a dependency cycle, changes risk coupling unrelated behavior and complicating impact analysis. First, map the credential-related responsibilities and extract their cohesive logic behind a focused collaborator, preserving the provider’s existing interfaces as the compatibility boundary.",
+    "llm_citations": [
+      {
+        "end_line": 124,
+        "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
+        "start_line": 116
+      },
+      {
+        "end_line": 952,
+        "file": "federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProvider.java",
+        "start_line": 885
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1325,
@@ -6936,7 +7976,31 @@
     "headline": false,
     "id": "class-cycle:integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/KcRegMain.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to cyclic coupling across the CLI command design: the 15-class cycle includes a direct dependency in both directions between `KcRegMain` and `KcRegCmd` (KcRegMain.java:6-6; KcRegCmd.java:23-23). Changes to either class may therefore have to account for its dependent command or entry point as well as the wider cycle; first, move the shared default-config value out of `KcRegMain` so `KcRegCmd` no longer depends on the entry-point class (KcRegCmd.java:102-102).",
+    "llm_citations": [
+      {
+        "end_line": 6,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/KcRegMain.java",
+        "start_line": 6
+      },
+      {
+        "end_line": 23,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/KcRegCmd.java",
+        "start_line": 23
+      },
+      {
+        "end_line": 102,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/registration/cli/commands/KcRegCmd.java",
+        "start_line": 102
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 6,
@@ -7007,7 +8071,31 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: authentication response handling, redirect and error handling, logout, reauthentication, and revocation coexist in `OIDCLoginProtocol` (services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java:229-229; services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java:404-423; services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java:508-598). With 128 dependents and participation in a large dependency cycle, changes to these mixed responsibilities can have a broad regression impact; a concrete first step is to extract the logout and reauthentication methods into a focused collaborator.",
+    "llm_citations": [
+      {
+        "end_line": 229,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
+        "start_line": 229
+      },
+      {
+        "end_line": 423,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
+        "start_line": 404
+      },
+      {
+        "end_line": 598,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocol.java",
+        "start_line": 508
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 617,
@@ -7068,7 +8156,26 @@
     "headline": false,
     "id": "god-class:server-spi-private/src/main/java/org/keycloak/models/oid4vci/CredentialScopeModel.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an over-broad adapter: `CredentialScopeModel` combines credential-specific configuration accessors with general client-scope and protocol-mapper operations (server-spi-private/src/main/java/org/keycloak/models/oid4vci/CredentialScopeModel.java:181-243; server-spi-private/src/main/java/org/keycloak/models/oid4vci/CredentialScopeModel.java:447-568). With 35 dependents and frequent changes by many authors, changing this surface risks unintended effects across callers; first map the credential-specific settings to a focused boundary and extract them behind the existing model interface.",
+    "llm_citations": [
+      {
+        "end_line": 243,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/oid4vci/CredentialScopeModel.java",
+        "start_line": 181
+      },
+      {
+        "end_line": 568,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/oid4vci/CredentialScopeModel.java",
+        "start_line": 447
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 626,
@@ -7109,7 +8216,26 @@
     "headline": false,
     "id": "class-cycle:js/libs/ui-shared/src/user-profile/UserProfileFields.tsx",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a barrel-induced dependency cycle: `main.ts` re-exports `UserProfileFields`, while `UserProfileFields.tsx` imports `ScrollForm` from `main.ts` (js/libs/ui-shared/src/main.ts:58; js/libs/ui-shared/src/user-profile/UserProfileFields.tsx:11). This coupling makes changes harder to isolate and can introduce import-order risks; first locate `ScrollForm`’s defining module and replace the barrel import with a direct import, though its defining path is not shown here.",
+    "llm_citations": [
+      {
+        "end_line": 58,
+        "file": "js/libs/ui-shared/src/main.ts",
+        "start_line": 58
+      },
+      {
+        "end_line": 11,
+        "file": "js/libs/ui-shared/src/user-profile/UserProfileFields.tsx",
+        "start_line": 11
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 4,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 11,
@@ -7172,7 +8298,26 @@
     "headline": false,
     "id": "god-class:core/src/main/java/org/keycloak/representations/idm/RealmRepresentation.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, monolithic representation that combines many realm configuration areas in one class, alongside a large set of fields and public accessors (core/src/main/java/org/keycloak/representations/idm/RealmRepresentation.java:41-57; core/src/main/java/org/keycloak/representations/idm/RealmRepresentation.java:1355-1355). Because 70 classes across 7 modules depend on it and its method groups share little state, changes to one configuration area are harder to isolate and assess for downstream impact. First, map the existing field clusters and extract one cohesive area into a focused representation, checking compatibility with existing consumers as part of that change.",
+    "llm_citations": [
+      {
+        "end_line": 57,
+        "file": "core/src/main/java/org/keycloak/representations/idm/RealmRepresentation.java",
+        "start_line": 41
+      },
+      {
+        "end_line": 1355,
+        "file": "core/src/main/java/org/keycloak/representations/idm/RealmRepresentation.java",
+        "start_line": 1355
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1569,
@@ -7213,7 +8358,26 @@
     "headline": false,
     "id": "class-cycle:model/jpa/src/main/java/org/keycloak/expiration/jpa/ExpirationTask.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional API dependency: `ExpirationTask` constructs `ExpirationTaskBuilder`, while the builder returns `ExpirationTask` (model/jpa/src/main/java/org/keycloak/expiration/jpa/ExpirationTask.java:44-45; model/jpa/src/main/java/org/keycloak/expiration/jpa/ExpirationTaskBuilder.java:200). This makes changes to task construction or its contract harder to evolve independently; first, move the builder factory off the interface so the interface no longer depends on its concrete builder.",
+    "llm_citations": [
+      {
+        "end_line": 45,
+        "file": "model/jpa/src/main/java/org/keycloak/expiration/jpa/ExpirationTask.java",
+        "start_line": 44
+      },
+      {
+        "end_line": 200,
+        "file": "model/jpa/src/main/java/org/keycloak/expiration/jpa/ExpirationTaskBuilder.java",
+        "start_line": 200
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 44,
@@ -7275,7 +8439,31 @@
     "headline": false,
     "id": "god-class:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class that combines builder/configuration APIs with value transformation and validation, despite those responsibilities sharing little state (the builder API is visible at [PropertyMapper.java:411-586](quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java), alongside transformation at [PropertyMapper.java:315-315](quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java) and validation at [PropertyMapper.java:643-643](quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java)). With 35 dependents and frequent bug-fix changes, edits risk affecting many callers and make behavior harder to change safely; the first step should be to extract validation into a focused collaborator, keeping its behavior covered by tests before changing the remaining responsibilities.",
+    "llm_citations": [
+      {
+        "end_line": 586,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
+        "start_line": 411
+      },
+      {
+        "end_line": 315,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
+        "start_line": 315
+      },
+      {
+        "end_line": 643,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
+        "start_line": 643
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 742,
@@ -7335,7 +8523,31 @@
     "headline": false,
     "id": "class-cycle:server-spi-private/src/main/java/org/keycloak/models/workflow/WorkflowExecutionContext.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle: `WorkflowStep` exposes a `WorkflowStepProvider` lookup while the provider API consumes `WorkflowExecutionContext`, which itself returns a `WorkflowStep` (WorkflowStep.java:97, WorkflowStepProvider.java:36, WorkflowExecutionContext.java:28). This coupling can make changes to step execution or context ripple across the cycle; a concrete first step is to move provider resolution out of `WorkflowStep` into a separate coordinator, though the excerpt does not show the other six classes in the cycle.",
+    "llm_citations": [
+      {
+        "end_line": 97,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/workflow/WorkflowStep.java",
+        "start_line": 97
+      },
+      {
+        "end_line": 36,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/workflow/WorkflowStepProvider.java",
+        "start_line": 36
+      },
+      {
+        "end_line": 28,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/workflow/WorkflowExecutionContext.java",
+        "start_line": 28
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 28,
@@ -7396,7 +8608,26 @@
     "headline": false,
     "id": "class-cycle:model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled JPA entity model, with RealmEntity and AuthenticationFlowEntity holding references to each other (AuthenticationFlowEntity.java:51; RealmEntity.java:203). This makes changes to realm or authentication-flow relationships more likely to require coordinated updates across the cycle; first, inspect the cycle’s internal dependencies and identify reverse entity references that can be removed, starting with this pair.",
+    "llm_citations": [
+      {
+        "end_line": 51,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/AuthenticationFlowEntity.java",
+        "start_line": 51
+      },
+      {
+        "end_line": 203,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java",
+        "start_line": 203
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 203,
@@ -7456,7 +8687,31 @@
     "headline": false,
     "id": "class-cycle:common/src/main/java/org/keycloak/common/util/PemUtils.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency cycle between general PEM utilities and crypto-provider abstractions: `PemUtils` looks up `CryptoIntegration`, while the identity-extractor provider uses `PemUtils` (and the provider interface exposes that extractor). This makes changes to PEM handling or provider behavior harder to isolate and may require coordinated changes across the cycle; first, remove `PemUtils`’s direct static lookup of `CryptoIntegration` by supplying the PEM implementation through an explicit provider boundary. The excerpt shows the shortest cycle, but does not establish how the other four classes participate.",
+    "llm_citations": [
+      {
+        "end_line": 54,
+        "file": "common/src/main/java/org/keycloak/common/util/PemUtils.java",
+        "start_line": 28
+      },
+      {
+        "end_line": 39,
+        "file": "common/src/main/java/org/keycloak/common/crypto/UserIdentityExtractorProvider.java",
+        "start_line": 29
+      },
+      {
+        "end_line": 76,
+        "file": "common/src/main/java/org/keycloak/common/crypto/CryptoProvider.java",
+        "start_line": 32
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 28,
@@ -7530,7 +8785,26 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/protocol/oidc/OIDCAdvancedConfigWrapper.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god class that combines configuration concerns across response signing and encryption, token exchange, TLS, and other OIDC features in one wrapper (services/src/main/java/org/keycloak/protocol/oidc/OIDCAdvancedConfigWrapper.java:56-108; services/src/main/java/org/keycloak/protocol/oidc/OIDCAdvancedConfigWrapper.java:251-317). With 42 dependents across 7 modules, changes to this broad API can have wide impact, while its complexity and sparse method documentation make behavior harder to assess; the excerpt does not show how those settings interact. First, inventory and group its methods by configuration domain, then extract one cohesive group behind a smaller wrapper while preserving existing callers.",
+    "llm_citations": [
+      {
+        "end_line": 108,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCAdvancedConfigWrapper.java",
+        "start_line": 56
+      },
+      {
+        "end_line": 317,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/OIDCAdvancedConfigWrapper.java",
+        "start_line": 251
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 567,
@@ -7582,7 +8856,26 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class combining authentication response generation with logout flows, alongside high complexity and little shared state; these responsibilities are visible in `authenticated` and the logout methods (services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java:488-624; services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java:714-828). Changes here are harder to reason about and test in isolation, with potential ripple effects across 33 dependents and the reported dependency cycle. First, extract logout handling into a focused component, starting with the frontchannel and backchannel logout paths while keeping `SamlProtocol` as the delegating entry point.",
+    "llm_citations": [
+      {
+        "end_line": 624,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+        "start_line": 488
+      },
+      {
+        "end_line": 828,
+        "file": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+        "start_line": 714
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1133,
@@ -7636,7 +8929,26 @@
     "headline": false,
     "id": "duplication:crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java:97:crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java:96",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated OCSP-provider logic maintained in parallel across the standard and FIPS providers; the matching `check` implementation illustrates this overlap (crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java:113-124; crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java:112-123). Changes may need to be repeated and kept consistent in both copies, so first compare the duplicated region to identify provider-specific differences and extract the common behavior behind a shared component.",
+    "llm_citations": [
+      {
+        "end_line": 124,
+        "file": "crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java",
+        "start_line": 113
+      },
+      {
+        "end_line": 123,
+        "file": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java",
+        "start_line": 112
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 343,
@@ -7684,7 +8996,31 @@
     "headline": false,
     "id": "class-cycle:integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/common/BaseAuthOptionsCmd.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a responsibility and dependency cycle: `BaseAuthOptionsCmd` constructs `BaseConfigCredentialsCmd`, which extends `BaseAuthOptionsCmd` (lines 44 and 209). This makes changes to authentication options and credential configuration harder to isolate; first, extract the shared credential/configuration behavior into a separate collaborator so the base options class no longer constructs its subclass.",
+    "llm_citations": [
+      {
+        "end_line": 44,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/common/BaseAuthOptionsCmd.java",
+        "start_line": 44
+      },
+      {
+        "end_line": 209,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/common/BaseAuthOptionsCmd.java",
+        "start_line": 209
+      },
+      {
+        "end_line": 44,
+        "file": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/common/BaseConfigCredentialsCmd.java",
+        "start_line": 44
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 209,
@@ -7736,7 +9072,31 @@
     "headline": false,
     "id": "class-cycle:core/src/main/java/org/keycloak/util/TokenUtil.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional class dependency across the representations and util modules: `RefreshToken` uses `TokenUtil` for its type constant, while `TokenUtil` imports and returns `RefreshToken` (core/src/main/java/org/keycloak/representations/RefreshToken.java:22-46; core/src/main/java/org/keycloak/util/TokenUtil.java:39-49,136). This coupling makes the classes harder to change independently because changes to either side can require coordinating with the other; a concrete first step is to move the refresh-token type constant out of `TokenUtil` so `RefreshToken` no longer depends on it.",
+    "llm_citations": [
+      {
+        "end_line": 46,
+        "file": "core/src/main/java/org/keycloak/representations/RefreshToken.java",
+        "start_line": 22
+      },
+      {
+        "end_line": 49,
+        "file": "core/src/main/java/org/keycloak/util/TokenUtil.java",
+        "start_line": 39
+      },
+      {
+        "end_line": 136,
+        "file": "core/src/main/java/org/keycloak/util/TokenUtil.java",
+        "start_line": 136
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 39,
@@ -7794,7 +9154,26 @@
     "headline": false,
     "id": "god-class:server-spi/src/main/java/org/keycloak/models/IdentityProviderModel.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion model: it exposes provider configuration alongside a distinct set of organization-linkage operations, despite broad use across 14 modules. That makes changes riskier because unrelated concerns share a widely depended-on type and may trigger ripple effects across callers. First, extract organization-linkage behavior into a focused component while retaining the existing model API as a compatibility facade.",
+    "llm_citations": [
+      {
+        "end_line": 228,
+        "file": "server-spi/src/main/java/org/keycloak/models/IdentityProviderModel.java",
+        "start_line": 228
+      },
+      {
+        "end_line": 277,
+        "file": "server-spi/src/main/java/org/keycloak/models/IdentityProviderModel.java",
+        "start_line": 260
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 477,
@@ -7843,7 +9222,21 @@
     "headline": false,
     "id": "god-class:js/apps/admin-ui/src/clients/ClientDetails.tsx",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a high-coupling, high-complexity god component: 31 dependents, fan-out of 42, and a 347-class dependency cycle make changes prone to ripple effects, while the reported complexity raises the risk of regressions. The excerpt shows only imports, not the component’s internal boundaries, so the specific responsibilities to separate are uncertain; first map those responsibilities and identify a cohesive section to extract, validating that choice against the reported co-change pattern. The visible imports are at js/apps/admin-ui/src/clients/ClientDetails.tsx:1-15.",
+    "llm_citations": [
+      {
+        "end_line": 15,
+        "file": "js/apps/admin-ui/src/clients/ClientDetails.tsx",
+        "start_line": 1
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 840,
@@ -7942,7 +9335,31 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/authentication/authenticators/browser/RecoveryAuthnCodesFormAuthenticator.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cross-module dependency cycle: the authenticator uses the credential provider, the required action refers to the authenticator, and the credential provider refers back to the required action (RecoveryAuthnCodesFormAuthenticator.java:16; RecoveryAuthnCodesAction.java:122; RecoveryAuthnCodesCredentialProvider.java:127). This coupling makes changes harder to isolate because modifying one participant may require coordinated changes across the cycle. A concrete first step is to move the shared note and provider identifiers into a neutral contract that these classes can depend on without referencing one another.",
+    "llm_citations": [
+      {
+        "end_line": 16,
+        "file": "services/src/main/java/org/keycloak/authentication/authenticators/browser/RecoveryAuthnCodesFormAuthenticator.java",
+        "start_line": 16
+      },
+      {
+        "end_line": 122,
+        "file": "services/src/main/java/org/keycloak/authentication/requiredactions/RecoveryAuthnCodesAction.java",
+        "start_line": 122
+      },
+      {
+        "end_line": 127,
+        "file": "services/src/main/java/org/keycloak/credential/RecoveryAuthnCodesCredentialProvider.java",
+        "start_line": 127
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 16,
@@ -8007,7 +9424,31 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This class has become a god class combining value conversion, claim mapping, and mapper configuration responsibilities, with 32 dependents across 3 modules; the excerpt shows these distinct operations in the same helper ([services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java:195-237], [services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java:340-383], [services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java:412-486]). That breadth and dependency reach make changes more likely to affect unrelated mapper behavior, so first extract the type-conversion logic into a focused component and migrate its callers.",
+    "llm_citations": [
+      {
+        "end_line": 237,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java",
+        "start_line": 195
+      },
+      {
+        "end_line": 383,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java",
+        "start_line": 340
+      },
+      {
+        "end_line": 486,
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/mappers/OIDCAttributeMapperHelper.java",
+        "start_line": 412
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 545,
@@ -8054,7 +9495,26 @@
     "headline": false,
     "id": "class-cycle:adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/KeycloakSamlExtension.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class-level dependency cycle: `IdentityProviderDefinition` calls back into `KeycloakSamlExtension` for its resource-description resolver, while the extension registers the definition as a submodel (adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/IdentityProviderDefinition.java:101; adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/KeycloakSamlExtension.java:81). Changes to registration or resource-description behavior can therefore ripple across the cycle; first extract resolver creation into a neutral helper and have `IdentityProviderDefinition` use it, breaking this shortest loop.",
+    "llm_citations": [
+      {
+        "end_line": 101,
+        "file": "adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/IdentityProviderDefinition.java",
+        "start_line": 101
+      },
+      {
+        "end_line": 81,
+        "file": "adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/KeycloakSamlExtension.java",
+        "start_line": 81
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 81,
@@ -8163,7 +9623,26 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/services/clientpolicy/ClientPoliciesUtil.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cross-module dependency cycle between a service-level client-policy class and a general utility: ClientPoliciesUtil calls FileUtils, while FileUtils refers back to ClientPoliciesUtil for classpath resource lookup (ClientPoliciesUtil.java:54-70; FileUtils.java:9-25). This makes changes to either class harder to isolate and risks pulling service-layer dependencies into utility code; first, move the resource lookup behind a neutral resource-loading abstraction and remove FileUtils’s direct reference to ClientPoliciesUtil, while verifying that lookup behavior is preserved.",
+    "llm_citations": [
+      {
+        "end_line": 70,
+        "file": "services/src/main/java/org/keycloak/services/clientpolicy/ClientPoliciesUtil.java",
+        "start_line": 54
+      },
+      {
+        "end_line": 25,
+        "file": "services/src/main/java/org/keycloak/utils/FileUtils.java",
+        "start_line": 9
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 54,
@@ -8211,7 +9690,26 @@
     "headline": false,
     "id": "class-cycle:model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle, including a direct bidirectional dependency between `ClientEntity` and `ClientAttributeEntity` (ClientEntity holds attributes, while each attribute refers back to its client) (model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java:119-119; model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientAttributeEntity.java:45-45). This coupling can make changes harder to isolate because modifications may require coordinating multiple entities; first, map the eight dependencies in the cycle and identify a back-reference or other edge that can be removed or replaced with a narrower boundary.",
+    "llm_citations": [
+      {
+        "end_line": 119,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java",
+        "start_line": 119
+      },
+      {
+        "end_line": 45,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientAttributeEntity.java",
+        "start_line": 45
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 119,
@@ -8263,7 +9761,26 @@
     "headline": false,
     "id": "class-cycle:model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserEntity.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled, bidirectional persistence relationship: `UserEntity` holds credentials while each `CredentialEntity` holds a user, forming the reported shortest cycle (model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserEntity.java:114-114; model/jpa/src/main/java/org/keycloak/models/jpa/entities/CredentialEntity.java:62-62). Because this cycle is part of a six-class dependency cycle, changes to these entity relationships may affect other classes in the cycle; the excerpt does not show those other dependencies. First, document the required navigation and persistence ownership for these two references, then identify whether one direction can be replaced with a narrower access path.",
+    "llm_citations": [
+      {
+        "end_line": 114,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserEntity.java",
+        "start_line": 114
+      },
+      {
+        "end_line": 62,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/CredentialEntity.java",
+        "start_line": 62
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 114,
@@ -8324,7 +9841,26 @@
     "headline": false,
     "id": "god-class:core/src/main/java/org/keycloak/representations/IDToken.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion token representation that groups largely independent claims and accessors, not a complex algorithm; the separate session and hash accessors illustrate this spread (core/src/main/java/org/keycloak/representations/IDToken.java:150-195, core/src/main/java/org/keycloak/representations/IDToken.java:199-391). With 57 dependents across 10 modules, changing this class can have broad compatibility impact; first map the claim groups and identify a cohesive group to extract behind compatibility-preserving accessors, verifying serialization behavior before changing the representation.",
+    "llm_citations": [
+      {
+        "end_line": 195,
+        "file": "core/src/main/java/org/keycloak/representations/IDToken.java",
+        "start_line": 150
+      },
+      {
+        "end_line": 391,
+        "file": "core/src/main/java/org/keycloak/representations/IDToken.java",
+        "start_line": 199
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 400,
@@ -8366,7 +9902,31 @@
     "headline": false,
     "id": "class-cycle:ssf/core/src/main/java/org/keycloak/ssf/subject/ComplexSubjectId.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class cycle: `ComplexSubjectId` names the deserializer, which consults `SubjectIds` for the concrete type, while `SubjectIds` references `ComplexSubjectId` (ssf/core/src/main/java/org/keycloak/ssf/subject/ComplexSubjectId.java:29-36; ssf/core/src/main/java/org/keycloak/ssf/subject/SubjectIdJsonDeserializer.java:41; ssf/core/src/main/java/org/keycloak/ssf/subject/SubjectIds.java:24). This makes changes to subject formats or deserialization more likely to require coordinated edits across the cycle; a concrete first step is to move the type lookup behind an abstraction the deserializer can use without depending directly on `SubjectIds`.",
+    "llm_citations": [
+      {
+        "end_line": 36,
+        "file": "ssf/core/src/main/java/org/keycloak/ssf/subject/ComplexSubjectId.java",
+        "start_line": 29
+      },
+      {
+        "end_line": 41,
+        "file": "ssf/core/src/main/java/org/keycloak/ssf/subject/SubjectIdJsonDeserializer.java",
+        "start_line": 41
+      },
+      {
+        "end_line": 24,
+        "file": "ssf/core/src/main/java/org/keycloak/ssf/subject/SubjectIds.java",
+        "start_line": 24
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 29,
@@ -8424,7 +9984,26 @@
     "headline": false,
     "id": "class-cycle:core/src/main/java/org/keycloak/representations/AuthorizationDetailsJSONRepresentation.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency between the representation and parser across the representations and util modules: the representation calls the parser, while the parser’s API refers to the representation (core/src/main/java/org/keycloak/representations/AuthorizationDetailsJSONRepresentation.java:25-25; core/src/main/java/org/keycloak/util/AuthorizationDetailsParser.java:6-13). This coupling makes changes to parsing or the representation harder to make independently; the first step is to remove the representation’s direct parser dependency and make conversion a parser-owned operation.",
+    "llm_citations": [
+      {
+        "end_line": 25,
+        "file": "core/src/main/java/org/keycloak/representations/AuthorizationDetailsJSONRepresentation.java",
+        "start_line": 25
+      },
+      {
+        "end_line": 13,
+        "file": "core/src/main/java/org/keycloak/util/AuthorizationDetailsParser.java",
+        "start_line": 6
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 25,
@@ -8474,7 +10053,26 @@
     "headline": false,
     "id": "class-cycle:core/src/main/java/org/keycloak/jose/jws/JWSInput.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class cycle: `Algorithm` constructs `RSAProvider`, while `RSAProvider` accepts `JWSInput` (core/src/main/java/org/keycloak/jose/jws/Algorithm.java:34; core/src/main/java/org/keycloak/jose/jws/crypto/RSAProvider.java:74). Changes to algorithm selection or JWS parsing may therefore ripple across these commonly used types; a concrete first step is to move provider construction out of `Algorithm` into a factory or registry.",
+    "llm_citations": [
+      {
+        "end_line": 34,
+        "file": "core/src/main/java/org/keycloak/jose/jws/Algorithm.java",
+        "start_line": 34
+      },
+      {
+        "end_line": 74,
+        "file": "core/src/main/java/org/keycloak/jose/jws/crypto/RSAProvider.java",
+        "start_line": 74
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 37,
@@ -8532,7 +10130,26 @@
     "headline": false,
     "id": "duplication:core/src/main/java/org/keycloak/representations/IDToken.java:199:core/src/main/java/org/keycloak/representations/UserInfo.java:139",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated claim accessors in the separate IDToken and UserInfo representations. Changes to these claims may need to be kept in sync, increasing the risk of behavioral drift; first compare the full duplicated ranges and identify a stable shared contract before extracting common code, since the excerpt alone does not establish that the classes’ serialization or APIs are interchangeable.",
+    "llm_citations": [
+      {
+        "end_line": 228,
+        "file": "core/src/main/java/org/keycloak/representations/IDToken.java",
+        "start_line": 199
+      },
+      {
+        "end_line": 168,
+        "file": "core/src/main/java/org/keycloak/representations/UserInfo.java",
+        "start_line": 139
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 336,
@@ -8589,7 +10206,26 @@
     "headline": false,
     "id": "god-class:server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion provider combining factory access with construction of several store wrappers, including substantial policy-wrapper logic (server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java:109-155; server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java:241-451). With 98 dependents and a dependency cycle through the provider, changing this mixed-responsibility class risks broad ripple effects and makes it harder to isolate behavior. First, extract policy-wrapper creation into a focused component and test it independently.",
+    "llm_citations": [
+      {
+        "end_line": 155,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
+        "start_line": 109
+      },
+      {
+        "end_line": 451,
+        "file": "server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
+        "start_line": 241
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 563,
@@ -8636,7 +10272,26 @@
     "headline": false,
     "id": "class-cycle:server-spi/src/main/java/org/keycloak/userprofile/AttributeMetadata.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic design: `AttributeContext` holds `AttributeMetadata`, while `AttributeMetadata` exposes predicates typed as `AttributeContext` (AttributeContext.java:36, AttributeMetadata.java:41). Changes to either class’s API can therefore require coordinated changes to the other, increasing the risk and scope of modifications. First, extract the predicate contract into a neutral abstraction so `AttributeMetadata` no longer depends directly on `AttributeContext`.",
+    "llm_citations": [
+      {
+        "end_line": 36,
+        "file": "server-spi/src/main/java/org/keycloak/userprofile/AttributeContext.java",
+        "start_line": 36
+      },
+      {
+        "end_line": 41,
+        "file": "server-spi/src/main/java/org/keycloak/userprofile/AttributeMetadata.java",
+        "start_line": 41
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 41,
@@ -8694,7 +10349,26 @@
     "headline": false,
     "id": "god-class:server-spi/src/main/java/org/keycloak/models/RealmModel.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god interface that combines many realm responsibilities: its 949 dependents across 41 modules make changes to its contract potentially costly to coordinate, even though recent churn is low. Start by mapping cohesive method groups and extracting one capability interface—authentication-flow operations are a visible candidate—then migrate consumers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 35,
+        "file": "server-spi/src/main/java/org/keycloak/models/RealmModel.java",
+        "start_line": 35
+      },
+      {
+        "end_line": 424,
+        "file": "server-spi/src/main/java/org/keycloak/models/RealmModel.java",
+        "start_line": 370
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 857,
@@ -8736,7 +10410,26 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/services/DefaultKeycloakSessionFactory.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle: ProviderManager calls DefaultKeycloakSessionFactory.isInternal, while the factory accepts ProviderManager in deploy (ProviderManager.java:139; DefaultKeycloakSessionFactory.java:155). This coupling means changes to provider classification or deployment can require coordinated changes across both classes. A concrete first step is to move the internal-provider classification behind a provider-layer abstraction so ProviderManager no longer depends on the services factory.",
+    "llm_citations": [
+      {
+        "end_line": 139,
+        "file": "services/src/main/java/org/keycloak/provider/ProviderManager.java",
+        "start_line": 139
+      },
+      {
+        "end_line": 155,
+        "file": "services/src/main/java/org/keycloak/services/DefaultKeycloakSessionFactory.java",
+        "start_line": 155
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 51,
@@ -8828,7 +10521,26 @@
     "headline": false,
     "id": "duplication:model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/LiquibaseJpaUpdaterProvider.java:164:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/QuarkusJpaUpdaterProvider.java:167",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated Liquibase update logic in the two provider implementations, including deployment-ID handling and change-set processing (model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/LiquibaseJpaUpdaterProvider.java:164-193; quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/QuarkusJpaUpdaterProvider.java:167-196). This makes changes to migration behavior prone to diverging across providers; first, check module dependency boundaries and extract the common behavior into a shared helper both can use.",
+    "llm_citations": [
+      {
+        "end_line": 193,
+        "file": "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/LiquibaseJpaUpdaterProvider.java",
+        "start_line": 164
+      },
+      {
+        "end_line": 196,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/QuarkusJpaUpdaterProvider.java",
+        "start_line": 167
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 223,
@@ -8876,7 +10588,26 @@
     "headline": false,
     "id": "class-cycle:core/src/main/java/org/keycloak/jose/jwe/enc/JWEEncryptionProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency, including a direct two-way coupling: `JWE` uses `JWEEncryptionProvider`, while the provider interface accepts `JWE` (core/src/main/java/org/keycloak/jose/jwe/JWE.java:27-33; core/src/main/java/org/keycloak/jose/jwe/enc/JWEEncryptionProvider.java:30-44). Changes to either side can therefore require coordinated changes, and the reported nine-class cycle may make changes across the group harder to isolate. First, decouple the provider interface from the concrete `JWE` type by having it accept a narrower input abstraction.",
+    "llm_citations": [
+      {
+        "end_line": 33,
+        "file": "core/src/main/java/org/keycloak/jose/jwe/JWE.java",
+        "start_line": 27
+      },
+      {
+        "end_line": 44,
+        "file": "core/src/main/java/org/keycloak/jose/jwe/enc/JWEEncryptionProvider.java",
+        "start_line": 30
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 24,
@@ -8937,7 +10668,26 @@
     "headline": false,
     "id": "god-class:services/src/main/java/org/keycloak/services/ServicesLogger.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "ServicesLogger is a broad logging interface that groups unrelated concerns, including configuration and realm import alongside email and authentication messages (services/src/main/java/org/keycloak/services/ServicesLogger.java:54-68; services/src/main/java/org/keycloak/services/ServicesLogger.java:132-144). With 58 dependents across 9 modules, changes to this shared API can affect many consumers; first map its methods and callers by domain, then extract focused logger interfaces incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 68,
+        "file": "services/src/main/java/org/keycloak/services/ServicesLogger.java",
+        "start_line": 54
+      },
+      {
+        "end_line": 144,
+        "file": "services/src/main/java/org/keycloak/services/ServicesLogger.java",
+        "start_line": 132
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 481,
@@ -8973,7 +10723,26 @@
     "headline": false,
     "id": "duplication:model/jpa/src/main/java/org/keycloak/models/jpa/ClientAdapter.java:420:model/jpa/src/main/java/org/keycloak/models/jpa/ClientScopeAdapter.java:134",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated protocol-mapper adapter logic in `ClientAdapter` and `ClientScopeAdapter`, including entity lookup and the start of removal handling (ClientAdapter:427-449; ClientScopeAdapter:141-163). Keeping these copies risks fixes or behavior changes diverging, so first compare the full duplicated block for adapter-specific differences, then extract the common behavior into a shared helper; the excerpt does not establish whether the rest of the block is identical in behavior.",
+    "llm_citations": [
+      {
+        "end_line": 449,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/ClientAdapter.java",
+        "start_line": 427
+      },
+      {
+        "end_line": 163,
+        "file": "model/jpa/src/main/java/org/keycloak/models/jpa/ClientScopeAdapter.java",
+        "start_line": 141
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 506,
@@ -9029,7 +10798,26 @@
     "headline": false,
     "id": "god-class:core/src/main/java/org/keycloak/representations/idm/ClientRepresentation.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, widely depended-on representation contract rather than a behavior-heavy god class: its methods share little state, and the excerpt places general client fields alongside authorization and access APIs (core/src/main/java/org/keycloak/representations/idm/ClientRepresentation.java:29-43; core/src/main/java/org/keycloak/representations/idm/ClientRepresentation.java:416-424). With 86 dependents across 11 modules, changing this contract can require coordinated updates across consumers and converters; the exact impact of any particular change is uncertain. First, map consumers of a cohesive field group such as authorization settings, then extract it behind a compatibility-preserving boundary and migrate its mappings.",
+    "llm_citations": [
+      {
+        "end_line": 43,
+        "file": "core/src/main/java/org/keycloak/representations/idm/ClientRepresentation.java",
+        "start_line": 29
+      },
+      {
+        "end_line": 424,
+        "file": "core/src/main/java/org/keycloak/representations/idm/ClientRepresentation.java",
+        "start_line": 416
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 446,
@@ -9076,7 +10864,31 @@
     "headline": false,
     "id": "god-class:saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an oversized utility class that combines XML validation, attribute conversion, and event-reader operations, while serving 78 dependents and participating in a dependency cycle (saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java:75-87; saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java:190-207; saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java:624-641). Changes to these shared responsibilities can have a broad impact and make the cycle harder to untangle; first, group the methods by responsibility and identify a cohesive set to extract behind the existing utility API.",
+    "llm_citations": [
+      {
+        "end_line": 87,
+        "file": "saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java",
+        "start_line": 75
+      },
+      {
+        "end_line": 207,
+        "file": "saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java",
+        "start_line": 190
+      },
+      {
+        "end_line": 641,
+        "file": "saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java",
+        "start_line": 624
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 951,
@@ -9117,7 +10929,26 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/keys/Attributes.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows a direct cycle: `Attributes` refers to a default defined by the concrete HMAC factory, while the factory refers back to `Attributes` for its property name (Attributes.java:80; GeneratedHmacKeyProviderFactory.java:46). This couples general attribute definitions to a provider-specific implementation, so changes to either can require coordinated edits; first, move the HMAC default to a neutral configuration location and have `Attributes` reference it instead.",
+    "llm_citations": [
+      {
+        "end_line": 80,
+        "file": "services/src/main/java/org/keycloak/keys/Attributes.java",
+        "start_line": 80
+      },
+      {
+        "end_line": 46,
+        "file": "services/src/main/java/org/keycloak/keys/GeneratedHmacKeyProviderFactory.java",
+        "start_line": 46
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 80,
@@ -9164,7 +10995,26 @@
     "headline": false,
     "id": "duplication:server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java:365:server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java:690",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated authentication-flow construction within one class, with the visible setup largely repeated but using different configuration aliases (lines 378–391 and 703–716). Changes to this setup must be made in both places and can drift; first, extract the shared construction into a helper parameterized by the flow-specific alias, after confirming the remaining differences between the blocks.",
+    "llm_citations": [
+      {
+        "end_line": 391,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java",
+        "start_line": 378
+      },
+      {
+        "end_line": 716,
+        "file": "server-spi-private/src/main/java/org/keycloak/models/utils/DefaultAuthenticationFlows.java",
+        "start_line": 703
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 425,
@@ -9211,7 +11061,26 @@
     "headline": false,
     "id": "class-cycle:server-spi-private/src/main/java/org/keycloak/truststore/TruststoreProvider.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the provider abstraction and the concrete `SSLSocketFactory`: the provider exposes that concrete type, while the factory retrieves the provider singleton (TruststoreProvider.java:33-37; SSLSocketFactory.java:44-54). This makes changes harder to isolate because changes to either side can affect the other; first, remove the factory’s singleton lookup and pass its provider or required configuration in explicitly.",
+    "llm_citations": [
+      {
+        "end_line": 37,
+        "file": "server-spi-private/src/main/java/org/keycloak/truststore/TruststoreProvider.java",
+        "start_line": 33
+      },
+      {
+        "end_line": 54,
+        "file": "services/src/main/java/org/keycloak/truststore/SSLSocketFactory.java",
+        "start_line": 44
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 37,
@@ -9257,7 +11126,26 @@
     "headline": false,
     "id": "duplication:crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java:347:crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java:346",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated OCSP validity-window checking and signature verification in the default and FIPS providers, including matching response checks and verifier construction (crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java:347-374; crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java:346-373). Because these security-sensitive checks exist in both copies, a future fix could be applied to one provider but not the other, causing behavior to diverge. First, compare the full duplicated blocks for provider-specific differences, then extract the common logic behind a helper that preserves those differences; the excerpt alone does not establish where that helper can safely live.",
+    "llm_citations": [
+      {
+        "end_line": 374,
+        "file": "crypto/default/src/main/java/org/keycloak/crypto/def/BCOCSPProvider.java",
+        "start_line": 347
+      },
+      {
+        "end_line": 373,
+        "file": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSOCSPProvider.java",
+        "start_line": 346
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 441,
@@ -9300,7 +11188,26 @@
     "headline": false,
     "id": "duplication:crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java:60:crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java:58",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated X.500 identity-extraction logic in the BC and FIPS providers, including the same validation and RDN handling (crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java:60-89; crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java:58-87). This makes behavior changes liable to be applied inconsistently; first identify a module boundary both providers can use, then move the shared extraction logic there while leaving provider-specific wiring in place.",
+    "llm_citations": [
+      {
+        "end_line": 89,
+        "file": "crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java",
+        "start_line": 60
+      },
+      {
+        "end_line": 87,
+        "file": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java",
+        "start_line": 58
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 168,
@@ -9398,7 +11305,26 @@
     "headline": false,
     "id": "class-cycle:federation/sssd/src/main/java/org/jvnet/libpam/impl/CLibrary.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle: `BSDCLibrary` extends `CLibrary`, while `CLibrary` loads `BSDCLibrary` in its platform-specific path (federation/sssd/src/main/java/org/jvnet/libpam/impl/BSDCLibrary.java:30; federation/sssd/src/main/java/org/jvnet/libpam/impl/CLibrary.java:142). This coupling means changes to platform bindings or library selection can require coordinated edits across the cycle; the first step is to move OS-specific library selection out of `CLibrary` into a separate factory or provider.",
+    "llm_citations": [
+      {
+        "end_line": 30,
+        "file": "federation/sssd/src/main/java/org/jvnet/libpam/impl/BSDCLibrary.java",
+        "start_line": 30
+      },
+      {
+        "end_line": 142,
+        "file": "federation/sssd/src/main/java/org/jvnet/libpam/impl/CLibrary.java",
+        "start_line": 142
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 142,
@@ -9604,7 +11530,26 @@
     "headline": false,
     "id": "class-cycle:services/src/main/java/org/keycloak/authentication/requiredactions/WebAuthnPasswordlessRegisterFactory.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cross-module dependency cycle between authentication and credential code, including each side referring to the other’s factory for a provider ID (lines 22 and 53). Changes to registration or credential behavior therefore risk requiring coordinated edits across both modules; first, move the two shared provider IDs behind a neutral shared contract so neither module needs to reference the other’s factory.",
+    "llm_citations": [
+      {
+        "end_line": 22,
+        "file": "services/src/main/java/org/keycloak/authentication/requiredactions/WebAuthnPasswordlessRegister.java",
+        "start_line": 22
+      },
+      {
+        "end_line": 53,
+        "file": "services/src/main/java/org/keycloak/credential/WebAuthnPasswordlessCredentialProvider.java",
+        "start_line": 53
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 34,
@@ -9710,7 +11655,26 @@
     "headline": false,
     "id": "duplication:model/storage/src/main/java/org/keycloak/utils/ServicesUtils.java:36:services/src/main/java/org/keycloak/utils/ServicesUtils.java:37",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated `ServicesUtils` implementation across `model/storage` and `services`, creating a risk that behavior fixes will be applied to one copy but not the other. First, establish which module should own this utility and check module dependency boundaries before consolidating or extracting a shared implementation; the excerpt does not show whether the copies must remain separate for architectural reasons.",
+    "llm_citations": [
+      {
+        "end_line": 64,
+        "file": "model/storage/src/main/java/org/keycloak/utils/ServicesUtils.java",
+        "start_line": 40
+      },
+      {
+        "end_line": 65,
+        "file": "services/src/main/java/org/keycloak/utils/ServicesUtils.java",
+        "start_line": 41
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 4,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 128,
@@ -9753,7 +11717,26 @@
     "headline": false,
     "id": "duplication:saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AuthenticatorTransportProtocolType.java:99:saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OriginalAuthenticatorTransportProtocolType.java:70",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated accessor logic across two classes, including matching HTTP and SSL getters/setters in both files (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AuthenticatorTransportProtocolType.java:99-128; saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OriginalAuthenticatorTransportProtocolType.java:70-99). If these accessors need to change, keeping the copies aligned creates avoidable maintenance work; first compare the classes’ full definitions and usage to confirm whether their common behavior can safely be shared, since this excerpt does not establish whether the classes have distinct requirements.",
+    "llm_citations": [
+      {
+        "end_line": 128,
+        "file": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AuthenticatorTransportProtocolType.java",
+        "start_line": 99
+      },
+      {
+        "end_line": 99,
+        "file": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OriginalAuthenticatorTransportProtocolType.java",
+        "start_line": 70
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 271,
@@ -9796,7 +11779,26 @@
     "headline": false,
     "id": "duplication:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java:29:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java:25",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated class-loading logic in the request and response `SecurityActions` classes, including the same privileged loader fallback flow (request:29-58; response:25-54). This makes future changes prone to behavior drift between the two paths; first compare the full duplicated blocks for context-specific requirements, then extract the common logic into a shared helper if none apply.",
+    "llm_citations": [
+      {
+        "end_line": 58,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java",
+        "start_line": 29
+      },
+      {
+        "end_line": 54,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java",
+        "start_line": 25
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 122,
@@ -9839,7 +11841,26 @@
     "headline": false,
     "id": "duplication:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java:29:saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java:28",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to duplicated class-loading and privileged-action logic across two SAML packages, including the same fallback from the defining class loader to the thread context class loader (saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java:43-58; saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java:42-57). Changes to this behavior may need to be kept in sync to avoid inconsistent loading or security behavior; the zero recent changes mean the evidence does not show that this has caused maintenance problems. First, check both helpers’ callers and package boundaries to determine whether their shared implementation can be moved to a common SAML utility.",
+    "llm_citations": [
+      {
+        "end_line": 58,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java",
+        "start_line": 43
+      },
+      {
+        "end_line": 57,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java",
+        "start_line": 42
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 122,
@@ -9882,7 +11903,26 @@
     "headline": false,
     "id": "duplication:saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java:25:saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java:28",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated class-loading logic in two `SecurityActions` classes, creating a risk that fixes or behavior changes will be applied to one copy but not the other (response:25-54; factories:42-57). First, compare the full implementations and their callers, then extract the shared behavior into a common SAML utility that both can use; the excerpt does not establish whether their surrounding responsibilities are otherwise identical.",
+    "llm_citations": [
+      {
+        "end_line": 54,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java",
+        "start_line": 39
+      },
+      {
+        "end_line": 57,
+        "file": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java",
+        "start_line": 42
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 118,
@@ -9925,7 +11965,26 @@
     "headline": false,
     "id": "duplication:model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java:30:quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java:30",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated Liquibase logging adapters in separate modules, with matching behavior visible in both implementations (model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java:30-56; quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java:30-56). Changes to logging behavior may need to be repeated and can drift; first check whether the module dependency boundaries allow extracting this adapter into a shared module, since the excerpt does not establish that they do.",
+    "llm_citations": [
+      {
+        "end_line": 56,
+        "file": "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java",
+        "start_line": 30
+      },
+      {
+        "end_line": 56,
+        "file": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java",
+        "start_line": 30
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 98,

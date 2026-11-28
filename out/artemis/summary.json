@@ -1,0 +1,8 @@
+{
+  "model": "gpt-6-luna",
+  "numbers_checked": 15,
+  "symbols_checked": 0,
+  "text": "Artemis is a large software codebase with 678,868 lines of code across 8,376 files, 96 modules, and 41,143 dependencies. Its main structural risk is extensive circular dependency: 33 Java modules and 34 TypeScript modules each form a cycle, making changes harder to isolate and increasing the risk that changes ripple across modules. Start with finding #1: the Java module cycle, whose cheapest reported cut is one import from core to text. Since 2025-03-01, the signals lean worse rather than better—6 changes were judged improvements and 12 degradations, while the largest module cycle grew from 26 to 34 modules and the largest class cycle from 677 to 1,052 classes; these are signals, not proof.",
+  "unverified_numbers": [],
+  "unverified_symbols": []
+}

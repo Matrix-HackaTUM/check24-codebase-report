@@ -83,11 +83,11 @@
     ],
     "high": 30,
     "llm_usage": {
-      "completion_tokens": 13042,
-      "cost_usd": 0.012264,
-      "prompt_tokens": 31960,
-      "reasoning_tokens": 7925,
-      "requests": 28
+      "completion_tokens": 55237,
+      "cost_usd": 0.062247,
+      "prompt_tokens": 198896,
+      "reasoning_tokens": 33006,
+      "requests": 109
     },
     "modules": [
       {
@@ -395,6 +395,7 @@
       "loc": 678868,
       "modules": 96
     },
+    "summary": "Artemis is a large software codebase with 678,868 lines of code across 8,376 files, 96 modules, and 41,143 dependencies. Its main structural risk is extensive circular dependency: 33 Java modules and 34 TypeScript modules each form a cycle, making changes harder to isolate and increasing the risk that changes ripple across modules. Start with finding #1: the Java module cycle, whose cheapest reported cut is one import from core to text. Since 2025-03-01, the signals lean worse rather than better—6 changes were judged improvements and 12 degradations, while the largest module cycle grew from 26 to 34 modules and the largest class cycle from 677 to 1,052 classes; these are signals, not proof.",
     "top": [
       {
         "id": "module-cycle:java/account",
@@ -503,11 +504,11 @@
     ],
     "high": 25,
     "llm_usage": {
-      "completion_tokens": 15170,
-      "cost_usd": 0.013754,
-      "prompt_tokens": 35117,
-      "reasoning_tokens": 9222,
-      "requests": 32
+      "completion_tokens": 64452,
+      "cost_usd": 0.067253,
+      "prompt_tokens": 200244,
+      "reasoning_tokens": 37922,
+      "requests": 134
     },
     "modules": [
       {
@@ -790,6 +791,7 @@
       "loc": 529764,
       "modules": 125
     },
+    "summary": "Keycloak is a 529,764-line codebase across 6,506 files and 125 modules, primarily Java with a substantial TypeScript codebase. Its main structural risk is extensive dependency cycles: they make changes harder to isolate and can cause changes in one area to affect many others. Start with finding #1: a cycle involving 71 Java modules, where the cheapest identified cut is one import from representations to services. Since 2025-03-01, the measurements are a signal of deterioration rather than proof: the largest module cycle grew from 60 to 71 modules, with 12 changes judged degradations versus 8 improvements.",
     "top": [
       {
         "id": "module-cycle:java/admin",
@@ -898,11 +900,11 @@
     ],
     "high": 26,
     "llm_usage": {
-      "completion_tokens": 17158,
-      "cost_usd": 0.016491,
-      "prompt_tokens": 42910,
-      "reasoning_tokens": 9498,
-      "requests": 37
+      "completion_tokens": 77479,
+      "cost_usd": 0.077034,
+      "prompt_tokens": 213921,
+      "reasoning_tokens": 44623,
+      "requests": 165
     },
     "modules": [
       {
@@ -1190,6 +1192,7 @@
       "loc": 867627,
       "modules": 186
     },
+    "summary": "ThingsBoard is a large codebase with 867,627 lines across 9,879 files and 186 modules, primarily TypeScript and Java. Its main structural risk is extensive dependency cycles: changes can ripple across modules and make components harder to modify in isolation. Start with finding #1, the high-severity TypeScript module cycle involving 65 modules; the cheapest cut is one import from shared/components to shared. Since 2025-03-01, the measured signals point toward deterioration rather than improvement: the largest module and class cycles grew, with 11 degradations versus 6 improvements.",
     "top": [
       {
         "id": "module-cycle:ts/app",

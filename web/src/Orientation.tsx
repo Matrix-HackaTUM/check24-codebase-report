@@ -1,11 +1,17 @@
-import { OrientationLang, OrientationModule, PRECISION_NOTE } from "./data";
+import { OrientationLang, OrientationModule, PRECISION_NOTE, Summary } from "./data";
+import { RichText } from "./RichText";
 
 const KNOWN_NAMES: Record<string, string> = { java: "Java", ts: "TypeScript" };
 const fmt = new Intl.NumberFormat("en");
 
-type Props = { orientation: OrientationLang[]; onOpen: (id: string) => void; onClose: () => void };
+type Props = {
+  orientation: OrientationLang[];
+  summary: Summary | null;
+  onOpen: (id: string) => void;
+  onClose: () => void;
+};
 
-export function Orientation({ orientation, onOpen, onClose }: Props) {
+export function Orientation({ orientation, summary, onOpen, onClose }: Props) {
   return (
     <aside className="evidence orientation" aria-label="Start here">
       <div className="evidence-head">
@@ -14,6 +20,21 @@ export function Orientation({ orientation, onOpen, onClose }: Props) {
           Hide
         </button>
       </div>
+      {summary?.text && (
+        <section className="orientation-summary">
+          <h3>In short</h3>
+          <p>
+            <RichText text={summary.text} options={{ permalinkBase: null, files: [], numbers: true }} />
+          </p>
+          <p className="muted check-note">
+            Written by {summary.model} from the measured facts;{" "}
+            {summary.unverified_numbers.length + summary.unverified_symbols.length
+              ? `not found in the facts: ${[...summary.unverified_numbers, ...summary.unverified_symbols].join(", ")}`
+              : `${summary.numbers_checked} numbers and ${summary.symbols_checked} names checked`}
+            .
+          </p>
+        </section>
+      )}
       <p className="muted intro">
         Read the core modules first: almost everything else depends on them. Then the largest feature modules. The
         findings on the left are what to fix first. Click a module to open its classes.

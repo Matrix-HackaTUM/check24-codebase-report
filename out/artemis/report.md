@@ -4,6 +4,12 @@ Commit [`d8fc451956`](https://github.com/ls1intum/Artemis/commit/d8fc4519563de28
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
+## In short
+
+Artemis is a large software codebase with 678,868 lines of code across 8,376 files, 96 modules, and 41,143 dependencies. Its main structural risk is extensive circular dependency: 33 Java modules and 34 TypeScript modules each form a cycle, making changes harder to isolate and increasing the risk that changes ripple across modules. Start with finding #1: the Java module cycle, whose cheapest reported cut is one import from core to text. Since 2025-03-01, the signals lean worse rather than better—6 changes were judged improvements and 12 degradations, while the largest module cycle grew from 26 to 34 modules and the largest class cycle from 677 to 1,052 classes; these are signals, not proof.
+
+_Written by gpt-6-luna from the measured facts in this report; 15 numbers checked against the facts._
+
 ## Fix first
 
 ### 1. 33 Java modules in one dependency cycle; cheapest cut: core → text (1 import)
@@ -384,10 +390,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 13,392 | 5,074 (3,117) | $0.0049 |
+| Headline assessments | 90 | 179,213 | 46,841 (27,940) | $0.0545 |
 | Module descriptions | 10 | 13,093 | 4,994 (2,549) | $0.0049 |
 | Before/after verdicts | 8 | 5,475 | 2,974 (2,259) | $0.0024 |
-| Total | 28 | 31,960 | 13,042 (7,925) | $0.0123 |
+| Total | 109 | 198,896 | 55,237 (33,006) | $0.0622 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

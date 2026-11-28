@@ -4958,7 +4958,21 @@
     "headline": false,
     "id": "module-cycle:python/exercise_images",
     "level": "module",
-    "llm_assessment": null,
+    "llm_assessment": "The measured bidirectional dependency points to a module-boundary problem between `exercise_images` and `supporting_scripts`; changes can become harder to isolate because edits on either side may affect the other. First, inspect the single `exercise_images` → `supporting_scripts` import and determine whether its responsibility can be moved or inverted to break the cycle; the excerpt shows `read_report` but not the imports, so the exact seam is uncertain.",
+    "llm_citations": [
+      {
+        "end_line": 48,
+        "file": "supporting_scripts/exercise_images/offline.py",
+        "start_line": 47
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 47,
@@ -5010,7 +5024,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion hotspot: this frequently changed, highly complex component combines quiz setup, validation, saving, navigation, and AI-generation concerns, while its methods share little state. That makes changes harder to isolate and raises regression risk; a concrete first step is to extract the AI-generation/refinement flow into a focused component or service, starting with the methods at lines 436–510 and their dedicated dependencies.",
+    "llm_citations": [
+      {
+        "end_line": 139,
+        "file": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
+        "start_line": 125
+      },
+      {
+        "end_line": 510,
+        "file": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
+        "start_line": 436
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1039,
@@ -5079,7 +5112,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/core/navbar/navbar.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a low-cohesion, oversized component: it combines navigation concerns with complex breadcrumb construction, while the measured low TCC and narrowly used dependencies reinforce that these responsibilities are weakly related (src/main/webapp/app/core/navbar/navbar.component.ts:426-485; src/main/webapp/app/core/navbar/navbar.component.ts:100-114). Given its high churn and complexity, changes to one concern are more likely to be difficult to isolate and may inadvertently affect others; first extract breadcrumb construction, starting with the segment handlers, into a focused unit with its own tests (src/main/webapp/app/core/navbar/navbar.component.ts:481-565).",
+    "llm_citations": [
+      {
+        "end_line": 485,
+        "file": "src/main/webapp/app/core/navbar/navbar.component.ts",
+        "start_line": 426
+      },
+      {
+        "end_line": 114,
+        "file": "src/main/webapp/app/core/navbar/navbar.component.ts",
+        "start_line": 100
+      },
+      {
+        "end_line": 565,
+        "file": "src/main/webapp/app/core/navbar/navbar.component.ts",
+        "start_line": 481
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1092,
@@ -5147,7 +5204,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, multi-purpose repository contract: it combines participation access with grade, overview, and feedback queries, while serving many dependents across modules. Changes therefore risk affecting a broad set of callers, and its repeated co-changes with service and resource code suggest that changes may cross layer boundaries. First, group the methods by use case and extract one cohesive set—such as grade-reporting queries—into a focused repository.",
+    "llm_citations": [
+      {
+        "end_line": 64,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "start_line": 64
+      },
+      {
+        "end_line": 160,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "start_line": 160
+      },
+      {
+        "end_line": 2041,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "start_line": 2041
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2382,
@@ -5197,7 +5278,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a repository interface that has accumulated distinct responsibilities, including course-role queries, conversation searches, and managed-user retrieval (src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java:263-263; src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java:426-542; src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java:1216-1216). With 284 dependents across 26 modules and frequent changes, modifying this shared interface can require broad coordination and increase regression risk; the first concrete step is to group methods by domain and extract one cohesive slice, such as conversation queries, into a focused repository, migrating callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 263,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
+        "start_line": 263
+      },
+      {
+        "end_line": 542,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
+        "start_line": 426
+      },
+      {
+        "end_line": 1216,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
+        "start_line": 1216
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1891,
@@ -5239,7 +5344,31 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/notification/domain/course_notifications/CourseNotification.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to tight coupling in the notification domain: `CourseNotification` references a setting preset, which references a concrete notification subclass that extends `CourseNotification` (src/main/java/de/tum/cit/aet/artemis/notification/domain/course_notifications/CourseNotification.java:10-40; src/main/java/de/tum/cit/aet/artemis/notification/domain/setting_presets/AllActivityUserCourseNotificationSettingPreset.java:7-7; src/main/java/de/tum/cit/aet/artemis/notification/domain/course_notifications/AddedToChannelNotification.java:14-15). With 35 classes in the cycle, changes to notification types or presets may require coordinated edits across the cycle; first, move the preset’s concrete-class mapping behind a separate registry or abstraction to break this shortest loop.",
+    "llm_citations": [
+      {
+        "end_line": 40,
+        "file": "src/main/java/de/tum/cit/aet/artemis/notification/domain/course_notifications/CourseNotification.java",
+        "start_line": 10
+      },
+      {
+        "end_line": 7,
+        "file": "src/main/java/de/tum/cit/aet/artemis/notification/domain/setting_presets/AllActivityUserCourseNotificationSettingPreset.java",
+        "start_line": 7
+      },
+      {
+        "end_line": 15,
+        "file": "src/main/java/de/tum/cit/aet/artemis/notification/domain/course_notifications/AddedToChannelNotification.java",
+        "start_line": 14
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 10,
@@ -5337,7 +5466,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a high-churn, low-cohesion component: it combines complex exam-participation logic with a separately identified sidebar concern and many injected dependencies, several used by few methods. This makes changes harder to isolate and increases regression risk; first extract the sidebar toggle/collapse behavior into a focused unit, then reassess the remaining responsibilities.",
+    "llm_citations": [
+      {
+        "end_line": 119,
+        "file": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
+        "start_line": 105
+      },
+      {
+        "end_line": 505,
+        "file": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
+        "start_line": 505
+      },
+      {
+        "end_line": 1204,
+        "file": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
+        "start_line": 1204
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1466,
@@ -5406,7 +5559,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining quiz-mode setup, websocket handling, and submission/UI behavior, with many dependencies used by only a few methods; the excerpt does not establish the exact extraction boundaries. Its high complexity and frequent changes make modifications harder to reason about and increase the risk of regressions across behaviors. First, map those responsibilities and extract the websocket/live-update flow into a focused unit, beginning with the existing websocket subscription and live-header methods.",
+    "llm_citations": [
+      {
+        "end_line": 103,
+        "file": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
+        "start_line": 90
+      },
+      {
+        "end_line": 470,
+        "file": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
+        "start_line": 470
+      },
+      {
+        "end_line": 1229,
+        "file": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
+        "start_line": 1229
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1266,
@@ -5466,7 +5643,31 @@
     "headline": false,
     "id": "class-cycle:src/main/webapp/app/account/user/shared/admin-user.service.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a dependency cycle between the account-layer service and the admin UI: the service imports `UserFilter` from the component, while the component injects the service. This couples service changes to a UI component and makes either side harder to change independently; first, move `UserFilter` into a neutral shared types module and have both import it there.",
+    "llm_citations": [
+      {
+        "end_line": 9,
+        "file": "src/main/webapp/app/account/user/shared/admin-user.service.ts",
+        "start_line": 9
+      },
+      {
+        "end_line": 29,
+        "file": "src/main/webapp/app/admin/user-management/user-management.component.ts",
+        "start_line": 29
+      },
+      {
+        "end_line": 150,
+        "file": "src/main/webapp/app/admin/user-management/user-management.component.ts",
+        "start_line": 150
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 9,
@@ -5527,7 +5728,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion service combining chat/session operations, websocket and run-state handling, and point-out navigation, despite little shared state between its methods and several narrowly used dependencies [src/main/webapp/app/iris/overview/services/iris-chat.service.ts:55-64] [src/main/webapp/app/iris/overview/services/iris-chat.service.ts:784-934] [src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1286-1410]. This matters because frequent changes to a highly complex class in a dependency cycle can make otherwise separate changes harder to isolate and safer to review. Start by extracting websocket payload handling and run tracking into a focused service, then migrate callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 64,
+        "file": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
+        "start_line": 55
+      },
+      {
+        "end_line": 934,
+        "file": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
+        "start_line": 784
+      },
+      {
+        "end_line": 1410,
+        "file": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
+        "start_line": 1286
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1446,
@@ -5596,7 +5821,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The high-churn, high-complexity component appears to have low cohesion, combining generation and adaptation behavior with consistency checking and issue navigation (src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts:659-659; src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts:773-773; src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts:978-978). With frequent changes across these responsibilities, a change to one behavior is harder to isolate and may increase regression risk in others. Start by extracting the consistency-issue navigation flow into a focused helper or service, then test it independently.",
+    "llm_citations": [
+      {
+        "end_line": 659,
+        "file": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
+        "start_line": 659
+      },
+      {
+        "end_line": 773,
+        "file": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
+        "start_line": 773
+      },
+      {
+        "end_line": 978,
+        "file": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
+        "start_line": 978
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1129,
@@ -5655,7 +5904,31 @@
     "headline": false,
     "id": "class-cycle:src/main/webapp/app/lecture/overview/course-lectures/details/course-lecture-details.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a circular dependency: `LectureUnitService` imports a completion-event type from `CourseLectureDetailsComponent`, while the component injects that service. This couples service logic to a UI component, so changes to either side may require coordinated edits and increase regression risk; first extract the shared event type into a neutral shared location and have both depend on it.",
+    "llm_citations": [
+      {
+        "end_line": 18,
+        "file": "src/main/webapp/app/lecture/manage/lecture-units/services/lecture-unit.service.ts",
+        "start_line": 7
+      },
+      {
+        "end_line": 20,
+        "file": "src/main/webapp/app/lecture/overview/course-lectures/details/course-lecture-details.component.ts",
+        "start_line": 20
+      },
+      {
+        "end_line": 88,
+        "file": "src/main/webapp/app/lecture/overview/course-lectures/details/course-lecture-details.component.ts",
+        "start_line": 85
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -5718,7 +5991,26 @@
     "headline": false,
     "id": "hotspot:src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion service bundling several responsibilities: methods cover exam scoring and result calculation as well as exam archiving and cleanup, while method pairs share little state and many dependencies serve only one or two methods (src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:483-605; src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1622-1727). Because this large, complex class changes frequently, edits risk unintended effects across unrelated behaviors; the first concrete step is to extract the scoring and result-calculation flow into a dedicated service, leaving ExamService to delegate to it.",
+    "llm_citations": [
+      {
+        "end_line": 605,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
+        "start_line": 483
+      },
+      {
+        "end_line": 1727,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
+        "start_line": 1622
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1910,
@@ -5788,7 +6080,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion editor component combining canvas interaction, drag-item/drop-location editing, and mapping operations; its listed methods span these distinct concerns (src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts:321-384; src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts:518-589). Because this large, complex component changes frequently, modifying one behavior risks unintended effects in others; first extract the canvas interaction and resizing behavior into a focused collaborator.",
+    "llm_citations": [
+      {
+        "end_line": 384,
+        "file": "src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts",
+        "start_line": 321
+      },
+      {
+        "end_line": 589,
+        "file": "src/main/webapp/app/quiz/manage/drag-and-drop-question/drag-and-drop-question-edit.component.ts",
+        "start_line": 518
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1135,
@@ -5845,7 +6156,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, oversized component spanning submission updates, assessment/feedback, and collaboration, with a particularly complex submission-update path (lines 398–481) alongside websocket and team-sync handling (lines 502–588). Because this hotspot changes frequently, edits across these concerns risk broad, hard-to-predict regressions; the first concrete step is to extract websocket and team-synchronization responsibilities into a focused collaborator and test that boundary.",
+    "llm_citations": [
+      {
+        "end_line": 481,
+        "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
+        "start_line": 398
+      },
+      {
+        "end_line": 588,
+        "file": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
+        "start_line": 502
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 843,
@@ -5892,7 +6222,26 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/atlas/service/AtlasAgentService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to bidirectional coupling between AtlasAgentService and AtlasAgentToolsService within the broader six-class cycle: the former sets course and session context on the latter, while the latter calls back for prompt information (src/main/java/de/tum/cit/aet/artemis/atlas/service/AtlasAgentService.java:122-123; src/main/java/de/tum/cit/aet/artemis/atlas/service/AtlasAgentToolsService.java:145). This makes changes to agent or session behavior harder to isolate and risks propagating across the cycle; first, identify and extract the shared context and prompt responsibilities behind a narrowly scoped collaborator, then redirect these reciprocal calls through it.",
+    "llm_citations": [
+      {
+        "end_line": 123,
+        "file": "src/main/java/de/tum/cit/aet/artemis/atlas/service/AtlasAgentService.java",
+        "start_line": 122
+      },
+      {
+        "end_line": 145,
+        "file": "src/main/java/de/tum/cit/aet/artemis/atlas/service/AtlasAgentToolsService.java",
+        "start_line": 145
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 122,
@@ -5953,7 +6302,26 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a god repository interface: it combines many specialized fetch/query methods with transactional and validation helpers (for example, [src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java:68-70](#) and [src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java:1230-1230](#)). With 107 dependent classes across 15 modules and frequent changes, modifying this shared surface risks broad coordination and unintended effects for callers. First, group the methods by use case and identify a cohesive query subset to extract into a separate repository interface.",
+    "llm_citations": [
+      {
+        "end_line": 70,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java",
+        "start_line": 68
+      },
+      {
+        "end_line": 1230,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java",
+        "start_line": 1230
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1415,
@@ -6066,7 +6434,26 @@
     "headline": false,
     "id": "layer-violation:java:service-to-web",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to service-to-web coupling: at least some services use resource-layer types when constructing errors (for example, `TeamResource.ENTITY_NAME` and `SubmissionPolicyResource.ENTITY_NAME`). Changes to those web types can therefore force service changes and further blur the layer boundary; the excerpt does not show what the other dependencies do. First, inventory all seven references and move any service-needed metadata out of resource classes into a web-independent location.",
+    "llm_citations": [
+      {
+        "end_line": 129,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/team/TeamService.java",
+        "start_line": 129
+      },
+      {
+        "end_line": 98,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/service/SubmissionPolicyService.java",
+        "start_line": 98
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 21,
@@ -6149,7 +6536,31 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/GenerationWorkspace.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between workspace management and integrity verification: `GenerationWorkspace` imports and calls `ExerciseIntegrityGate`, while `ExerciseIntegrityGate` imports `GenerationWorkspace` (src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/GenerationWorkspace.java:31-31; src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/verification/ExerciseIntegrityGate.java:21-21). With 19 classes in the cycle, changes to either responsibility can increase coupling and make the affected code harder to change independently. First, move `stripResidueOutsideCanonicalRoots` into a dependency-neutral helper and verify that doing so removes the direct workspace-to-gate dependency.",
+    "llm_citations": [
+      {
+        "end_line": 31,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/GenerationWorkspace.java",
+        "start_line": 31
+      },
+      {
+        "end_line": 21,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/verification/ExerciseIntegrityGate.java",
+        "start_line": 21
+      },
+      {
+        "end_line": 481,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/workspace/GenerationWorkspace.java",
+        "start_line": 481
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 31,
@@ -6223,7 +6634,26 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "ExerciseRepository appears to concentrate many persistence-query responsibilities in a heavily depended-on interface: it includes course-overview DTO queries alongside other exercise lookups, and 90 classes across 21 modules depend on it. That makes changes potentially broad-impact and harder to coordinate; first extract the course-overview query family into a focused repository fragment, then validate its callers and behavior.",
+    "llm_citations": [
+      {
+        "end_line": 44,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java",
+        "start_line": 44
+      },
+      {
+        "end_line": 126,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java",
+        "start_line": 68
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 996,
@@ -6274,7 +6704,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `Exercise` combines a polymorphic persistence base with distinct course/exam and grading concerns, consistent with the measured disconnected method groups and sparse shared state (src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java:75-90; src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java:429-458; src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java:786-861). With 293 dependents across 23 modules and recurring bug fixes, changes here can have broad downstream impact and make behavior harder to change safely. Start by extracting grading-criteria management into a focused collaborator, beginning with the copying behavior, while preserving the entity’s persistence mapping.",
+    "llm_citations": [
+      {
+        "end_line": 90,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
+        "start_line": 75
+      },
+      {
+        "end_line": 458,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
+        "start_line": 429
+      },
+      {
+        "end_line": 861,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
+        "start_line": 786
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 960,
@@ -6324,7 +6778,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: Course has eight method groups with little shared state, and the excerpt shows distinct configuration and color concerns alongside core course fields (src/main/java/de/tum/cit/aet/Artemis/course/domain/Course.java:58-67; src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java:436-436; src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java:546-546). Changes are risky because 373 classes across 26 modules depend on it and it changes frequently; first map the measured responsibility groups and extract one cohesive concern behind a compatibility-preserving boundary.",
+    "llm_citations": [
+      {
+        "end_line": 67,
+        "file": "src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "start_line": 58
+      },
+      {
+        "end_line": 436,
+        "file": "src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "start_line": 436
+      },
+      {
+        "end_line": 546,
+        "file": "src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "start_line": 546
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 861,
@@ -6468,7 +6946,26 @@
     "headline": false,
     "id": "layer-violation:java:repository-upward",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to upward layer violations: repository code depends on service and web-layer types, including an injected `JWTCookieService` and an `ExamResource` import (src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository:69-69; src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository:25-25). These dependencies couple persistence changes to higher-level behavior, increasing the risk and scope of changes; first, trace the 10 dependencies and move service or web orchestration out of repositories, beginning with the clearest confirmed dependency.",
+    "llm_citations": [
+      {
+        "end_line": 69,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java",
+        "start_line": 69
+      },
+      {
+        "end_line": 25,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java",
+        "start_line": 25
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 4,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 25,
@@ -6578,7 +7075,31 @@
     "headline": false,
     "id": "hotspot:src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "ExamResource appears to be a low-cohesion controller accumulating complex exam workflows and bypassing service-layer boundaries through direct repository access; its size, complexity, and frequent changes make modifications harder to isolate and increase the risk of unintended effects across unrelated endpoints. Start by extracting the updateExam workflow and its validation/orchestration into an appropriate service, then migrate direct repository operations behind service methods.",
+    "llm_citations": [
+      {
+        "end_line": 164,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
+        "start_line": 164
+      },
+      {
+        "end_line": 180,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
+        "start_line": 172
+      },
+      {
+        "end_line": 305,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
+        "start_line": 305
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1720,
@@ -6647,7 +7168,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining editor behavior with distinct markdown parsing, file-upload, and review-comment responsibilities (src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts:826-834; src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts:859-936; src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts:987-1002). With frequent changes and high complexity, modifying one responsibility in this component makes it harder to reason about and validate the effects on the others. First, extract the file-upload workflow—including response processing and input reset—behind a focused unit, then test it independently.",
+    "llm_citations": [
+      {
+        "end_line": 834,
+        "file": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
+        "start_line": 826
+      },
+      {
+        "end_line": 936,
+        "file": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
+        "start_line": 859
+      },
+      {
+        "end_line": 1002,
+        "file": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
+        "start_line": 987
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1080,
@@ -6710,7 +7255,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining route handling, detail-section construction, and exercise operations such as deletion and diff processing (src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts:285-372, src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts:720-951). With frequent changes and high complexity, edits across these responsibilities are harder to reason about and increase regression risk. Start by extracting the detail-section construction methods into a focused presenter or service, keeping the component responsible for coordinating the view.",
+    "llm_citations": [
+      {
+        "end_line": 372,
+        "file": "src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts",
+        "start_line": 285
+      },
+      {
+        "end_line": 951,
+        "file": "src/main/webapp/app/programming/manage/detail/programming-exercise-detail.component.ts",
+        "start_line": 720
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 981,
@@ -6773,7 +7337,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion dashboard component: its complex loading and correction-round retrieval logic sits alongside UI behavior, while many fields and dependencies serve few methods (lines 438–759; lines 135–148). With high complexity and repeated changes, modifying one concern risks unintended effects in others; first extract the submission-loading and correction-round retrieval logic into a focused service, leaving the component to coordinate the UI.",
+    "llm_citations": [
+      {
+        "end_line": 759,
+        "file": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts",
+        "start_line": 438
+      },
+      {
+        "end_line": 148,
+        "file": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts",
+        "start_line": 135
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1092,
@@ -6827,7 +7410,31 @@
     "headline": false,
     "id": "class-cycle:src/main/webapp/app/shared-ui/detail-overview-list/detail.model.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to bidirectional coupling: the component imports `Detail` while the model imports the component’s `DetailType` (src/main/webapp/app/shared-ui/detail-overview-list/detail-overview-list.component.ts:8-8; src/main/webapp/app/shared-ui/detail-overview-list/detail.model.ts:5-5). This means changes to the model and component’s type can require coordinated edits; first, move `DetailType` into a neutral types file so the model no longer depends on the component (src/main/webapp/app/shared-ui/detail-overview-list/detail.model.ts:37-37).",
+    "llm_citations": [
+      {
+        "end_line": 8,
+        "file": "src/main/webapp/app/shared-ui/detail-overview-list/detail-overview-list.component.ts",
+        "start_line": 8
+      },
+      {
+        "end_line": 5,
+        "file": "src/main/webapp/app/shared-ui/detail-overview-list/detail.model.ts",
+        "start_line": 5
+      },
+      {
+        "end_line": 37,
+        "file": "src/main/webapp/app/shared-ui/detail-overview-list/detail.model.ts",
+        "start_line": 37
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 5,
@@ -6894,7 +7501,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, low-cohesion component: many injected dependencies and a separate pinned-view concern suggest responsibilities that could be separated. Because this hotspot changes frequently and has high complexity, changes can require navigating unrelated behavior and increase regression risk. Start by extracting the pinned-view state and behavior into a focused unit, beginning with the methods that toggle the view and update its count.",
+    "llm_citations": [
+      {
+        "end_line": 170,
+        "file": "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts",
+        "start_line": 157
+      },
+      {
+        "end_line": 285,
+        "file": "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts",
+        "start_line": 281
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1021,
@@ -6958,7 +7584,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a low-cohesion, responsibility-heavy component: it combines attachment and PDF handling, transcript loading, Iris point-outs, and media synchronization, consistent with the low shared-state measure. Its high complexity and repeated changes make edits harder to isolate and more likely to affect unrelated behavior; first extract the media synchronization logic into a focused collaborator, with tests for its current behavior.",
+    "llm_citations": [
+      {
+        "end_line": 610,
+        "file": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
+        "start_line": 413
+      },
+      {
+        "end_line": 1051,
+        "file": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
+        "start_line": 893
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1227,
@@ -7028,7 +7673,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining distinct responsibilities, including result/submission updates and instructor-action construction (low shared state and separate method groups). Its size, complexity, and frequent changes make unrelated edits harder to isolate and increase the risk of regressions. First, extract result/submission update handling into a focused collaborator, keeping behavior unchanged and testing that boundary before splitting further.",
+    "llm_citations": [
+      {
+        "end_line": 582,
+        "file": "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts",
+        "start_line": 512
+      },
+      {
+        "end_line": 936,
+        "file": "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts",
+        "start_line": 833
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 964,
@@ -7092,7 +7756,31 @@
     "headline": false,
     "id": "hotspot:src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to low cohesion: authentication and authorization flows sit alongside separate repository push and branch-policy operations in the same service (src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java:175-175; src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java:511-602). With high complexity, frequent changes, and little shared state, modifying one concern risks making changes harder to isolate and increasing regression risk. First, extract the authentication flow—starting with authenticateAndAuthorizeGitRequest and authenticateUser—into a focused service.",
+    "llm_citations": [
+      {
+        "end_line": 175,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
+        "start_line": 175
+      },
+      {
+        "end_line": 602,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
+        "start_line": 511
+      },
+      {
+        "end_line": 314,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
+        "start_line": 314
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 934,
@@ -7152,7 +7840,26 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between AccountService and AccountResource, within the reported three-class cycle (AccountService imports AccountResource at [src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java:21](src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java:21), while AccountResource holds AccountService at [src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java:77](src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java:77)). This coupling can make changes harder because behavior or tests in one class may depend on the other; the excerpt does not show the third class or what AccountService uses AccountResource for, so the precise boundary to extract is uncertain. First, trace that use in AccountService and identify whether it can be moved to the resource layer or placed behind a narrower collaborator.",
+    "llm_citations": [
+      {
+        "end_line": 21,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java",
+        "start_line": 21
+      },
+      {
+        "end_line": 77,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java",
+        "start_line": 77
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 21,
@@ -7212,7 +7919,31 @@
     "headline": false,
     "id": "hotspot:src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion service combining participation creation, repository setup, and participation queries/DTO mapping, with several complex paths and dependencies used by very few methods. Because this large, frequently changed service spans distinct responsibilities, changes risk affecting unrelated behavior; first, extract repository setup into a focused collaborator, starting with the methods shown here.",
+    "llm_citations": [
+      {
+        "end_line": 193,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
+        "start_line": 175
+      },
+      {
+        "end_line": 810,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
+        "start_line": 712
+      },
+      {
+        "end_line": 1282,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
+        "start_line": 1237
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1381,
@@ -7280,7 +8011,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/exercise/participation/participation.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, low-cohesion component combining page loading and filtering, DTO conversions, and presentation and due-date actions; these distinct method groups are visible in the excerpt [src/main/webapp/app/exercise/participation/participation.component.ts:496-532] [src/main/webapp/app/exercise/participation/participation.component.ts:599-719] [src/main/webapp/app/exercise/participation/participation.component.ts:748-855]. Because the component is frequently changed and complex, changes to one responsibility risk entangling unrelated behavior and increasing regression risk. A concrete first step is to extract the DTO conversion methods into a dedicated mapper and test that boundary before splitting other responsibilities.",
+    "llm_citations": [
+      {
+        "end_line": 532,
+        "file": "src/main/webapp/app/exercise/participation/participation.component.ts",
+        "start_line": 496
+      },
+      {
+        "end_line": 719,
+        "file": "src/main/webapp/app/exercise/participation/participation.component.ts",
+        "start_line": 599
+      },
+      {
+        "end_line": 855,
+        "file": "src/main/webapp/app/exercise/participation/participation.component.ts",
+        "start_line": 748
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 886,
@@ -7337,7 +8092,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining exam editing, persistence, and many validation rules; its sparse shared state and narrowly used dependencies support that diagnosis (src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts:82-88; src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts:419-453). Because this large, frequently changed class also has high complexity, changes to one concern can make regressions in other flows harder to assess. First, extract the validation rules into a focused validator and move a related group of validity checks out of the component (src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts:419-453).",
+    "llm_citations": [
+      {
+        "end_line": 88,
+        "file": "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
+        "start_line": 82
+      },
+      {
+        "end_line": 453,
+        "file": "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
+        "start_line": 419
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 722,
@@ -7406,7 +8180,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component accumulating unrelated responsibilities: it combines submission lifecycle and assessment operations with feedback-suggestion loading, while Athena is used only for that loading path [src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts:77-77; src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts:477-477; src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts:91-91]. With high complexity and frequent changes, edits can make unrelated behaviors harder to understand and validate; first extract feedback-suggestion loading and its Athena dependency into a focused service.",
+    "llm_citations": [
+      {
+        "end_line": 77,
+        "file": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
+        "start_line": 77
+      },
+      {
+        "end_line": 477,
+        "file": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
+        "start_line": 477
+      },
+      {
+        "end_line": 91,
+        "file": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
+        "start_line": 91
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 921,
@@ -7464,7 +8262,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion hotspot: this component combines sidebar/navigation assembly with course deletion and reset workflows, and the reported method groups share little state. Because it is frequently changed and has high complexity, a change to one concern is harder to localize and may risk regressions in others; the precise dependency impact is uncertain from the excerpt. First, extract sidebar-item construction and its helper methods into a focused unit that can be tested independently.",
+    "llm_citations": [
+      {
+        "end_line": 480,
+        "file": "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
+        "start_line": 380
+      },
+      {
+        "end_line": 611,
+        "file": "src/main/webapp/app/course/manage/course-management-container/course-management-container.component.ts",
+        "start_line": 491
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 690,
@@ -7521,7 +8338,26 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion authorization god class: course-role checks, participation ownership, administration, and result access are grouped together despite little shared state and narrowly used dependencies (src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java:641-641; src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java:927-927). With 169 dependents across 27 modules, changes to this class can have a broad impact, and its place in a large dependency cycle makes that impact harder to isolate. First, extract the narrowly scoped participation-ownership responsibility into a dedicated service, then migrate its callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 641,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+        "start_line": 641
+      },
+      {
+        "end_line": 927,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+        "start_line": 927
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1264,
@@ -7584,7 +8420,21 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, oversized component combining search, filtering, and keyboard-interaction responsibilities; its keyboard handler and navigation helpers form a substantial cluster within the class [src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts:750-923]. Because this is a frequently changed, highly complex class, changes are harder to isolate and review, increasing the risk of regressions. First, extract keyboard handling and its navigation helpers into a dedicated unit, then test that behavior independently.",
+    "llm_citations": [
+      {
+        "end_line": 923,
+        "file": "src/main/webapp/app/core/navbar/global-search/components/modal/global-search-modal.component.ts",
+        "start_line": 750
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 961,
@@ -7654,7 +8504,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining file loading, feedback, and review-comment responsibilities, with little shared state between its methods. Because this large, complex hotspot changes frequently, modifying one concern risks unintended effects in others. First, extract review-comment rendering and lifecycle into a focused collaborator, keeping its boundary explicit at the existing review-comment methods.",
+    "llm_citations": [
+      {
+        "end_line": 394,
+        "file": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
+        "start_line": 342
+      },
+      {
+        "end_line": 615,
+        "file": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
+        "start_line": 549
+      },
+      {
+        "end_line": 675,
+        "file": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
+        "start_line": 666
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1032,
@@ -7722,7 +8596,21 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/quiz/manage/short-answer-question/short-answer-question-edit.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, oversized editor component: it combines markdown parsing and generation with question-editing operations, while method pairs share little state. Because changes to these distinct behaviors land in the same frequently changed class, modifying one area risks disturbing another; first extract markdown parsing and generation into a focused helper and test that boundary. The component’s parsing and generation methods are visible at [src/main/webapp/app/quiz/manage/short-answer-question/short-answer-question-edit.component.ts:288-314].",
+    "llm_citations": [
+      {
+        "end_line": 314,
+        "file": "src/main/webapp/app/quiz/manage/short-answer-question/short-answer-question-edit.component.ts",
+        "start_line": 288
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 856,
@@ -7773,7 +8661,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, over-complex hotspot: this component handles conversation setup and post grouping as well as forwarded-message assembly and scrolling/unread behavior (src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts:494-560; src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts:660-743; src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts:911-981). With frequent changes and little shared state across methods, changing one behavior risks adding complexity to an already difficult-to-reason-about class, while the precise runtime coupling between these responsibilities is uncertain from the excerpt. First, extract the forwarded-message fetching and assembly flow into a focused collaborator, preserving its behavior with tests.",
+    "llm_citations": [
+      {
+        "end_line": 560,
+        "file": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
+        "start_line": 494
+      },
+      {
+        "end_line": 743,
+        "file": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
+        "start_line": 660
+      },
+      {
+        "end_line": 981,
+        "file": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
+        "start_line": 911
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1137,
@@ -7843,7 +8755,31 @@
     "headline": false,
     "id": "hotspot:src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion service combining question re-evaluation, drag-and-drop file handling, and calendar-event logic; these responsibilities appear in separate method groups in the same class [src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java:364-559] [src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java:802-1099] [src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java:1327-1408]. Because this already-large, frequently changed class has high complexity, changes that cross these concerns are harder to isolate and more prone to regressions; first extract the question re-evaluation logic into a focused collaborator, beginning with the short-answer DTO handling.",
+    "llm_citations": [
+      {
+        "end_line": 559,
+        "file": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
+        "start_line": 364
+      },
+      {
+        "end_line": 1099,
+        "file": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
+        "start_line": 802
+      },
+      {
+        "end_line": 1408,
+        "file": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
+        "start_line": 1327
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1526,
@@ -8111,7 +9047,26 @@
     "headline": false,
     "id": "layer-violation:java:dto-upward",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to upward layer coupling: DTOs expose service-owned types and even accept a service model for conversion, as in the `VariantJob` dependency and factory (src/main/java/de/tum/cit/aet/artemis/hyperion/dto/VariantJobDTO.java:10-51) and `ProductArea` fields (src/main/java/de/tum/cit/aet/artemis/admin/dto/FeatureUsageAreaSummaryDTO.java:5-24). Changes to those internal service types can therefore force DTO or API changes; a concrete first step is to move `VariantJobDTO`’s conversion into a mapper and make its boundary fields independent of `VariantJob`.",
+    "llm_citations": [
+      {
+        "end_line": 51,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/dto/VariantJobDTO.java",
+        "start_line": 10
+      },
+      {
+        "end_line": 24,
+        "file": "src/main/java/de/tum/cit/aet/artemis/admin/dto/FeatureUsageAreaSummaryDTO.java",
+        "start_line": 5
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 3,
@@ -8257,7 +9212,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/exam/manage/students/exam-students.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an oversized, low-cohesion component combining several exam-student workflows: its methods share little state, and some injected dependencies serve only a small subset of methods. Because it is both frequently changed and highly complex, changes can be harder to isolate and more prone to regressions; a concrete first step is to extract the exercise-preparation logic, starting with `setExercisePreparationStatus`, into a focused unit.",
+    "llm_citations": [
+      {
+        "end_line": 130,
+        "file": "src/main/webapp/app/exam/manage/students/exam-students.component.ts",
+        "start_line": 120
+      },
+      {
+        "end_line": 900,
+        "file": "src/main/webapp/app/exam/manage/students/exam-students.component.ts",
+        "start_line": 861
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 921,
@@ -8305,7 +9279,26 @@
     "headline": false,
     "id": "class-cycle:src/main/webapp/app/assessment/manage/grading/grading.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cross-module dependency cycle: GradingComponent uses GradeStepBoundsPipe, while the pipe imports GradeEditMode from GradingComponent. This makes changes to either module harder to isolate; first, move GradeEditMode into a shared location that both can depend on, then update the pipe to import it there.",
+    "llm_citations": [
+      {
+        "end_line": 38,
+        "file": "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
+        "start_line": 38
+      },
+      {
+        "end_line": 3,
+        "file": "src/main/webapp/app/foundation/pipes/grade-step-bounds.pipe.ts",
+        "start_line": 3
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 38,
@@ -8363,7 +9356,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining reaction, permissions, and message-forwarding responsibilities, with substantial complexity concentrated in forwarding. This makes changes harder to isolate and raises regression risk in a frequently changed component; the forwarding flow is a concrete example of a distinct responsibility with its own injected dependency (src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts:110-116, src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts:605-693). First, extract the forwarding workflow from the component and add focused tests around its behavior.",
+    "llm_citations": [
+      {
+        "end_line": 116,
+        "file": "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
+        "start_line": 110
+      },
+      {
+        "end_line": 693,
+        "file": "src/main/webapp/app/communication/posting-reactions-bar/posting-reactions-bar.component.ts",
+        "start_line": 605
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 739,
@@ -8432,7 +9444,21 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/assessment/manage/grading/grading.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, oversized component combining grading-scale state and operations with complex validation logic; its high complexity and recent churn make changes harder to isolate and increase the risk of regressions. First, extract the grade-step and presentation-configuration validation into a focused unit with dedicated tests, starting with the most complex validation methods (lines 536–675).",
+    "llm_citations": [
+      {
+        "end_line": 675,
+        "file": "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
+        "start_line": 536
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1268,
@@ -8501,7 +9527,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/editor/monaco-editor/monaco-editor.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, low-cohesion editor component combining diff-model lifecycle, editor interaction, and decoration/action responsibilities (src/main/webapp/app/editor/monaco-editor/monaco-editor.component.ts:327-388; src/main/webapp/app/editor/monaco-editor/monaco-editor.component.ts:775-853). Because this frequently changed component is also part of a dependency cycle, edits risk coupling unrelated behavior and complicating changes across dependents; first, extract diff-mode and diff-model lifecycle into a focused collaborator, preserving behavior with tests.",
+    "llm_citations": [
+      {
+        "end_line": 388,
+        "file": "src/main/webapp/app/editor/monaco-editor/monaco-editor.component.ts",
+        "start_line": 327
+      },
+      {
+        "end_line": 853,
+        "file": "src/main/webapp/app/editor/monaco-editor/monaco-editor.component.ts",
+        "start_line": 775
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1071,
@@ -8552,7 +9597,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a low-cohesion, overgrown component combining instruction persistence with problem-statement synchronization and other editor behaviors, consistent with the low shared-state and dependency-use metrics (src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts:302-320; src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts:670-741). With frequent changes and several bug-fix commits, modifying one responsibility risks regressions in others; a concrete first step is to extract problem-statement synchronization and its lifecycle into a focused collaborator.",
+    "llm_citations": [
+      {
+        "end_line": 320,
+        "file": "src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts",
+        "start_line": 302
+      },
+      {
+        "end_line": 741,
+        "file": "src/main/webapp/app/programming/manage/instructions-editor/programming-exercise-editable-instruction.component.ts",
+        "start_line": 670
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 781,
@@ -8615,7 +9679,26 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion assessment editor that combines submission handling, feedback suggestions, permissions, and assessment actions; its methods share little state, and some dependencies serve only one method. Because this large, complex component changes frequently, unrelated responsibilities in one place make changes harder to isolate and increase the risk of regressions. First, extract feedback-suggestion loading and application into a focused service, starting with the existing suggestion methods and their dedicated dependency.",
+    "llm_citations": [
+      {
+        "end_line": 223,
+        "file": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
+        "start_line": 223
+      },
+      {
+        "end_line": 387,
+        "file": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
+        "start_line": 350
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 716,
@@ -8678,7 +9761,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a change-prone, low-cohesion component: editor initialization, chrome placement, and fullscreen handling appear alongside one another, consistent with the reported high complexity and low shared-state cohesion [src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts:252-318] [src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts:381-482] [src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts:528-611]. Because this component changes frequently, its complexity increases the risk that edits to one responsibility introduce regressions in another; first extract chrome layout and placement into a focused unit, preserving behavior with tests as you move it.",
+    "llm_citations": [
+      {
+        "end_line": 318,
+        "file": "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
+        "start_line": 252
+      },
+      {
+        "end_line": 482,
+        "file": "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
+        "start_line": 381
+      },
+      {
+        "end_line": 611,
+        "file": "src/main/webapp/app/modeling/shared/modeling-editor/modeling-editor.component.ts",
+        "start_line": 528
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 651,
@@ -8747,7 +9854,31 @@
     "headline": false,
     "id": "hotspot:src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, low-cohesion component that combines PDF rendering, search, and fullscreen behavior, while its high churn and complexity make changes prone to affecting unrelated functionality. Start by adding focused tests and extracting the search workflow into a dedicated collaborator, beginning with the methods at lines 672–724.",
+    "llm_citations": [
+      {
+        "end_line": 376,
+        "file": "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
+        "start_line": 342
+      },
+      {
+        "end_line": 724,
+        "file": "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
+        "start_line": 672
+      },
+      {
+        "end_line": 799,
+        "file": "src/main/webapp/app/lecture/shared/pdf-viewer/pdf-viewer.component.ts",
+        "start_line": 756
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 873,
@@ -8802,7 +9933,21 @@
     "headline": false,
     "id": "hotspot:src/main/java/de/tum/cit/aet/artemis/exam/repository/StudentExamRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a high-churn repository with mixed responsibilities: it exposes many persistence queries and also contains default workflow logic such as random student-exam creation, while frequently changing alongside exam services. This makes changes harder to isolate, so first move the random-exam creation workflow into a service and keep the repository focused on persistence operations.",
+    "llm_citations": [
+      {
+        "end_line": 900,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/repository/StudentExamRepository.java",
+        "start_line": 846
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 972,
@@ -8850,7 +9995,31 @@
     "headline": false,
     "id": "hotspot:supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a high-churn, overly complex script combining CLI parsing, test execution, and coverage handling rather than isolating those responsibilities (supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs:104-201; supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs:407-506; supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs:627-657). Because it has changed 13 times, with five changes marked as bug fixes, modifying this concentrated code risks regressions across several behaviors; first extract client test execution into a separate module while keeping the script as the coordinator.",
+    "llm_citations": [
+      {
+        "end_line": 201,
+        "file": "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+        "start_line": 104
+      },
+      {
+        "end_line": 506,
+        "file": "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+        "start_line": 407
+      },
+      {
+        "end_line": 657,
+        "file": "supporting_scripts/code-coverage/local-pr-coverage/local-pr-coverage.mjs",
+        "start_line": 627
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1233,
@@ -8919,7 +10088,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, god-class design: GitService exposes repository checkout, commit/push, and file-listing behavior, while 32 classes across 6 modules depend on it and it changes frequently. This makes changes harder to isolate and raises the risk of regressions across callers; first extract file traversal into a focused collaborator, keeping GitService as a delegating facade initially.",
+    "llm_citations": [
+      {
+        "end_line": 270,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
+        "start_line": 109
+      },
+      {
+        "end_line": 535,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
+        "start_line": 419
+      },
+      {
+        "end_line": 890,
+        "file": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
+        "start_line": 839
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1000,
@@ -8979,7 +10172,26 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god repository: the interface combines many query families with default workflow and mutation logic, rather than focusing only on persistence access (src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java:55-55; src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java:536-617). With 128 dependent classes across 23 modules, changes to this shared interface can affect many consumers, while its frequent co-changes with course services suggest related responsibilities may be evolving together. First, group its methods by concern and extract one cohesive query family into a dedicated repository fragment, then migrate its callers.",
+    "llm_citations": [
+      {
+        "end_line": 55,
+        "file": "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java",
+        "start_line": 55
+      },
+      {
+        "end_line": 617,
+        "file": "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java",
+        "start_line": 536
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 891,
@@ -9028,7 +10240,26 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/assessment/repository/ResultRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "ResultRepository shows a responsibility-mixing design: alongside persistence queries, it contains default methods for assessment statistics, manual submission, and point calculations (src/main/java/de/tum/cit/aet/artemis/assessment/repository/ResultRepository.java:550-653; src/main/java/de/tum/cit/aet/artemis/assessment/repository/ResultRepository.java:746-804). With 51 dependents across 11 modules and frequent changes alongside related services and repositories, changes here can have a broad impact and require coordinated updates. First, extract the assessment calculations and submission behavior into a focused service, leaving the repository responsible for persistence.",
+    "llm_citations": [
+      {
+        "end_line": 653,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/repository/ResultRepository.java",
+        "start_line": 550
+      },
+      {
+        "end_line": 804,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/repository/ResultRepository.java",
+        "start_line": 746
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1000,
@@ -9069,7 +10300,26 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecFidelityCritic.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency: ConceptSelectionCritic imports a review type nested in SpecFidelityCritic, while SpecFidelityCritic holds and constructs ConceptSelectionCritic. This coupling can make changes to either critic’s contract ripple across the cycle; the first concrete step is to extract ConceptSelectionReview into a standalone type so ConceptSelectionCritic no longer depends on SpecFidelityCritic, then reassess the remaining cycle.",
+    "llm_citations": [
+      {
+        "end_line": 24,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/ConceptSelectionCritic.java",
+        "start_line": 24
+      },
+      {
+        "end_line": 276,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecFidelityCritic.java",
+        "start_line": 251
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 251,
@@ -9131,7 +10381,26 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "User is a low-cohesion, overly central entity: its methods fall into multiple groups with little shared state, while 493 classes across 27 modules depend on it. This makes changes risky because a change to this frequently modified class can affect many consumers; first, isolate the distinct course-role access and mapping responsibility, while checking whether its persistence mapping constrains extraction (the excerpt does not show those field mappings).",
+    "llm_citations": [
+      {
+        "end_line": 68,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "start_line": 68
+      },
+      {
+        "end_line": 467,
+        "file": "src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "start_line": 420
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 598,
@@ -9172,7 +10441,26 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/CourseNotificationPayloadDTO.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a tightly coupled payload hierarchy: `CourseNotificationPayloadDTO` permits `AddedToChannelPayloadDTO`, which in turn implements it (src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/CourseNotificationPayloadDTO.java:20; src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/AddedToChannelPayloadDTO.java:13). Because the central interface is highly depended on and the cycle spans 29 classes, changes to payload types can require coordinated changes across the cycle; the excerpt does not establish which decoupling mechanism is suitable. First, trace the cycle’s dependencies and identify a boundary where a concrete payload’s dependency on the central interface can be removed.",
+    "llm_citations": [
+      {
+        "end_line": 20,
+        "file": "src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/CourseNotificationPayloadDTO.java",
+        "start_line": 20
+      },
+      {
+        "end_line": 13,
+        "file": "src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/AddedToChannelPayloadDTO.java",
+        "start_line": 13
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -9248,7 +10536,26 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional class dependency across the assessment and programming modules, with inheritance from AssessmentService and another use in the cycle. This coupling can make changes harder to isolate and increase the risk of ripple effects; first, identify the specific ProgrammingAssessmentService use in AssessmentService and assess whether it can be replaced with a narrow abstraction to break the cycle. The excerpt does not show what that use is, so the appropriate abstraction is uncertain.",
+    "llm_citations": [
+      {
+        "end_line": 47,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentService.java",
+        "start_line": 47
+      },
+      {
+        "end_line": 50,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingAssessmentService.java",
+        "start_line": 30
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 47,
@@ -9308,7 +10615,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `Result` combines persisted result state with feedback management and exercise evaluation, while the reported method groups share little state (lines 62–66, 349–364, 706–731). With 129 dependents and frequent changes, altering one responsibility risks broad, hard-to-predict effects; first, isolate the feedback-management methods as a cohesive unit and identify their callers before changing behavior.",
+    "llm_citations": [
+      {
+        "end_line": 66,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
+        "start_line": 62
+      },
+      {
+        "end_line": 364,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
+        "start_line": 349
+      },
+      {
+        "end_line": 731,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
+        "start_line": 706
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 5,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 965,
@@ -9367,7 +10698,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion domain god class: the entity combines repository and exercise settings accessors with validation and assessment behavior ([src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java:63-67](src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java:63-67), [src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java:593-609](src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java:593-609), [src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java:702-750](src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java:702-750)). With 246 dependents across 19 modules and repeated changes, modifying it can affect many consumers and increase the risk of unrelated behavior changing. First, extract the static-code-analysis settings validation into a focused collaborator, keeping the entity as the entry point while tests preserve current behavior.",
+    "llm_citations": [
+      {
+        "end_line": 67,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+        "start_line": 63
+      },
+      {
+        "end_line": 609,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+        "start_line": 593
+      },
+      {
+        "end_line": 750,
+        "file": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+        "start_line": 702
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 872,
@@ -9415,7 +10770,31 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/globalsearch/config/WeaviateConfigurationProperties.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency across the core and globalsearch modules: each class uses a constant from the other. This makes changes to configuration constants harder to isolate and can require coordinated edits across the module boundary; a concrete first step is to move the shared constants to a dependency-neutral location and have both classes depend on it.",
+    "llm_citations": [
+      {
+        "end_line": 47,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/config/ConfigurationValidator.java",
+        "start_line": 47
+      },
+      {
+        "end_line": 180,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/config/ConfigurationValidator.java",
+        "start_line": 180
+      },
+      {
+        "end_line": 3,
+        "file": "src/main/java/de/tum/cit/aet/artemis/globalsearch/config/WeaviateConfigurationProperties.java",
+        "start_line": 3
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 3,
@@ -9473,7 +10852,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion service combining version creation, eager exercise fetching, editor synchronization, and snapshot change detection [src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java:315-341] [src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java:418-463] [src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java:521-606]. With many dependents across modules and frequent changes, modifying one responsibility risks affecting unrelated callers and behavior. First, extract snapshot change detection into a focused collaborator and redirect its callers, keeping that responsibility’s changes independently testable.",
+    "llm_citations": [
+      {
+        "end_line": 341,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
+        "start_line": 315
+      },
+      {
+        "end_line": 463,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
+        "start_line": 418
+      },
+      {
+        "end_line": 606,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
+        "start_line": 521
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 750,
@@ -9540,7 +10943,26 @@
     "headline": false,
     "id": "god-class:packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: date/time editing and overlay management sit together, while several injected dependencies serve only opening the overlay. With 37 dependents across 16 modules, changes to this component can create broad regression risk; first extract overlay lifecycle management into a focused unit, starting with the dependencies used by `open`.",
+    "llm_citations": [
+      {
+        "end_line": 82,
+        "file": "packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.ts",
+        "start_line": 79
+      },
+      {
+        "end_line": 406,
+        "file": "packages/tum-aet-ui/src/lib/date-picker/tumaet-ui-date-picker.component.ts",
+        "start_line": 380
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 464,
@@ -9582,7 +11004,26 @@
     "headline": false,
     "id": "class-cycle:src/main/webapp/app/exercise/result/result.utils.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the participation and result utility modules, involving the AthenaResultNotificationTracker [src/main/webapp/app/exercise/participation/participation.utils.ts:9-9] [src/main/webapp/app/exercise/result/result.utils.ts:11-11]. Changes to either side can therefore have effects across the cycle and make the dependency harder to reason about. First, identify which cross-module helper can be moved behind a neutral module or interface to break the cycle.",
+    "llm_citations": [
+      {
+        "end_line": 9,
+        "file": "src/main/webapp/app/exercise/participation/participation.utils.ts",
+        "start_line": 9
+      },
+      {
+        "end_line": 11,
+        "file": "src/main/webapp/app/exercise/result/result.utils.ts",
+        "start_line": 11
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 11,
@@ -9626,7 +11067,26 @@
     "headline": false,
     "id": "duplication:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java:1314:src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java:1539",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to duplicated JPQL logic for selecting the latest eligible submission, repeated in two places in the repository. Changes to the eligibility or ordering rules could leave the copies inconsistent; first compare the enclosing queries and extract the common predicate into a reusable query definition, though the excerpt does not show whether their surrounding query structures permit full consolidation.",
+    "llm_citations": [
+      {
+        "end_line": 1343,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "start_line": 1314
+      },
+      {
+        "end_line": 1568,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+        "start_line": 1539
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1371,
@@ -9729,7 +11189,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "FileUtil is a god utility combining file saving and path handling with resource copying, text transformations, encoding, and other unrelated operations (src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java:159-395; src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java:500-636; src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java:646-951). With 37 dependents across 12 modules and recent bug-fix changes, modifying one concern can require navigating a broad shared API and risks unintended effects for other callers; first extract the text transformation and encoding methods into a focused utility, then migrate their callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 395,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java",
+        "start_line": 159
+      },
+      {
+        "end_line": 636,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java",
+        "start_line": 500
+      },
+      {
+        "end_line": 951,
+        "file": "src/main/java/de/tum/cit/aet/artemis/core/util/FileUtil.java",
+        "start_line": 646
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1077,
@@ -9782,7 +11266,31 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationJobService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tight dependency cycle: `GenerationJobCleanup` uses the nested `GenerationJobService.JobInfo` type, while `GenerationJobService` holds and constructs the cleanup component (src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationJobCleanup.java:13-20; src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationJobService.java:108-108; src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationJobService.java:235-235). Because the service has 14 dependents, changes to its job representation or cleanup behavior can increase the chance of coordinated changes across the cycle; first extract `JobInfo` into a standalone type used by both classes to remove the direct cleanup-to-service dependency.",
+    "llm_citations": [
+      {
+        "end_line": 20,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationJobCleanup.java",
+        "start_line": 13
+      },
+      {
+        "end_line": 108,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationJobService.java",
+        "start_line": 108
+      },
+      {
+        "end_line": 235,
+        "file": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/orchestration/GenerationJobService.java",
+        "start_line": 235
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 108,
@@ -9844,7 +11352,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a god class with weak cohesion: it combines search, entity-specific indexing/deletion, and outbox handling and serialization (lines 185–289, 601–787). With 27 dependents across 8 modules and a dependency cycle through User, changes to one concern can have a broad regression surface; first extract outbox persistence and processing behind a dedicated service, starting at the save/enqueue and entry-application seams (lines 601–613, 787–831).",
+    "llm_citations": [
+      {
+        "end_line": 289,
+        "file": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
+        "start_line": 185
+      },
+      {
+        "end_line": 613,
+        "file": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
+        "start_line": 601
+      },
+      {
+        "end_line": 831,
+        "file": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
+        "start_line": 787
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 5,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 993,
@@ -9891,7 +11423,26 @@
     "headline": false,
     "id": "class-cycle:src/main/webapp/app/quiz/shared/entities/quiz-question.model.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a circular dependency between the shared `QuizQuestion` base model and its `DragAndDropQuestion` subclass: the subclass extends the base, while the base imports and casts to the subclass. This coupling makes changes to either model harder to isolate and can create fragile module dependencies; first, move the drag-and-drop-specific cast or conversion out of the base model and into a subclass-owned factory or equivalent boundary.",
+    "llm_citations": [
+      {
+        "end_line": 6,
+        "file": "src/main/webapp/app/quiz/shared/entities/drag-and-drop-question.model.ts",
+        "start_line": 1
+      },
+      {
+        "end_line": 77,
+        "file": "src/main/webapp/app/quiz/shared/entities/quiz-question.model.ts",
+        "start_line": 5
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 5,
@@ -9962,7 +11513,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "ChannelService appears to combine general channel operations with lecture, exercise, exam, and feedback-channel workflows, pointing to a class with several distinct responsibilities (src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java:342-409; src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java:422-473; src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java:594-615). With low shared-state cohesion, 30 dependents across 13 modules, and a dependency cycle through User, changing one workflow risks affecting unrelated behavior and callers; first, extract feedback-channel creation into a focused service, then verify its dependencies and callers.",
+    "llm_citations": [
+      {
+        "end_line": 409,
+        "file": "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java",
+        "start_line": 342
+      },
+      {
+        "end_line": 473,
+        "file": "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java",
+        "start_line": 422
+      },
+      {
+        "end_line": 615,
+        "file": "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java",
+        "start_line": 594
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 674,
@@ -10003,7 +11578,26 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/lecture/dto/LectureUnitDTO.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to bidirectional coupling in the polymorphic DTO design: `LectureUnitDTO` names concrete subtype classes, while `AttachmentVideoUnitDTO` implements `LectureUnitDTO` (src/main/java/de/tum/cit/aet/artemis/lecture/dto/LectureUnitDTO.java:18-20; src/main/java/de/tum/cit/aet/artemis/lecture/dto/AttachmentVideoUnitDTO.java:36). This means changes to subtype registration or the interface can require coordinated edits; a first step is to move subtype registration out of the interface into Jackson configuration so the interface no longer depends on its concrete implementations.",
+    "llm_citations": [
+      {
+        "end_line": 20,
+        "file": "src/main/java/de/tum/cit/aet/artemis/lecture/dto/LectureUnitDTO.java",
+        "start_line": 18
+      },
+      {
+        "end_line": 36,
+        "file": "src/main/java/de/tum/cit/aet/artemis/lecture/dto/AttachmentVideoUnitDTO.java",
+        "start_line": 36
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 18,
@@ -10113,7 +11707,26 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to weak cohesion in `Feedback`: the class combines detail-text and long-feedback handling with scoring-related behavior, while the measured method groups share little state (src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java:152-259; src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java:481-511). With 61 dependents across 11 modules, changes to this class can have a broad impact, so the first step should be to isolate the detail-text truncation and long-feedback lifecycle behind a focused component while preserving `Feedback`’s existing API.",
+    "llm_citations": [
+      {
+        "end_line": 259,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java",
+        "start_line": 152
+      },
+      {
+        "end_line": 511,
+        "file": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java",
+        "start_line": 481
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 541,
@@ -10213,7 +11826,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/exam/domain/Exam.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `Exam` exposes distinct exam-setting and exam-user operations, consistent with the measured groups that share little state (for example, its exercise-group and exam-user methods appear in separate areas). With 103 dependents and a cycle through `User`, changes to this class risk affecting a wide surface; first, map callers of the exam-user methods and assess that responsibility as an extraction boundary before changing the entity’s structure.",
+    "llm_citations": [
+      {
+        "end_line": 43,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/domain/Exam.java",
+        "start_line": 43
+      },
+      {
+        "end_line": 407,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/domain/Exam.java",
+        "start_line": 394
+      },
+      {
+        "end_line": 461,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/domain/Exam.java",
+        "start_line": 435
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 624,
@@ -10261,7 +11898,31 @@
     "headline": false,
     "id": "god-class:src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a broad, heavily shared persistence boundary rather than a logic-heavy god class: the interface spans locked-submission and due-date queries (src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java:173-269; src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java:298-414) as well as exam queries (src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java:571-603). Because 51 classes across 13 modules depend on it and it is part of a large cycle through User, changes to this API can ripple widely, though the excerpt does not show which consumers rely on which query groups. First, map its consumers to query families and identify one cohesive group to extract behind a smaller repository fragment, migrating callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 269,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java",
+        "start_line": 173
+      },
+      {
+        "end_line": 414,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java",
+        "start_line": 298
+      },
+      {
+        "end_line": 603,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java",
+        "start_line": 571
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 616,
@@ -10351,7 +12012,26 @@
     "headline": false,
     "id": "class-cycle:src/main/java/de/tum/cit/aet/artemis/exam/dto/submit/SubmitExamSubmissionDTO.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cycle in the submission DTO polymorphism: `SubmitExamSubmissionDTO` references concrete subtypes in its schema metadata, while `FileUploadExamSubmissionDTO` implements that interface, creating the shortest reported loop (lines 16 and 24–30). Changes to the subtype set or serialization metadata may therefore require coordinated edits across the cycle; first, move subtype registration out of the interface into a serialization-boundary configuration so the DTOs can depend on the abstraction without the interface depending back on concrete types.",
+    "llm_citations": [
+      {
+        "end_line": 16,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/dto/submit/FileUploadExamSubmissionDTO.java",
+        "start_line": 16
+      },
+      {
+        "end_line": 30,
+        "file": "src/main/java/de/tum/cit/aet/artemis/exam/dto/submit/SubmitExamSubmissionDTO.java",
+        "start_line": 24
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 27,

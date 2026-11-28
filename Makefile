@@ -40,6 +40,7 @@ rerun-check:
 bonus:
 	$(PY) -m analyzer.snapshot $(REPO)
 	$(PY) -m analyzer x --out out/$(REPO)/ --stage drift
+	$(PY) -m analyzer x --out out/$(REPO)/ --stage summary
 	$(PY) -m analyzer x --out out/$(REPO)/ --stage export
 
 site-data:

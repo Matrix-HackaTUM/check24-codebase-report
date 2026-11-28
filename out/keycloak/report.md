@@ -4,6 +4,12 @@ Commit [`94ec569eb1`](https://github.com/keycloak/keycloak/commit/94ec569eb1fb59
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
+## In short
+
+Keycloak is a 529,764-line codebase across 6,506 files and 125 modules, primarily Java with a substantial TypeScript codebase. Its main structural risk is extensive dependency cycles: they make changes harder to isolate and can cause changes in one area to affect many others. Start with finding #1: a cycle involving 71 Java modules, where the cheapest identified cut is one import from representations to services. Since 2025-03-01, the measurements are a signal of deterioration rather than proof: the largest module cycle grew from 60 to 71 modules, with 12 changes judged degradations versus 8 improvements.
+
+_Written by gpt-6-luna from the measured facts in this report; 11 numbers checked against the facts._
+
 ## Fix first
 
 ### 1. 71 Java modules in one dependency cycle; cheapest cut: representations → services (1 import)
@@ -362,10 +368,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,696 | 5,753 (3,808) | $0.0052 |
+| Headline assessments | 111 | 178,683 | 54,706 (32,320) | $0.0583 |
 | Module descriptions | 13 | 16,144 | 6,918 (3,690) | $0.0065 |
 | Before/after verdicts | 9 | 4,277 | 2,499 (1,724) | $0.0020 |
-| Total | 32 | 35,117 | 15,170 (9,222) | $0.0138 |
+| Total | 134 | 200,244 | 64,452 (37,922) | $0.0673 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

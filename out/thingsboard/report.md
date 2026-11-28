@@ -4,6 +4,12 @@ Commit [`43adee4989`](https://github.com/thingsboard/thingsboard/commit/43adee49
 
 Findings come from static analysis and git history and are ranked by severity, size and recent change activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.
 
+## In short
+
+ThingsBoard is a large codebase with 867,627 lines across 9,879 files and 186 modules, primarily TypeScript and Java. Its main structural risk is extensive dependency cycles: changes can ripple across modules and make components harder to modify in isolation. Start with finding #1, the high-severity TypeScript module cycle involving 65 modules; the cheapest cut is one import from shared/components to shared. Since 2025-03-01, the measured signals point toward deterioration rather than improvement: the largest module and class cycles grew, with 11 degradations versus 6 improvements.
+
+_Written by gpt-6-luna from the measured facts in this report; 10 numbers and 1 names checked against the facts._
+
 ## Fix first
 
 ### 1. 65 TypeScript modules in one dependency cycle; cheapest cut: shared/components → shared (1 import)
@@ -18,7 +24,7 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 > **Assessment (gpt-6-luna):** The evidence points to a highly coupled module architecture: 65 of 75 TypeScript modules are in one dependency cycle, including imports from shared models into home widget configuration. This makes changes harder to isolate and increases the risk of cascading breakage; start by examining the single shared/components → shared edge through EntityConflictDialog’s SharedModule import and replace it with narrower dependencies if feasible.
 >
-> Checked: 2 cited line ranges exist in the code it was shown; 1 of 2 names not found in the repository: EntityConflictDialog; all 2 numbers found in the facts or code.
+> Checked: 2 cited line ranges exist in the code it was shown; all 2 named classes and members exist; all 2 numbers found in the facts or code.
 >
 > Cited: `entity-conflict-dialog.component.ts:5-22`, `widget.models.ts:37`
 
@@ -369,10 +375,10 @@ Model `gpt-6-luna` through the CHECK24 gateway. Everything else above is compute
 
 | Step | Requests | Input tokens | Output tokens (reasoning) | Cost |
 |---|---:|---:|---:|---:|
-| Headline assessments | 10 | 14,489 | 5,380 (3,170) | $0.0053 |
+| Headline assessments | 137 | 184,337 | 65,348 (38,073) | $0.0655 |
 | Module descriptions | 19 | 24,791 | 9,638 (4,791) | $0.0095 |
 | Before/after verdicts | 8 | 3,630 | 2,140 (1,537) | $0.0017 |
-| Total | 37 | 42,910 | 17,158 (9,498) | $0.0165 |
+| Total | 165 | 213,921 | 77,479 (44,623) | $0.0770 |
 
 Answers are cached per request, so rerunning the same commit makes no new calls.
 

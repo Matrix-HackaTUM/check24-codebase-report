@@ -162,6 +162,7 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           {!finding && guide && data.orientation.length > 0 && (
             <Orientation
               orientation={data.orientation}
+              summary={data.summary}
               onOpen={(id) => navigate({ ...route, view: "graph", module: id, finding: null })}
               onClose={() => showGuide(false)}
             />

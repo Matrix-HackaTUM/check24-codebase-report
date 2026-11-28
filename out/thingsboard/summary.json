@@ -1,0 +1,8 @@
+{
+  "model": "gpt-6-luna",
+  "numbers_checked": 10,
+  "symbols_checked": 1,
+  "text": "ThingsBoard is a large codebase with 867,627 lines across 9,879 files and 186 modules, primarily TypeScript and Java. Its main structural risk is extensive dependency cycles: changes can ripple across modules and make components harder to modify in isolation. Start with finding #1, the high-severity TypeScript module cycle involving 65 modules; the cheapest cut is one import from shared/components to shared. Since 2025-03-01, the measured signals point toward deterioration rather than improvement: the largest module and class cycles grew, with 11 degradations versus 6 improvements.",
+  "unverified_numbers": [],
+  "unverified_symbols": []
+}

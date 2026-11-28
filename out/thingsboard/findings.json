@@ -85,9 +85,7 @@
     "llm_numbers_checked": 2,
     "llm_symbols_checked": 2,
     "llm_unverified_numbers": [],
-    "llm_unverified_symbols": [
-      "EntityConflictDialog"
-    ],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 5,
@@ -4790,7 +4788,26 @@
     "headline": false,
     "id": "module-cycle:java/common.data",
     "level": "module",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to excessive bidirectional coupling among `common.data` submodules: 14 modules form a cycle, and the excerpt shows cross-submodule references such as `User` implementing `NotificationRecipient` (common/data/src/main/java/org/thingsboard/server/common/data/User.java:32-32). This makes changes harder to isolate and risks propagating them across module boundaries. Start by validating and removing the reported one-import `common.data.id` → other edge; `EntityIdFactory`’s import of `EdgeEventType` is a concrete candidate to investigate (common/data/src/main/java/org/thingsboard/server/common/data/id/EntityIdFactory.java:7-7).",
+    "llm_citations": [
+      {
+        "end_line": 32,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/User.java",
+        "start_line": 32
+      },
+      {
+        "end_line": 7,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/id/EntityIdFactory.java",
+        "start_line": 7
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 6,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 7,
@@ -4884,7 +4901,26 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining search state and interactions with other home-page behavior, consistent with the measured low shared-state score and frequent changes. With high churn and many bug-fix commits, changes to one responsibility can make the component harder to reason about and increase regression risk; first extract the search workflow into a focused component or service, starting with its state and handlers (ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts:60-70; ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts:220-272).",
+    "llm_citations": [
+      {
+        "end_line": 70,
+        "file": "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
+        "start_line": 60
+      },
+      {
+        "end_line": 272,
+        "file": "ui-ngx/src/app/modules/home/pages/iot-hub/iot-hub-home.component.ts",
+        "start_line": 220
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 555,
@@ -4941,7 +4977,31 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a high-churn, low-cohesion component: it handles initialization and dashboard setup, layout sizing, and a broad set of widget-editing actions, consistent with the measured low method cohesion and dependencies used by only a few methods [ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts:519-620; ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts:884-942; ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts:1502-1741]. That breadth and complexity make changes harder to isolate and raise regression risk; first extract widget-management actions into a focused collaborator, moving the state and dependencies they require with them.",
+    "llm_citations": [
+      {
+        "end_line": 620,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+        "start_line": 519
+      },
+      {
+        "end_line": 942,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+        "start_line": 884
+      },
+      {
+        "end_line": 1741,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-page.component.ts",
+        "start_line": 1502
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1986,
@@ -5010,7 +5070,26 @@
     "headline": false,
     "id": "hotspot:rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, oversized REST client spanning many API domains, consistent with its 5,799 LOC, high complexity, and repeated changes; the excerpt shows unrelated settings, alarm, and asset operations alongside edge and agent operations (rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java:441-823; rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java:3253-3824). This makes changes risky because a modification in one area must be made and reviewed in a class with broad responsibilities; the first concrete step is to extract one cohesive domain group into a separate client component, starting with tests that capture its current behavior.",
+    "llm_citations": [
+      {
+        "end_line": 823,
+        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
+        "start_line": 441
+      },
+      {
+        "end_line": 3824,
+        "file": "rest-client/src/main/java/org/thingsboard/rest/client/RestClient.java",
+        "start_line": 3253
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 6563,
@@ -5067,7 +5146,31 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is an oversized, low-cohesion dialog combining item presentation, install and navigation actions, and carousel/readme behavior (methods span metadata queries at lines 83–170, actions at 181–261, and carousel/readme handling at 274–317); the reported 57 changes and low shared-state cohesion reinforce that these responsibilities are costly to change together. Frequent edits to this mixed class make changes harder to isolate and increase regression risk, so first extract the carousel and readme behavior into a focused unit and add tests around that boundary.",
+    "llm_citations": [
+      {
+        "end_line": 170,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
+        "start_line": 83
+      },
+      {
+        "end_line": 261,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
+        "start_line": 181
+      },
+      {
+        "end_line": 317,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-detail-dialog.component.ts",
+        "start_line": 274
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 5,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 324,
@@ -5108,7 +5211,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/id/TenantId.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled identifier model: `EntityId` names `TenantId` in its discriminator mapping, while `TenantId` implements `EntityId`, forming the reported cycle within a broader 57-class cycle. Because these identifier classes have many dependents, changes can propagate widely and be harder to isolate; first, move the subtype mapping out of `EntityId` into a separate registry to break the direct dependency.",
+    "llm_citations": [
+      {
+        "end_line": 69,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/id/EntityId.java",
+        "start_line": 69
+      },
+      {
+        "end_line": 17,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/id/TenantId.java",
+        "start_line": 17
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 16,
@@ -5223,7 +5345,26 @@
     "headline": false,
     "id": "god-class:application/src/main/java/org/thingsboard/server/controller/BaseController.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class combining exception handling with entity validation and other controller helpers, alongside many dependencies and dependents (for example, `handleException` and `checkEntityId` sit in the same base class). Changes to this shared class can therefore affect many controllers and require navigating complex logic, increasing regression risk. First, extract entity-ID resolution and checking from `BaseController`, starting with `checkEntityId`, and migrate its callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 616,
+        "file": "application/src/main/java/org/thingsboard/server/controller/BaseController.java",
+        "start_line": 616
+      },
+      {
+        "end_line": 1056,
+        "file": "application/src/main/java/org/thingsboard/server/controller/BaseController.java",
+        "start_line": 1056
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1776,
@@ -5292,7 +5433,26 @@
     "headline": false,
     "id": "hotspot:application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, high-complexity class mixing OpenAPI customization with schema, example, and property-order transformations, which makes changes harder to isolate and increases regression risk in a frequently changed, bug-fix-heavy hotspot. First, extract the schema transformation helpers into a focused component, keeping their behavior covered as they are separated from the OpenAPI customizer.",
+    "llm_citations": [
+      {
+        "end_line": 624,
+        "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+        "start_line": 452
+      },
+      {
+        "end_line": 1313,
+        "file": "application/src/main/java/org/thingsboard/server/config/SwaggerConfiguration.java",
+        "start_line": 902
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1321,
@@ -5351,7 +5511,26 @@
     "headline": false,
     "id": "class-cycle:application/src/main/java/org/thingsboard/server/actors/service/DefaultActorService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to bidirectional coupling between the actor service and app actor: `AppActor` references a dispatcher constant on `DefaultActorService`, while `DefaultActorService` constructs `AppActor.ActorCreator` (AppActor.java:229; DefaultActorService.java:96). This makes changes to actor startup more likely to require coordinated edits and complicates dependency direction; first break this shortest loop by moving the shared dispatcher setting and actor-creation contract behind a neutral bootstrap type.",
+    "llm_citations": [
+      {
+        "end_line": 229,
+        "file": "application/src/main/java/org/thingsboard/server/actors/app/AppActor.java",
+        "start_line": 229
+      },
+      {
+        "end_line": 96,
+        "file": "application/src/main/java/org/thingsboard/server/actors/service/DefaultActorService.java",
+        "start_line": 96
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -5406,7 +5585,26 @@
     "headline": false,
     "id": "class-cycle:common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/MqttTransportHandler.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class-level cycle: `MqttTransportHandler` and `SparkplugNodeSessionHandler` directly reference each other, within a larger 11-class cycle. Changes to either can therefore require coordinated changes across the cycle; first, define a narrow interface or callback for the interaction and replace one side’s direct dependency with it.",
+    "llm_citations": [
+      {
+        "end_line": 168,
+        "file": "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/MqttTransportHandler.java",
+        "start_line": 98
+      },
+      {
+        "end_line": 63,
+        "file": "common/transport/mqtt/src/main/java/org/thingsboard/server/transport/mqtt/session/SparkplugNodeSessionHandler.java",
+        "start_line": 25
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 98,
@@ -5472,7 +5670,26 @@
     "headline": false,
     "id": "hotspot:application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion service that combines solution validation, instruction preparation, entity provisioning, and file loading, while its high churn and complexity make changes more likely to affect unrelated responsibilities. Start by extracting a cohesive provisioning slice into a focused collaborator, beginning with dashboard and device-profile provisioning, and move only the dependencies that slice needs.",
+    "llm_citations": [
+      {
+        "end_line": 194,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+        "start_line": 194
+      },
+      {
+        "end_line": 1133,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+        "start_line": 988
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2221,
@@ -5531,7 +5748,26 @@
     "headline": false,
     "id": "class-cycle:monitoring/src/main/java/org/thingsboard/monitoring/config/transport/TransportType.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class-level dependency cycle, with `TransportType` holding a checker class reference and `TransportHealthChecker` referring back to `TransportType` (TransportType.java:7-23; TransportHealthChecker.java:12-45). This makes changes to transport types or health checkers harder to isolate; first, break this shortest loop by moving their association into a separate registry or mapping component.",
+    "llm_citations": [
+      {
+        "end_line": 23,
+        "file": "monitoring/src/main/java/org/thingsboard/monitoring/config/transport/TransportType.java",
+        "start_line": 7
+      },
+      {
+        "end_line": 45,
+        "file": "monitoring/src/main/java/org/thingsboard/monitoring/service/transport/TransportHealthChecker.java",
+        "start_line": 12
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 7,
@@ -5602,7 +5838,26 @@
     "headline": false,
     "id": "class-cycle:common/edqs/src/main/java/org/thingsboard/server/edqs/repo/TenantRepo.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class cycle: `EntityData` imports and accepts `TenantRepo`, while `TenantRepo` imports and uses `EntityData` [common/edqs/src/main/java/org/thingsboard/server/edqs/data/EntityData.java:13-29; common/edqs/src/main/java/org/thingsboard/server/edqs/repo/TenantRepo.java:40-82]. With 46 classes and 175 dependencies in the cycle, changes to repository or data contracts risk forcing coordinated changes across the cycle. First, remove `TenantRepo` from the `EntityData` interface by moving repository association elsewhere or replacing it with a narrower abstraction.",
+    "llm_citations": [
+      {
+        "end_line": 29,
+        "file": "common/edqs/src/main/java/org/thingsboard/server/edqs/data/EntityData.java",
+        "start_line": 13
+      },
+      {
+        "end_line": 82,
+        "file": "common/edqs/src/main/java/org/thingsboard/server/edqs/repo/TenantRepo.java",
+        "start_line": 40
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 40,
@@ -5704,7 +5959,31 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, frequently changed component with high complexity and weak sharing of state across methods, while the excerpt shows it handling lifecycle, context-menu, clipboard, and note-related behavior in one class (ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts:104-105; ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts:705-739; ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts:1210-1335). This makes changes riskier because distinct responsibilities are concentrated in a hotspot with a history of bug-fix changes; first, extract the context-menu behavior into a focused collaborator.",
+    "llm_citations": [
+      {
+        "end_line": 105,
+        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+        "start_line": 104
+      },
+      {
+        "end_line": 739,
+        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+        "start_line": 705
+      },
+      {
+        "end_line": 1335,
+        "file": "ui-ngx/src/app/modules/home/pages/rulechain/rulechain-page.component.ts",
+        "start_line": 1210
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1979,
@@ -5770,7 +6049,31 @@
     "headline": false,
     "id": "hotspot:tools/src/main/python/license-headers/check_license_headers.py",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a high-churn, overly broad script that combines history and header processing, normalization, and reporting responsibilities (tools/src/main/python/license-headers/check_license_headers.py:317-435; tools/src/main/python/license-headers/check_license_headers.py:1206-1342; tools/src/main/python/license-headers/check_license_headers.py:1530-1704). Its high complexity and frequent changes make behavior harder to reason about and increase regression risk; first, map the main processing flow and extract one cohesive responsibility—such as reporting—into a separate module with tests.",
+    "llm_citations": [
+      {
+        "end_line": 435,
+        "file": "tools/src/main/python/license-headers/check_license_headers.py",
+        "start_line": 317
+      },
+      {
+        "end_line": 1342,
+        "file": "tools/src/main/python/license-headers/check_license_headers.py",
+        "start_line": 1206
+      },
+      {
+        "end_line": 1704,
+        "file": "tools/src/main/python/license-headers/check_license_headers.py",
+        "start_line": 1530
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1839,
@@ -5839,7 +6142,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/core/services/menu.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to an oversized, high-fan-in menu-model module: 65 classes across 23 modules depend on it, and it is both frequently changed and part of a large dependency cycle. That makes changes risky because a local edit can affect many consumers, while the `UserPermissionsService` dependency signals a boundary worth examining (line 8). First, isolate permission-dependent menu construction behind a focused service and migrate callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 8,
+        "file": "ui-ngx/src/app/core/services/menu.models.ts",
+        "start_line": 8
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2585,
@@ -5902,7 +6219,21 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining widget selection with a substantial IoT Hub browsing, filtering, and installation flow, alongside frequent changes and high complexity. That makes changes harder to isolate and raises the risk of regressions across unrelated behavior; first, extract the IoT Hub flow into a focused component or service, starting with its filtering and sorting behavior (lines 500–622).",
+    "llm_citations": [
+      {
+        "end_line": 622,
+        "file": "ui-ngx/src/app/modules/home/components/dashboard-page/dashboard-widget-select.component.ts",
+        "start_line": 500
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 946,
@@ -5962,7 +6293,26 @@
     "headline": false,
     "id": "god-class:dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a monolithic constants hub rather than a behavior-heavy god class: `ModelConstants` exposes shared identifiers and other values while serving 202 dependents across 13 modules (dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java:15-37). Changes to this widely depended-on class can ripple across modules; first, inventory its constants by domain and extract cohesive domain-specific classes, keeping compatibility aliases where needed (dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java:1127-1143).",
+    "llm_citations": [
+      {
+        "end_line": 37,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java",
+        "start_line": 15
+      },
+      {
+        "end_line": 1143,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java",
+        "start_line": 1127
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1172,
@@ -6006,7 +6356,31 @@
     "headline": false,
     "id": "class-cycle:ui-ngx/src/app/modules/home/components/home-components.module.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency between the common module registry and the home-components feature: ModulesMap imports the home components public API, which re-exports HomeComponentsModule, while HomeComponentsModule imports LazyModulesMap. This couples feature changes to the shared registry and makes the cycle harder to change or isolate safely; first, extract home-component registration from ModulesMap into a feature-owned boundary that does not re-export HomeComponentsModule.",
+    "llm_citations": [
+      {
+        "end_line": 78,
+        "file": "ui-ngx/src/app/modules/common/modules-map.ts",
+        "start_line": 78
+      },
+      {
+        "end_line": 3,
+        "file": "ui-ngx/src/app/modules/home/components/public-api.ts",
+        "start_line": 3
+      },
+      {
+        "end_line": 223,
+        "file": "ui-ngx/src/app/modules/home/components/home-components.module.ts",
+        "start_line": 223
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 223,
@@ -6079,7 +6453,26 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a high-churn, low-cohesion dialog: it combines installation flow, overwrite resolution, form setup, and result handling, while the measured method-pair and field-use data indicate these responsibilities share little state. That makes changes harder to isolate and increases regression risk; the first concrete step is to extract the plan-result branching from `handlePlanResult` into a focused unit that can be tested independently. The reported dependency cycle is also a concern, but its structure is not shown in the excerpt.",
+    "llm_citations": [
+      {
+        "end_line": 74,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
+        "start_line": 74
+      },
+      {
+        "end_line": 365,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-install-dialog.component.ts",
+        "start_line": 329
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 415,
@@ -6126,7 +6519,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to bidirectional coupling: `ApiUsageStateFilter` implements `EntityFilter`, while `EntityFilter` names that concrete class in its polymorphic mappings [common/data/src/main/java/org/thingsboard/server/common/data/query/ApiUsageStateFilter.java:9-9; common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java:36-36]. With 23 classes in the cycle, changes to filter types or their serialization mappings can require coordinated edits across the cycle; the excerpt does not establish the impact on specific callers. First, move subtype registration out of `EntityFilter` into a separate registry or configuration to remove its direct dependency on concrete filters [common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java:65-65].",
+    "llm_citations": [
+      {
+        "end_line": 9,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/query/ApiUsageStateFilter.java",
+        "start_line": 9
+      },
+      {
+        "end_line": 36,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java",
+        "start_line": 36
+      },
+      {
+        "end_line": 65,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/query/EntityFilter.java",
+        "start_line": 65
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 36,
@@ -6248,7 +6665,26 @@
     "headline": false,
     "id": "layer-violation:java:repository-upward",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The repository layer has upward dependencies on service/web abstractions, including inheritance from `JpaAbstractDaoListeningExecutorService` in DAO base classes (dao/src/main/java/org/thingsboard/server/dao/sql/JpaAbstractDao.java:36; dao/src/main/java/org/thingsboard/server/dao/sqlts/BaseAbstractSqlTimeseriesDao.java:22). This coupling can make service-layer changes ripple into persistence code and complicate changing either layer independently. First, trace the five measured dependency edges and start by relocating any shared executor support needed by repositories into a lower-level module.",
+    "llm_citations": [
+      {
+        "end_line": 36,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sql/JpaAbstractDao.java",
+        "start_line": 36
+      },
+      {
+        "end_line": 22,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sqlts/BaseAbstractSqlTimeseriesDao.java",
+        "start_line": 22
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 8,
@@ -6321,7 +6757,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/ArgumentsBasedCalculatedFieldConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic configuration-type design: `AlarmCalculatedFieldConfiguration` implements `ArgumentsBasedCalculatedFieldConfiguration`, which extends `CalculatedFieldConfiguration`, while `CalculatedFieldConfiguration` refers back to the alarm type in its mappings. This makes changes to the configuration hierarchy or subtype registration harder to isolate and may require coordinated edits across the cycle. First, extract the concrete subtype mappings from `CalculatedFieldConfiguration` into a separate registry to break the direct dependency back to `AlarmCalculatedFieldConfiguration`.",
+    "llm_citations": [
+      {
+        "end_line": 28,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/AlarmCalculatedFieldConfiguration.java",
+        "start_line": 28
+      },
+      {
+        "end_line": 17,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/ArgumentsBasedCalculatedFieldConfiguration.java",
+        "start_line": 17
+      },
+      {
+        "end_line": 48,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/CalculatedFieldConfiguration.java",
+        "start_line": 33
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 17,
@@ -6385,7 +6845,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/AiChatModelConfig.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a tightly coupled chat-model configuration cluster: the central sealed interface lists provider-specific configs, while AmazonBedrockChatModelConfig implements it, matching the reported shortest cycle 【common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/AiChatModelConfig.java:10-14】【common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/AmazonBedrockChatModelConfig.java:30-30】. Changes to provider configs or shared type membership may require coordinated edits across the cycle; first, map the 12 classes’ dependencies and identify provider-specific references that could be moved behind a factory or registry.",
+    "llm_citations": [
+      {
+        "end_line": 14,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/AiChatModelConfig.java",
+        "start_line": 10
+      },
+      {
+        "end_line": 30,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/ai/model/chat/AmazonBedrockChatModelConfig.java",
+        "start_line": 30
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 14,
@@ -6443,7 +6922,31 @@
     "headline": false,
     "id": "class-cycle:common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency between `LwM2mClient` and `LwM2MTransportUtil`: the client uses the utility’s constant, while the utility imports and accepts the client, illustrating tight coupling within the reported larger cycle. This makes changes to either class more likely to require coordinated edits; a concrete first step is to move the shared constant to a neutral location and remove the utility’s dependency on the concrete client, after checking what data its method actually needs.",
+    "llm_citations": [
+      {
+        "end_line": 56,
+        "file": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java",
+        "start_line": 56
+      },
+      {
+        "end_line": 27,
+        "file": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/utils/LwM2MTransportUtil.java",
+        "start_line": 27
+      },
+      {
+        "end_line": 147,
+        "file": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/utils/LwM2MTransportUtil.java",
+        "start_line": 147
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 56,
@@ -6534,7 +7037,26 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component that combines table/data handling with item presentation and actions: its methods share little state, and its public surface spans several distinct behaviors. With frequent changes and high complexity, modifying one concern can require navigating unrelated code and increases the risk of regressions. First, extract the translation-backed item-label behavior into a focused presentation helper, starting with `getItemTypeLabel` and `openLabel`.",
+    "llm_citations": [
+      {
+        "end_line": 47,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
+        "start_line": 47
+      },
+      {
+        "end_line": 209,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-installed-items-table.component.ts",
+        "start_line": 160
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 396,
@@ -6592,7 +7114,26 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a high-churn, weakly cohesive component: it combines many card inputs and actions with preview and presentation helpers, while the measured complexity and sparse sharing of fields suggest distinct responsibilities are bundled together (ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts:17-35; ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts:61-112). That makes changes harder to reason about because frequently modified behavior is concentrated in one component, and a local edit can affect unrelated card concerns. Start by extracting the subtype-label and placeholder-icon logic into a focused presentation helper, then test that logic independently.",
+    "llm_citations": [
+      {
+        "end_line": 35,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
+        "start_line": 17
+      },
+      {
+        "end_line": 112,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-item-card.component.ts",
+        "start_line": 61
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 160,
@@ -6655,7 +7196,31 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a low-cohesion component combining filtering, responsive grid measurement, pagination, and installed-item actions; the measurements also show high complexity and little shared state. Because it changes frequently, edits across these separate concerns make the component harder to understand and increase the risk of regressions. Start by extracting the responsive grid-width observation and measurement into a focused unit, a concern isolated in these methods and served by its own injected dependency.",
+    "llm_citations": [
+      {
+        "end_line": 169,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts",
+        "start_line": 139
+      },
+      {
+        "end_line": 237,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts",
+        "start_line": 215
+      },
+      {
+        "end_line": 370,
+        "file": "ui-ngx/src/app/modules/home/components/iot-hub/iot-hub-search.component.ts",
+        "start_line": 309
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 447,
@@ -6706,7 +7271,21 @@
     "headline": false,
     "id": "hotspot:application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion service combining package orchestration with validation and entity-specific persistence; the central step flow and numerous save handlers are all in the same class (application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java:422-755). Because this hotspot changes frequently and nearly half of its recent changes were bug fixes, edits to one concern can make behavior across the larger flow harder to reason about and regress. First, extract entity-specific step handling into cohesive handlers, beginning with the save methods, while keeping orchestration in the service.",
+    "llm_citations": [
+      {
+        "end_line": 755,
+        "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultDevicePackageService.java",
+        "start_line": 422
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1157,
@@ -6765,7 +7344,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/edqs/fields/FieldsUtil.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class-level cycle: AssetFields imports getText from FieldsUtil, while FieldsUtil has an AssetFields conversion method (common/data/src/main/java/org/thingsboard/server/common/data/edqs/fields/AssetFields.java:14; common/data/src/main/java/org/thingsboard/server/common/data/edqs/fields/FieldsUtil.java:157). With 16 classes in the cycle, changes to shared field-conversion code may require coordinating across several dependents and risk ripple effects. First, extract getText into a neutral helper and redirect AssetFields to it, then check whether the remaining cycle is reduced.",
+    "llm_citations": [
+      {
+        "end_line": 14,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/edqs/fields/AssetFields.java",
+        "start_line": 14
+      },
+      {
+        "end_line": 157,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/edqs/fields/FieldsUtil.java",
+        "start_line": 157
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 157,
@@ -6839,7 +7437,31 @@
     "headline": false,
     "id": "god-class:application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class combining expression setup/evaluation, argument matching, and context-change decisions, with little shared state among its methods; the broad caller base and recurring changes make edits harder to isolate and increase regression risk. First, extract the matching and key-filtering operations into a focused collaborator, keep `CalculatedFieldCtx` delegating to it initially, and add tests to preserve behavior.",
+    "llm_citations": [
+      {
+        "end_line": 382,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
+        "start_line": 328
+      },
+      {
+        "end_line": 620,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
+        "start_line": 424
+      },
+      {
+        "end_line": 703,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/CalculatedFieldCtx.java",
+        "start_line": 655
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 811,
@@ -6899,7 +7521,31 @@
     "headline": false,
     "id": "class-cycle:common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/CoapTransportContext.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class cycle: CoapTransportContext holds a JsonCoapAdaptor, the adaptor calls a static helper on CoapTransportResource, and the resource receives the context in its constructor (common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/CoapTransportContext.java:51; common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/adaptors/JsonCoapAdaptor.java:58; common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/CoapTransportResource.java:72). Changes to these responsibilities can therefore propagate across the cycle, making them harder to isolate. A concrete first step is to move request-ID parsing out of CoapTransportResource into a neutral helper so JsonCoapAdaptor no longer depends on the resource.",
+    "llm_citations": [
+      {
+        "end_line": 51,
+        "file": "common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/CoapTransportContext.java",
+        "start_line": 51
+      },
+      {
+        "end_line": 58,
+        "file": "common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/adaptors/JsonCoapAdaptor.java",
+        "start_line": 58
+      },
+      {
+        "end_line": 72,
+        "file": "common/transport/coap/src/main/java/org/thingsboard/server/transport/coap/CoapTransportResource.java",
+        "start_line": 72
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 13,
@@ -6978,7 +7624,31 @@
     "headline": false,
     "id": "hotspot:dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion repository combining query counting, SQL construction, and ownership lookup; its size and complexity, alongside methods that share little state, make responsibilities hard to isolate. This raises the risk that changes will affect unrelated behavior in a frequently bug-fixed hotspot; first extract the ownership lookup into a focused collaborator, starting with `getOwnerId`, whose dedicated dependencies make it a concrete seam.",
+    "llm_citations": [
+      {
+        "end_line": 639,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
+        "start_line": 639
+      },
+      {
+        "end_line": 843,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
+        "start_line": 843
+      },
+      {
+        "end_line": 1185,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sql/query/DefaultEntityQueryRepository.java",
+        "start_line": 1185
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2746,
@@ -7049,7 +7719,31 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/core/services/dashboard-utils.service.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a low-cohesion utility service combining dashboard validation, layout operations, and breakpoint handling, consistent with its high complexity and low shared state; the excerpt shows these distinct responsibilities in one class (ui-ngx/src/app/core/services/dashboard-utils.service.ts:88-95; ui-ngx/src/app/core/services/dashboard-utils.service.ts:913-985; ui-ngx/src/app/core/services/dashboard-utils.service.ts:1216-1313). Because the service changes frequently and includes complex paths, edits can make the effects of a change harder to isolate and increase regression risk across unrelated behavior. First, extract the breakpoint functionality into a dedicated service, starting with its separate breakpoint state and lookup helpers (ui-ngx/src/app/core/services/dashboard-utils.service.ts:80-80; ui-ngx/src/app/core/services/dashboard-utils.service.ts:1253-1313).",
+    "llm_citations": [
+      {
+        "end_line": 95,
+        "file": "ui-ngx/src/app/core/services/dashboard-utils.service.ts",
+        "start_line": 88
+      },
+      {
+        "end_line": 985,
+        "file": "ui-ngx/src/app/core/services/dashboard-utils.service.ts",
+        "start_line": 913
+      },
+      {
+        "end_line": 1313,
+        "file": "ui-ngx/src/app/core/services/dashboard-utils.service.ts",
+        "start_line": 1253
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1341,
@@ -7119,7 +7813,26 @@
     "headline": false,
     "id": "hotspot:ui-ngx/src/app/modules/home/components/widget/widget.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a low-cohesion, oversized component that combines widget lifecycle and subscription setup with action handling; the mobile-action handler is a clear extraction candidate (ui-ngx/src/app/modules/home/components/widget/widget.component.ts:873-1002; ui-ngx/src/app/modules/home/components/widget/widget.component.ts:1228-1482). Its high complexity and repeated changes make behavior harder to change in isolation and increase the risk of regressions. First, extract mobile-action handling into a collaborator with explicit inputs, leaving event wiring in the component.",
+    "llm_citations": [
+      {
+        "end_line": 1002,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget.component.ts",
+        "start_line": 873
+      },
+      {
+        "end_line": 1482,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget.component.ts",
+        "start_line": 1228
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1875,
@@ -7178,7 +7891,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows a direct cycle: `DeviceExportData` extends `EntityExportData`, while `EntityExportData` names `DeviceExportData` in its polymorphic metadata (common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/DeviceExportData.java:20; common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java:48-48). This means changes to the base type or device subtype can require coordinated edits, and the reported wider cycle suggests similar coupling among other export classes. First, move subtype registration and discriminator metadata out of `EntityExportData` into a separate registry or configuration, then verify the other cycle edges.",
+    "llm_citations": [
+      {
+        "end_line": 20,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/DeviceExportData.java",
+        "start_line": 20
+      },
+      {
+        "end_line": 48,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
+        "start_line": 48
+      },
+      {
+        "end_line": 77,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
+        "start_line": 77
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 48,
@@ -7233,7 +7970,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/notification/info/RuleOriginatedNotificationInfo.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a circular dependency in the notification type model: `NotificationInfo` registers `AlarmAssignmentNotificationInfo`, which implements `RuleOriginatedNotificationInfo`, which extends `NotificationInfo` (NotificationInfo.java:24-24; AlarmAssignmentNotificationInfo.java:26-26; RuleOriginatedNotificationInfo.java:9-9). This makes changes to notification types and their polymorphic metadata more likely to ripple across the cycle; the first concrete step is to move subtype registration out of `NotificationInfo` so it no longer depends directly on concrete notification classes.",
+    "llm_citations": [
+      {
+        "end_line": 24,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/info/NotificationInfo.java",
+        "start_line": 24
+      },
+      {
+        "end_line": 26,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/info/AlarmAssignmentNotificationInfo.java",
+        "start_line": 26
+      },
+      {
+        "end_line": 9,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/info/RuleOriginatedNotificationInfo.java",
+        "start_line": 9
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 9,
@@ -7318,7 +8079,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/shared.module.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to SharedModule acting as a highly coupled dependency hub: 105 classes across 46 modules depend on it, and it belongs to a large dependency cycle; the excerpt shows the module declaration at `shared.module.ts:874` but does not reveal its contents. Changes therefore risk affecting many consumers and may be harder to isolate or validate; first, inventory its declarations and imports to identify a cohesive group to extract into a separate module.",
+    "llm_citations": [
+      {
+        "end_line": 874,
+        "file": "ui-ngx/src/app/shared/shared.module.ts",
+        "start_line": 874
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 874,
@@ -7366,7 +8141,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/calculated-field.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a large, highly central, change-prone model with broad downstream reach; its 52 dependents and frequent co-changes make changes likely to require coordination and raise regression risk. The excerpt shows several imported model and editor-related types, but not enough implementation to confirm distinct responsibilities or a safe split boundary. First, map the model’s public members to their callers and identify which areas drive the co-changes before extracting responsibilities.",
+    "llm_citations": [
+      {
+        "end_line": 18,
+        "file": "ui-ngx/src/app/shared/models/calculated-field.models.ts",
+        "start_line": 4
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1094,
@@ -7419,7 +8208,26 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god component combining widget-configuration setup with alias, filter, and dashboard-related behavior, despite these method groups sharing no fields (see the configuration and alias/filter methods at `ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts:421-471` and `:838-885`). With 59 dependents and recent bug-fix churn, changes are difficult to isolate and more likely to cause regressions; first extract the alias/dashboard workflow into a separate component or service, then test and migrate its callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 471,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
+        "start_line": 421
+      },
+      {
+        "end_line": 885,
+        "file": "ui-ngx/src/app/modules/home/components/widget/widget-config.component.ts",
+        "start_line": 838
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1061,
@@ -7486,7 +8294,31 @@
     "headline": false,
     "id": "god-class:application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This is a god utility class combining many entity-specific message constructors with edge-version compatibility and entity-data processing logic (application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java:231-348; application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java:361-361; application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java:642-669). With 46 dependents and complexity 120, changes are harder to isolate and validate; first extract the version-compatibility logic into a focused collaborator, beginning with the legacy-node and LwM2M handling.",
+    "llm_citations": [
+      {
+        "end_line": 348,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
+        "start_line": 231
+      },
+      {
+        "end_line": 361,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
+        "start_line": 361
+      },
+      {
+        "end_line": 669,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/EdgeMsgConstructorUtils.java",
+        "start_line": 642
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1123,
@@ -7602,7 +8434,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/core/utils.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a broad, high-fan-in utility module: it combines HTTP, RxJS, translation, widget, and entity concerns (ui-ngx/src/app/core/utils.ts:4-15), alongside 1,169 LOC and 299 cyclomatic complexity. Because 687 classes across 51 modules depend on it and it participates in a large dependency cycle, even localized changes can have wide regression impact; the excerpt does not establish the exact responsibility boundaries. First, map its callers and group the functions they use by responsibility, then extract one cohesive group behind a stable API.",
+    "llm_citations": [
+      {
+        "end_line": 15,
+        "file": "ui-ngx/src/app/core/utils.ts",
+        "start_line": 4
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1285,
@@ -7672,7 +8518,31 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a low-cohesion god class: initialization, entity actions, and cell rendering/cache behavior are all concentrated in one component (ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts:213-213; ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts:583-640; ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts:741-821). With 48 dependent classes across 22 modules, changes here have a broad potential impact, and the recent bug-fix-heavy change history reinforces the risk of regressions when modifying its intertwined responsibilities. Start by extracting the cell rendering and cache behavior into a focused collaborator, then test that boundary before tackling other responsibilities.",
+    "llm_citations": [
+      {
+        "end_line": 213,
+        "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
+        "start_line": 213
+      },
+      {
+        "end_line": 640,
+        "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
+        "start_line": 583
+      },
+      {
+        "end_line": 821,
+        "file": "ui-ngx/src/app/modules/home/components/entity/entities-table.component.ts",
+        "start_line": 741
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 854,
@@ -7725,7 +8595,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/trigger/config/NotificationRuleTriggerConfig.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to bidirectional coupling: the config class implements the trigger interface, while the interface names that implementation in its discriminator and type mappings (common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/trigger/config/AlarmAssignmentNotificationRuleTriggerConfig.java:23; common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/trigger/config/NotificationRuleTriggerConfig.java:26-46). With 16 classes in the cycle, changing or adding a trigger config can require coordinated edits across the cycle; first, move subtype mappings out of the interface into a separate registration or serialization layer.",
+    "llm_citations": [
+      {
+        "end_line": 23,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/trigger/config/AlarmAssignmentNotificationRuleTriggerConfig.java",
+        "start_line": 23
+      },
+      {
+        "end_line": 46,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/trigger/config/NotificationRuleTriggerConfig.java",
+        "start_line": 26
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 26,
@@ -7796,7 +8685,31 @@
     "headline": false,
     "id": "god-class:application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion base class combining distinct responsibilities, including notification processing, entity-ID construction, and owner changes (application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java:253-313; application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java:384-407; application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java:500-559). With 43 dependents and frequent changes, modifying this shared class can create broad regression risk, while its low shared-state score suggests many changes may not belong together. First, extract the owner-change logic and its owners-cache dependency into a focused collaborator (application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java:107-108; application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java:500-559).",
+    "llm_citations": [
+      {
+        "end_line": 313,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
+        "start_line": 253
+      },
+      {
+        "end_line": 407,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
+        "start_line": 384
+      },
+      {
+        "end_line": 559,
+        "file": "application/src/main/java/org/thingsboard/server/service/edge/rpc/processor/BaseEdgeProcessor.java",
+        "start_line": 500
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 642,
@@ -7855,7 +8768,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/predicate/KeyFilterPredicate.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows a bidirectional dependency: `ComplexFilterPredicate` implements `KeyFilterPredicate`, while `KeyFilterPredicate` names the concrete class in its polymorphic metadata (ComplexFilterPredicate.java:14, KeyFilterPredicate.java:23, KeyFilterPredicate.java:32). This couples the predicate contract to a concrete variant, so changing or adding variants can require coordinated edits; first move concrete subtype registration out of the interface into external schema/serialization configuration.",
+    "llm_citations": [
+      {
+        "end_line": 14,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/predicate/ComplexFilterPredicate.java",
+        "start_line": 14
+      },
+      {
+        "end_line": 32,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/alarm/rule/condition/expression/predicate/KeyFilterPredicate.java",
+        "start_line": 23
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 23,
@@ -7909,7 +8841,26 @@
     "headline": false,
     "id": "class-cycle:application/src/main/java/org/thingsboard/server/config/WebSocketConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency across the config and controller modules: configuration checks for the concrete handler, while the handler reads its endpoint constant from configuration (WebSocketConfiguration.java:46; TbWebSocketHandler.java:322). This makes changes to handler wiring or endpoint definitions more likely to require coordinated edits across both classes; first move the endpoint constant to a neutral shared location and update the handler to depend on it instead.",
+    "llm_citations": [
+      {
+        "end_line": 46,
+        "file": "application/src/main/java/org/thingsboard/server/config/WebSocketConfiguration.java",
+        "start_line": 46
+      },
+      {
+        "end_line": 322,
+        "file": "application/src/main/java/org/thingsboard/server/controller/plugin/TbWebSocketHandler.java",
+        "start_line": 322
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 15,
@@ -7968,7 +8919,26 @@
     "headline": false,
     "id": "god-class:application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "ActorSystemContext is a god class combining largely separate responsibilities, including debug-event persistence and actor-system operations, rather than a cohesive context abstraction (application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java:182-184; application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java:931-989). With 44 dependents across 7 modules and membership in a 28-class dependency cycle, changes to it can have broad ripple effects and make responsibilities harder to change independently. First, extract the debug persistence and rate-limiting methods into a focused collaborator, then migrate callers incrementally.",
+    "llm_citations": [
+      {
+        "end_line": 184,
+        "file": "application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java",
+        "start_line": 182
+      },
+      {
+        "end_line": 989,
+        "file": "application/src/main/java/org/thingsboard/server/actors/ActorSystemContext.java",
+        "start_line": 931
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1104,
@@ -8009,7 +8979,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/iot_hub/IotHubInstalledItemDescriptor.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to bidirectional coupling in the descriptor model: `AlarmRuleInstalledItemDescriptor` implements `IotHubInstalledItemDescriptor`, while the interface’s polymorphic metadata names that concrete class, matching the reported shortest cycle (citations). Changes to a descriptor or its shared contract may therefore require coordinated edits, with wider impact given the interface’s 13 dependents; a concrete first step is to move subtype registration out of the interface and then verify whether the cycle is broken.",
+    "llm_citations": [
+      {
+        "end_line": 10,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/iot_hub/AlarmRuleInstalledItemDescriptor.java",
+        "start_line": 9
+      },
+      {
+        "end_line": 19,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/iot_hub/IotHubInstalledItemDescriptor.java",
+        "start_line": 12
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 19,
@@ -8071,7 +9060,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/time/time.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to IntervalMath being an oversized, widely shared utility rather than a focused abstraction: it has 1,433 LOC, complexity 435, and 95 dependents, while the excerpt shows static helpers for selecting and converting interval values (ui-ngx/src/app/shared/models/time/time.models.ts:58-74). Changes to shared behavior can therefore affect consumers across 22 modules; because the excerpt shows only a small part of the class, its precise responsibility boundaries are uncertain. First, map callers by method, then use that map to extract a cohesive responsibility from the complex initialization or calculation paths into focused helpers.",
+    "llm_citations": [
+      {
+        "end_line": 74,
+        "file": "ui-ngx/src/app/shared/models/time/time.models.ts",
+        "start_line": 58
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 74,
@@ -8135,7 +9138,21 @@
     "headline": false,
     "id": "god-class:application/src/main/java/org/thingsboard/server/controller/ControllerConstants.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a broadly shared constants registry: it contains static values and has 83 dependents, but the excerpt does not show enough of its contents to judge whether those values form cohesive groups. Changes to widely used constants can affect many controllers, so first inventory the constants by domain and extract one clearly cohesive group into a narrower class, checking its dependents before migration.",
+    "llm_citations": [
+      {
+        "end_line": 21,
+        "file": "application/src/main/java/org/thingsboard/server/controller/ControllerConstants.java",
+        "start_line": 6
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1888,
@@ -8184,7 +9201,26 @@
     "headline": false,
     "id": "god-class:common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "ProtoUtils is a god utility class combining conversions across many domains, with 42 dependents across 19 modules; its lifecycle/entity conversions and key-value conversions illustrate the breadth of responsibilities (common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java:125-154; common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java:726-800). Changes to a conversion can therefore affect callers across modules, while the class’s size and complexity make it harder to isolate and verify behavioral changes; the first step is to extract converters by domain behind the existing API, starting with one cohesive family and adding focused tests before migrating callers.",
+    "llm_citations": [
+      {
+        "end_line": 154,
+        "file": "common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java",
+        "start_line": 125
+      },
+      {
+        "end_line": 800,
+        "file": "common/proto/src/main/java/org/thingsboard/server/common/util/ProtoUtils.java",
+        "start_line": 726
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1901,
@@ -8244,7 +9280,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/single/interval/BaseAggInterval.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the interval interface, its base class, and a concrete subtype: `AggInterval` registers `CustomInterval`, while `BaseAggInterval` implements the interface and `CustomInterval` extends the base (AggInterval.java:28-44; BaseAggInterval.java:24; CustomInterval.java:19). This means changes to interval types can require coordinated edits across the hierarchy and subtype mapping; first, move subtype registration out of `AggInterval` into separate serialization configuration to break that dependency.",
+    "llm_citations": [
+      {
+        "end_line": 44,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/single/interval/AggInterval.java",
+        "start_line": 28
+      },
+      {
+        "end_line": 24,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/single/interval/BaseAggInterval.java",
+        "start_line": 24
+      },
+      {
+        "end_line": 19,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/cf/configuration/aggregation/single/interval/CustomInterval.java",
+        "start_line": 19
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 24,
@@ -8306,7 +9366,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/components/ReportComponent.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The cycle points to a tightly coupled component model: `ReportComponent` names `PageBreakComponent` as a subtype, while `PageBreakComponent` implements `ReportComponent` (ReportComponent.java:20, PageBreakComponent.java:17). This makes changes to component types or their schema registrations more likely to require coordinated edits; the first step is to move concrete subtype registrations out of `ReportComponent` into a separate registry or configuration layer.",
+    "llm_citations": [
+      {
+        "end_line": 20,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/components/ReportComponent.java",
+        "start_line": 20
+      },
+      {
+        "end_line": 17,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/report/configuration/components/PageBreakComponent.java",
+        "start_line": 17
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -8389,7 +9468,31 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/core/http/entity.service.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god class combining distinct entity access, alias resolution, and other responsibilities, supported by its broad dependency set and methods spanning those areas (ui-ngx/src/app/core/http/entity.service.ts:120-133, ui-ngx/src/app/core/http/entity.service.ts:544-741, ui-ngx/src/app/core/http/entity.service.ts:1389-1522). With 67 dependent classes across 19 modules, changing its behavior or extracting responsibilities may have a wide impact, though the low recent change count does not establish that it is frequently modified. First, map methods to their dependencies and extract one cohesive responsibility into a focused service, validating its callers as part of the change.",
+    "llm_citations": [
+      {
+        "end_line": 133,
+        "file": "ui-ngx/src/app/core/http/entity.service.ts",
+        "start_line": 120
+      },
+      {
+        "end_line": 741,
+        "file": "ui-ngx/src/app/core/http/entity.service.ts",
+        "start_line": 544
+      },
+      {
+        "end_line": 1522,
+        "file": "ui-ngx/src/app/core/http/entity.service.ts",
+        "start_line": 1389
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 2070,
@@ -8449,7 +9552,26 @@
     "headline": false,
     "id": "endpoint-auth:application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The shown controller provides no visible authorization for `checkInstance`, while `activateInstance` accepts a `licenseSecret` but does not show it being validated, so neither is demonstrably protected here; service logic or security configuration may still protect them. First verify those protections—including for the two v2 endpoints—and, if absent, add an explicit authorization or validated-secret check appropriate to their intended public access.",
+    "llm_citations": [
+      {
+        "end_line": 657,
+        "file": "application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
+        "start_line": 654
+      },
+      {
+        "end_line": 671,
+        "file": "application/src/main/java/org/thingsboard/server/controller/EdgeController.java",
+        "start_line": 666
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 662,
@@ -8508,7 +9630,26 @@
     "headline": false,
     "id": "class-cycle:common/transport/snmp/src/main/java/org/thingsboard/server/transport/snmp/session/DeviceSessionContext.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the transport context and device session: each holds a reference to the other (SnmpTransportContext.java:67; DeviceSessionContext.java:54). This coupling means changes to session management or transport context may require coordinated changes across the cycle; first, replace DeviceSessionContext’s dependency on the concrete SnmpTransportContext with a narrower interface for the operations it needs. The excerpt does not show which operations are needed, so the interface’s scope is uncertain.",
+    "llm_citations": [
+      {
+        "end_line": 67,
+        "file": "common/transport/snmp/src/main/java/org/thingsboard/server/transport/snmp/SnmpTransportContext.java",
+        "start_line": 67
+      },
+      {
+        "end_line": 54,
+        "file": "common/transport/snmp/src/main/java/org/thingsboard/server/transport/snmp/session/DeviceSessionContext.java",
+        "start_line": 54
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 30,
@@ -8560,7 +9701,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DeviceProfileTransportConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency: the COAP configuration implements the transport-configuration interface, while that interface names the COAP class in its subtype and discriminator metadata. Changing the interface or a transport subtype may therefore require coordinated edits to serialization metadata, making the cycle harder to evolve; first, move concrete subtype registration out of the interface into a separate registry or configuration layer. The excerpt shows the shortest loop, but does not establish how the other classes in the six-class cycle are connected.",
+    "llm_citations": [
+      {
+        "end_line": 12,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/CoapDeviceProfileTransportConfiguration.java",
+        "start_line": 12
+      },
+      {
+        "end_line": 35,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DeviceProfileTransportConfiguration.java",
+        "start_line": 22
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 22,
@@ -8624,7 +9784,31 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/modules/home/models/widget-component.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `WidgetContext` combines dashboard/state access with notifications and widget change/update lifecycle operations, while its methods share little state. With 160 dependents across 11 modules, changing one responsibility risks coupling otherwise unrelated callers and widening regression impact; a concrete first step is to extract the toast/notification operations into a dedicated service and retain delegating methods during migration.",
+    "llm_citations": [
+      {
+        "end_line": 169,
+        "file": "ui-ngx/src/app/modules/home/models/widget-component.models.ts",
+        "start_line": 164
+      },
+      {
+        "end_line": 459,
+        "file": "ui-ngx/src/app/modules/home/models/widget-component.models.ts",
+        "start_line": 413
+      },
+      {
+        "end_line": 524,
+        "file": "ui-ngx/src/app/modules/home/models/widget-component.models.ts",
+        "start_line": 466
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 561,
@@ -8726,7 +9910,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/widget-settings.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: it has 1,312 LOC, complexity 364, 160 dependents across 7 modules, and methods with little shared state; the excerpt also shows gradient calculation alongside advanced-data and configuration methods (ui-ngx/src/app/shared/models/widget-settings.models.ts:629-670). Changes can therefore have a broad impact across modules, while responsibilities with limited cohesion make it harder to predict which behavior a modification may affect. First, map the callers and tests for these method groups, then extract gradient calculation from advanced-data and configuration handling behind a focused interface.",
+    "llm_citations": [
+      {
+        "end_line": 670,
+        "file": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
+        "start_line": 629
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 710,
@@ -8792,7 +9990,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/entity-type.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an oversized, highly central shared model surface: the excerpt shows one enum spanning many entity kinds, while the measured 373 dependents across 44 modules indicate broad coupling; whether a single class is a god class is uncertain from this excerpt. Changes to this surface can affect many consumers, so first inventory its usages and identify cohesive groups to split into separate model modules, preserving compatibility where needed.",
+    "llm_citations": [
+      {
+        "end_line": 19,
+        "file": "ui-ngx/src/app/shared/models/entity-type.models.ts",
+        "start_line": 8
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1053,
@@ -8833,7 +10045,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/device/data/DeviceTransportConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle, with polymorphic subtype registration in the interface creating a direct two-way dependency: CoAP implements the interface, while the interface references the CoAP class in its schema and JSON subtype metadata (common/data/src/main/java/org/thingsboard/server/common/data/device/data/CoapDeviceTransportConfiguration.java:19; common/data/src/main/java/org/thingsboard/server/common/data/device/data/DeviceTransportConfiguration.java:21-34). This means changing or adding a transport subtype can require coordinated changes to the shared interface, so a concrete first step is to move subtype registration into a separate registry or configuration.",
+    "llm_citations": [
+      {
+        "end_line": 19,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/data/CoapDeviceTransportConfiguration.java",
+        "start_line": 19
+      },
+      {
+        "end_line": 34,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/data/DeviceTransportConfiguration.java",
+        "start_line": 21
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 21,
@@ -8895,7 +10126,26 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/components/popover.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: `TbPopoverComponent` combines visibility and lifecycle behavior with sizing, positioning, styling, and component handling, while its methods share little state (ui-ngx/src/app/shared/components/popover.component.ts:547-674). With 87 dependent classes across 22 modules and participation in a large dependency cycle, changing it risks broad regressions; a concrete first step is to extract sizing and positioning into a focused collaborator, beginning with `resize`, `setSize`, and `updatePosition` (ui-ngx/src/app/shared/components/popover.component.ts:622-651).",
+    "llm_citations": [
+      {
+        "end_line": 674,
+        "file": "ui-ngx/src/app/shared/components/popover.component.ts",
+        "start_line": 547
+      },
+      {
+        "end_line": 651,
+        "file": "ui-ngx/src/app/shared/components/popover.component.ts",
+        "start_line": 622
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 4,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 724,
@@ -8933,7 +10183,26 @@
     "headline": false,
     "id": "endpoint-auth:common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This appears designed as a provisioning credential exchange that relies on the request’s provision key and secret, rather than ordinary endpoint authorization; the controller itself only forwards the request, so whether those credentials are validated downstream or another security layer protects the route is uncertain (common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java:400-405, 412-418). When changing this endpoint, that implicit security contract could be broken or leave provisioning exposed; first verify where the key and secret are checked and confirm the route’s intended access policy, adding explicit protection if neither is enforced.",
+    "llm_citations": [
+      {
+        "end_line": 405,
+        "file": "common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java",
+        "start_line": 400
+      },
+      {
+        "end_line": 418,
+        "file": "common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java",
+        "start_line": 412
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 420,
@@ -8974,7 +10243,26 @@
     "headline": false,
     "id": "class-cycle:application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategyDefinition.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the strategy abstraction and its composite implementation: the interface registers the composite subtype, while the composite implements the interface and holds another value of that type ([application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategyDefinition.java:8-18](application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategyDefinition.java:8-18), [application/src/main/java/org/thingsboard/server/service/solutions/data/values/CompositeValueStrategyDefinition.java:10-12](application/src/main/java/org/thingsboard/server/service/solutions/data/values/CompositeValueStrategyDefinition.java:10-12)). This makes changes to the strategy contract or subtype registration more likely to require coordinated edits across the cycle; the excerpt does not show how the other 10 classes contribute. First, move subtype registration out of the interface into centralized serialization configuration, preserving the existing subtype name, and verify the cycle is reduced.",
+    "llm_citations": [
+      {
+        "end_line": 18,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/data/values/ValueStrategyDefinition.java",
+        "start_line": 8
+      },
+      {
+        "end_line": 12,
+        "file": "application/src/main/java/org/thingsboard/server/service/solutions/data/values/CompositeValueStrategyDefinition.java",
+        "start_line": 10
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 18,
@@ -9041,7 +10329,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/query/query.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The 920-LOC model’s complexity, 91 dependents across 18 modules, and imports spanning alias, telemetry, entity, widget, and paging models point to a god-class design with broad coupling (query.models.ts:4-11). Changes can have a wide impact across modules and may be harder to validate within the reported dependency cycle; first, map the file’s responsibilities and extract one cohesive group behind a stable compatibility boundary.",
+    "llm_citations": [
+      {
+        "end_line": 11,
+        "file": "ui-ngx/src/app/shared/models/query/query.models.ts",
+        "start_line": 4
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1013,
@@ -9110,7 +10412,26 @@
     "headline": false,
     "id": "god-class:common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion, heavily depended-on base class that combines subtype registration with entity construction; its 56 dependents and place in a dependency cycle make changes more likely to affect callers across modules. Start by extracting entity-type construction from `newInstance` into a dedicated factory, while preserving the subtype mapping shown here; the excerpt does not show the method body, so the precise extraction boundary is uncertain.",
+    "llm_citations": [
+      {
+        "end_line": 58,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
+        "start_line": 45
+      },
+      {
+        "end_line": 135,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/sync/ie/EntityExportData.java",
+        "start_line": 135
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 340,
@@ -9165,7 +10486,31 @@
     "headline": false,
     "id": "god-class:common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "JacksonUtil is a god-class: it centralizes serialization and conversion alongside JSON-tree traversal and mutation, including recursive UUID replacement and mapping-based replacement (common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java:98-128; common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java:394-394; common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java:658-658). With 381 dependents across 45 modules and high complexity, changes to these mixed responsibilities can have a wide impact and are harder to isolate. First, extract the tree-mutation and replacement operations into a focused utility, retaining JacksonUtil as a compatibility facade while callers migrate.",
+    "llm_citations": [
+      {
+        "end_line": 128,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
+        "start_line": 98
+      },
+      {
+        "end_line": 394,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
+        "start_line": 394
+      },
+      {
+        "end_line": 658,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/JacksonUtil.java",
+        "start_line": 658
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 777,
@@ -9224,7 +10569,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/job/task/TaskResult.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional coupling between the base result type and its subtype: `CfReprocessingTaskResult` extends `TaskResult`, while `TaskResult` names that subtype in its mappings [common/data/src/main/java/org/thingsboard/server/common/data/job/task/CfReprocessingTaskResult.java:17-17] [common/data/src/main/java/org/thingsboard/server/common/data/job/task/TaskResult.java:26-34]. Changes to result types or serialization mappings may therefore require coordinated edits; first, extract subtype registration from `TaskResult` into a dedicated registry or configuration to break the reverse dependency.",
+    "llm_citations": [
+      {
+        "end_line": 17,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/job/task/CfReprocessingTaskResult.java",
+        "start_line": 17
+      },
+      {
+        "end_line": 34,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/job/task/TaskResult.java",
+        "start_line": 26
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 26,
@@ -9288,7 +10652,26 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/widget.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: settings state, validation, lifecycle handling, and input/output preparation sit together, while method pairs share almost no fields (lines 1040–1041, 1111–1175). With 365 dependents across 19 modules and a reported dependency cycle, changes risk broad downstream impact and can be difficult to isolate. First, map the class’s methods and fields into cohesive responsibilities, then extract one responsibility behind a narrow interface while preserving the existing API.",
+    "llm_citations": [
+      {
+        "end_line": 1041,
+        "file": "ui-ngx/src/app/shared/models/widget.models.ts",
+        "start_line": 1040
+      },
+      {
+        "end_line": 1175,
+        "file": "ui-ngx/src/app/shared/models/widget.models.ts",
+        "start_line": 1111
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1177,
@@ -9329,7 +10712,26 @@
     "headline": false,
     "id": "class-cycle:rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/credentials/ClientCredentials.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows a direct contract/implementation cycle: `AnonymousCredentials` implements `ClientCredentials`, while `ClientCredentials` lists `AnonymousCredentials` as a Jackson subtype (rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/credentials/AnonymousCredentials.java:7-8; rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/credentials/ClientCredentials.java:15-17). This makes the interface depend on a concrete credential class, so changing the contract or serialization registration can require coordinated edits; the excerpt does not show the other classes in the reported cycle, so their coupling is uncertain. First, move subtype registration out of the interface into a Jackson module or mix-in to break this direct cycle.",
+    "llm_citations": [
+      {
+        "end_line": 8,
+        "file": "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/credentials/AnonymousCredentials.java",
+        "start_line": 7
+      },
+      {
+        "end_line": 17,
+        "file": "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/credentials/ClientCredentials.java",
+        "start_line": 15
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 17,
@@ -9380,7 +10782,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/UsersFilter.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows bidirectional coupling between the filter abstraction and a concrete implementation: `AffectedTenantAdministratorsFilter` implements `UsersFilter`, while `UsersFilter` names that implementation in its schema and type mappings (common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/AffectedTenantAdministratorsFilter.java:10; common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/UsersFilter.java:20,37). This means changes to filter types or their registrations can require coordinated edits across the cycle; first, move concrete subtype registration out of `UsersFilter` to a boundary that can depend on both the abstraction and its implementations.",
+    "llm_citations": [
+      {
+        "end_line": 10,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/AffectedTenantAdministratorsFilter.java",
+        "start_line": 10
+      },
+      {
+        "end_line": 37,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/targets/platform/UsersFilter.java",
+        "start_line": 20
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -9438,7 +10859,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/HousekeeperTask.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency: `HousekeeperTask` names and constructs `AlarmCommentsDeletionHousekeeperTask`, while that class extends `HousekeeperTask` [common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/HousekeeperTask.java:35-79; common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/AlarmCommentsDeletionHousekeeperTask.java:22-22]. This makes changes to task types or their registration more tightly coupled; a concrete first step is to move subtype registration and construction out of `HousekeeperTask` into a separate registry or factory.",
+    "llm_citations": [
+      {
+        "end_line": 79,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/HousekeeperTask.java",
+        "start_line": 35
+      },
+      {
+        "end_line": 22,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/housekeeper/AlarmCommentsDeletionHousekeeperTask.java",
+        "start_line": 22
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 35,
@@ -9493,7 +10933,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/AiProviderConfig.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a provider-configuration dependency cycle centered on `AiProviderConfig`; the excerpt shows the interface listing provider implementations while `AmazonBedrockProviderConfig` implements it (AiProviderConfig.java:5-9; AmazonBedrockProviderConfig.java:13). This can make provider changes ripple across the shared type and its implementations, though the excerpt does not show the other cycle edges or their effects. First, trace the nine non-implementation dependencies and identify one to move behind a registry or factory.",
+    "llm_citations": [
+      {
+        "end_line": 9,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/AiProviderConfig.java",
+        "start_line": 5
+      },
+      {
+        "end_line": 13,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/ai/provider/AmazonBedrockProviderConfig.java",
+        "start_line": 13
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 9,
@@ -9544,7 +11003,26 @@
     "headline": false,
     "id": "duplication:ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts:179:ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts:187",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The 98 duplicated lines point to two resource-table resolvers owning substantially shared behavior, including editability checks and deletion handling, with resource-specific translation keys remaining distinct [ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts:182-204; ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts:190-212]. When changing this behavior, maintaining parallel implementations risks inconsistent fixes; first extract the genuinely common behavior into a shared helper and pass in resource-specific labels or options.",
+    "llm_citations": [
+      {
+        "end_line": 204,
+        "file": "ui-ngx/src/app/modules/home/pages/admin/resource/js-library-table-config.resolver.ts",
+        "start_line": 182
+      },
+      {
+        "end_line": 212,
+        "file": "ui-ngx/src/app/modules/home/pages/admin/resource/resources-library-table-config.resolve.ts",
+        "start_line": 190
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 315,
@@ -9598,7 +11076,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/integration.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to an oversized, broadly coupled shared model: 875 LOC and 60 dependents across 11 modules, with imports spanning data/IDs, routing, entity settings, and MQTT concerns (ui-ngx/src/app/shared/models/integration.models.ts:3-8). Changes can affect many modules and interact with the reported dependency cycle, so first map the file’s declarations to their consumers and identify cohesive groups to extract into narrower model modules; the excerpt alone does not establish the best split.",
+    "llm_citations": [
+      {
+        "end_line": 8,
+        "file": "ui-ngx/src/app/shared/models/integration.models.ts",
+        "start_line": 3
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 3,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 962,
@@ -9648,7 +11140,26 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/components/toggle-header.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion component combining lifecycle handling with pagination and scrolling behavior; the class implements several Angular lifecycle hooks, and its methods span pagination observation and scroll-position updates (ui-ngx/src/app/shared/components/toggle-header.component.ts:135-136, ui-ngx/src/app/shared/components/toggle-header.component.ts:309-412). With 110 dependents across 28 modules, changes to this component risk affecting a broad set of consumers. First, extract the pagination and scrolling behavior into a focused helper or service, preserving the component interface while clarifying ownership.",
+    "llm_citations": [
+      {
+        "end_line": 136,
+        "file": "ui-ngx/src/app/shared/components/toggle-header.component.ts",
+        "start_line": 135
+      },
+      {
+        "end_line": 412,
+        "file": "ui-ngx/src/app/shared/components/toggle-header.component.ts",
+        "start_line": 309
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 422,
@@ -9689,7 +11200,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TwoFaAccountConfig.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the base account configuration and its backup-code subtype: the subtype extends the base, while the base names that subtype in its type and discriminator mappings (common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/BackupCodeTwoFaAccountConfig.java:18; common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TwoFaAccountConfig.java:25-34). This coupling means changes to subtype registration or the base can require coordinated edits, making the configuration harder to extend safely. First, move subtype mappings out of TwoFaAccountConfig into a separate registry or metadata component to break the reverse dependency.",
+    "llm_citations": [
+      {
+        "end_line": 18,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/BackupCodeTwoFaAccountConfig.java",
+        "start_line": 18
+      },
+      {
+        "end_line": 34,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/account/TwoFaAccountConfig.java",
+        "start_line": 25
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 25,
@@ -9741,7 +11271,26 @@
     "headline": false,
     "id": "class-cycle:application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/AggEntry.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The cycle points to bidirectional coupling: `AggEntry` names and constructs `CountAggEntry`, while `CountAggEntry` implements `AggEntry` (application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/AggEntry.java:19-40; application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/CountAggEntry.java:9). This makes changes to aggregation types harder to isolate; first move subtype registration and construction out of `AggEntry` into a separate registry or factory.",
+    "llm_citations": [
+      {
+        "end_line": 40,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/AggEntry.java",
+        "start_line": 19
+      },
+      {
+        "end_line": 9,
+        "file": "application/src/main/java/org/thingsboard/server/service/cf/ctx/state/aggregation/function/CountAggEntry.java",
+        "start_line": 9
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 19,
@@ -9848,7 +11397,26 @@
     "headline": false,
     "id": "layer-violation:java:domain-upward",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to upward coupling from domain/model code into DAO services and repository details: the service registry API returns an `EntityDaoService`, and an entity mapping refers to a repository-owned query constant. This makes DAO or query changes harder to isolate from model changes; first, remove repository-owned constants from entity mappings and keep service lookup outside domain-facing APIs.",
+    "llm_citations": [
+      {
+        "end_line": 9,
+        "file": "common/dao-api/src/main/java/org/thingsboard/server/dao/entity/EntityServiceRegistry.java",
+        "start_line": 9
+      },
+      {
+        "end_line": 53,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java",
+        "start_line": 19
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 9,
@@ -9922,7 +11490,26 @@
     "headline": false,
     "id": "class-cycle:application/src/main/java/org/thingsboard/server/config/ThingsboardSecurityConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows a direct cycle: `SystemSetupFilter` reads a constant from `ThingsboardSecurityConfiguration`, while that configuration injects the filter (SystemSetupFilter.java:28, ThingsboardSecurityConfiguration.java:244). This couples filter behavior to security wiring, making changes harder to isolate; first, move the shared setup-entry-point definition out of the configuration class so the filter no longer depends on it.",
+    "llm_citations": [
+      {
+        "end_line": 28,
+        "file": "application/src/main/java/org/thingsboard/server/config/SystemSetupFilter.java",
+        "start_line": 28
+      },
+      {
+        "end_line": 244,
+        "file": "application/src/main/java/org/thingsboard/server/config/ThingsboardSecurityConfiguration.java",
+        "start_line": 244
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 244,
@@ -9982,7 +11569,26 @@
     "headline": false,
     "id": "god-class:common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion class combining message construction and transformation, processing-related behavior, and protobuf conversion; the low TCC and separate method groups support that concern. With 206 dependents across 18 modules, changing this class can have a wide ripple effect, so the first concrete step is to extract `toProto` and `fromProto` into a dedicated converter while preserving the existing `TbMsg` API.",
+    "llm_citations": [
+      {
+        "end_line": 103,
+        "file": "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java",
+        "start_line": 72
+      },
+      {
+        "end_line": 197,
+        "file": "common/message/src/main/java/org/thingsboard/server/common/msg/TbMsg.java",
+        "start_line": 144
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 503,
@@ -10030,7 +11636,26 @@
     "headline": false,
     "id": "duplication:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java:440:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java:378",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated Kafka queue-factory construction logic: matching request-template and consumer setup appears in both factories, with service-specific client and group IDs differing (KafkaMonolithQueueFactory.java:440-460; KafkaTbCoreQueueFactory.java:378-398). When changing shared queue behavior, both copies must be updated, creating a risk of inconsistent behavior; first, extract the common construction into a shared helper parameterized by the differing service-specific identifiers.",
+    "llm_citations": [
+      {
+        "end_line": 460,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+        "start_line": 440
+      },
+      {
+        "end_line": 398,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java",
+        "start_line": 378
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 682,
@@ -10079,7 +11704,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/AbstractMobilePage.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The excerpt shows a dependency cycle in the mobile-page type and serialization design: `AbstractMobilePage` implements `MobilePage`, `CustomMobilePage` extends it, and `MobilePage` references `CustomMobilePage` in its subtype mappings. Changes to the hierarchy or serialized subtype mappings therefore require coordinated edits across the cycle; first, move the concrete subtype mappings out of `MobilePage` into a separate registry or configuration so the interface no longer depends on its implementation.",
+    "llm_citations": [
+      {
+        "end_line": 12,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/AbstractMobilePage.java",
+        "start_line": 12
+      },
+      {
+        "end_line": 20,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/CustomMobilePage.java",
+        "start_line": 20
+      },
+      {
+        "end_line": 34,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/mobile/layout/MobilePage.java",
+        "start_line": 22
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 12,
@@ -10148,7 +11797,26 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god class aggregating several telemetry concerns, consistent with the reported low cohesion; with 146 dependents across 17 modules, changes risk broad compatibility and regression effects. The excerpt shows separate stream subjects and handlers, but not how tightly they are coupled, so the best extraction boundary is uncertain; first map which consumers use each stream, then extract one well-bounded concern such as alarm updates behind the existing subscriber API.",
+    "llm_citations": [
+      {
+        "end_line": 931,
+        "file": "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts",
+        "start_line": 925
+      },
+      {
+        "end_line": 1120,
+        "file": "ui-ngx/src/app/shared/models/telemetry/telemetry.models.ts",
+        "start_line": 1032
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 1138,
@@ -10203,7 +11871,31 @@
     "headline": false,
     "id": "class-cycle:ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a circular dependency: the dialog component imports a type from the owner-and-groups component, which uses HomeDialogsService, which imports the dialog component (manage-owner-and-groups-dialog.component.ts:23; owner-and-groups.component.ts:21; home-dialogs.service.ts:33). This couples changes across the group components and dialogs modules, so even a local change may require coordinated updates around the cycle. First, move the shared OwnerAndGroupsData type into a neutral file and update its imports to break the component-to-component edge.",
+    "llm_citations": [
+      {
+        "end_line": 23,
+        "file": "ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts",
+        "start_line": 23
+      },
+      {
+        "end_line": 21,
+        "file": "ui-ngx/src/app/modules/home/components/group/owner-and-groups.component.ts",
+        "start_line": 21
+      },
+      {
+        "end_line": 33,
+        "file": "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
+        "start_line": 33
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 33,
@@ -10269,7 +11961,26 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/components/js-func.component.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "JsFuncComponent combines editor lifecycle and ControlValueAccessor responsibilities with JavaScript validation and module editing, while its methods share little state, suggesting a component with separable responsibilities (ui-ngx/src/app/shared/components/js-func.component.ts:61-61; ui-ngx/src/app/shared/components/js-func.component.ts:362-453). With 69 dependent classes and a reported large dependency cycle, changes to this shared component may have broad, hard-to-predict effects; first extract the validation logic into a focused service, starting with validateJsFunc. (ui-ngx/src/app/shared/components/js-func.component.ts:362-453)",
+    "llm_citations": [
+      {
+        "end_line": 61,
+        "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
+        "start_line": 61
+      },
+      {
+        "end_line": 453,
+        "file": "ui-ngx/src/app/shared/components/js-func.component.ts",
+        "start_line": 362
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 657,
@@ -10328,7 +12039,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TwoFaProviderConfig.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclically coupled polymorphic config design: `TwoFaProviderConfig` registers the concrete backup-code subtype while that subtype implements the interface (common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TwoFaProviderConfig.java:20-31; common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/BackupCodeTwoFaProviderConfig.java:11). Changing or adding a provider can therefore require coordinated edits across both sides of the cycle; first move subtype registration into a separate serialization registry or configuration.",
+    "llm_citations": [
+      {
+        "end_line": 31,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/TwoFaProviderConfig.java",
+        "start_line": 20
+      },
+      {
+        "end_line": 11,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/security/model/mfa/provider/BackupCodeTwoFaProviderConfig.java",
+        "start_line": 11
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -10380,7 +12110,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/query/KeyFilterPredicate.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to circular coupling in the predicate model: `ComplexFilterPredicate` implements `KeyFilterPredicate`, while `KeyFilterPredicate` refers back to the concrete class in its subtype mappings (common/data/src/main/java/org/thingsboard/server/common/data/query/ComplexFilterPredicate.java:13; common/data/src/main/java/org/thingsboard/server/common/data/query/KeyFilterPredicate.java:20-31). This means changes to predicate types can require coordinated edits across the cycle; a concrete first step is to move subtype registration out of `KeyFilterPredicate` into separate serialization or schema configuration, breaking the shortest loop.",
+    "llm_citations": [
+      {
+        "end_line": 13,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/query/ComplexFilterPredicate.java",
+        "start_line": 13
+      },
+      {
+        "end_line": 31,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/query/KeyFilterPredicate.java",
+        "start_line": 20
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -10440,7 +12189,26 @@
     "headline": false,
     "id": "god-class:common/cache/src/main/java/org/thingsboard/server/cache/RedisTbTransactionalCache.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a god class combining cache operations and transactions with Redis connection/topology handling and serialization, despite little shared state across its methods; its 43 dependents across 15 modules make changes likely to have a broad impact. A concrete first step is to extract the serialization and stats responsibilities into a focused collaborator, starting with the raw-value path, then verify the boundary against the related cache implementations before changing shared behavior.",
+    "llm_citations": [
+      {
+        "end_line": 47,
+        "file": "common/cache/src/main/java/org/thingsboard/server/cache/RedisTbTransactionalCache.java",
+        "start_line": 46
+      },
+      {
+        "end_line": 316,
+        "file": "common/cache/src/main/java/org/thingsboard/server/cache/RedisTbTransactionalCache.java",
+        "start_line": 277
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 373,
@@ -10489,7 +12257,21 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/device.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The metrics point to a god-class and broad-coupling problem: DeviceInfoQuery is 824 LOC with complexity 55 and 67 dependents across 15 modules, though the excerpt only shows a query wrapper with endpoint-selection logic (ui-ngx/src/app/shared/models/device.models.ts:737-754). Changes can therefore affect many consumers, and the reported dependency cycle adds uncertainty about the scope of ripple effects. First, map how those consumers use the class, then isolate the query-building responsibility shown here behind a focused API.",
+    "llm_citations": [
+      {
+        "end_line": 754,
+        "file": "ui-ngx/src/app/shared/models/device.models.ts",
+        "start_line": 737
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 4,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 766,
@@ -10536,7 +12318,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DeviceProfileProvisionConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a dependency cycle in the provisioning-configuration types: the interface is implemented by the concrete configuration, while the interface also names that implementation in its polymorphic metadata (the measured cycle includes five classes). This makes changes to the configuration contract or its variants harder to isolate; a first step is to extract subtype registration from the interface into a dedicated mapping or registry to break the reverse dependency.",
+    "llm_citations": [
+      {
+        "end_line": 11,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/AllowCreateNewDevicesDeviceProfileProvisionConfiguration.java",
+        "start_line": 11
+      },
+      {
+        "end_line": 32,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/DeviceProfileProvisionConfiguration.java",
+        "start_line": 20
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 20,
@@ -10588,7 +12389,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/agent/AgentApplication.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a tightly coupled class cycle: `AgentApplication` refers to `AgentAppTemplate`, the template holds `AgentAppStep` instances, and a step method takes `AgentApplication` directly (common/data/src/main/java/org/thingsboard/server/common/data/agent/AgentApplication.java:18-83; common/data/src/main/java/org/thingsboard/server/common/data/agent/template/AgentAppTemplate.java:12-33; common/data/src/main/java/org/thingsboard/server/common/data/agent/step/AgentAppStep.java:12-64). With 16 classes and 31 dependencies in the cycle, changing one class can require coordinated changes across others, increasing regression risk. First, identify what `getCommandMetadata` actually needs from the application and replace its `AgentApplication` parameter with a narrower value or interface to break that cycle edge.",
+    "llm_citations": [
+      {
+        "end_line": 83,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/agent/AgentApplication.java",
+        "start_line": 18
+      },
+      {
+        "end_line": 33,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/agent/template/AgentAppTemplate.java",
+        "start_line": 12
+      },
+      {
+        "end_line": 64,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/AgentAppStep.java",
+        "start_line": 12
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 4,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 18,
@@ -10657,7 +12482,31 @@
     "headline": false,
     "id": "class-cycle:dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level cycle across the model and SQL repository modules: the entity references a repository constant, while the repository imports and returns the entity (dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java:19-19; dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java:53-53; dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java:8-41). This coupling means a change to the query definition or entity can require coordinated changes across both modules; first, remove the entity’s dependency on the repository by relocating the query-name constant to a model-owned or otherwise neutral location.",
+    "llm_citations": [
+      {
+        "end_line": 19,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java",
+        "start_line": 19
+      },
+      {
+        "end_line": 53,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/latest/TsKvLatestEntity.java",
+        "start_line": 53
+      },
+      {
+        "end_line": 41,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sqlts/latest/SearchTsKvLatestRepository.java",
+        "start_line": 8
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 19,
@@ -10700,7 +12549,26 @@
     "headline": false,
     "id": "duplication:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:155:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:195",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated parser import-registration logic for overloaded conversion utilities, visible in the repeated `addImport`/`getMethod` patterns (common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:155-184; common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:195-210). When adding or changing overloads, this repetition can leave registrations inconsistent; first extract a shared, data-driven helper for registering method overloads, preserving the current signatures.",
+    "llm_citations": [
+      {
+        "end_line": 184,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "start_line": 155
+      },
+      {
+        "end_line": 210,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "start_line": 195
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 210,
@@ -10742,7 +12610,21 @@
     "headline": false,
     "id": "duplication:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:123:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:147",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated parser-import registration boilerplate in `TbUtils`, with repeated `addImport`/`MethodStub` setup for related parsing methods and overloads (common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:123-171). When changing the registered methods or overloads, parallel blocks can drift and leave the scripting API inconsistent; first, extract the repeated registration pattern into a small helper or descriptor-driven loop, preserving each method signature explicitly.",
+    "llm_citations": [
+      {
+        "end_line": 171,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "start_line": 123
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 3,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 171,
@@ -10784,7 +12666,26 @@
     "headline": false,
     "id": "duplication:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:131:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java:195",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated parser-import registration boilerplate for related utility methods in `TbUtils`; the repeated overload declarations make updates prone to omissions or inconsistent signatures. First, factor the common registration pattern into a helper while keeping each method’s names and overload signatures explicit; the excerpt does not show enough surrounding code to prescribe the helper’s exact interface.",
+    "llm_citations": [
+      {
+        "end_line": 160,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "start_line": 131
+      },
+      {
+        "end_line": 224,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbUtils.java",
+        "start_line": 195
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 171,
@@ -10840,7 +12741,31 @@
     "headline": false,
     "id": "god-class:ui-ngx/src/app/shared/models/unit.models.ts",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion class combining unit conversion with unit lookup and grouping, while serving as a dependency for 147 classes across 9 modules. Changes are therefore hard to reason about locally and may affect many dependents; a concrete first step is to extract unit listing and grouping into a focused collaborator while keeping the existing Converter API as a facade. The excerpt shows the shared class state and the distinct conversion and grouping entry points (ui-ngx/src/app/shared/models/unit.models.ts:421-430; ui-ngx/src/app/shared/models/unit.models.ts:437-438; ui-ngx/src/app/shared/models/unit.models.ts:537-537).",
+    "llm_citations": [
+      {
+        "end_line": 430,
+        "file": "ui-ngx/src/app/shared/models/unit.models.ts",
+        "start_line": 421
+      },
+      {
+        "end_line": 438,
+        "file": "ui-ngx/src/app/shared/models/unit.models.ts",
+        "start_line": 437
+      },
+      {
+        "end_line": 537,
+        "file": "ui-ngx/src/app/shared/models/unit.models.ts",
+        "start_line": 537
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 602,
@@ -10893,7 +12818,31 @@
     "headline": false,
     "id": "class-cycle:common/message/src/main/java/org/thingsboard/server/common/msg/MsgType.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to cyclic coupling between the central `MsgType` enum and `ComponentLifecycleMsg`: each references the other, and the message exposes a `MsgType` getter (common/message/src/main/java/org/thingsboard/server/common/msg/MsgType.java:7-7; common/message/src/main/java/org/thingsboard/server/common/msg/plugin/ComponentLifecycleMsg.java:13-13,58-58). This makes changes to message types and lifecycle messages more likely to require coordinated edits; first, break this direct loop by moving the type association out of `ComponentLifecycleMsg` to a separate mapping boundary.",
+    "llm_citations": [
+      {
+        "end_line": 7,
+        "file": "common/message/src/main/java/org/thingsboard/server/common/msg/MsgType.java",
+        "start_line": 7
+      },
+      {
+        "end_line": 13,
+        "file": "common/message/src/main/java/org/thingsboard/server/common/msg/plugin/ComponentLifecycleMsg.java",
+        "start_line": 13
+      },
+      {
+        "end_line": 58,
+        "file": "common/message/src/main/java/org/thingsboard/server/common/msg/plugin/ComponentLifecycleMsg.java",
+        "start_line": 58
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 7,
@@ -10947,7 +12896,26 @@
     "headline": false,
     "id": "class-cycle:common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/MqttClientCredentials.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The cycle points to bidirectional coupling between the credentials abstraction and the Azure implementation: the interface registers the concrete Azure type, while that type implements the interface (MqttClientCredentials.java:9-21; AzureIotHubSasCredentials.java:28). This makes credential changes more likely to require coordinated edits across the abstraction and implementations; first, move Jackson subtype registration out of the interface so it no longer depends directly on the Azure class.",
+    "llm_citations": [
+      {
+        "end_line": 21,
+        "file": "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/credentials/MqttClientCredentials.java",
+        "start_line": 9
+      },
+      {
+        "end_line": 28,
+        "file": "common/integration/mqtt-integrations/src/main/java/org/thingsboard/integration/mqtt/azure/AzureIotHubSasCredentials.java",
+        "start_line": 28
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 9,
@@ -10998,7 +12966,26 @@
     "headline": false,
     "id": "class-cycle:common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfArg.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The reported cycle reflects coupling between the argument abstraction and its geofencing subtype: `TbelCfArg` names `TbelCfGeofencingArg` as a Jackson subtype, while the latter implements `TbelCfArg` (common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfArg.java:17; common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfGeofencingArg.java:10). This makes changes to the argument hierarchy or subtype serialization harder to isolate; a concrete first step is to move subtype registration out of `TbelCfArg` into a separate Jackson configuration or registry.",
+    "llm_citations": [
+      {
+        "end_line": 17,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfArg.java",
+        "start_line": 17
+      },
+      {
+        "end_line": 10,
+        "file": "common/script/script-api/src/main/java/org/thingsboard/script/api/tbel/TbelCfGeofencingArg.java",
+        "start_line": 10
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 17,
@@ -11045,7 +13032,26 @@
     "headline": false,
     "id": "duplication:ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts:134:ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts:93",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The two components duplicate the range-chart form-control definitions, including the same validators and settings fields, pointing to duplicated form-schema logic rather than a shared definition (ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts:134-163; ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts:93-122). Changes to these controls can drift between the basic config and widget settings; first extract the common control definitions into a shared form-builder function and have both components use it.",
+    "llm_citations": [
+      {
+        "end_line": 163,
+        "file": "ui-ngx/src/app/modules/home/components/widget/config/basic/chart/range-chart-basic-config.component.ts",
+        "start_line": 134
+      },
+      {
+        "end_line": 122,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/settings/chart/range-chart-widget-settings.component.ts",
+        "start_line": 93
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 186,
@@ -11088,7 +13094,26 @@
     "headline": false,
     "id": "duplication:application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java:181:application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java:245",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The identical tenant-migration logic in two versioned migration classes points to duplicated behavior rather than a shared implementation, although the excerpt does not establish whether version-specific constraints require the copies. Changes or fixes to this logic must be repeated consistently and can otherwise drift; first, assess the common method’s dependencies and extract the shared behavior into a helper used by both migrations. (application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java:184-210; application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java:248-274)",
+    "llm_citations": [
+      {
+        "end_line": 210,
+        "file": "application/src/main/java/org/thingsboard/server/service/install/lts/V4_2_2_3Migration.java",
+        "start_line": 184
+      },
+      {
+        "end_line": 274,
+        "file": "application/src/main/java/org/thingsboard/server/service/install/lts/V4_3_1_3Migration.java",
+        "start_line": 248
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 278,
@@ -11136,7 +13161,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/notification/template/DeliveryMethodNotificationTemplate.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the base template and its email subtype: the base names the concrete email class in its polymorphic metadata, while the email class extends the base (DeliveryMethodNotificationTemplate.java:24-35; EmailDeliveryMethodNotificationTemplate.java:22). This couples subtype evolution to base-class schema and mapping changes; first, move subtype registration out of the base class into a separate registry or configuration to break the direct reference.",
+    "llm_citations": [
+      {
+        "end_line": 35,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/DeliveryMethodNotificationTemplate.java",
+        "start_line": 24
+      },
+      {
+        "end_line": 22,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/notification/template/EmailDeliveryMethodNotificationTemplate.java",
+        "start_line": 22
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 24,
@@ -11184,7 +13228,26 @@
     "headline": false,
     "id": "duplication:ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts:247:ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts:281",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated RPC value-update logic in the two switch components, including request scheduling and error handling. Keeping this behavior in sync makes changes more error-prone; first, extract the shared `rpcUpdateValue` flow into a reusable helper and have both components delegate to it.",
+    "llm_citations": [
+      {
+        "end_line": 275,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
+        "start_line": 254
+      },
+      {
+        "end_line": 309,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts",
+        "start_line": 288
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 334,
@@ -11227,7 +13290,26 @@
     "headline": false,
     "id": "duplication:ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts:126:ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts:148",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated RPC switch initialization and settings-default logic in the two components (round-switch.component.ts:126–155; switch.component.ts:148–177). Keeping this logic in sync makes changes prone to drift; first, extract the repeated setup into a shared helper, checking for component-specific differences before choosing the helper’s interface.",
+    "llm_citations": [
+      {
+        "end_line": 155,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/round-switch.component.ts",
+        "start_line": 126
+      },
+      {
+        "end_line": 177,
+        "file": "ui-ngx/src/app/modules/home/components/widget/lib/rpc/switch.component.ts",
+        "start_line": 148
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 192,
@@ -11281,7 +13363,26 @@
     "headline": false,
     "id": "god-class:common/data/src/main/java/org/thingsboard/server/common/data/permission/Resource.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to a highly shared permission-resource registry rather than a behaviorally complex god class: `Resource` defines resource-to-entity mappings and exposes conversion/operation APIs, while 105 dependents span 13 modules. Changes to these mappings can therefore affect many modules, so first document the mapping contract and add focused tests for the conversion and operation APIs before changing or splitting the enum.",
+    "llm_citations": [
+      {
+        "end_line": 30,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/permission/Resource.java",
+        "start_line": 15
+      },
+      {
+        "end_line": 315,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/permission/Resource.java",
+        "start_line": 293
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 319,
@@ -11322,7 +13423,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/event/EventFilter.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a type-level cycle: `ErrorEventFilter` implements `EventFilter`, while `EventFilter` directly names `ErrorEventFilter` in its subtype mappings. This makes changes to filter types or their serialization mappings more tightly coupled; a concrete first step is to move those mappings out of `EventFilter` into a separate serialization configuration while preserving the existing mappings.",
+    "llm_citations": [
+      {
+        "end_line": 11,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/event/ErrorEventFilter.java",
+        "start_line": 11
+      },
+      {
+        "end_line": 17,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/event/EventFilter.java",
+        "start_line": 17
+      },
+      {
+        "end_line": 34,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/event/EventFilter.java",
+        "start_line": 34
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 17,
@@ -11389,7 +13514,26 @@
     "headline": false,
     "id": "god-class:common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a low-cohesion god class: LwM2mClient combines resource/model operations with separate timing and locking concerns, and the measured method groups share little state (the timing methods are at common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java:411-417). With 52 dependents and membership in a 33-class dependency cycle, changes here risk broad ripple effects and make responsibility boundaries harder to reason about. First, extract the isolated uplink/first-downlink timing state and behavior into a dedicated component, then validate its callers before tackling the larger resource/model responsibilities.",
+    "llm_citations": [
+      {
+        "end_line": 67,
+        "file": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java",
+        "start_line": 67
+      },
+      {
+        "end_line": 417,
+        "file": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClient.java",
+        "start_line": 411
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 2,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 463,
@@ -11485,7 +13629,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/AgentAppStepState.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to cyclic coupling in the step-state model: `AgentAppStepState` registers `BackupVolumesStepState`, while `BackupVolumesStepState` extends the base and accepts it as an overlay (common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/AgentAppStepState.java:27; common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/BackupVolumesStepState.java:20-20,44-44). Because the cycle spans seven classes and 13 dependencies, changes to state types or serialization may require coordinated edits and be harder to isolate. First, move subtype registration out of the base class into a separate registry so the base no longer depends directly on its concrete subtype.",
+    "llm_citations": [
+      {
+        "end_line": 27,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/AgentAppStepState.java",
+        "start_line": 27
+      },
+      {
+        "end_line": 20,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/BackupVolumesStepState.java",
+        "start_line": 20
+      },
+      {
+        "end_line": 44,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/agent/step/state/BackupVolumesStepState.java",
+        "start_line": 44
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 27,
@@ -11539,7 +13707,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/group/EntityGroup.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a bidirectional dependency: EdgeUtils uses EntityGroup’s edge-group constants, while EntityGroup calls EdgeUtils.isEdgeGroupAll (EdgeUtils.java:14-14, EdgeUtils.java:140-140, EntityGroup.java:128-128). Because both classes have many dependents, changes to either can be harder to make independently and may affect a broad set of callers. First, break the cycle by moving the shared edge-group naming and predicate logic into a dependency-neutral type.",
+    "llm_citations": [
+      {
+        "end_line": 14,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/EdgeUtils.java",
+        "start_line": 14
+      },
+      {
+        "end_line": 140,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/EdgeUtils.java",
+        "start_line": 140
+      },
+      {
+        "end_line": 128,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/group/EntityGroup.java",
+        "start_line": 128
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 15,
@@ -11637,7 +13829,26 @@
     "headline": false,
     "id": "class-cycle:dao/src/main/java/org/thingsboard/server/dao/model/sqlts/timescale/ts/TimescaleTsKvEntity.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle across the model and SQL/Timescale modules: the entity imports a query-name constant from the repository, while the repository refers to the entity type. This makes changes to either side more likely to require coordinated edits across module boundaries; a first step is to move the shared query name to a neutral location both classes can depend on. The excerpt shows these links but not the full dependency structure, so the best location for that shared definition is uncertain.",
+    "llm_citations": [
+      {
+        "end_line": 19,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/model/sqlts/timescale/ts/TimescaleTsKvEntity.java",
+        "start_line": 19
+      },
+      {
+        "end_line": 8,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/sqlts/timescale/AggregationRepository.java",
+        "start_line": 8
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 19,
@@ -11686,7 +13897,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/LwM2MClientCredential.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a coupled polymorphic credential hierarchy: the interface names a concrete subtype, while that subtype inherits an abstract base that implements the interface, matching the reported cycle. This can make changes to credential types or their serialization/schema metadata ripple across the hierarchy; first, move concrete subtype registration out of the interface into dedicated serialization and schema configuration.",
+    "llm_citations": [
+      {
+        "end_line": 25,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/LwM2MClientCredential.java",
+        "start_line": 15
+      },
+      {
+        "end_line": 5,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/NoSecClientCredential.java",
+        "start_line": 5
+      },
+      {
+        "end_line": 12,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/AbstractLwM2MClientCredential.java",
+        "start_line": 12
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 15,
@@ -11745,7 +13980,26 @@
     "headline": false,
     "id": "class-cycle:common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinition.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a dependency cycle between the perimeter model and its Jackson deserializer: the model names the deserializer, and the deserializer is parameterized by the model (common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinition.java:13; common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinitionDeserializer.java:15). This couples representation changes to JSON parsing changes; first, move the deserializer binding out of the model annotation and into Jackson configuration.",
+    "llm_citations": [
+      {
+        "end_line": 13,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinition.java",
+        "start_line": 13
+      },
+      {
+        "end_line": 15,
+        "file": "common/util/src/main/java/org/thingsboard/common/util/geo/PerimeterDefinitionDeserializer.java",
+        "start_line": 15
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 13,
@@ -11796,7 +14050,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/scheduler/SchedulerRepeat.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The cycle points to a tightly coupled polymorphic model: `SchedulerRepeat` names `DailyRepeat` as a subtype, while `DailyRepeat` implements `SchedulerRepeat` (and the measured cycle spans 8 classes). Changes to repeat types or their serialization registration may therefore require coordinated edits across the cycle; a concrete first step is to move subtype registration out of `SchedulerRepeat` into a separate registry or configuration.",
+    "llm_citations": [
+      {
+        "end_line": 15,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/DailyRepeat.java",
+        "start_line": 15
+      },
+      {
+        "end_line": 16,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/SchedulerRepeat.java",
+        "start_line": 16
+      },
+      {
+        "end_line": 30,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/scheduler/SchedulerRepeat.java",
+        "start_line": 30
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 1,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 16,
@@ -11851,7 +14129,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/AbstractLwM2MBootstrapServerCredential.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a cyclic dependency between the credential interface, its abstract base, and a concrete credential subtype: the abstract class implements the interface, the interface names the subtype in its schema metadata, and the subtype extends the abstract class. This means changes to the credential hierarchy or subtype metadata may require coordinated edits across those layers; the first step is to move concrete subtype registration out of the interface into a separate schema or serialization configuration.",
+    "llm_citations": [
+      {
+        "end_line": 13,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/AbstractLwM2MBootstrapServerCredential.java",
+        "start_line": 13
+      },
+      {
+        "end_line": 28,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/LwM2MBootstrapServerCredential.java",
+        "start_line": 18
+      },
+      {
+        "end_line": 9,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/lwm2m/bootstrap/NoSecLwM2MBootstrapServerCredential.java",
+        "start_line": 9
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 13,
@@ -11958,7 +14260,26 @@
     "headline": false,
     "id": "class-cycle:dao/src/main/java/org/thingsboard/server/dao/service/ConstraintValidator.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a two-way dependency between validator configuration and a concrete validator: the configuration registers `JsonSchemaValidator`, while that class implements `ConstraintValidator` (dao/src/main/java/org/thingsboard/server/dao/service/ConstraintValidator.java:98; dao/src/main/java/org/thingsboard/server/dao/service/JsonSchemaValidator.java:11). This coupling makes changes to registration or validator implementations more likely to affect each other; first, extract the concrete-validator registration from `ConstraintValidator` into a separate configuration component to break the direct cycle.",
+    "llm_citations": [
+      {
+        "end_line": 98,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/service/ConstraintValidator.java",
+        "start_line": 98
+      },
+      {
+        "end_line": 11,
+        "file": "dao/src/main/java/org/thingsboard/server/dao/service/JsonSchemaValidator.java",
+        "start_line": 11
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 98,
@@ -12010,7 +14331,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/LwM2MBootstrapClientCredential.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a class-level dependency cycle, with the credential interface naming `NoSecBootstrapClientCredential` in its schema and JSON subtype metadata while that class implements the interface (and the measured cycle involves six classes). This coupling means changing credential variants or their mappings may require coordinated edits; a concrete first step is to move subtype registration out of the interface into a separate schema/serialization registry, then verify the remaining dependencies are one-way.",
+    "llm_citations": [
+      {
+        "end_line": 15,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/LwM2MBootstrapClientCredential.java",
+        "start_line": 15
+      },
+      {
+        "end_line": 25,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/LwM2MBootstrapClientCredential.java",
+        "start_line": 25
+      },
+      {
+        "end_line": 5,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/device/credentials/lwm2m/NoSecBootstrapClientCredential.java",
+        "start_line": 5
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 1,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 15,
@@ -12151,7 +14496,31 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/MultipleMappingsSnmpCommunicationConfig.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to cyclic coupling between the SNMP config interface, its concrete subtype metadata, and the implementation inheritance hierarchy: `SnmpCommunicationConfig` names `ToServerRpcRequestSnmpCommunicationConfig`, which extends a class that implements the interface (common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/SnmpCommunicationConfig.java:31; common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/ToServerRpcRequestSnmpCommunicationConfig.java:7; common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/MultipleMappingsSnmpCommunicationConfig.java:11). This means changes to subtype registration or inheritance can require coordinated edits across the cycle; a first step is to move concrete subtype registration out of the interface into a separately owned registration or mixin, then verify serialization behavior.",
+    "llm_citations": [
+      {
+        "end_line": 31,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/SnmpCommunicationConfig.java",
+        "start_line": 31
+      },
+      {
+        "end_line": 7,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/ToServerRpcRequestSnmpCommunicationConfig.java",
+        "start_line": 7
+      },
+      {
+        "end_line": 11,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/transport/snmp/config/MultipleMappingsSnmpCommunicationConfig.java",
+        "start_line": 11
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 11,
@@ -12211,7 +14580,26 @@
     "headline": false,
     "id": "class-cycle:common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/CaptchaParams.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The cycle points to a bidirectional polymorphic-model dependency: `CaptchaParams` names `EnterpriseCaptchaParams` in its schema and JSON subtype metadata, while `EnterpriseCaptchaParams` implements `CaptchaParams` (CaptchaParams.java:17-28; EnterpriseCaptchaParams.java:15). This couples changes to the base contract and subtype registration, making them harder to evolve independently; first, move subtype/discriminator registration out of `CaptchaParams` into an external configuration or mix-in.",
+    "llm_citations": [
+      {
+        "end_line": 28,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/CaptchaParams.java",
+        "start_line": 17
+      },
+      {
+        "end_line": 15,
+        "file": "common/data/src/main/java/org/thingsboard/server/common/data/selfregistration/EnterpriseCaptchaParams.java",
+        "start_line": 15
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 17,
@@ -12262,7 +14650,26 @@
     "headline": false,
     "id": "class-cycle:integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/HandlerConfiguration.java",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to a dependency cycle between the `HandlerConfiguration` abstraction and its concrete binary configuration: the abstraction registers `BinaryHandlerConfiguration` as a subtype, while that class implements the abstraction (integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/HandlerConfiguration.java:9-18; integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/BinaryHandlerConfiguration.java:8-11). This coupling means changes to the subtype set or configuration types can require coordinated edits across the cycle; first, extract subtype registration from `HandlerConfiguration` into a separate configuration or registry.",
+    "llm_citations": [
+      {
+        "end_line": 18,
+        "file": "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/HandlerConfiguration.java",
+        "start_line": 9
+      },
+      {
+        "end_line": 11,
+        "file": "integration/tcp-udp/src/main/java/org/thingsboard/integration/tcpip/configs/BinaryHandlerConfiguration.java",
+        "start_line": 8
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 2,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 9,
@@ -12358,7 +14765,26 @@
     "headline": false,
     "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java:434:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java:796",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated item-label fitting and clipping logic in the two renderers. Changes to this behavior must be applied consistently in both places or the renderers may diverge; first, compare the full duplicated methods and identify renderer-specific inputs before extracting the common logic into a shared helper. The excerpt does not establish whether the surrounding methods have other meaningful differences.",
+    "llm_citations": [
+      {
+        "end_line": 463,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+        "start_line": 434
+      },
+      {
+        "end_line": 825,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
+        "start_line": 796
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 537,
@@ -12401,7 +14827,26 @@
     "headline": false,
     "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java:60:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java:267",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "This points to duplicated border-radius configuration and accessor logic across the two renderer classes, creating a risk that future behavior changes will be applied inconsistently. Changes to this behavior would need to be kept in sync in both places; first compare the full duplicated block and extract its shared logic into a helper if the renderer-specific contracts permit it.",
+    "llm_citations": [
+      {
+        "end_line": 89,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+        "start_line": 60
+      },
+      {
+        "end_line": 296,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
+        "start_line": 267
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 181,
@@ -12444,7 +14889,26 @@
     "headline": false,
     "id": "duplication:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java:771:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java:644",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The duplication points to EDQS Kafka producer and request-template setup being maintained separately in the monolith and TB Core factories, with service-specific response-consumer IDs as a visible difference (common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java:771-795; common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java:644-668). Changes to shared setup can therefore drift or require parallel edits; first extract the common setup into a helper that accepts the differing service identity values.",
+    "llm_citations": [
+      {
+        "end_line": 795,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+        "start_line": 771
+      },
+      {
+        "end_line": 668,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java",
+        "start_line": 644
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 857,
@@ -12487,7 +14951,26 @@
     "headline": false,
     "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java:308:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java:321",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated item-label-background visibility accessors and mutation logic in the two renderers, so a future behavior change must be applied consistently in both places or the implementations may drift. First check whether they share a suitable base type; if so, move this logic there, otherwise extract a shared helper—the excerpt does not establish which option fits their class hierarchy.",
+    "llm_citations": [
+      {
+        "end_line": 336,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYBarRenderer.java",
+        "start_line": 308
+      },
+      {
+        "end_line": 349,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java",
+        "start_line": 321
+      }
+    ],
+    "llm_confidence": "medium",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 399,
@@ -12530,7 +15013,26 @@
     "headline": false,
     "id": "duplication:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java:101:common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java:321",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated item-label background visibility logic in the two renderers, including matching getters and setters (common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java:101-129; common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java:321-350). When changing this behavior, developers must keep both copies consistent, increasing the risk of divergent fixes; the excerpt does not establish whether the classes share a suitable base class. First, inspect their existing abstractions and identify a shared helper or base-class location for this logic.",
+    "llm_citations": [
+      {
+        "end_line": 129,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbBarRenderer.java",
+        "start_line": 101
+      },
+      {
+        "end_line": 350,
+        "file": "common/report/src/main/java/org/thingsboard/server/report/renderer/chart/TbXYLineAndShapeRenderer.java",
+        "start_line": 321
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 181,
@@ -12573,7 +15075,26 @@
     "headline": false,
     "id": "duplication:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java:340:common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java:291",
     "level": "class",
-    "llm_assessment": null,
+    "llm_assessment": "The evidence points to duplicated Kafka consumer-construction logic across the two queue factories, with role-specific client and group IDs as visible variations (KafkaMonolithQueueFactory.java:345-367; KafkaTbCoreQueueFactory.java:296-318). When this logic changes, both copies must be updated, creating a risk of inconsistent behavior; first, extract the common builder setup into a shared helper that takes the differing configuration as inputs.",
+    "llm_citations": [
+      {
+        "end_line": 367,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaMonolithQueueFactory.java",
+        "start_line": 345
+      },
+      {
+        "end_line": 318,
+        "file": "common/queue/src/main/java/org/thingsboard/server/queue/provider/KafkaTbCoreQueueFactory.java",
+        "start_line": 296
+      }
+    ],
+    "llm_confidence": "high",
+    "llm_dropped_citations": 0,
+    "llm_model": "gpt-6-luna",
+    "llm_numbers_checked": 0,
+    "llm_symbols_checked": 0,
+    "llm_unverified_numbers": [],
+    "llm_unverified_symbols": [],
     "locations": [
       {
         "end_line": 400,

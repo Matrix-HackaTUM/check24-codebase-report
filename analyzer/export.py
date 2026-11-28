@@ -37,7 +37,8 @@ def run(out: Path) -> dict:
     usage = read_json(out / "usage.json") if (out / "usage.json").exists() else None
     drift = read_json(out / "drift.json") if (out / "drift.json").exists() else None
     dup = read_json(out / "duplication.json") if (out / "duplication.json").exists() else None
-    report = _report(meta, graph, findings, history, usage, drift, dup, orient)
+    brief = read_json(out / "summary.json") if (out / "summary.json").exists() else None
+    report = _report(meta, graph, findings, history, usage, drift, dup, orient, brief)
     (out / "report.md").write_text(report)
     index = _write_index(out.parent)
     return {
@@ -90,7 +91,8 @@ def _doc_line(graph: dict) -> str:
 
 
 def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage: dict | None,
-            drift: dict | None = None, dup: dict | None = None, orient: list[dict] | None = None) -> str:
+            drift: dict | None = None, dup: dict | None = None, orient: list[dict] | None = None,
+            brief: dict | None = None) -> str:
     repo, sha, url = meta["repo"], meta["sha"], meta.get("url")
     stats = meta["stats"]
     commit = f"[`{sha[:10]}`]({url}/commit/{sha})" if url else f"`{sha[:10]}`"
@@ -109,6 +111,9 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         "Findings come from static analysis and git history and are ranked by severity, size and recent change "
         "activity. Only the assessment paragraphs are written by an LLM, from the facts and code lines shown.",
         "",
+    ]
+    lines += _summary_section(brief)
+    lines += [
         "## Fix first",
         "",
     ]
@@ -151,6 +156,25 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         "",
     ]
     return "\n".join(lines)
+
+
+def _summary_section(brief: dict | None) -> list[str]:
+    if not brief or not brief.get("text"):
+        return []
+    checks = [f"{brief['numbers_checked']} numbers" if brief["numbers_checked"] else "",
+              f"{brief['symbols_checked']} names" if brief["symbols_checked"] else ""]
+    checked = " and ".join(c for c in checks if c)
+    problems = brief["unverified_numbers"] + brief["unverified_symbols"]
+    note = (f"not found in the facts: {', '.join(problems)}" if problems
+            else f"{checked} checked against the facts" if checked else "no numbers or names to check")
+    return [
+        "## In short",
+        "",
+        _code_modules(_escape(brief["text"])),
+        "",
+        f"_Written by {brief['model']} from the measured facts in this report; {note}._",
+        "",
+    ]
 
 
 def _dependency_method(graph: dict) -> str:
@@ -486,6 +510,7 @@ def _write_index(out_root: Path) -> int:
                 for m in sorted(graph_json["modules"], key=lambda m: (-m["loc"], m["id"]))[:INDEX_MODULES]
             ],
             "drift": _drift_tally(folder),
+            "summary": (read_json(folder / "summary.json") if (folder / "summary.json").exists() else {}).get("text"),
             "signals": {**_signals(findings, history),
                         "duplication_share": dup["share"] if dup else None,
                         "duplicated_lines": dup["duplicated_lines"] if dup else None,

@@ -15,6 +15,7 @@ PARALLEL_CALLS = 10
 HEADER_LINES = 15
 METHOD_NODES = {"method_declaration", "constructor_declaration", "method_definition"}
 DRY_RUN_DIR = Path("cache/judge-prompts")
+JUDGED_SEVERITIES = ("high", "medium")
 
 SYSTEM = (
     "You are a senior software architect reviewing one finding from a static analysis of the repository {repo}. "
@@ -45,7 +46,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
 
     jobs, prompts = [], []
     for f in findings:
-        if not f["headline"]:
+        if f["severity"] not in JUDGED_SEVERITIES:
             f["llm_assessment"] = None
             continue
         excerpt, shown = _excerpt(root, f, graph)
@@ -82,7 +83,7 @@ def run(out: Path, dry_run: bool = False) -> dict:
     chars = sum(len(m["content"]) for p in prompts for m in p["messages"])
     return {
         "model": client.model,
-        "headline_findings": len(prompts),
+        "findings_asked": len(prompts),
         "judged": judged,
         "usage": client.usage.as_dict(),
         "analysis_tokens": client.usage.analysis_totals(),
@@ -223,7 +224,9 @@ def symbols_in(text: str) -> set[str]:
 
 def unverified_symbols(text: str, source: str, known: set[str]) -> list[str]:
     in_source = set(IDENTIFIER.findall(source))
-    return sorted(s for s in symbols_in(text) if s not in in_source and s not in known)
+    names = "\n".join(sorted(known)).lower()
+    return sorted(s for s in symbols_in(text)
+                  if s not in in_source and s not in known and s.lower() not in names)
 
 
 def repo_symbols(out: Path) -> set[str]:

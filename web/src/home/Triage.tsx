@@ -49,6 +49,7 @@ export function Triage({ repos }: { repos: IndexEntry[] }) {
                   </li>
                 ))}
               </ol>
+              {r.summary && <p className="triage-summary">{r.summary}</p>}
             </div>
 
             <div className="triage-strip">
