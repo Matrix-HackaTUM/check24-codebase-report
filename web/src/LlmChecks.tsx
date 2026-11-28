@@ -13,8 +13,11 @@ function count(n: number, one: string): string {
 
 export function LlmTag() {
   return (
-    <span className="llm-tag" title="Written by an LLM from the measured facts">
-      LLM
+    <span className="llm-tag" role="img" aria-label="Written by an LLM" title="Written by an LLM from the measured facts">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M7 1.5c.4 2.9 1.6 4.1 4.5 4.5-2.9.4-4.1 1.6-4.5 4.5-.4-2.9-1.6-4.1-4.5-4.5 2.9-.4 4.1-1.6 4.5-4.5Z" />
+        <path d="M12.5 9.5c.2 1.4.8 2 2.2 2.2-1.4.2-2 .8-2.2 2.2-.2-1.4-.8-2-2.2-2.2 1.4-.2 2-.8 2.2-2.2Z" />
+      </svg>
     </span>
   );
 }

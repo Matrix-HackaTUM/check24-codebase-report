@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { ExternalIcon } from "./Icons";
+import { LlmTag } from "./LlmChecks";
 
 export function ReportView({ repo }: { repo: string }) {
   const [text, setText] = useState<string | null>(null);
@@ -29,7 +30,7 @@ export function ReportView({ repo }: { repo: string }) {
 type Block =
   | { kind: "heading"; level: number; text: string }
   | { kind: "paragraph"; text: string }
-  | { kind: "list"; items: string[] }
+  | { kind: "list"; items: { text: string; children: string[] }[] }
   | { kind: "quote"; paragraphs: string[] }
   | { kind: "table"; header: string[]; align: string[]; rows: string[][] };
 
@@ -56,8 +57,12 @@ function parseBlocks(lines: string[]): Block[] {
       const align = rows[1]?.map((c) => (c.endsWith(":") ? "right" : "left")) ?? [];
       blocks.push({ kind: "table", header: rows[0], align, rows: rows.slice(2) });
     } else if (line.startsWith("- ")) {
-      const items: string[] = [];
-      while (i < lines.length && lines[i].startsWith("- ")) items.push(lines[i++].slice(2));
+      const items: { text: string; children: string[] }[] = [];
+      while (i < lines.length && /^(- |  - )/.test(lines[i])) {
+        const current = lines[i++];
+        if (current.startsWith("- ")) items.push({ text: current.slice(2), children: [] });
+        else items[items.length - 1]?.children.push(current.slice(4));
+      }
       blocks.push({ kind: "list", items });
     } else if (line.startsWith(">")) {
       const paragraphs: string[] = [];
@@ -101,7 +106,16 @@ function renderBlock(block: Block, key: number): ReactNode {
       return (
         <ul key={key}>
           {block.items.map((item, i) => (
-            <li key={i}>{inline(item)}</li>
+            <li key={i}>
+              {inline(item.text)}
+              {item.children.length > 0 && (
+                <ul>
+                  {item.children.map((child, c) => (
+                    <li key={c}>{inline(child)}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
           ))}
         </ul>
       );
@@ -149,7 +163,7 @@ function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(INLINE)) {
-    if (m.index! > last) out.push(text.slice(last, m.index));
+    if (m.index! > last) out.push(withTag(text.slice(last, m.index)));
     const key = m.index!;
     if (m[3]) {
       const label = m[1] ? <code>{m[2]}</code> : m[2];
@@ -162,10 +176,21 @@ function inline(text: string): ReactNode[] {
     } else if (m[4]) {
       out.push(<code key={key}>{m[4]}</code>);
     } else if (m[5]) {
-      out.push(<strong key={key}>{m[5]}</strong>);
+      out.push(<strong key={key}>{withTag(m[5])}</strong>);
     }
     last = key + m[0].length;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(withTag(text.slice(last)));
   return out;
+}
+
+function withTag(text: string): ReactNode {
+  const at = text.indexOf(" (LLM)");
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)} <LlmTag />
+      {text.slice(at + 6)}
+    </>
+  );
 }

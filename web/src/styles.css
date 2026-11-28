@@ -1557,17 +1557,17 @@ button {
 }
 
 .llm-tag {
-  display: inline-block;
+  display: inline-flex;
   margin-left: 6px;
-  padding: 0 5px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.5;
-  color: var(--muted);
-  vertical-align: 2px;
+  color: var(--cycle);
+  vertical-align: -1px;
+  cursor: help;
+}
+
+.llm-tag svg {
+  width: 0.95em;
+  height: 0.95em;
+  fill: currentColor;
 }
 
 .triage-summary .llm-tag,
