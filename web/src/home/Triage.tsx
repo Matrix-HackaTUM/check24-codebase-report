@@ -1,5 +1,6 @@
 import { Finding, FindingBrief, IndexEntry } from "../data";
 import { TypeIcon } from "../Icons";
+import { Matrix } from "./Matrix";
 import { compact, findingHref, fmt, headline, repoHref, SEVERITY_WORD, TYPE_WORD } from "./shared";
 
 export function Triage({ repos }: { repos: IndexEntry[] }) {
@@ -84,9 +85,12 @@ export function Triage({ repos }: { repos: IndexEntry[] }) {
         );
       })}
 
+      <Matrix repos={repos} />
+
       <p className="triage-foot muted">
-        Facts come from tree-sitter parsing, scc and one git log pass per repository. An LLM writes only the short
-        assessments on the top ten, from those facts and at most 60 lines of code. Rerunning gives the same report.
+        Facts come from tree-sitter parsing, scc and one git log pass per repository; they compare structure, not
+        intent. An LLM writes only the summaries and the short assessments, from those facts and at most 60 lines of
+        code, and every number it uses is checked. Rerunning gives the same report.
       </p>
     </main>
   );

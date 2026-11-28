@@ -467,9 +467,6 @@ def _signals(findings: list[dict], history: dict) -> dict:
     }
 
 
-INDEX_MODULES = 40
-
-
 def _brief(f: dict) -> dict:
     return {"id": f["id"], "rank": f["rank"], "severity": f["severity"], "type": f["type"], "title": f["title"]}
 
@@ -507,10 +504,6 @@ def _write_index(out_root: Path) -> int:
             "high": sum(f["severity"] == "high" for f in findings),
             "top": [_brief(f) for f in _top_per_kind(findings)],
             "headline": [_brief(f) for f in findings if f["headline"]],
-            "modules": [
-                {"id": m["id"], "lang": m["lang"], "loc": m["loc"], "hotspot": m["hotspot"]}
-                for m in sorted(graph_json["modules"], key=lambda m: (-m["loc"], m["id"]))[:INDEX_MODULES]
-            ],
             "drift": _drift_tally(folder),
             "summary": (read_json(folder / "summary.json") if (folder / "summary.json").exists() else {}).get("text"),
             "signals": {**_signals(findings, history),

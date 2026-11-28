@@ -413,7 +413,12 @@ make serve   # build, then serve web/dist on http://localhost:8093
 `web/dist` is plain static files and can be published as is (e.g. GitHub Pages). It needs to be
 served over HTTP; opening `index.html` from disk blocks the JSON requests.
 
-- Overview: the three repositories with their top findings.
+- Home page: per repository, the first finding to fix set large (it opens on the graph), the next
+  three below it, the ten headline findings tallied by type with one severity-colored dot each,
+  and the LLM summary. Below, "How the three compare": nine measured dimensions by repository
+  (cycles, god classes, layer violations, duplication, documentation, endpoint authorization,
+  before/after verdicts, AI-attributed commits), with a bar scaled against the other two and the
+  worst value per row in red; every value opens its evidence.
 - Start here: a panel beside the graph (and a section in `report.md`) that tells a newcomer where
   to look first, per language: the core modules (used by the most other modules, instability
   ≤ 0.5), the largest feature modules, where the web API lives, what changed most in the last
@@ -475,9 +480,13 @@ snippets.json  {finding_id: {"file:start-end": {from, lines[], more}}}
 orientation.json [{lang, modules, files, loc, core[{id, description, fan_in, instability}],
                    largest[{id, description, loc, files}], busiest[{id, description, churn}],
                    links[{source, target, imports, files}], endpoints[{id, endpoints}]}]
-index.json     [{name, repo, sha, commit_date, stats, findings, high, top[{rank, severity, title}],
+index.json     [{name, repo, sha, commit_date, stats, findings, high,
+                 top[{id, rank, severity, type, title}], headline[{id, rank, severity, type, title}],
+                 drift{cutoff, improvement, degradation, neutral, unclear}, summary,
                  signals{largest_module_cycle, largest_class_cycle, class_cycles, god_classes,
-                         hottest, commits, ai_commits, first_agent_file}}]
+                         hottest, commits, ai_commits, first_agent_file, layer_violations,
+                         duplication_share, duplicated_lines, core_doc_coverage, core_classes,
+                         endpoint_security}, llm_usage}]
                (one file in out/, lists every analyzed repo for the overview page)
 ```
 

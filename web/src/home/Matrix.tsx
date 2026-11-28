@@ -100,9 +100,9 @@ const ROWS: Row[] = [
 
 export function Matrix({ repos }: { repos: IndexEntry[] }) {
   return (
-    <main className="matrix">
+    <section className="matrix" aria-labelledby="matrix-title">
       <header className="matrix-head">
-        <h1>How the three compare</h1>
+        <h2 id="matrix-title">How the three compare</h2>
         <p>
           Nine measured dimensions, the same rules for every repository. The longest mark in a row is the largest
           value; red marks the repository that does worst on that row. Every value opens its evidence.
@@ -143,14 +143,14 @@ export function Matrix({ repos }: { repos: IndexEntry[] }) {
                     const v = values[i];
                     if (v == null) {
                       return (
-                        <td key={r.name} className="matrix-empty muted">
+                        <td key={r.name} className="matrix-empty muted" data-repo={r.repo}>
                           not measured
                         </td>
                       );
                     }
                     const isWorst = !tied && v === worst;
                     return (
-                      <td key={r.name}>
+                      <td key={r.name} data-repo={r.repo}>
                         <a href={row.link(r)} className={isWorst ? "matrix-cell worst" : "matrix-cell"}>
                           <span className="matrix-value">{row.text(r, v)}</span>
                           <span className="matrix-mark" aria-hidden="true">
@@ -167,10 +167,6 @@ export function Matrix({ repos }: { repos: IndexEntry[] }) {
         </table>
       </div>
 
-      <p className="matrix-foot muted">
-        Counts come from static analysis and one git log pass per repository; they compare structure, not quality of
-        intent. Endpoint authorization is only measured where a repository declares it with annotations.
-      </p>
-    </main>
+    </section>
   );
 }

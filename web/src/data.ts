@@ -142,7 +142,6 @@ export type IndexEntry = {
   high: number;
   top: FindingBrief[];
   headline?: FindingBrief[];
-  modules?: { id: string; lang: string; loc: number; hotspot: number }[];
   drift?: { cutoff: string; improvement: number; degradation: number; neutral: number; unclear: number } | null;
   summary?: string | null;
   signals: {

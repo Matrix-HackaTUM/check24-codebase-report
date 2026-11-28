@@ -16,10 +16,6 @@ export function findingHref(r: IndexEntry, f: FindingBrief): string {
   return repoHref(r, "graph", f.id ?? null);
 }
 
-export function moduleHref(r: IndexEntry, module: string): string {
-  return href({ page: "repo", repo: r.name, view: "graph", finding: null, module });
-}
-
 export function headline(r: IndexEntry): FindingBrief[] {
   return r.headline ?? r.top;
 }
