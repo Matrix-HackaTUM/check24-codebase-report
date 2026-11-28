@@ -1,0 +1,84 @@
+import { useEffect, useMemo, useState } from "react";
+import { href, navigate, Route } from "./App";
+import { Evidence } from "./Evidence";
+import { FindingList } from "./FindingList";
+import { GraphMode, GraphView } from "./GraphView";
+import { RepoData, loadRepo } from "./data";
+import { Treemap } from "./Treemap";
+
+type RepoRoute = Extract<Route, { page: "repo" }>;
+
+export function RepoPage({ route }: { route: RepoRoute }) {
+  const [data, setData] = useState<RepoData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [mode, setMode] = useState<GraphMode>({ kind: "modules" });
+
+  useEffect(() => {
+    setData(null);
+    setError(null);
+    loadRepo(route.repo).then(setData, (e: Error) => setError(e.message));
+  }, [route.repo]);
+
+  const finding = useMemo(
+    () => data?.findings.find((f) => f.id === route.finding) ?? null,
+    [data, route.finding],
+  );
+
+  useEffect(() => {
+    if (!finding) setMode((m) => (m.kind === "finding" ? { kind: "modules" } : m));
+    else setMode(finding.level === "class" ? { kind: "finding" } : { kind: "modules" });
+  }, [finding]);
+
+  const select = (id: string | null) => navigate({ ...route, finding: id });
+
+  return (
+    <div className="repo-page">
+      <header className="topbar">
+        <a className="back" href={href({ page: "overview" })}>
+          All repositories
+        </a>
+        <h1>{data?.meta.repo ?? route.repo}</h1>
+        {data && (
+          <span className="muted commit">
+            {data.meta.url ? (
+              <a href={`${data.meta.url}/commit/${data.meta.sha}`} target="_blank" rel="noreferrer">
+                {data.meta.sha.slice(0, 7)}
+              </a>
+            ) : (
+              data.meta.sha.slice(0, 7)
+            )}{" "}
+            from {data.meta.commit_date.slice(0, 10)}
+          </span>
+        )}
+        <nav className="views" aria-label="View">
+          <a aria-current={route.view === "graph"} href={href({ ...route, view: "graph" })}>
+            Dependency graph
+          </a>
+          <a aria-current={route.view === "treemap"} href={href({ ...route, view: "treemap" })}>
+            Size and change map
+          </a>
+          <a href={`data/${route.repo}/report.md`} target="_blank" rel="noreferrer">
+            Report as Markdown
+          </a>
+        </nav>
+      </header>
+
+      {error && <p className="error page-error">{error}</p>}
+      {!data && !error && <p className="muted page-loading">Loading {route.repo}…</p>}
+
+      {data && (
+        <div className={`workspace ${finding ? "with-evidence" : ""}`}>
+          <FindingList findings={data.findings} selected={finding?.id ?? null} onSelect={select} />
+          <section className="canvas" aria-label={route.view === "graph" ? "Dependency graph" : "Treemap"}>
+            {route.view === "graph" ? (
+              <GraphView data={data} finding={finding} mode={mode} onMode={setMode} />
+            ) : (
+              <Treemap data={data} finding={finding} />
+            )}
+          </section>
+          {finding && <Evidence finding={finding} data={data} onClose={() => select(null)} />}
+        </div>
+      )}
+    </div>
+  );
+}

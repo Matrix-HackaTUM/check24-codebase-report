@@ -101,6 +101,27 @@ each other type, so the headline covers different kinds of problems; the rest fo
 TypeScript resolution order: relative path → `tsconfig.json` `paths` (nearest tsconfig,
 `extends` followed) → workspace package `exports` (e.g. `@tumaet/ui-angular`) → npm dependency.
 
+## Frontend
+
+Static site in `web/` (Vite + React, Cytoscape.js with the fcose layout, ECharts treemap). It
+reads the JSON from `web/public/data/`, which `make site-data` copies from `out/`.
+
+```bash
+make site    # copy data, npm install, build to web/dist
+make serve   # build, then serve web/dist on http://localhost:8093
+```
+
+`web/dist` is plain static files and can be published as is (e.g. GitHub Pages). It needs to be
+served over HTTP; opening `index.html` from disk blocks the JSON requests.
+
+- Overview: the three repositories with their top findings.
+- Repository page: ranked findings on the left; selecting one opens its evidence (measured facts,
+  LLM assessment, cited lines, GitHub permalinks) and shows it in the graph. Module findings
+  highlight their modules and the cheapest cuts; class findings open their classes with the
+  shortest cycle drawn in violet. Double-click a module to open its classes.
+- Size and change map: treemap with area = LOC and color = changes in the last year × size.
+- Links are shareable: `#/r/<repo>/graph?f=<finding id>`.
+
 ## Data contract (frontend)
 
 ```

@@ -10,7 +10,7 @@ URL_artemis := $(ARTEMIS)
 URL_keycloak := $(KEYCLOAK)
 URL_thingsboard := $(THINGSBOARD)
 
-.PHONY: setup run-artemis run-keycloak run-thingsboard run-all rerun-check
+.PHONY: setup run-artemis run-keycloak run-thingsboard run-all rerun-check site-data site serve
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -36,3 +36,12 @@ rerun-check:
 	rm -rf cache/rerun-check && mkdir -p cache && cp -R out/$(REPO) cache/rerun-check
 	$(PY) -m analyzer $(URL_$(REPO)) --out out/$(REPO)/
 	$(PY) -m analyzer.compare cache/rerun-check out/$(REPO)
+
+site-data:
+	$(PY) -m analyzer.site_data
+
+site: site-data
+	cd web && npm install --silent && npm run build
+
+serve: site
+	cd web/dist && $(PYTHON) -m http.server 8093

@@ -1,0 +1,392 @@
+import cytoscape, { Core, ElementDefinition } from "cytoscape";
+import fcose from "cytoscape-fcose";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ClassNode, Finding, ModuleNode, RepoData, codeLink } from "./data";
+import { CYCLE, HEAT_LEGEND, INK, heat } from "./heat";
+
+cytoscape.use(fcose);
+
+export type GraphMode = { kind: "modules" } | { kind: "module"; id: string } | { kind: "finding" };
+
+const MAX_CLASSES = 140;
+const MAX_MODULE_FILES = 220;
+
+type Props = {
+  data: RepoData;
+  finding: Finding | null;
+  mode: GraphMode;
+  onMode: (m: GraphMode) => void;
+};
+
+type Inspected = { kind: "module"; node: ModuleNode } | { kind: "class"; node: ClassNode } | null;
+
+export function GraphView({ data, finding, mode, onMode }: Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const cyRef = useRef<Core | null>(null);
+  const [inspected, setInspected] = useState<Inspected>(null);
+
+  const index = useMemo(() => {
+    const classes = new Map(data.graph.nodes.map((n) => [n.id, n]));
+    const modules = new Map(data.graph.modules.map((m) => [m.id, m]));
+    return { classes, modules };
+  }, [data]);
+
+  const elements = useMemo(() => buildElements(data, index, finding, mode), [data, index, finding, mode]);
+
+  useEffect(() => {
+    if (!container.current) return;
+    const cy = cytoscape({
+      container: container.current,
+      elements: elements.items,
+      style: STYLE,
+      layout: { name: "preset" },
+      minZoom: 0.05,
+      maxZoom: 3,
+      wheelSensitivity: 0.25,
+    });
+    cy.layout({
+      name: "fcose",
+      quality: "proof",
+      randomize: false,
+      animate: false,
+      nodeRepulsion: () => (elements.dense ? 9000 : 6000),
+      idealEdgeLength: () => (elements.dense ? 90 : 70),
+      edgeElasticity: () => 0.3,
+      numIter: 2500,
+      nodeSeparation: 60,
+    } as cytoscape.LayoutOptions).run();
+    const focus = cy.nodes(".hl");
+    cy.fit(focus.length && mode.kind === "modules" ? focus.closedNeighborhood() : undefined, 30);
+
+    cy.on("tap", "node", (e) => {
+      const id = e.target.id() as string;
+      const kind = e.target.data("kind");
+      if (kind === "module") setInspected({ kind: "module", node: index.modules.get(id)! });
+      else if (kind === "class") setInspected({ kind: "class", node: index.classes.get(id)! });
+      else if (kind === "neighbor") onMode({ kind: "module", id: e.target.data("module") });
+    });
+    cy.on("dbltap", "node[kind = 'module']", (e) => onMode({ kind: "module", id: e.target.id() }));
+    cy.on("tap", (e) => {
+      if (e.target === cy) setInspected(null);
+    });
+    cy.on("mouseover", "node", (e) => {
+      cy.elements().addClass("faded");
+      e.target.closedNeighborhood().removeClass("faded");
+    });
+    cy.on("mouseout", "node", () => cy.elements().removeClass("faded"));
+
+    cyRef.current = cy;
+    setInspected(null);
+    return () => cy.destroy();
+  }, [elements, index, mode.kind, onMode]);
+
+  const moduleName = mode.kind === "module" ? mode.id : null;
+
+  return (
+    <div className="graph">
+      <div className="graph-bar">
+        <nav aria-label="Graph level" className="crumbs">
+          <button aria-current={mode.kind === "modules"} onClick={() => onMode({ kind: "modules" })}>
+            All modules
+          </button>
+          {moduleName && <span aria-current="true">{moduleName}</span>}
+          {finding?.level === "class" && (
+            <button aria-current={mode.kind === "finding"} onClick={() => onMode({ kind: "finding" })}>
+              Classes in finding {finding.rank}
+            </button>
+          )}
+        </nav>
+        <p className="graph-hint muted">{elements.hint}</p>
+      </div>
+      <div ref={container} className="cy" role="img" aria-label={elements.hint} />
+      <Legend />
+      {inspected && <Inspector inspected={inspected} data={data} onOpen={(id) => onMode({ kind: "module", id })} />}
+    </div>
+  );
+}
+
+function Legend() {
+  return (
+    <div className="legend" aria-hidden="true">
+      <div>
+        <span className="ramp" style={{ background: `linear-gradient(90deg, ${HEAT_LEGEND.join(",")})` }} />
+        <span className="legend-text">Changes in the last year × size, cool to hot</span>
+      </div>
+      <div>
+        <span className="swatch-line" style={{ background: CYCLE }} />
+        <span className="legend-text">Finding: cycle edges and affected nodes</span>
+      </div>
+    </div>
+  );
+}
+
+function Inspector({ inspected, data, onOpen }: { inspected: NonNullable<Inspected>; data: RepoData; onOpen: (id: string) => void }) {
+  if (inspected.kind === "module") {
+    const m = inspected.node;
+    return (
+      <div className="inspector">
+        <h3>{m.id}</h3>
+        <dl>
+          <dt>Size</dt>
+          <dd>{m.loc.toLocaleString("en")} lines in {m.files} files</dd>
+          <dt>Depends on</dt>
+          <dd>{m.fan_out} modules</dd>
+          <dt>Used by</dt>
+          <dd>{m.fan_in} modules</dd>
+          <dt>Commits last year</dt>
+          <dd>{m.churn.toLocaleString("en")}</dd>
+        </dl>
+        <button className="link-button" onClick={() => onOpen(m.id)}>
+          Open its classes
+        </button>
+      </div>
+    );
+  }
+  const n = inspected.node;
+  const link = codeLink(data.meta, n);
+  return (
+    <div className="inspector">
+      <h3>{n.label}</h3>
+      <p className="muted path">{n.id}</p>
+      <dl>
+        <dt>Size</dt>
+        <dd>
+          {n.loc.toLocaleString("en")} lines, complexity {n.complexity}
+        </dd>
+        <dt>Used by</dt>
+        <dd>{n.fan_in} classes</dd>
+        <dt>Depends on</dt>
+        <dd>{n.fan_out} classes</dd>
+        <dt>Commits last year</dt>
+        <dd>
+          {n.churn}, by {n.authors} authors overall
+        </dd>
+      </dl>
+      {link && (
+        <a href={link} target="_blank" rel="noreferrer">
+          Open lines {n.start_line}–{n.end_line} on GitHub
+        </a>
+      )}
+    </div>
+  );
+}
+
+type Index = { classes: Map<string, ClassNode>; modules: Map<string, ModuleNode> };
+
+function buildElements(data: RepoData, index: Index, finding: Finding | null, mode: GraphMode) {
+  if (mode.kind === "finding" && finding?.level === "class") return findingClasses(data, index, finding);
+  if (mode.kind === "module") return moduleClasses(data, index, mode.id, finding);
+  return moduleMap(data, index, finding);
+}
+
+function moduleMap(data: RepoData, index: Index, finding: Finding | null) {
+  const highlighted = new Set<string>();
+  const cuts = new Set<string>();
+  if (finding?.level === "module") {
+    finding.nodes.forEach((m) => highlighted.add(m));
+    const metrics = finding.evidence.metrics as { cuts?: { from: string; to: string }[] };
+    metrics.cuts?.forEach((c) => cuts.add(`${c.from}>${c.to}`));
+  } else if (finding) {
+    finding.nodes.forEach((id) => {
+      const n = index.classes.get(id);
+      if (n) highlighted.add(n.module);
+    });
+  }
+  const maxLoc = Math.max(...data.graph.modules.map((m) => m.loc));
+  const items: ElementDefinition[] = data.graph.modules.map((m, i, all) => ({
+    data: {
+      id: m.id,
+      kind: "module",
+      label: m.id.replace(/^(java|ts)\//, ""),
+      size: 14 + 70 * Math.sqrt(m.loc / maxLoc),
+      color: heat(m.hotspot),
+      shape: m.lang === "java" ? "round-rectangle" : "ellipse",
+    },
+    position: circle(i, all.length, 600),
+    classes: highlighted.size ? (highlighted.has(m.id) ? "hl" : "dim") : "",
+  }));
+  const maxWeight = Math.max(1, ...data.graph.module_edges.map((e) => e.weight));
+  for (const e of data.graph.module_edges) {
+    const key = `${e.source}>${e.target}`;
+    const both = highlighted.has(e.source) && highlighted.has(e.target);
+    items.push({
+      data: { id: key, source: e.source, target: e.target, width: 0.5 + 4 * Math.sqrt(e.weight / maxWeight) },
+      classes: cuts.has(key) ? "cut" : highlighted.size ? (both ? "hl-edge" : "dim") : "",
+    });
+  }
+  const hint = finding?.level === "module"
+    ? `Violet: the ${highlighted.size} modules in this cycle; thick violet arrows are the cheapest imports to remove.`
+    : "Each shape is a module (squares Java, circles TypeScript), sized by lines of code. Double-click to open its classes.";
+  return { items, dense: false, hint };
+}
+
+function moduleClasses(data: RepoData, index: Index, moduleId: string, finding: Finding | null) {
+  const inFinding = new Set(finding?.level === "class" ? finding.nodes : []);
+  const files = data.graph.nodes
+    .filter((n) => n.module === moduleId)
+    .sort((a, b) => b.fan_in + b.loc / 50 - (a.fan_in + a.loc / 50) || a.id.localeCompare(b.id))
+    .slice(0, MAX_MODULE_FILES)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const keep = new Set(files.map((f) => f.id));
+  const items: ElementDefinition[] = files.map((n, i) => classNode(n, i, files.length, inFinding));
+  const neighbors = new Map<string, number>();
+  for (const e of data.graph.edges) {
+    const s = keep.has(e.source), t = keep.has(e.target);
+    if (s && t) items.push(edge(e.source, e.target, e.weight, ""));
+    else if (s || t) {
+      const other = index.classes.get(s ? e.target : e.source)!;
+      const key = `${s ? "out" : "in"}:${other.module}`;
+      neighbors.set(key, (neighbors.get(key) ?? 0) + e.weight);
+    }
+  }
+  const neighborModules = new Map<string, { out: number; in: number }>();
+  for (const [key, w] of neighbors) {
+    const [dir, mod] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
+    const entry = neighborModules.get(mod) ?? { out: 0, in: 0 };
+    entry[dir as "out" | "in"] += w;
+    neighborModules.set(mod, entry);
+  }
+  const sortedNeighbors = [...neighborModules.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  sortedNeighbors.forEach(([mod, w], i) => {
+    const id = `neighbor:${mod}`;
+    const m = index.modules.get(mod);
+    items.push({
+      data: { id, kind: "neighbor", module: mod, label: mod.replace(/^(java|ts)\//, ""), size: 18, color: heat(m?.hotspot ?? 0), shape: "tag" },
+      position: circle(i, sortedNeighbors.length, 900),
+      classes: "neighbor",
+    });
+  });
+  const anchor = files[0]?.id;
+  if (anchor) {
+    for (const [mod, w] of sortedNeighbors) {
+      if (w.out) items.push(edge(hubFor(files, data, mod, "out") ?? anchor, `neighbor:${mod}`, w.out, "external"));
+      if (w.in) items.push(edge(`neighbor:${mod}`, hubFor(files, data, mod, "in") ?? anchor, w.in, "external"));
+    }
+  }
+  const total = data.graph.nodes.filter((n) => n.module === moduleId).length;
+  const hint = `${files.length} of ${total} classes in ${moduleId}${total > files.length ? " (most used and largest)" : ""}. Tags are other modules; click one to go there.`;
+  return { items, dense: true, hint };
+}
+
+function hubFor(files: ClassNode[], data: RepoData, mod: string, dir: "out" | "in"): string | null {
+  const local = new Set(files.map((f) => f.id));
+  const count = new Map<string, number>();
+  for (const e of data.graph.edges) {
+    const [mine, other] = dir === "out" ? [e.source, e.target] : [e.target, e.source];
+    if (local.has(mine) && !local.has(other) && moduleOf(data, other) === mod) {
+      count.set(mine, (count.get(mine) ?? 0) + e.weight);
+    }
+  }
+  let best: string | null = null;
+  for (const [id, n] of count) if (best === null || n > count.get(best)! || (n === count.get(best) && id < best)) best = id;
+  return best;
+}
+
+const moduleCache = new WeakMap<RepoData, Map<string, string>>();
+function moduleOf(data: RepoData, id: string): string | undefined {
+  if (!moduleCache.has(data)) moduleCache.set(data, new Map(data.graph.nodes.map((n) => [n.id, n.module])));
+  return moduleCache.get(data)!.get(id);
+}
+
+function findingClasses(data: RepoData, index: Index, finding: Finding) {
+  const metrics = finding.evidence.metrics as { cycle?: string[] };
+  const cycle = metrics.cycle ?? [];
+  let ids = finding.nodes;
+  if (finding.type === "god-class" || finding.type === "hotspot") {
+    ids = neighborhood(data, finding.nodes[0]);
+  } else if (ids.length > MAX_CLASSES) {
+    const byUse = [...ids].sort((a, b) => (index.classes.get(b)?.fan_in ?? 0) - (index.classes.get(a)?.fan_in ?? 0) || a.localeCompare(b));
+    ids = [...new Set([...cycle, ...byUse])].slice(0, MAX_CLASSES);
+  }
+  const keep = new Set(ids);
+  const core = new Set(cycle.length ? cycle : finding.nodes.slice(0, 1));
+  const nodes = [...keep].sort().map((id) => index.classes.get(id)!).filter(Boolean);
+  const items: ElementDefinition[] = nodes.map((n, i) => classNode(n, i, nodes.length, core));
+  const cycleEdges = new Set(cycle.map((c, i) => `${c}>${cycle[(i + 1) % cycle.length]}`));
+  for (const e of data.graph.edges) {
+    if (keep.has(e.source) && keep.has(e.target)) {
+      const key = `${e.source}>${e.target}`;
+      items.push(edge(e.source, e.target, e.weight, cycleEdges.has(key) ? "cycle" : ""));
+    }
+  }
+  const total = finding.nodes.length;
+  let hint: string;
+  if (finding.type === "god-class" || finding.type === "hotspot") {
+    hint = `${index.classes.get(finding.nodes[0])?.label}, with the classes that use it most and those it depends on.`;
+  } else {
+    hint = `${nodes.length} of ${total} classes in this cycle${total > nodes.length ? " (the shortest cycle plus the most used)" : ""}. Violet arrows close the shortest cycle.`;
+  }
+  return { items, dense: true, hint };
+}
+
+function neighborhood(data: RepoData, id: string): string[] {
+  const incoming = data.graph.edges.filter((e) => e.target === id).sort((a, b) => b.weight - a.weight || a.source.localeCompare(b.source));
+  const outgoing = data.graph.edges.filter((e) => e.source === id).sort((a, b) => b.weight - a.weight || a.target.localeCompare(b.target));
+  return [id, ...incoming.slice(0, 50).map((e) => e.source), ...outgoing.slice(0, 30).map((e) => e.target)];
+}
+
+function classNode(n: ClassNode, i: number, total: number, highlighted: Set<string>): ElementDefinition {
+  return {
+    data: {
+      id: n.id,
+      kind: "class",
+      label: n.label,
+      size: 8 + 1.5 * Math.sqrt(n.loc),
+      color: heat(n.hotspot),
+      shape: n.lang === "java" ? "round-rectangle" : "ellipse",
+    },
+    position: circle(i, total, 400),
+    classes: highlighted.has(n.id) ? "hl" : "",
+  };
+}
+
+function edge(source: string, target: string, weight: number, classes: string): ElementDefinition {
+  return { data: { id: `${source}>${target}`, source, target, width: Math.min(6, 0.6 + Math.log2(1 + weight)) }, classes };
+}
+
+function circle(i: number, n: number, r: number) {
+  const a = (2 * Math.PI * i) / Math.max(1, n);
+  return { x: r * Math.cos(a), y: r * Math.sin(a) };
+}
+
+const STYLE: cytoscape.StylesheetJson = [
+  {
+    selector: "node",
+    style: {
+      "background-color": "data(color)",
+      width: "data(size)",
+      height: "data(size)",
+      shape: "data(shape)" as never,
+      label: "data(label)",
+      "font-family": "Atkinson Hyperlegible Next, system-ui, sans-serif",
+      "font-size": 11,
+      color: INK,
+      "text-valign": "bottom",
+      "text-margin-y": 4,
+      "text-outline-color": "#F3F5F4",
+      "text-outline-width": 2,
+      "border-width": 1,
+      "border-color": "#8A9A93",
+    },
+  },
+  { selector: "node.neighbor", style: { "background-opacity": 0.5, "border-style": "dashed", "font-size": 10 } },
+  {
+    selector: "edge",
+    style: {
+      width: "data(width)",
+      "line-color": "#AFBDB7",
+      "target-arrow-color": "#AFBDB7",
+      "target-arrow-shape": "triangle",
+      "arrow-scale": 0.7,
+      "curve-style": "bezier",
+      opacity: 0.45,
+    },
+  },
+  { selector: "edge.external", style: { "line-style": "dashed", opacity: 0.3 } },
+  { selector: "node.hl", style: { "border-width": 3, "border-color": CYCLE, "font-weight": 700, "z-index": 10 } },
+  { selector: "edge.hl-edge", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 0.35 } },
+  { selector: "edge.cycle, edge.cut", style: { "line-color": CYCLE, "target-arrow-color": CYCLE, opacity: 1, width: 4, "z-index": 20 } },
+  { selector: ".dim", style: { opacity: 0.18 } },
+  { selector: ".faded", style: { opacity: 0.08 } },
+  { selector: "node:selected", style: { "border-width": 3, "border-color": INK } },
+];

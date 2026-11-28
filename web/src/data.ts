@@ -1,0 +1,136 @@
+export type Location = {
+  file: string;
+  start_line: number;
+  end_line: number;
+  permalink: string | null;
+};
+
+export type Finding = {
+  id: string;
+  rank: number;
+  type: "module-cycle" | "class-cycle" | "god-class" | "hotspot";
+  level: "module" | "class";
+  severity: "high" | "medium" | "low";
+  title: string;
+  nodes: string[];
+  evidence: { facts: string[]; metrics: Record<string, unknown> };
+  locations: Location[];
+  llm_assessment: string | null;
+  llm_citations?: Location[];
+  llm_model?: string;
+  llm_dropped_citations?: number;
+  score: number;
+  headline: boolean;
+};
+
+export type ClassNode = {
+  id: string;
+  label: string;
+  lang: string;
+  module: string;
+  loc: number;
+  complexity: number;
+  churn: number;
+  commits: number;
+  authors: number;
+  fan_in: number;
+  fan_out: number;
+  instability: number;
+  hotspot: number;
+  start_line: number;
+  end_line: number;
+};
+
+export type ModuleNode = {
+  id: string;
+  lang: string;
+  files: number;
+  loc: number;
+  churn: number;
+  hotspot: number;
+  fan_in: number;
+  fan_out: number;
+  instability: number;
+};
+
+export type Edge = { source: string; target: string; weight: number };
+
+export type Graph = {
+  nodes: ClassNode[];
+  edges: Edge[];
+  modules: ModuleNode[];
+  module_edges: Edge[];
+};
+
+export type Meta = {
+  repo: string;
+  url: string | null;
+  sha: string;
+  commit_date: string;
+  permalink_base: string | null;
+  stats: { files: number; loc: number; modules: number; edges: number };
+};
+
+export type TreemapModule = {
+  module: string;
+  lang: string;
+  loc: number;
+  hotspot: number;
+  children: { file: string; label: string; loc: number; hotspot: number; churn: number }[];
+};
+
+export type IndexEntry = {
+  name: string;
+  repo: string;
+  sha: string;
+  commit_date: string;
+  stats: Meta["stats"];
+  findings: number;
+  high: number;
+  top: { rank: number; severity: string; title: string }[];
+};
+
+export type RepoData = {
+  meta: Meta;
+  findings: Finding[];
+  graph: Graph;
+  treemap: TreemapModule[];
+};
+
+async function load<T>(path: string): Promise<T> {
+  const res = await fetch(`data/${path}`);
+  if (!res.ok) throw new Error(`Could not load data/${path} (${res.status}). Run "make site-data" first.`);
+  return res.json() as Promise<T>;
+}
+
+export const loadIndex = () => load<IndexEntry[]>("index.json");
+
+const cache = new Map<string, Promise<RepoData>>();
+
+export function loadRepo(name: string): Promise<RepoData> {
+  if (!cache.has(name)) {
+    cache.set(
+      name,
+      Promise.all([
+        load<Meta>(`${name}/meta.json`),
+        load<Finding[]>(`${name}/findings.json`),
+        load<Graph>(`${name}/graph.json`),
+        load<TreemapModule[]>(`${name}/treemap.json`),
+      ]).then(([meta, findings, graph, treemap]) => ({ meta, findings, graph, treemap })),
+    );
+  }
+  return cache.get(name)!;
+}
+
+export function codeLink(meta: Meta, node: ClassNode): string | null {
+  if (!meta.permalink_base) return null;
+  return `${meta.permalink_base}${node.id}#L${node.start_line}-L${node.end_line}`;
+}
+
+export function shortFile(path: string): string {
+  return path.split("/").pop() ?? path;
+}
+
+export function span(loc: Location): string {
+  return loc.start_line === loc.end_line ? `${loc.start_line}` : `${loc.start_line}–${loc.end_line}`;
+}

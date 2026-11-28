@@ -1,0 +1,64 @@
+import { useEffect, useState } from "react";
+import { href } from "./App";
+import { IndexEntry, loadIndex } from "./data";
+
+const fmt = new Intl.NumberFormat("en");
+
+export function Overview() {
+  const [repos, setRepos] = useState<IndexEntry[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    loadIndex().then(setRepos, (e: Error) => setError(e.message));
+  }, []);
+
+  return (
+    <main className="overview">
+      <header className="overview-head">
+        <h1>Where to start fixing</h1>
+        <p>
+          Three large codebases, measured from their dependency graph and git history. Each report opens with the
+          ten findings to fix first, every one traced to the classes and lines behind it.
+        </p>
+      </header>
+
+      {error && <p className="error">{error}</p>}
+      {!repos && !error && <p className="muted">Loading repositories…</p>}
+
+      {repos && (
+        <ol className="repo-list">
+          {repos.map((r) => (
+            <li key={r.name}>
+              <a className="repo-row" href={href({ page: "repo", repo: r.name, view: "graph", finding: null })}>
+                <div className="repo-name">
+                  <h2>{r.repo}</h2>
+                  <p className="muted">
+                    {fmt.format(r.stats.loc)} lines in {fmt.format(r.stats.files)} files, {r.stats.modules} modules,
+                    commit {r.sha.slice(0, 7)} from {r.commit_date.slice(0, 10)}
+                  </p>
+                </div>
+                <div className="repo-count">
+                  <strong>{r.high}</strong>
+                  <span>high-severity of {r.findings} findings</span>
+                </div>
+                <ul className="repo-top">
+                  {r.top.map((t) => (
+                    <li key={t.rank}>
+                      <span className={`sev sev-${t.severity}`} aria-label={`${t.severity} severity`} />
+                      {t.title}
+                    </li>
+                  ))}
+                </ul>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <footer className="overview-foot muted">
+        Facts come from tree-sitter parsing, scc and one git log pass per repository. An LLM writes only the short
+        assessments on the top ten, from those facts and at most 60 lines of code. Rerunning gives the same report.
+      </footer>
+    </main>
+  );
+}
