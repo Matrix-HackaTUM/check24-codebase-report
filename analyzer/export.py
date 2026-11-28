@@ -12,6 +12,7 @@ TYPE_LABEL = {
     "class-cycle": "Class cycle",
     "god-class": "God class",
     "hotspot": "Hotspot",
+    "layer-violation": "Layer violation",
 }
 
 
@@ -102,7 +103,8 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict) -> str
         "- Dependencies: tree-sitter parse of Java and TypeScript imports, resolved to files.",
         "- History: one `git log --numstat` pass, renames followed.",
         "- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); "
-        "the top 10 holds at most 2 module cycles and 3 of each other type.",
+        "the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of "
+        "each other type.",
         "- Rerunning on the same commit gives the same report.",
         "",
     ]

@@ -401,29 +401,42 @@ function moduleOf(data: RepoData, id: string): string | undefined {
 }
 
 function findingClasses(data: RepoData, index: Index, finding: Finding) {
-  const metrics = finding.evidence.metrics as { cycle?: string[] };
+  const metrics = finding.evidence.metrics as {
+    cycle?: string[];
+    sources?: string[];
+    violations?: { source: string; target: string }[];
+  };
   const cycle = metrics.cycle ?? [];
+  const violating = new Set((metrics.violations ?? []).map((v) => `${v.source}>${v.target}`));
   let ids = finding.nodes;
   if (finding.type === "god-class" || finding.type === "hotspot") {
     ids = neighborhood(data, finding.nodes[0]);
+  } else if (finding.type === "layer-violation") {
+    const listed = (metrics.violations ?? []).flatMap((v) => [v.source, v.target]);
+    ids = [...new Set(listed)].slice(0, MAX_CLASSES);
   } else if (ids.length > MAX_CLASSES) {
     const byUse = [...ids].sort((a, b) => (index.classes.get(b)?.fan_in ?? 0) - (index.classes.get(a)?.fan_in ?? 0) || a.localeCompare(b));
     ids = [...new Set([...cycle, ...byUse])].slice(0, MAX_CLASSES);
   }
   const keep = new Set(ids);
-  const core = new Set(cycle.length ? cycle : finding.nodes.slice(0, 1));
+  const core = new Set(
+    cycle.length ? cycle : finding.type === "layer-violation" ? metrics.sources ?? [] : finding.nodes.slice(0, 1),
+  );
   const nodes = [...keep].sort().map((id) => index.classes.get(id)!).filter(Boolean);
   const items: ElementDefinition[] = nodes.map((n, i) => classNode(n, i, nodes.length, core));
   const cycleEdges = new Set(cycle.map((c, i) => `${c}>${cycle[(i + 1) % cycle.length]}`));
   for (const e of data.graph.edges) {
     if (keep.has(e.source) && keep.has(e.target)) {
       const key = `${e.source}>${e.target}`;
-      items.push(edge(e.source, e.target, e.weight, cycleEdges.has(key) ? "cycle" : "", e.line));
+      const marked = cycleEdges.has(key) || violating.has(key);
+      items.push(edge(e.source, e.target, e.weight, marked ? "cycle" : "", e.line));
     }
   }
   const total = finding.nodes.length;
   let hint: string;
-  if (finding.type === "god-class" || finding.type === "hotspot") {
+  if (finding.type === "layer-violation") {
+    hint = `Outlined: classes that cross the layer boundary. Violet arrows are the crossing dependencies; click one to open its import line.`;
+  } else if (finding.type === "god-class" || finding.type === "hotspot") {
     hint = `${index.classes.get(finding.nodes[0])?.label}, with the classes that use it most and those it depends on.`;
   } else {
     hint = `${nodes.length} of ${total} classes in this cycle${total > nodes.length ? " (the shortest cycle plus the most used)" : ""}. Violet arrows close the shortest cycle; click any arrow to open its import line.`;

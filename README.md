@@ -95,6 +95,7 @@ Findings (all thresholds are per-language percentiles, so they adapt to each rep
 | `class-cycle`  | strongly connected component in the class graph with ≥ 3 classes or spanning ≥ 2 modules; shows the shortest cycle through the most used class with the import line of every edge | high if ≥ 20 classes or ≥ 3 modules, medium if ≥ 2 modules or ≥ 5 classes |
 | `god-class`    | LOC ≥ p95 and fan-in ≥ p97 | high if both ≥ p99 |
 | `hotspot`      | hotspot percentile ≥ 0.99 (god classes already carry their hotspot facts) | high if ≥ 0.997 |
+| `layer-violation` | dependencies against the layering, from class roles: web → repository (bypassing services), service → web, repository → service/web, domain → service/repository/web, DTO → service/repository/web, TS model → component/service; TypeScript `import type` ignored | high if ≥ 10 classes; **low** if most classes of the layer do it (≥ 50%: a team convention to confirm, not a slip) |
 
 Ranking: `score = severity_weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + churn/10))` with
 severity weights high 3, medium 2, low 1, LOC and churn summed over the finding's classes.

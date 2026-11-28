@@ -8,7 +8,7 @@ JAVA_ANNOTATION_ROLES = (
 )
 JAVA_PACKAGE_ROLES = (
     ({"web", "rest", "resource", "resources", "controller", "controllers", "endpoint", "endpoints"}, "web"),
-    ({"repository", "repositories", "dao", "persistence"}, "repository"),
+    ({"repository", "repositories"}, "repository"),
     ({"service", "services"}, "service"),
     ({"domain", "entity", "entities", "model", "models"}, "domain"),
     ({"dto", "dtos"}, "dto"),
@@ -37,7 +37,7 @@ TS_SUFFIX_ROLES = (
     ((".module.ts",), "module"),
 )
 
-ROLES = ("web", "service", "repository", "domain", "dto", "config", "component", "ui", "model", "routes", "module", "other")
+ROLES = ("web", "api", "service", "repository", "domain", "dto", "config", "component", "ui", "model", "routes", "module", "other")
 
 
 def role_of(lang: str, path: str, primary: dict | None, package: str) -> str:
@@ -48,20 +48,22 @@ def role_of(lang: str, path: str, primary: dict | None, package: str) -> str:
 
 
 def _java_role(path: str, primary: dict | None, annotations: set, package: str) -> str:
+    name = primary["name"] if primary else ""
+    if name.endswith("Api") and "Path" not in annotations and "RestController" not in annotations:
+        return "api"
     for names, role in JAVA_ANNOTATION_ROLES:
         if annotations & names:
             return role
-    name = primary["name"] if primary else ""
     extends = set(primary.get("extends", [])) if primary else set()
     if primary and primary["kind"] == "interface" and any(e.endswith("Repository") for e in extends):
         return "repository"
     for suffixes, role in JAVA_NAME_ROLES:
         if name.endswith(suffixes):
             return role
-    segments = set(package.split("."))
-    for names, role in JAVA_PACKAGE_ROLES:
-        if segments & names:
-            return role
+    for segment in reversed(package.split(".")):
+        for names, role in JAVA_PACKAGE_ROLES:
+            if segment in names:
+                return role
     return "other"
 
 

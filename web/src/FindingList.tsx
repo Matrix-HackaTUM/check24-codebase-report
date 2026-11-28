@@ -6,6 +6,7 @@ const TYPE_NAME: Record<Finding["type"], string> = {
   "class-cycle": "Class cycle",
   "god-class": "God class",
   hotspot: "Hotspot",
+  "layer-violation": "Layer violation",
 };
 
 type Props = {

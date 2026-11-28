@@ -7,7 +7,21 @@ import networkx as nx
 from analyzer.common import load_meta, read_json, write_json
 
 HEADLINE = 10
-HEADLINE_QUOTA = {"module-cycle": 2, "class-cycle": 3, "god-class": 3, "hotspot": 3}
+HEADLINE_QUOTA = {"module-cycle": 2, "class-cycle": 3, "god-class": 3, "hotspot": 3, "layer-violation": 2}
+CONVENTION_SHARE = 0.5
+MAX_VIOLATIONS_LISTED = 60
+LAYER_RULES = (
+    ("java", "web", ("repository",), "web-to-repository", "use repositories directly, bypassing services"),
+    ("java", "service", ("web",), "service-to-web", "depend on the web layer"),
+    ("java", "repository", ("service", "api", "web"), "repository-upward", "depend on services or the web layer"),
+    ("java", "domain", ("service", "api", "repository", "web"), "domain-upward",
+     "depend on services, repositories or the web layer"),
+    ("java", "dto", ("service", "api", "repository", "web"), "dto-upward",
+     "depend on services, repositories or the web layer"),
+    ("ts", "model", ("component", "service", "ui"), "model-to-ui", "depend on components or services"),
+)
+ROLE_NAME = {"web": "web", "service": "service", "repository": "repository", "domain": "domain", "dto": "DTO",
+             "model": "model"}
 SEVERITY_WEIGHT = {"high": 3, "medium": 2, "low": 1}
 MAX_CUTS = 5
 MAX_LOCATIONS = 12
@@ -27,6 +41,7 @@ def run(out: Path) -> dict:
     gods = _god_classes(ctx, member_of)
     findings += gods
     findings += _hotspots(ctx, member_of, skip={f["nodes"][0] for f in gods})
+    findings += _layer_violations(ctx)
     _rank(findings)
     write_json(out / "findings.json", findings)
     return _summary(findings)
@@ -256,6 +271,67 @@ def _god_classes(ctx: Context, member_of: dict[str, str]) -> list[dict]:
     return findings
 
 
+def _layer_violations(ctx: Context) -> list[dict]:
+    findings = []
+    for lang, role, targets, rule, verb in LAYER_RULES:
+        layer = [n for n in ctx.nodes.values() if n["lang"] == lang and n["role"] == role]
+        edges = sorted(
+            (a, b) for a, b in ctx.g.edges
+            if ctx.nodes[a]["lang"] == lang and ctx.nodes[a]["role"] == role
+            and ctx.nodes[b]["role"] in targets and ctx.kinds.get((a, b)) != ["type"]
+        )
+        if not edges or not layer:
+            continue
+        sources = sorted({a for a, _ in edges})
+        share = len(sources) / len(layer)
+        per_source = Counter(a for a, _ in edges)
+        per_target = Counter(b for _, b in edges)
+        kinds = Counter(_strongest(ctx.kinds.get(e, ["uses"])) for e in edges)
+        modules = Counter(ctx.nodes[a]["module"] for a in sources)
+        convention = share >= CONVENTION_SHARE
+        role_name = ROLE_NAME.get(role, role)
+
+        facts = [
+            f"{len(sources)} of {len(layer)} {role_name} classes ({share:.0%}) {verb}, "
+            f"through {_count(len(edges), 'dependency', 'dependencies')}",
+            "kind of dependency: " + ", ".join(
+                f"{n:,} {KIND_TEXT[k]}" for k, n in sorted(kinds.items(), key=lambda kv: KIND_ORDER.index(kv[0]))),
+            "most affected: " + ", ".join(
+                f"{ctx.nodes[a]['label']} ({n})" for a, n in sorted(per_source.items(), key=lambda kv: (-kv[1], kv[0]))[:5]),
+            "most used across the boundary: " + ", ".join(
+                f"{ctx.nodes[b]['label']} ({n})" for b, n in sorted(per_target.items(), key=lambda kv: (-kv[1], kv[0]))[:5]),
+            "modules: " + ", ".join(f"{m} ({n})" for m, n in modules.most_common(5)),
+        ]
+        if convention:
+            facts.append("this is what most classes of the layer do, so it reads as a team convention to confirm, "
+                         "not an isolated slip")
+            severity = "low"
+            title = f"Most {role_name} classes ({share:.0%}) {verb}"
+        else:
+            severity = "high" if len(sources) >= 10 else "medium"
+            title = f"{len(sources)} {role_name} classes {verb}"
+
+        top_sources = sorted(per_source, key=lambda a: (-per_source[a], a))
+        first_edge = {}
+        for a, b in edges:
+            first_edge.setdefault(a, (a, b))
+        locations = [ctx.import_location(*first_edge[a]) for a in top_sources[:MAX_LOCATIONS]]
+        violations = [
+            {"source": a, "target": b, "kinds": ctx.kinds.get((a, b), ["uses"]), "line": min(ctx.import_lines[(a, b)])}
+            for a, b in edges if a in set(top_sources[:MAX_VIOLATIONS_LISTED])
+        ][:MAX_VIOLATIONS_LISTED * 3]
+        findings.append(_finding(
+            "layer-violation", f"{lang}:{rule}", severity, title,
+            sorted(set(sources) | {b for _, b in edges}), facts,
+            {"rule": rule, "classes": len(sources), "layer_size": len(layer), "share": round(share, 3),
+             "violations_total": len(edges), "loc": sum(ctx.nodes[a]["loc"] for a in sources),
+             "churn": sum(ctx.nodes[a]["churn"] for a in sources), "violations": violations,
+             "sources": sources},
+            locations, "class",
+        ))
+    return findings
+
+
 def _hotspots(ctx: Context, member_of: dict[str, str], skip: set[str]) -> list[dict]:
     limits = _thresholds(ctx)
     findings = []
@@ -333,7 +409,7 @@ def _rank(findings: list[dict]) -> None:
     taken: Counter = Counter()
     headline = []
     for f in findings:
-        if len(headline) < HEADLINE and taken[f["type"]] < HEADLINE_QUOTA.get(f["type"], 3):
+        if f["severity"] != "low" and len(headline) < HEADLINE and taken[f["type"]] < HEADLINE_QUOTA.get(f["type"], 3):
             taken[f["type"]] += 1
             headline.append(f)
     chosen = {f["id"] for f in headline}

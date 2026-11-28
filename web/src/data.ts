@@ -8,7 +8,7 @@ export type Location = {
 export type Finding = {
   id: string;
   rank: number;
-  type: "module-cycle" | "class-cycle" | "god-class" | "hotspot";
+  type: "module-cycle" | "class-cycle" | "god-class" | "hotspot" | "layer-violation";
   level: "module" | "class";
   severity: "high" | "medium" | "low";
   title: string;
