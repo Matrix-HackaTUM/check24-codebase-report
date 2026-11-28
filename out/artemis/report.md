@@ -12,11 +12,11 @@ Findings come from static analysis and git history and are ranked by severity, s
 
 - 33 of 37 java modules form one dependency cycle (305,627 LOC, 99.9% of java code)
 - 152 module pairs import each other in both directions
-- cheapest cut: java/core → java/text has only 1 import, while java/text → java/core has 122 (field dependency)
-- cheapest cut: java/programming → java/jenkins has only 1 import, while java/jenkins → java/programming has 59 (other use dependency)
-- cheapest cut: java/account → java/assessment has only 1 import, while java/assessment → java/account has 53 (other use dependency)
+- cheapest cut: `java/core` → `java/text` has only 1 import, while `java/text` → `java/core` has 122 (field dependency)
+- cheapest cut: `java/programming` → `java/jenkins` has only 1 import, while `java/jenkins` → `java/programming` has 59 (other use dependency)
+- cheapest cut: `java/account` → `java/assessment` has only 1 import, while `java/assessment` → `java/account` has 53 (other use dependency)
 
-> **Assessment (gpt-6-luna):** The evidence points to pervasive module-level cyclic coupling: 33 modules participate in one cycle, and the excerpt shows core importing a text DTO directly (src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java:18-18). This makes changes harder to isolate because changes across module boundaries can ripple through the cycle; start by removing the measured single core→text import, for example by moving the DTO to an appropriate shared boundary or inverting the dependency.
+> **Assessment (gpt-6-luna):** The evidence points to pervasive module-level cyclic coupling: 33 modules participate in one cycle, and the excerpt shows core importing a text DTO directly [`AgentToolArguments.java:18`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java#L18). This makes changes harder to isolate because changes across module boundaries can ripple through the cycle; start by removing the measured single core→text import, for example by moving the DTO to an appropriate shared boundary or inverting the dependency.
 >
 > Checked: 1 cited line range exists in the code it was shown; 1 number, found in the facts or code.
 >
@@ -30,9 +30,9 @@ Code: [`AgentToolArguments.java:18`](https://github.com/ls1intum/Artemis/blob/d8
 
 - 34 of 39 ts modules form one dependency cycle (332,537 LOC, 96.0% of ts code)
 - 119 module pairs import each other in both directions
-- cheapest cut: ts/foundation → ts/exam has only 1 import, while ts/exam → ts/foundation has 441 (field dependency)
-- cheapest cut: ts/foundation → ts/admin has only 1 import, while ts/admin → ts/foundation has 345 (other use dependency)
-- cheapest cut: ts/foundation → ts/communication has only 1 import, while ts/communication → ts/foundation has 271 (field dependency)
+- cheapest cut: `ts/foundation` → `ts/exam` has only 1 import, while `ts/exam` → `ts/foundation` has 441 (field dependency)
+- cheapest cut: `ts/foundation` → `ts/admin` has only 1 import, while `ts/admin` → `ts/foundation` has 345 (other use dependency)
+- cheapest cut: `ts/foundation` → `ts/communication` has only 1 import, while `ts/communication` → `ts/foundation` has 271 (field dependency)
 
 > **Assessment (gpt-6-luna):** The evidence points to a highly interconnected module design: foundation directly depends on exam through `StudentExam` in its sidebar type, consistent with the reported cycle and cheapest cut. This makes changes harder to isolate because changes across these modules can affect one another through dependency paths. Start by extracting the sidebar’s required exam contract into a neutral boundary and removing the foundation-to-exam import.
 >
@@ -49,10 +49,10 @@ Code: [`sidebar.ts:7`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de283
 - 1,052 classes depend on each other in a cycle across 27 modules (102,789 LOC)
 - shortest cycle through the most used class: User → CompetencyProgress → User
 - most used classes in the cycle: User (493 dependents), Course (373 dependents), Exercise (293 dependents), UserRepository (284 dependents), ProgrammingExercise (246 dependents)
-- modules involved: java/exercise (130), java/exam (106), java/quiz (105), java/programming (93), java/iris (82), java/assessment (78)
+- modules involved: `java/exercise` (130), `java/exam` (106), `java/quiz` (105), `java/programming` (93), `java/iris` (82), `java/assessment` (78)
 - 5,053 dependencies inside the cycle: 97 inheritance, 65 interface implementation, 1,242 injection, 768 field, 2,881 other use
 
-> **Assessment (gpt-6-luna):** The evidence points to broad cross-module cyclic coupling, visible in the direct entity relationship between `User` and `CompetencyProgress` [src/main/java/de/tum/cit/aet/artemis/account/domain/User.java:223; src/main/java/de/tum/cit/aet/artemis/atlas/domain/competency/CompetencyProgress.java:49]. With 1,052 classes in the cycle, changes can have a wide and difficult-to-predict impact; a concrete first step is to define ownership of this relationship and remove one side’s direct navigation, using a query or repository where needed.
+> **Assessment (gpt-6-luna):** The evidence points to broad cross-module cyclic coupling, visible in the direct entity relationship between `User` and `CompetencyProgress` [[`User.java:223`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/account/domain/User.java#L223); [`CompetencyProgress.java:49`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/atlas/domain/competency/CompetencyProgress.java#L49)]. With 1,052 classes in the cycle, changes can have a wide and difficult-to-predict impact; a concrete first step is to define ownership of this relationship and remove one side’s direct navigation, using a query or repository where needed.
 >
 > Checked: 2 cited line ranges exist in the code it was shown; 1 number, found in the facts or code.
 >
@@ -67,10 +67,10 @@ Code: [`User.java:44`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de283
 - 51 classes depend on each other in a cycle across 12 modules (3,177 LOC)
 - shortest cycle through the most used class: Exercise → ExampleSubmission → Exercise
 - most used classes in the cycle: Exercise (322 dependents), Course (228 dependents), ProgrammingExercise (136 dependents), Submission (91 dependents), Result (86 dependents)
-- modules involved: ts/exercise (12), ts/assessment (7), ts/communication (7), ts/exam (6), ts/tutorialgroup (6), ts/atlas (4)
+- modules involved: `ts/exercise` (12), `ts/assessment` (7), `ts/communication` (7), `ts/exam` (6), `ts/tutorialgroup` (6), `ts/atlas` (4)
 - 141 dependencies inside the cycle: 11 inheritance, 7 injection, 107 field, 16 other use
 
-> **Assessment (gpt-6-luna):** The evidence points to a large, cross-module dependency cycle, with a direct bidirectional dependency between Exercise and ExampleSubmission shown by their imports and fields (src/webapp/app/assessment/shared/entities/example-submission.model.ts:2-10; src/webapp/app/exercise/shared/entities/exercise/exercise.model.ts:7-116). This makes changes to either model more likely to affect code across the cycle, increasing the risk and effort of maintenance. First, break this direct cycle by replacing one side’s object reference with an ID or a narrower shared contract, then verify the dependency graph is acyclic.
+> **Assessment (gpt-6-luna):** The evidence points to a large, cross-module dependency cycle, with a direct bidirectional dependency between Exercise and ExampleSubmission shown by their imports and fields [`example-submission.model.ts:2-10`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/webapp/app/assessment/shared/entities/example-submission.model.ts#L2-L10); [`exercise.model.ts:7-116`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/webapp/app/exercise/shared/entities/exercise/exercise.model.ts#L7-L116). This makes changes to either model more likely to affect code across the cycle, increasing the risk and effort of maintenance. First, break this direct cycle by replacing one side’s object reference with an ID or a narrower shared contract, then verify the dependency graph is acyclic.
 >
 > Checked: 2 cited line ranges exist in the code it was shown; no numbers to check.
 >
@@ -85,10 +85,10 @@ Code: [`exercise.model.ts:7`](https://github.com/ls1intum/Artemis/blob/d8fc45195
 - 7 classes depend on each other in a cycle across 4 modules (2,422 LOC)
 - shortest cycle through the most used class: CodeEditorRepositoryService → BuildLogService → BuildLogEntryArray → CodeEditorMonacoComponent → CodeEditorRepositoryService
 - most used classes in the cycle: CodeEditorRepositoryService (11 dependents), MonacoEditorComponent (7 dependents), CodeEditorMonacoComponent (5 dependents), BuildLogEntryArray (3 dependents), ReviewCommentWidgetManager (2 dependents)
-- modules involved: ts/programming (4), ts/editor (1), ts/exercise (1), ts/localci (1)
+- modules involved: `ts/programming` (4), `ts/editor` (1), `ts/exercise` (1), `ts/localci` (1)
 - 10 dependencies inside the cycle: 3 injection, 1 field, 2 template use, 4 other use
 
-> **Assessment (gpt-6-luna):** The evidence points to a cross-module dependency cycle: the build-log model imports `Annotation` from the Monaco component, which imports the repository service, which imports `BuildLogService` (and the reported cycle continues through the build-log model) (src/main/webapp/app/localci/shared/entities/build-log.model.ts:3; src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts:35; src/main/webapp/app/programming/shared/code-editor/services/code-editor-repository.service.ts:17). With seven classes coupled across four modules, changes to build logs or the editor can require coordinated changes across those boundaries and make regressions harder to isolate. First, move the `Annotation` contract into a neutral shared module and update the model and component imports to remove the model’s dependency on the UI component.
+> **Assessment (gpt-6-luna):** The evidence points to a cross-module dependency cycle: the build-log model imports `Annotation` from the Monaco component, which imports the repository service, which imports `BuildLogService` (and the reported cycle continues through the build-log model) [`build-log.model.ts:3`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/localci/shared/entities/build-log.model.ts#L3); [`code-editor-monaco.component.ts:35`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts#L35); [`code-editor-repository.service.ts:17`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/programming/shared/code-editor/services/code-editor-repository.service.ts#L17). With seven classes coupled across four modules, changes to build logs or the editor can require coordinated changes across those boundaries and make regressions harder to isolate. First, move the `Annotation` contract into a neutral shared module and update the model and component imports to remove the model’s dependency on the UI component.
 >
 > Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
@@ -104,9 +104,9 @@ Code: [`code-editor-repository.service.ts:17`](https://github.com/ls1intum/Artem
 - kind of dependency: 2 injection, 2 field, 17 other use
 - most affected: ProgrammingExercise (3), BonusStrategy (1), IBonusStrategy (1), ParticipantScore (1), Result (1)
 - most used across the boundary: LocalVCRepositoryUri (3), GradingScaleRepository (2), FileService (2), ExerciseDateService (2), SubmissionPolicyService (2)
-- modules: java/programming (8), java/assessment (4), java/core (1), java/exam (1), java/exercise (1)
+- modules: `java/programming` (8), `java/assessment` (4), `java/core` (1), `java/exam` (1), `java/exercise` (1)
 
-> **Assessment (gpt-6-luna):** This points to upward coupling from domain classes into repositories, services, and web components, contrary to a clean layer boundary; for example, BonusStrategy exposes a repository in its domain method signature (src/main/java/de/tum/cit/aet/artemis/assessment/domain/BonusStrategy.java:9-17). Changes to those infrastructure APIs can therefore force changes in domain types and make them harder to evolve independently. Start by moving the grading-scale lookup out of BonusStrategy and have the strategy receive the data it needs instead.
+> **Assessment (gpt-6-luna):** This points to upward coupling from domain classes into repositories, services, and web components, contrary to a clean layer boundary; for example, BonusStrategy exposes a repository in its domain method signature [`BonusStrategy.java:9-17`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/java/de/tum/cit/aet/artemis/assessment/domain/BonusStrategy.java#L9-L17). Changes to those infrastructure APIs can therefore force changes in domain types and make them harder to evolve independently. Start by moving the grading-scale lookup out of BonusStrategy and have the strategy receive the data it needs instead.
 >
 > Checked: 1 cited line range exists in the code it was shown; no numbers to check.
 >
@@ -127,7 +127,7 @@ Code: [`ProgrammingExercise.java:53`](https://github.com/ls1intum/Artemis/blob/d
 - methods fall into 7 groups that share no fields (LCOM4 16): 30 methods using aboutIrisModalVisible, acceptButton, accountService; 17 methods using anchoredMessageId, displayedLiveAssistantDraftText, draftSwapScrollRafId; 6 methods using clipboard, copiedMessageKey, copyResetTimeoutId
 - usually changes together with IrisChatService (21×), AbstractIrisChatSessionService (8×), ChatHistoryItemComponent (7×)
 
-> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion component combining several distinct responsibilities, including chat interaction, session history, copying, and live-draft animation; its many injected dependencies and separate method clusters support that diagnosis (src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:150-162, src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1002-1025, src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:1063-1190). Because this large, complex class changes frequently, unrelated edits risk interacting through shared state and make changes harder to reason about; a concrete first step is to extract live-draft animation and anchored scrolling into a focused collaborator, then test that boundary before broader decomposition.
+> **Assessment (gpt-6-luna):** The evidence points to a low-cohesion component combining several distinct responsibilities, including chat interaction, session history, copying, and live-draft animation; its many injected dependencies and separate method clusters support that diagnosis [`iris-base-chatbot.component.ts:150-162`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L150-L162), [`iris-base-chatbot.component.ts:1002-1025`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1002-L1025), [`iris-base-chatbot.component.ts:1063-1190`](https://github.com/ls1intum/Artemis/blob/d8fc4519563de28366e80edd77d2020a2c7a5157/src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts#L1063-L1190). Because this large, complex class changes frequently, unrelated edits risk interacting through shared state and make changes harder to reason about; a concrete first step is to extract live-draft animation and anchored scrolling into a focused collaborator, then test that boundary before broader decomposition.
 >
 > Checked: 3 cited line ranges exist in the code it was shown; no numbers to check.
 >
@@ -163,7 +163,7 @@ Code: [`programming-exercise-update.component.ts:125-1815`](https://github.com/l
 - kind of dependency: 4 field, 9 other use
 - most affected: activity-tray/hyperion-activity.model.ts (2), ProfileInfo (1), entities/course-content-response.dto.ts (1), TextEditorAction (1), UpdateFileUploadExerciseDto (1)
 - most used across the boundary: ExerciseService (5), FeatureToggleService (1), ArtemisIntelligenceService (1), HyperionJobRegistryService (1), ExerciseVariantWebsocketService (1)
-- modules: ts/shared-ui (2), ts/core (1), ts/course (1), ts/editor (1), ts/fileupload (1)
+- modules: `ts/shared-ui` (2), `ts/core` (1), `ts/course` (1), `ts/editor` (1), `ts/fileupload` (1)
 
 > **Assessment (gpt-6-luna):** The model layer has a boundary violation: model/DTO code depends on services and UI components, including service calls embedded in model updates at course-content-response.dto.ts:500 and update-file-upload-exercise-dto.ts:55. This coupling makes model changes depend on UI/service implementations; first, extract the exercise parsing and constraint helpers used by these models into a layer-neutral utility and update the callers.
 >

@@ -1,8 +1,11 @@
 import { Finding, Location, RepoData, shortFile, span } from "./data";
+import { RichText } from "./RichText";
 
 type Props = { finding: Finding; data: RepoData; onClose: () => void };
 
-export function Evidence({ finding: f, onClose }: Props) {
+export function Evidence({ finding: f, data, onClose }: Props) {
+  const files = [...f.locations, ...(f.llm_citations ?? [])].map((l) => l.file);
+  const base = data.meta.permalink_base;
   return (
     <aside className="evidence" aria-label="Evidence">
       <div className="evidence-head">
@@ -18,7 +21,9 @@ export function Evidence({ finding: f, onClose }: Props) {
       <h3>Measured</h3>
       <ul className="facts">
         {f.evidence.facts.map((fact) => (
-          <li key={fact}>{fact}</li>
+          <li key={fact}>
+            <RichText text={fact} options={{ permalinkBase: base, files, numbers: true }} />
+          </li>
         ))}
       </ul>
 
@@ -26,7 +31,9 @@ export function Evidence({ finding: f, onClose }: Props) {
         <>
           <h3>Assessment</h3>
           <blockquote className="assessment">
-            <p>{f.llm_assessment}</p>
+            <p>
+              <RichText text={f.llm_assessment} options={{ permalinkBase: base, files }} />
+            </p>
             <footer>
               Written by {f.llm_model ?? "an LLM"} at temperature 0 from the facts above and the code it was shown.
               <span className={f.llm_unverified_numbers?.length || f.llm_dropped_citations ? "check warn" : "check"}>

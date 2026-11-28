@@ -915,3 +915,29 @@ button {
 .report th {
   border-bottom: 2px solid var(--ink);
 }
+
+.facts code,
+.assessment code {
+  font-size: 0.86em;
+  background: #e8edeb;
+  padding: 0 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.facts strong {
+  font-weight: 700;
+}
+
+.code-ref {
+  text-decoration: none;
+}
+
+.code-ref code {
+  background: #e4defa;
+  color: var(--cycle);
+}
+
+.code-ref:hover code {
+  text-decoration: underline;
+}

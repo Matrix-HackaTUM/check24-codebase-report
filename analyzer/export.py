@@ -1,3 +1,4 @@
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -78,7 +79,7 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
         "",
     ]
     for f in headline:
-        lines += _finding_section(f)
+        lines += _finding_section(f, meta.get("permalink_base"))
 
     lines += _modules_section(graph)
     lines += _history_section(history)
@@ -116,17 +117,18 @@ def _report(meta: dict, graph: dict, findings: list[dict], history: dict, usage:
     return "\n".join(lines)
 
 
-def _finding_section(f: dict) -> list[str]:
+def _finding_section(f: dict, base: str | None) -> list[str]:
     lines = [
         f"### {f['rank']}. {_escape(f['title'])}",
         "",
         f"**{SEVERITY_LABEL[f['severity']]}** · {TYPE_LABEL.get(f['type'], f['type'])} · score {f['score']:.1f}",
         "",
     ]
-    lines += [f"- {_escape(fact)}" for fact in f["evidence"]["facts"]]
+    lines += [f"- {_code_modules(_escape(fact))}" for fact in f["evidence"]["facts"]]
     lines.append("")
     if f.get("llm_assessment"):
-        lines.append(f"> **Assessment ({f.get('llm_model') or 'LLM'}):** {_escape(f['llm_assessment'])}")
+        text = _link_code_refs(_escape(f["llm_assessment"]), base)
+        lines.append(f"> **Assessment ({f.get('llm_model') or 'LLM'}):** {text}")
         lines += [">", f"> {check_summary(f)}"]
         if f.get("llm_citations"):
             lines += [">", "> Cited: " + ", ".join(_link(c) for c in f["llm_citations"])]
@@ -203,6 +205,26 @@ def _history_section(history: dict) -> list[str]:
         )
     lines.append("")
     return lines
+
+
+CODE_REF = re.compile(r"\(?([\w./-]+/[\w.-]+\.(?:java|tsx?|html|s?css)):(\d+)(?:\s*[-–]\s*(\d+))?\)?")
+MODULE_ID = re.compile(r"(?<![\w`/])((?:java|ts)/[\w.()/-]*[\w)])")
+
+
+def _link_code_refs(text: str, base: str | None) -> str:
+    def repl(m: re.Match) -> str:
+        path, start, end = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
+        lines = f"{start}" if start == end else f"{start}-{end}"
+        label = f"`{path.rsplit('/', 1)[-1]}:{lines}`"
+        if not base:
+            return label
+        anchor = f"#L{start}" if start == end else f"#L{start}-L{end}"
+        return f"[{label}]({base}{path}{anchor})"
+    return CODE_REF.sub(repl, text)
+
+
+def _code_modules(text: str) -> str:
+    return MODULE_ID.sub(r"`\1`", text)
 
 
 def check_summary(f: dict) -> str:
