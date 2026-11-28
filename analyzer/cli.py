@@ -1,0 +1,47 @@
+import argparse
+import time
+from pathlib import Path
+
+from analyzer import clone, inventory, parse
+
+STAGES = ("clone", "inventory", "parse")
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="analyzer", description="Analyze a repository into JSON for the frontend.")
+    ap.add_argument("repo", help="git URL or local path")
+    ap.add_argument("--out", required=True, type=Path, help="output dir, e.g. out/artemis/")
+    ap.add_argument("--stage", choices=(*STAGES, "all"), default="all")
+    ap.add_argument("--rev", default="HEAD", help="commit to analyze (default: HEAD)")
+    ap.add_argument("--jobs", type=int, default=None, help="parser processes (default: CPU count)")
+    args = ap.parse_args(argv)
+
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+    stages = STAGES if args.stage == "all" else (args.stage,)
+    runners = {
+        "clone": lambda: clone.run(args.repo, out, args.rev),
+        "inventory": lambda: inventory.run(out),
+        "parse": lambda: parse.run(out, args.jobs),
+    }
+
+    timings = {}
+    for name in stages:
+        start = time.perf_counter()
+        result = runners[name]()
+        timings[name] = time.perf_counter() - start
+        _print_stage(name, result, timings[name])
+
+    print("\ntime per stage: " + ", ".join(f"{n} {t:.1f}s" for n, t in timings.items())
+          + f" | total {sum(timings.values()):.1f}s")
+
+
+def _print_stage(name: str, result: dict, seconds: float) -> None:
+    print(f"\n== {name} ({seconds:.1f}s)")
+    sample = result.pop("unresolved_ts_sample", None)
+    for key, value in result.items():
+        print(f"  {key}: {value}")
+    if sample:
+        print("  unresolved TS sample:")
+        for item in sample:
+            print(f"    {item['count']:>5}  {item['spec']}  (e.g. {item['example']})")

@@ -1,0 +1,60 @@
+# Visualise and judge a codebase — Team Matrix (CHECK24 @ hackaTUM)
+
+Deterministic analysis pipeline that turns a repository into JSON for a static frontend:
+ranked architecture findings with GitHub permalinks, a module graph and a treemap.
+Facts come from static analysis and git history; the LLM only writes the assessment
+on top of the top findings.
+
+## Setup
+
+Requires Python 3.11+, `git` and [`scc`](https://github.com/boyter/scc).
+
+```bash
+make setup
+```
+
+## Usage
+
+```bash
+python -m analyzer <repo_url_or_path> --out out/<name>/ [--stage STAGE] [--rev SHA] [--jobs N]
+```
+
+- `--stage` runs one stage only (`clone`, `inventory`, `parse`); default is all.
+  Every stage reads its inputs from `out/<name>/`, so it can be rerun alone.
+- `--rev` analyzes another commit (checked out as a git worktree under `repos/`).
+
+```bash
+make run-artemis   # full pipeline on ls1intum/Artemis
+make rerun-check   # cold run vs warm run, outputs must be identical
+```
+
+## Stages
+
+| Stage       | Output           | What it does |
+|-------------|------------------|--------------|
+| `clone`     | `meta.json`      | clones into `repos/<name>`, pins the commit SHA, builds the permalink base |
+| `inventory` | `inventory.json` | `scc --by-file` LOC/complexity; drops tests, generated, vendor, build output, assets, docs, CI, exercise templates |
+| `parse`     | `parse.json`     | tree-sitter (Java + TypeScript) in parallel, cached per git blob SHA in `cache/parse/` |
+
+`parse.json` holds per file: package (Java), declared types with line ranges, and imports
+with their resolved target. Import `kind` is `import`, `static`, `same_package` (Java types
+used without import), `dynamic` (`import('...')`, e.g. Angular lazy routes) or `reexport`.
+Import `status` is `internal`, `excluded` (target exists but was filtered out),
+`generated`, `external` or `unresolved`.
+
+TypeScript resolution order: relative path → `tsconfig.json` `paths` (nearest tsconfig,
+`extends` followed) → workspace package `exports` (e.g. `@tumaet/ui-angular`) → npm dependency.
+
+## Data contract (frontend)
+
+```
+meta.json      {repo, sha, analyzed_at, permalink_base, stats{files, loc, modules, edges}}
+graph.json     {nodes:[{id, module, loc, churn, hotspot, fan_in, fan_out}],
+                edges:[{source, target, weight}]}
+findings.json  [{id, rank, type, severity, title, nodes[], evidence{facts},
+                 locations[{file, start_line, end_line, permalink}], llm_assessment}]
+treemap.json   [{module, children:[{file, loc, hotspot}]}]
+```
+
+All outputs are sorted, so reruns are byte-identical except `analyzed_at`.
+Tell the team before changing this contract.

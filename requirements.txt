@@ -1,0 +1,6 @@
+httpx==0.29.0
+networkx==3.7
+python-dotenv==1.2.4
+tree-sitter==0.27.0
+tree-sitter-java==0.23.5
+tree-sitter-typescript==0.23.2

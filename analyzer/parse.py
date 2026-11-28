@@ -1,0 +1,110 @@
+import json
+import os
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+from analyzer.common import git, load_meta, read_json, write_json
+from analyzer.parsers import parse_file
+from analyzer.resolve import JavaResolver, TsResolver
+
+PARSER_VERSION = 1
+CACHE_DIR = Path("cache/parse") / f"v{PARSER_VERSION}"
+
+
+def language_of(path: str) -> str | None:
+    if path.endswith(".java"):
+        return "java"
+    if path.endswith((".ts", ".tsx")) and not path.endswith(".d.ts"):
+        return "ts"
+    return None
+
+
+def run(out: Path, jobs: int | None = None) -> dict:
+    meta = load_meta(out)
+    root = Path(meta["checkout"])
+    blobs = _blob_map(root, meta["sha"])
+    inventory = read_json(out / "inventory.json")
+    files = sorted(f["file"] for f in inventory["files"] if language_of(f["file"]) and f["file"] in blobs)
+
+    parsed, hits = _load_cached(files, blobs)
+    misses = [f for f in files if f not in parsed]
+    if misses:
+        work = [(f, str(root / f), language_of(f)) for f in misses]
+        with ProcessPoolExecutor(max_workers=jobs or os.cpu_count()) as pool:
+            for rel, result in pool.map(parse_file, work, chunksize=32):
+                parsed[rel] = result
+                _store_cache(blobs[rel], language_of(rel), result)
+
+    repo_paths = set(blobs)
+    java = {f: parsed[f] for f in files if language_of(f) == "java"}
+    ts = {f: parsed[f] for f in files if language_of(f) == "ts"}
+    java_resolver = JavaResolver(java, repo_paths)
+    ts_resolver = TsResolver(root, set(ts), repo_paths)
+
+    records = []
+    for f in files:
+        info = parsed[f]
+        lang = language_of(f)
+        edges = java_resolver.resolve(f, info) if lang == "java" else ts_resolver.resolve(f, info)
+        record = {"file": f, "lang": lang, "types": info["types"], "imports": edges}
+        if lang == "java":
+            record["package"] = info["package"]
+        records.append(record)
+    write_json(out / "parse.json", {"files": records}, compact=True)
+    return _summary(records, hits, len(misses))
+
+
+def _blob_map(root: Path, sha: str) -> dict[str, str]:
+    blobs = {}
+    for entry in git(root, "ls-tree", "-r", "-z", sha).split("\0"):
+        if not entry:
+            continue
+        info, path = entry.split("\t", 1)
+        _, kind, blob = info.split()
+        if kind == "blob":
+            blobs[path] = blob
+    return blobs
+
+
+def _cache_path(blob: str, lang: str) -> Path:
+    return CACHE_DIR / blob[:2] / f"{blob}.{lang}.json"
+
+
+def _load_cached(files: list[str], blobs: dict[str, str]) -> tuple[dict, int]:
+    parsed = {}
+    for f in files:
+        path = _cache_path(blobs[f], language_of(f))
+        if path.is_file():
+            parsed[f] = json.loads(path.read_text())
+    return parsed, len(parsed)
+
+
+def _store_cache(blob: str, lang: str, result: dict) -> None:
+    path = _cache_path(blob, lang)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, separators=(",", ":")))
+
+
+def _summary(records: list[dict], hits: int, misses: int) -> dict:
+    by_lang = Counter(r["lang"] for r in records)
+    status = Counter((r["lang"], i["status"]) for r in records for i in r["imports"])
+    unresolved_ts = Counter()
+    example = {}
+    for r in records:
+        if r["lang"] != "ts":
+            continue
+        for i in r["imports"]:
+            if i["status"] == "unresolved":
+                unresolved_ts[i["spec"]] += 1
+                example.setdefault(i["spec"], f"{r['file']}:{i['line']}")
+    top = sorted(unresolved_ts.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
+    return {
+        "files": dict(sorted(by_lang.items())),
+        "cache": {"hits": hits, "parsed": misses},
+        "types": sum(len(r["types"]) for r in records),
+        "imports": sum(len(r["imports"]) for r in records),
+        "import_status": {f"{lang}/{s}": n for (lang, s), n in sorted(status.items())},
+        "unresolved_ts": sum(unresolved_ts.values()),
+        "unresolved_ts_sample": [{"spec": s, "count": n, "example": example[s]} for s, n in top],
+    }
