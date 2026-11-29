@@ -16,7 +16,7 @@ Reference for the stages, rules and thresholds behind the report. The overview i
 | History | one streamed `git log --numstat`, split into parallel chunks, renames followed; bulk commits (more than 100 files) left out of churn | 12,703 commits |
 | Graph | class graph plus modules (split when a module holds more than 20% of a language); roles (web, service, repository, domain, …), cohesion (TCC, LCOM4), components sized with their template and styles | 76 modules |
 | Findings | module and class cycles (SCC) with cheapest cuts and shortest loops; god classes and hotspots with cohesion, co-change and bug-fix facts; layer violations judged against the repo's own convention | 107 findings |
-| Rank | severity × size × recent churn, ties by id; top 10 mixes kinds | 10 headline findings |
+| Rank | severity × size × recent churn, ties by id; top 10 capped per finding type | 10 headline findings |
 
 **2. What we prepare before the LLM**
 
@@ -162,8 +162,11 @@ Findings (all thresholds are per-language percentiles, so they adapt to each rep
 
 Ranking: `score = severity_weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + churn/10))` with
 severity weights high 3, medium 2, low 1, LOC and churn summed over the finding's classes.
-Ties break by `id`. The top 10 is filled in score order with at most 2 module cycles and 3 of
-each other type, so the headline covers different kinds of problems; the rest follow by score.
+Ties break by `id`. The top 10 is filled in score order from high and medium findings, with a cap
+per type so the headline covers different kinds of problems: at most 3 class cycles, god classes
+and hotspots each, 2 module cycles and layer violations each, and 1 duplication and endpoint
+authorization finding each (`HEADLINE_QUOTA` in `analyzer/findings.py`). Low findings never enter
+the top 10; the rest follow by score.
 
 ### Code model (graph.json, `schema_version` 2)
 

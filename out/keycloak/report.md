@@ -382,6 +382,6 @@ Answers are cached per request, so rerunning the same commit makes no new calls.
 - Dependencies: Java and TypeScript imports parsed with tree-sitter and resolved to files; JavaScript matched by unique class and function names.
 - LLM text: an assessment per medium or high finding (its facts and at most 60 code lines), the summary in In short (measured facts only) and one sentence per module (class names, roles and dependencies only).
 - History: one `git log --numstat` pass, renames followed.
-- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); the top 10 holds only high or medium findings, at most 2 module cycles, 2 layer violations and 3 of each other type.
+- Score: severity weight × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + recent commits/10)); the top 10 holds only high or medium findings, at most 2 module-cycle, 3 class-cycle, 3 god-class, 3 hotspot, 2 layer-violation, 1 duplication and 1 endpoint-auth findings.
 - Every number in an assessment is checked against the facts and code lines the model was given; any that are not found are listed under the assessment. Cited lines are checked the same way.
 - Rerunning on the same commit gives the same report.
