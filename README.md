@@ -30,7 +30,7 @@ flowchart LR
 Everything up to "Rank" is plain code: no LLM, same output on every run. The LLM only adds what
 code cannot know, and every answer is checked against the input it was given.
 
-**1. What we do with the repository (deterministic, about 40 s per repo on a first run)**
+**1. What we do with the repository (deterministic, about 70 s for Artemis on a first run)**
 
 | Step | What happens | Result for Artemis |
 |---|---|---|
@@ -215,18 +215,24 @@ make rerun-check REPO=thingsboard     # cold run vs warm run, outputs must be id
 | [keycloak/keycloak](https://github.com/keycloak/keycloak) | Java + React TS, since 2013, has CLAUDE.md/AGENTS.md/Copilot instructions | `94ec569` (2026-11-27) | 530k |
 | [thingsboard/thingsboard](https://github.com/thingsboard/thingsboard) | Spring + Angular like Artemis, since 2016, one agent instruction file (since 2026-03) | `43adee4` (2026-11-27) | 883k (Java 383k, TS 331k) |
 
-### Run time (Intel i9, 8 cores; per repo, after the one-time clone)
+### Run time (Artemis, Intel i9-9980HK, 8 cores; after the one-time clone)
 
-| | Parse | History | Graph + findings + export | LLM judge | Total |
-|---|---:|---:|---:|---:|---:|
-| First run | ~18–22 s | ~17 s | ~4 s | ~10–15 s | **~50 s** |
-| Rerun, same commit | ~3 s | <1 s | ~4 s | <1 s | **~7 s** |
+Measured on 2026-11-29 with the full pipeline (`python -m analyzer`, all stages):
+
+| | Parse | History | Duplication | Drift | Inventory, graph, findings, export | LLM stages | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| First run, empty parse and history caches | 22.9 s | 21.4 s | 6.8 s | 10.9 s | 7.6 s | not timed | **71 s** + LLM |
+| Rerun, same commit | 4.4 s | 0.7 s | 5.0 s | 12.2 s | 7.4 s | 4.0 s (100 answers, all cached) | **34 s** |
+
+The first run's LLM time is network-bound (about 109 requests for Artemis) and was not part of
+this measurement. The cold run was made in a fresh working folder; its output was identical to
+`out/artemis/` except `analyzed_at` and the checkout path.
 
 Parsing runs in a process pool and is cached per git blob SHA (`cache/parse/`). The history pass
 splits the commit list (`git rev-list`) into 6 chunks that `git log --no-walk` diffs in parallel,
 then folds them newest to oldest exactly as a single pass would; the result is cached per commit
 SHA and inventory (`cache/history/`, bump `HISTORY_VERSION` when the history logic changes). The
-10 judge calls run in parallel and are cached per request (`cache/llm/`). `make rerun-check`
+judge calls run in parallel and are cached per request (`cache/llm/`). `make rerun-check`
 clears the parse and history caches for its first run, so it compares a cold run with a warm one.
 
 ## Stages
