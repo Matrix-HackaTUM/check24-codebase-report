@@ -31,9 +31,12 @@ reports and the web app only say "LLM", and the model of every answer is kept in
 for every medium and high finding, the module descriptions, the before/after verdicts and the
 summary), whether it was answered fresh or from the cache, so it is the same on every rerun.
 
-## Screenshots
+## Demo video and screenshots
 
-All from the live site on Artemis.
+**[Demo video (96 s, no audio)](docs/demo.mp4):** a captioned walk through the live site on
+Artemis, from the home page to the before / after comparison.
+
+The screenshots are also from the live site on Artemis.
 
 **Home:** each repository opens on the one finding to fix first, then the same measurements side by
 side, with the worst repository marked per row.
