@@ -5,7 +5,8 @@ produces them is described in [analysis.md](analysis.md).
 
 ## Frontend
 
-Static site in `web/` (Vite + React, Cytoscape.js with the fcose layout, ECharts treemap). It
+Static site in `web/` (Vite + React, Cytoscape.js with the fcose layout, 3d-force-graph for the 3D
+view, ECharts treemap). It
 reads the JSON from `web/public/data/`, which `make site-data` copies from `out/`.
 
 ```bash
@@ -40,6 +41,11 @@ served over HTTP; opening `index.html` from disk blocks the JSON requests.
   page or going online. Module findings
   highlight their modules and the cheapest cuts; class findings open their classes with the
   shortest cycle drawn in violet. Double-click a module to open its classes.
+- 3D: the module graph in three dimensions (drag to rotate, scroll to zoom, click a module to open
+  its classes). Without a finding, modules are colored by changes × size; with one, only its
+  modules are shown, the cheapest cuts in red. Modules without dependencies are left out. The
+  layout is computed up front with a fixed number of steps and a seeded random source, so it is the
+  same on every load. Loaded on demand, so the rest of the site does not pay for it.
 - Size and change map: treemap with area = LOC and color = changes in the last year × size.
 - Modules: sortable table of all modules with their one-line description, size, dependencies in
   and out, instability, changes, heat and number of findings; filter by name, purpose or

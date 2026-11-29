@@ -287,6 +287,7 @@ button {
 
 
 .graph,
+.graph3d,
 .treemap {
   position: absolute;
   inset: 0;
@@ -370,11 +371,13 @@ button {
 }
 
 .graph:fullscreen,
+.graph3d:fullscreen,
 .treemap:fullscreen {
   background: var(--paper);
 }
 
 .graph.expanded,
+.graph3d.expanded,
 .treemap.expanded {
   position: fixed;
   inset: 0;
@@ -383,9 +386,14 @@ button {
 }
 
 .cy,
+.graph3d-canvas,
 .treemap-chart {
   flex: 1;
   min-height: 0;
+}
+
+.graph3d-canvas {
+  overflow: hidden;
 }
 
 .legend {

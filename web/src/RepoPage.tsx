@@ -14,11 +14,13 @@ import { Orientation } from "./Orientation";
 const GUIDE_KEY = "start-here-hidden";
 
 const Treemap = lazy(loadChunk(() => import("./Treemap"), (m) => m.Treemap));
+const Graph3DView = lazy(loadChunk(() => import("./Graph3DView"), (m) => m.Graph3DView));
 
 type RepoRoute = Extract<Route, { page: "repo" }>;
 
 const VIEW_LABEL = {
   graph: "Dependency graph",
+  "3d": "3D module graph",
   treemap: "Treemap",
   modules: "Modules",
   report: "Report",
@@ -102,6 +104,9 @@ export function RepoPage({ route }: { route: RepoRoute }) {
           <a aria-current={route.view === "graph"} href={href({ ...route, view: "graph", module: null })}>
             Dependency graph
           </a>
+          <a aria-current={route.view === "3d"} href={href({ ...route, view: "3d", module: null })}>
+            3D
+          </a>
           <a aria-current={route.view === "treemap"} href={href({ ...route, view: "treemap", module: null })}>
             Size and change map
           </a>
@@ -138,6 +143,17 @@ export function RepoPage({ route }: { route: RepoRoute }) {
                 onMode={setMode}
                 onSelectFinding={select}
               />
+            )}
+            {route.view === "3d" && (
+              <ChunkBoundary>
+                <Suspense fallback={<p className="muted page-loading">Loading the 3D graph…</p>}>
+                  <Graph3DView
+                    data={data}
+                    finding={finding}
+                    onOpenModule={(id) => navigate({ ...route, view: "graph", module: id, finding: null })}
+                  />
+                </Suspense>
+              </ChunkBoundary>
             )}
             {route.view === "treemap" && (
               <ChunkBoundary>

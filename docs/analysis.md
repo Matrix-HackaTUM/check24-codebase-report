@@ -54,6 +54,7 @@ Reference for the stages, rules and thresholds behind the report. The overview i
 | Co-change | own code, one `git log --numstat` pass | file pairs counted per commit (commits touching more than 30 files skipped), at least 5 shared commits |
 | Ranking | own code | severity weight (3/2/1) × (1 + ln(1 + LOC/1000)) × (1 + ln(1 + churn/10)), ties broken by id |
 | Graph layout | Cytoscape.js + fcose | force-directed with `randomize: false`; the "Layers" view is our own: 6 bands by instability, sorted by size then name |
+| 3D module graph | 3d-force-graph (three.js, d3-force-3d) | 300 force steps computed before the first frame, seeded random source, plus a pull toward the centre; same positions on every load |
 | Treemap | ECharts | area = LOC, color = changes in the last year × size |
 
 ## Stages

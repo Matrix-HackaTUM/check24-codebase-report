@@ -6,8 +6,8 @@ export type Route =
   | { page: "overview" }
   | { page: "repo"; repo: string; view: View; finding: string | null; module?: string | null };
 
-export type View = "graph" | "treemap" | "modules" | "report" | "bonus";
-const VIEWS: View[] = ["graph", "treemap", "modules", "report", "bonus"];
+export type View = "graph" | "3d" | "treemap" | "modules" | "report" | "bonus";
+const VIEWS: View[] = ["graph", "3d", "treemap", "modules", "report", "bonus"];
 
 export function parseRoute(hash: string): Route {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
