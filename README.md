@@ -31,6 +31,39 @@ reports and the web app only say "LLM", and the model of every answer is kept in
 for every medium and high finding, the module descriptions, the before/after verdicts and the
 summary), whether it was answered fresh or from the cache, so it is the same on every rerun.
 
+## Screenshots
+
+All from the live site on Artemis.
+
+**Home:** each repository opens on the one finding to fix first, then the same measurements side by
+side, with the worst repository marked per row.
+![Home page with the three repositories and the comparison](docs/screenshots/overview.png)
+
+**Finding on the graph:** rank 1, 33 Java modules in one cycle. The cycle is violet, the thick
+arrows are the cheapest imports to cut; the panel shows the measured facts and the checked LLM
+assessment with GitHub links.
+![Module cycle finding on the dependency graph](docs/screenshots/finding-cycle.png)
+
+**Class-level finding:** rank 7, a 2,359-line component changed 35 times in the last year, with the
+classes around it.
+![Hotspot finding with its neighbouring classes](docs/screenshots/finding-hotspot.png)
+
+**Class detail:** click any class for its role, size, cohesion, dependents, churn, documentation,
+bug fixes, the findings it appears in and its most complex functions, each linked to GitHub.
+![Class detail panel for User.java](docs/screenshots/class-detail.png)
+
+**3D module graph** of the same cycle; red is the cheapest cut.
+![3D module graph](docs/screenshots/graph-3d.png)
+
+**Size and change map:** area is lines of code, colour is changes in the last year × size.
+![Treemap](docs/screenshots/treemap.png)
+
+**Modules:** every module with its purpose, size, coupling and instability.
+![Module table](docs/screenshots/modules.png)
+
+**Before / after March 2025:** the same pipeline on both commits, each change judged with evidence.
+![Before and after comparison](docs/screenshots/before-after.png)
+
 ## Quick start
 
 Requirements: Python 3.11+, `git`, [`scc`](https://github.com/boyter/scc), Node.js 18+ with npm (for
